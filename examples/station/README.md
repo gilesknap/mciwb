@@ -99,6 +99,7 @@ world, the layout and the datapack under construction.
 | `start_dome_inside`, `dome_1_inside` | the Pump House; the Boiler Room |
 | `dome_2_inside` | the Gearworks (after `datapack`: it ends with the pack's `dome/2/reset`) |
 | `dome_3_inside` | the Cargo Hold (after `datapack`; `dome_cargo.py`) |
+| `dome_10`, `dome_10_inside`, `tunnel_10` | the Switchboard (`dome_switchboard.py`): an optional side dome north of the Signal Room, its shell, its logic board and its branch tunnel (which cuts its mouth in the Signal Room's shell) |
 | `dome_6_inside` | Hull Breach (after `datapack`; `dome_hullbreach.py`) |
 | `dome_4_inside` | the Flooded Dome (after `datapack`: it ends with the pack's `dome/4/reset`) |
 | `dome_5_inside` | the Foundry |

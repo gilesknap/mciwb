@@ -2555,6 +2555,88 @@ To remember, not changed yet:
   the stage's target. Consider a hint, such as the gauge or a title "Hold
   the plate until the water stops".
 
+## Round 7: the Switchboard, an optional spur (28 Nov 2026)
+
+Issue #177. Written and tested offline; **not yet built live** (see "To
+build live" below).
+
+- **A spur** (`station_layout.SPURS`): a dome that is not in the ring,
+  reached from a ring dome by a dead-end branch tunnel. The Switchboard is
+  dome 10, north of the Signal Room; its branch is tunnel 10, 24 long,
+  climbing 8 by stairs to a floor at y 45 on the shelf the sea floor
+  rises to there. `DOMES` and `TUNNELS` are still the ring; `ALL_DOMES`
+  and `ALL_TUNNELS` add the spurs. The station's box grows two chunks
+  north (299 chunks forceloaded); the craters are carved within the
+  ring's own box (`RING_BOUNDS`) so none moves.
+- **Optional in the core** (game.py, "Spurs"): its own `st.dome`,
+  `#occ10`, `#form10`, hooks and `#d10`; open when the Signal Room is
+  solved (its pump wakes with the Signal Room's own, and is left out of
+  `#pumps`); solved is a title and `#d10` 2. Not in "Domes x of 9", not
+  needed to win, no kit beyond the Signal Room's place.
+- **Not on the Pump House's map, no fast travel**: at the map's scale it
+  falls below the frame, and the map was to be left as it is. It is a
+  secret: the second pump engine in the Signal Room and the Engine's log
+  give it away.
+- **The board** (dome_switchboard.py): real levers, dust, repeaters,
+  torches and lamps on the floor; AND, OR and NOT gates; the datapack
+  only reads the four lamps. `simulate` is a model of the board as built;
+  the tests hold it to the truth table for all 64 settings and prove
+  every target of every level can be met.
+- **The arc rod**: a new core hook, `dome/<n>/arc`; the Engine's staggers
+  the Master and Old Grinder (dome_boss.py); a fifth page in the Engine's
+  log says where to find one.
+- **Shared files touched**: station_layout.py (spurs, `RING_BOUNDS`),
+  domes.py and tunnels.py (`ALL_*`, `engines_in`, `BRANCHES`, a branch's
+  side door reserved two deep), game.py (spurs, the `arc` hook),
+  build_station.py and verify_station.py (stages and checks by
+  `ALL_*`), seabed.py (the spur in the plan; craters within the ring's
+  box), game_checks.py (`ALL_*` lookups), dome_signal.py (its build
+  keeps every engine in the dome), dome_boss.py (`arc`, the log's page).
+  dome_start.py is untouched. Five other tests took a line each: the
+  Engine's log may have five pages; the Signal Room's build leaves every
+  engine in the dome; the ring helpers look a branch's lever up in
+  `ALL_TUNNELS`; the resite's chunk count (299); and the Flooded Dome's
+  "no water over a fixture" looks at the fill's own box, not only its
+  heights (the branch tunnel is flooded at y 43 and up, far away).
+- **Not redrawn**: `layout_plan.png` and `seabed_plan.png`
+  (`render_layout.py`, `render_seabed.py` still draw the ring alone).
+
+### To build live
+
+Stages, in order: `site,datapack,dome_10,dome_10_inside,tunnel_10`, then
+`seabed,seabed_water` (the plan changed with the box: the seabed stage
+clears what it left before and lays the new plan). `tunnel_10` cuts the
+mouth in the Signal Room's north shell and stands the second engine
+there; the Signal Room's own stage need not run. The Engine's log gets
+its new page from `function station:dome/9/book`, or the next
+`dome_9_inside`. Checks: `shell_10,tunnel_10,switchboard,shell_7`, and
+`signal_room`.
+
+### Not proven live (nothing of this round has been on a server)
+
+- The redstone itself: the `switchboard` check sets all 64 lever
+  settings on the real board and reads the real lamps against the model.
+  Until it has run, the model is the only proof.
+- A right-click with the rod counted by `minecraft.used:
+  minecraft.carrot_on_a_stick` in adventure mode with no pig near; the
+  `item_model` (a lightning rod in the hand); `NoAI` set and cleared by
+  `data merge`; `damage ... minecraft:lightning_bolt` on the Master and
+  the ravager; the stagger itself (Slowness 6, Weakness 2).
+- The mouth cut into a built Signal Room: the door's frame and the
+  engine beside the battery house.
+
+### For the owner's play-test (the Switchboard)
+
+- Is the second pump lever in the Signal Room found, and is two pumps
+  waking at once confusing?
+- Can the board be read from the floor, or does it want a gallery?
+- Walking on the board: does anything get in the way (the torches, the
+  gates)?
+- Levers at foot height on the brass: are they easy to hit?
+- Does the rod help against the Master without making him easy? Is 3
+  charges right?
+- Two players: does MAN BOTH DESKS read, and is the split fun?
+
 ## Known problems / notes
 
 - The station's box stays forceloaded by design (see "Forceload").

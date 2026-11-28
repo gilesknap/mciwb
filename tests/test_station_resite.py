@@ -79,7 +79,8 @@ assert not new & before
 (cx1, cz1), (cx2, cz2) = L.station_chunks()
 ours = {(x, z) for x in range(cx1, cx2 + 1) for z in range(cz1, cz2 + 1)}
 assert R.previous_chunks() < ours
-assert len(R.previous_chunks()) == 198 and len(ours) == 253
+# (253 for the ring of ten, and two rows of 23 for the Switchboard's spur)
+assert len(R.previous_chunks()) == 198 and len(ours) == 253 + 46
 """
     )
 

@@ -285,7 +285,7 @@ for level in game.LEVELS:
 
 # the story: Finch's log, four pages at most, each short; Marsh is the Master
 pages = D.log_pages(dome)
-assert len(pages) <= 4 and len(D.logbook(dome).encode()) < 32500
+assert len(pages) <= 5 and len(D.logbook(dome).encode()) < 32500
 # a page of a book is fourteen lines of some nineteen letters
 lines = [sum(max(1, -(-len(part) // 19)) for part in p.split("\\n")) for p in pages]
 assert all(n <= 14 for n in lines), lines

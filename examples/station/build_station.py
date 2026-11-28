@@ -12,6 +12,9 @@ for each dome its shell (start_dome, dome_1 to dome_9) and what is inside
 it (start_dome_inside, dome_1_inside ...), with the lift between the start
 dome's shell and its inside, then a stage for each tunnel (tunnel_0 to
 tunnel_9; ``tunnels`` in ``STAGES`` is short for all of them), then
+the same for each spur (an optional side dome: ``dome_10``,
+``dome_10_inside`` and its branch ``tunnel_10``, which also cuts the mouth
+in its parent dome's shell and stands its pump engine there), then
 ``seabed`` (lights, coral and seagrass on the sea floor round it all) and
 ``seabed_water`` (the water's biome), see seabed.py. One more,
 ``rollback``, runs only when ``STAGES`` names it (``MANUAL_STAGES``): it
@@ -487,7 +490,7 @@ def dome_stage(index: int) -> Callable[[Context], str]:
     """the stage that builds a dome's empty shell"""
 
     def stage(ctx: Context) -> str:
-        return domes.build_shell(ctx, ctx.layout.DOMES[index])
+        return domes.build_shell(ctx, ctx.layout.ALL_DOMES[index])
 
     return stage
 
@@ -496,7 +499,7 @@ def tunnel_stage(index: int) -> Callable[[Context], str]:
     """the stage that builds one tunnel, flooded and shut, with its engine"""
 
     def stage(ctx: Context) -> str:
-        line = tunnels.build_tunnel(ctx, ctx.layout.TUNNELS[index])
+        line = tunnels.build_tunnel(ctx, ctx.layout.ALL_TUNNELS[index])
         # the pack's own idea of the tunnel, if the pack is installed
         ctx.function(f"tunnel/{index}/reset")
         return line
@@ -534,6 +537,7 @@ _PLAN_STAGE = {
     "boss": 4,
     "cargo": 5,
     "hullbreach": 5,
+    "switchboard": 6,
 }
 
 
@@ -549,7 +553,7 @@ def make_stages() -> dict[str, Callable[[Context], str | None]]:
         "shore": not_built("the shore landing and its boat", 1),
         "dock": not_built("the dock offshore", 1),
     }
-    for d in station_layout.DOMES:
+    for d in station_layout.ALL_DOMES:
         name = dome_stage_name(d.index)
         stages[name] = (
             dome_stage(d.index)

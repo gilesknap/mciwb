@@ -133,8 +133,8 @@ CHECK_OBJECTIVE = "st.chk"
 #: cells a check function looks at, at most (a function runs 65536 commands)
 CHECK_PART = 30000
 
-#: the domes whose shells are built: all of the ring
-BUILT = tuple(d.index for d in layout.DOMES)
+#: the domes whose shells are built: all of the ring, and the spurs
+BUILT = tuple(d.index for d in layout.ALL_DOMES)
 
 COMPASS = {(0, -1): "north", (0, 1): "south", (1, 0): "east", (-1, 0): "west"}
 
@@ -261,8 +261,9 @@ def door_cells(dome: Dome, tunnel: Tunnel) -> tuple[tuple[int, Cell], ...]:
 
 
 def touching(dome: Dome) -> list[Tunnel]:
-    """the tunnels of the layout that leave a dome or arrive at it"""
-    return [t for t in layout.TUNNELS if dome.index in (t.start, t.end)]
+    """the tunnels of the layout that leave a dome or arrive at it (a
+    spur's branch tunnel too)"""
+    return [t for t in layout.ALL_TUNNELS if dome.index in (t.start, t.end)]
 
 
 def openings(dome: Dome) -> dict[int, frozenset[Cell]]:
@@ -326,7 +327,7 @@ def facing(dome: Dome) -> tuple[int, int]:
     outgoing tunnel)"""
     if dome.index == 0:
         return outward(dome, layout.TUNNELS[0])
-    ux, uz = outward(dome, layout.TUNNELS[dome.index - 1])
+    ux, uz = outward(dome, layout.tunnel_into(dome))
     return (-ux, -uz)
 
 
@@ -343,7 +344,7 @@ def entrance(dome: Dome) -> tuple[int, int, int, int]:
         s = ENTRANCE_OFFSET
         face = (ux, uz)
     else:
-        ux, uz = outward(dome, layout.TUNNELS[dome.index - 1])
+        ux, uz = outward(dome, layout.tunnel_into(dome))
         s = dome.radius - ENTRANCE_OFFSET
         face = (-ux, -uz)
     yaw = {(0, 1): 0, (-1, 0): 90, (0, -1): 180, (1, 0): -90}[face]

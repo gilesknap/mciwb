@@ -957,7 +957,9 @@ real_fill = world.fill
 def watched_fill(lo, hi, block, mode=None, filter=None):
     if block == D.WATER:
         for x, y, z in fixture_cells:
-            if lo[1] <= y <= hi[1]:
+            # (in the fill's own box: the Switchboard's branch tunnel is
+            # flooded at these heights too, far from this dome)
+            if all(lo[i] <= v <= hi[i] for i, v in enumerate((x, y, z))):
                 assert not any(
                     w in world.at((x, y, z)) for w in ("lever", "plate", "sign")
                 ), (x, y, z)

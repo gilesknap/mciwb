@@ -1021,7 +1021,7 @@ import tunnels
 assert f["tunnel/0/ready"] == ["function station:tunnel/0/open"]
 assert "function station:tunnel/tick" in f["game/tick"]
 for n in tunnels.LEVERED:
-    t = B.station_layout.TUNNELS[n]
+    t = B.station_layout.ALL_TUNNELS[n]
     assert not tunnels.lever_problems(t), n
     x, y, z = tunnels.lever_cell(t)
     assert f"setblock {x} {y} {z} {tunnels.lever_block(t)}" in f[f"tunnel/{n}/ready"]

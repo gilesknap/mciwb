@@ -502,7 +502,8 @@ kill = f"kill @e[tag={game.stub_tag(D.INDEX)}]"
 assert kill in rec.commands
 for cell in post.cells:
     assert rec.world.at(cell) == blocks.everything().get(cell, "minecraft:air")
-inside = domes.dome_cells(dome).interior - set(engine.values())
+# (every engine in the dome: the Switchboard's branch pump too)
+inside = domes.dome_cells(dome).interior - tunnels.engines_in(dome)
 built = {c for c in inside if rec.world.name_at(c) != "minecraft:air"}
 assert built == set(blocks.above()), sorted(built ^ set(blocks.above()))[:5]
 # what it summons: the recall button's entity and the board's words, once

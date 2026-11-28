@@ -1053,7 +1053,8 @@ def build(ctx: Any) -> str:
     place = room(dome)
     b = room_blocks(dome)
     cells = domes.dome_cells(dome)
-    engine = set(tunnels.engine_cells(ctx.layout.TUNNELS[INDEX]).values())
+    # (every engine in the dome: the Switchboard's branch pump too)
+    engine = tunnels.engines_in(dome)
     for command in game.clear_stub_commands(dome):
         ctx.cmd(command)
     ctx.cmd(f"kill @e[tag={ENTITY_TAG}]")

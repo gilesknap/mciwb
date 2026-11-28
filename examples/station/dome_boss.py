@@ -925,6 +925,9 @@ def plaque_signs() -> tuple[tuple[str, ...], ...]:
 
 
 LOG_TITLE, LOG_AUTHOR = "Engine House log", "O. Finch"
+#: the arc rod's stagger of the Master and Old Grinder (see ``arc``): how
+#: far from the player it reaches, how long it lasts (s), what it hurts
+ARC_REACH, ARC_STAGGER, ARC_HURT = 10, 4, 8
 
 
 def log_pages(dome: Dome) -> list[str]:
@@ -951,6 +954,10 @@ def log_pages(dome: Dome) -> list[str]:
         "It had stopped listening to me. It listens to Marsh. He wears our "
         "brass, rides what it cast him, and calls himself the Master.\n"
         f"{end}\nGo home by the {exit_name(dome)} airlock.\nO. Finch",
+        "A note, pinned in.\n\nThe Switchboard, north of the Signal Room, "
+        "kept the arc rods. A jolt stops his automatons where they stand and "
+        "staggers what he rides. Three charges each. Fetch one first, if he "
+        "is too much for you.",
     ]
 
 
@@ -2724,6 +2731,32 @@ def functions(pack: dp.Pack) -> None:
         ],
     )
     pack.function(f"{base}/book", [_setblock(place.lectern, logbook(dome))])
+    # the arc rod (the Switchboard's prize, dome_switchboard.py) fired in
+    # this dome: the core's ``arc`` hook, as and at the player. The Master
+    # and Old Grinder within ``ARC_REACH`` are staggered: all but rooted
+    # and striking weakly for ``ARC_STAGGER`` s, and hurt a little
+    # (``ARC_HURT``; nothing while nobody is in the arena: they are then
+    # past hurting). It helps, a few times; it does not win the fight
+    # (with phase 2 off there is no Master: it then finds nobody)
+    pack.function(
+        f"{base}/arc",
+        [
+            f"execute as @e[tag={BOSS},distance=..{ARC_REACH}] at @s "
+            f"run function {fid('arc/hit')}"
+        ],
+    )
+    pack.function(
+        f"{base}/arc/hit",
+        [
+            f"effect give @s minecraft:slowness {ARC_STAGGER} 5 true",
+            f"effect give @s minecraft:weakness {ARC_STAGGER} 1 true",
+            f"effect give @s minecraft:glowing {ARC_STAGGER} 0 true",
+            f"damage @s {ARC_HURT} minecraft:lightning_bolt",
+            "particle minecraft:cloud ~ ~1.5 ~ 0.8 1 0.8 0.05 40",
+            "playsound minecraft:entity.iron_golem.damage hostile "
+            f"{game.in_dome(INDEX)} ~ ~ ~ 2 0.8",
+        ],
+    )
     # the brow: the run's clock in binary, minutes over seconds
     brow = [
         _op("m", "=", "#secs"),
