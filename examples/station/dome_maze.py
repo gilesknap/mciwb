@@ -22,6 +22,20 @@ the dial: every gate on it in its own colour and numeral. ``puzzle``
 measures it: the best route against the walker who takes whatever opens
 first, the dead ends, and the gates the best route lets go by.
 
+**Deck 3 has no gates: its floors are the clock.** Every cell but the
+lifts' is a timed floor (``FLOORS``), each there for two hours of the
+three, its hours on the deck's plan. A floor that begins this hour is
+safe through the next bell; one that began the hour before goes at it.
+So the way on is always the floor that is not there yet, and a floor
+that is there to be walked onto is often the wrong one. From lift B's
+top three branches look like a way on. The way is W1, W2, W3, W4, then
+round by S1 and S2 onto W5 and through lift C's gate, all three in
+Gold. The east pocket (E1, E2) is a dead end; the gallery (N1, N2, N3)
+breaks at N2, whose hours are over as N3's begin; and W5 straight from
+W4 is there in Green, when the lift's gate is shut, and gone in Iron.
+A wrong branch costs a drift down to deck 2, never more (``deck3``
+measures it; the searches below cover every floor).
+
 **The clock is told** everywhere: the Great Dial over the door (its rim
 in the three hours' blocks, a lamp a quarter, and a hand that sweeps
 round it), the light on every post of every cell in the hour's colour
@@ -279,7 +293,13 @@ GATES: tuple[Gate, ...] = tuple(
 ARCHES: dict[int, tuple[P, ...]] = {
     1: ((6, 0),),
     2: ((6, -8),),
-    3: ((2, -4), (-2, -4), (-4, -2), (-4, 2), (-2, 4)),
+    3: (
+        # the way: B's top, w1 to w5 round the atrium, lift C's gate
+        *((2, -4), (-2, -4), (-4, -2), (-4, 2), (-2, 4)),
+        *((0, 6), (-2, 8)),  # the east pocket, off B's top: e1, e2
+        *((-6, 4), (-8, 2), (-8, -2), (-6, -4)),  # the gallery: n1 to n3
+        *((0, -6), (2, -8), (4, -6)),  # the west loop: s1, s2
+    ),
 }
 ATRIUM = (2, 2)
 #: the cells of each deck (i, j), the atrium among them
@@ -289,7 +309,10 @@ CELLS: dict[int, frozenset[P]] = {
         {(4, 0), (3, 0), (3, 1), (3, 2), (3, 3), (2, 0), (2, 1), (2, 2), (2, 3)}
         | {(2, 4), (1, 0), (1, 1), (1, 2), (1, 3), (1, 4), (0, 1), (0, 2), (0, 3)}
     ),
-    3: frozenset((i, j) for i in (1, 2, 3) for j in (1, 2, 3)),
+    3: frozenset(
+        {(i, j) for i in (1, 2, 3) for j in (1, 2, 3)}
+        | {(0, 1), (0, 2), (0, 3), (1, 4), (2, 4), (2, 0), (3, 0)}
+    ),
 }
 #: cells nobody goes into: static machinery behind bars
 MACHINE: dict[int, frozenset[P]] = {
@@ -325,13 +348,26 @@ class Floor:
         return (hour - self.start) % 3 < 2
 
 
+#: deck 3 is all timed floors, and a choice of them (``deck3``). The way
+#: is w1 to w4, round by s1 and s2 and onto w5 for lift C's gate in Gold;
+#: three branches look like a way on and are not: the east pocket (e1,
+#: e2: a dead end), the gallery (n1, n2: n2's hours are over when n3's
+#: begin) and the step from w4 straight onto w5 (there in Green, when
+#: the lift's gate is shut, and gone in Iron)
 FLOORS = (
     Floor("t2", 2, (1, 0), IRON),
     Floor("w1", 3, (1, 3), GREEN),
     Floor("w2", 3, (1, 2), IRON),
     Floor("w3", 3, (1, 1), GOLD),
     Floor("w4", 3, (2, 1), GREEN),
-    Floor("w5", 3, (3, 1), IRON),
+    Floor("w5", 3, (3, 1), GOLD),
+    Floor("s1", 3, (2, 0), IRON),
+    Floor("s2", 3, (3, 0), GOLD),
+    Floor("e1", 3, (2, 4), GREEN),
+    Floor("e2", 3, (1, 4), IRON),
+    Floor("n1", 3, (0, 3), IRON),
+    Floor("n2", 3, (0, 2), GREEN),
+    Floor("n3", 3, (0, 1), GOLD),
 )
 
 
@@ -713,6 +749,59 @@ def puzzle() -> dict[int, dict[str, Any]]:
     return found
 
 
+def deck3() -> dict[str, Any]:
+    """
+    The numbers of the timed-floor deck, from lift B's top at the strike
+    of Green, for whoever does not fall: ``best``, the hours to the crown
+    (None: no way); ``bells``, the floors every way up waits for a bell
+    on; ``dead``, the floors (with the hour) that can be walked onto from
+    a place still on a way up, are still there after the bell, and are
+    the end of it: from there every way on is a deck down.
+    """
+    steps = solo_steps()
+    start: tuple[Any, int] = (LIFT_LIST[1].high, GREEN)
+
+    def up(node: Node) -> bool:
+        return node == "crown" or node[0] == 3
+
+    kept = {s: {t for t in to if up(t[0])} for s, to in steps.items() if up(s[0])}
+    lost = set(stuck(kept, lambda s: s[0] == "crown"))
+    seen: set[tuple[Any, int]] = set() if start in lost else {start}
+    edge: list[tuple[Any, int]] = [start]
+    while edge:
+        for to in kept[edge.pop()] - lost - seen:
+            seen.add(to)
+            edge.append(to)
+    left: dict[tuple[Node, int], int] = {s: 0 for s in seen if s[0] == "crown"}
+    dead = []
+    while len(left) < len(seen):
+        left |= {
+            s: 1 + min(left[t] for t in kept[s] if t in left)
+            for s in seen - set(left)
+            if kept[s] & set(left)
+        }
+    for node, hour in sorted(seen, key=str):
+        nxt = (hour + 1) % 3
+        for to in moves(node, hour):
+            fl = floor_at(to)
+            if fl and fl.deck == 3 and fl.out(nxt) and (to, nxt) in lost:
+                dead.append((fl.name, HOURS[hour]))
+    return {
+        "best": left.get(start),
+        "bells": [
+            fl.name
+            for fl in FLOORS
+            if fl.deck == 3
+            and start
+            in stuck(
+                {s: {t for t in to if t[0] != fl.node} for s, to in kept.items()},
+                lambda s: s[0] == "crown",
+            )
+        ],
+        "dead": sorted(set(dead)),
+    }
+
+
 def puzzle_problems() -> list[str]:
     """the route is worth planning: no room has two gates of one hour (so
     nobody runs through two in an hour, at any level), most have two or
@@ -748,6 +837,14 @@ def puzzle_problems() -> list[str]:
             problems.append(f"deck {deck}: {len(n['dead'])} dead ends")
         if len(n["ahead"]) < 2:
             problems.append(f"deck {deck}: {len(n['ahead'])} gates to let go by")
+    top = deck3()
+    if top["best"] is None:
+        problems.append("deck 3: no way from lift B to the crown without a fall")
+    if len(top["dead"]) < 2:
+        problems.append(f"deck 3: its dead ends: {top['dead']}")
+    for fl in FLOORS:
+        if fl.deck == 3 and floor_at(fl.below):
+            problems.append(f"floor {fl.name} is over another timed floor")
     return problems
 
 
@@ -1346,7 +1443,7 @@ def frame(dome: Dome) -> fittings.Frame:
 
 #: the brass plans on the tower's face, either side of the dial: for each
 #: deck where its cell (0, 0) is, a block a cell, forward up the board
-PLAN_AT: dict[int, Place] = {1: (-11, -11, 5), 2: (-11, 7, 5), 3: (-11, 7, 10)}
+PLAN_AT: dict[int, Place] = {1: (-11, -11, 5), 2: (-11, 7, 5), 3: (-11, 7, 11)}
 
 
 def plan_blocks() -> dict[Place, str]:
@@ -2166,7 +2263,7 @@ def functions(pack: dp.Pack) -> None:
         count("in", (-10, -10, 1), (10, 10, 23)),
         count("up", (-10, -10, 7), (10, 10, 23)),
         count("near", (3, -9, 7), (9, -7, 11)),  # cell F and lift A's top
-        count("top", (-6, -6, 13), (6, 6, 23)),
+        count("top", (-10, -10, 13), (10, 10, 23)),
         f"scoreboard players operation {_s('beyond')} = {_s('up')}",
         f"scoreboard players operation {_s('beyond')} -= {_s('near')}",
     ]
@@ -2222,7 +2319,11 @@ def functions(pack: dp.Pack) -> None:
         f"{base}/hint",
         [
             _set("hinted", 1),
-            say("The grating only stays for its hours. Climb back up.", "gray"),
+            say(
+                "The grating only stays for its hours: the plans by the dial "
+                "show them. Climb back up.",
+                "gray",
+            ),
         ],
     )
     for fl in FLOORS:
@@ -2712,7 +2813,9 @@ def check(ctx: Any) -> list[str]:
     reset, the dome as it was and no stand-in behind.
 
     What the stand-ins cannot prove: that a player can walk a gate in the
-    time an hour gives, read a plan, or see and tell the colours; the
+    time an hour gives, read a plan, or see and tell the colours; that
+    deck 3's wrong branches look like ways on, and its last run (S2, W5
+    and lift C's gate in the one hour of Gold) can be made on foot; the
     ``slow_falling`` given as a floor goes (an armour stand takes no
     effect: it simply falls); a gate's leaves against a real body; the
     bell, the ticks, the titles and the chat lines (all aimed at
@@ -2826,6 +2929,16 @@ def _check(ctx: Any, saved_level: dict[str, int | None]) -> list[str]:
         if wrong:
             problems.append(f"{what}: {len(wrong)} gates not as the table: {wrong[:4]}")
 
+    def floors_read(what: str, hour: int) -> None:
+        """every timed floor, just after a strike: there in its hours"""
+        wrong = [
+            fl.name
+            for fl in FLOORS
+            if ctx.is_block(fr.at(*floor_places(fl)[4]), GRATE) != fl.out(hour)
+        ]
+        if wrong:
+            problems.append(f"{what}: timed floors not as the plan says: {wrong}")
+
     def wait_hour(hour: int) -> bool:
         """wait for the next strike of an hour, and for the pistons"""
         limit = 14 * max(get("qlen"), 1)
@@ -2923,6 +3036,7 @@ def _check(ctx: Any, saved_level: dict[str, int | None]) -> list[str]:
                 break
             hand_reads(f"turn {turn_}, {HOURS[hour]}", 4 * hour + 1)
             expect(f"the post lights in {HOURS[hour]}", light_is(hour), True)
+            floors_read(f"turn {turn_}, {HOURS[hour]}", hour)
             lit = [ctx.is_block(fr.at(*p), f"{BULB}[lit=true]") for p in lamps]
             want = [n == 4 * hour for n in range(12)]
             expect(f"the dial at the strike of {HOURS[hour]}", lit, want)
@@ -3057,6 +3171,39 @@ def _check(ctx: Any, saved_level: dict[str, int | None]) -> list[str]:
     wait_hour(GREEN)
     ctx.advance(30)
     expect("after the strike of Green: in the cell below", inside(S1, t2.below), True)
+
+    # ---- deck 3's wrong branches. The east pocket's end (E2) holds through
+    # the strike of Gold and takes whoever is on it down at Green; the
+    # gallery's N2 is there in Iron and gone at Gold, when N3 comes; the
+    # floor at lift C's gate (W5) is there in Green, with the gate shut,
+    # and gone at Iron
+    named = {fl.name: fl for fl in FLOORS}
+    e2, n2, w5 = named["e2"], named["n2"], named["w5"]
+    gate_c = lift_gate(LIFT_LIST[2])
+    wait_hour(IRON)
+    stand(S1, spot(e2.node))
+    expect("on E2 in Iron", inside(S1, e2.node), True)
+    wait_hour(GOLD)
+    expect("on E2 after the strike of Gold", inside(S1, e2.node), True)
+    wait_hour(GREEN)
+    ctx.advance(30)
+    expect("E2 after the strike of Green: a deck down", inside(S1, e2.below), True)
+    # (each stood on in the hour it begins, when it is there at any level)
+    stand(S1, spot(n2.node))
+    expect("on N2 in Green", inside(S1, n2.node), True)
+    wait_hour(IRON)
+    expect("on N2 after the strike of Iron", inside(S1, n2.node), True)
+    wait_hour(GOLD)
+    ctx.advance(30)
+    expect("N2 after the strike of Gold: a deck down", inside(S1, n2.below), True)
+    stand(S1, spot(w5.node))
+    expect("on W5 in Gold", inside(S1, w5.node), True)
+    wait_hour(GREEN)
+    expect("on W5 after the strike of Green", inside(S1, w5.node), True)
+    expect("W5 in Green: lift C's gate", is_shut(gate_c)[0], True)
+    wait_hour(IRON)
+    ctx.advance(30)
+    expect("W5 after the strike of Iron: a deck down", inside(S1, w5.below), True)
 
     # ---- duo: the held gates, each only while it strands nobody
     door, fk = by_kind[DOOR], by_kind[FK]

@@ -349,6 +349,7 @@ has its rows in the table below):
 | 4 | The Maze's gliding lifts (round 2: there are no ladders, the lifts are the only way up; checked live carrying stand-ins): riding A, B and C up on their seats at the strike of Green (smooth?), being carried down at the strike of Gold (annoying?), getting on and off a seat, the Ram taking you down from the crown 3 s after the Regulator; with no ladders, can a player ever be stuck on a deck with no lift to come |  no |
 | 4 | The Maze, round 2, as a puzzle: the brass plans of each deck on the tower's face read and used to plan the route, against walking through whatever opens (deck 1 best 9 hours, deck 2 12); the clock made plain: the hand on the dial seen to sweep (and the short way from 11 to 12), the rim and every post's light in the hour's colour, the bell counting the hour, the warning in the last quarter |  no |
 | 4 | The Maze's timed floors: the thud and sparks over a floor in its last quarter (enough warning, at levels 7 to 10 too?), the drift down a deck read as "caught", not hurt; the wave w1 to w5 alone and as a pair |  no |
+| 7 | The Maze's deck 3 as a choice (round 7, not built live by its author): from lift B's top, do the east pocket (E1, E2), the gallery (N1, N2, N3) and the step from W4 straight onto W5 each look like a way on? Is the way (W1, W2, W3, W4, round by S1 and S2, onto W5 and through lift C's gate in Gold) found from deck 3's plan by the dial, read from the ground or the Walk (the plan is now 4 rows, 11 to 14 up)? The last run on foot: S1 to S2 to W5 and into lift C inside the one hour of Gold, after the lift has come down (at levels 7 to 10 too); the falls from the gallery into deck 2's two dead-end cells (a turn of the clock to get out: too hard a price?); two players on different branches |  no |
 | 4 | The Maze with two: the tower door's and F to K's plates (gold only while there), the signs changing, the Regulator's lever turning into two keys as the second arrives up top and back; stepping into a doorway as a gate shuts (it waits) |  no |
 | 4 | The Maze as a place: the closed bands over the wall tops and the lids on the machine cells (do the cells still read as machinery behind bars?), light under deck 2, the Tally Engine (does it count; its new lid), the pendulum's swing, the Walk (found, used, gives too much away?), the falls from the Walk's stairs (4 to 5 blocks, unrailed); the descent after solving and the pump event on the way; the lever, the recall button and the log by hand |  no |
 | 3 (round 3) | The Cargo Hold's crane as seen (built offline only so far): the glide of some 50 displays (the bridge 15 blocks in 3 s, the trolley 3 in 0.6 s, the hook a block in 0.2 s) smooth or juddering; the bridge passing over the funnel and over heads on the gantry walk; the chain a display a block (good enough?); the moment a crate turns from blocks to displays and back (a flicker?); the drum turning; the displays' light under the dome |  no |
@@ -1888,6 +1889,45 @@ review's 1.1 and 3.1):
   position, as the Boiler Room does (D8); the nits N1 to N7. A player
   standing on a lift's top at the strike of Gold is carried down a deck
   (they climb back up the ladder); the pair search does not model it.
+
+**Round 7: deck 3 with real choices** (issue #182; offline only, not yet
+built or checked live). The play-test found the timed-floor deck "a
+straight route with no dead ends". Deck 3 grew from the ring of 5 floors
+round the atrium to 12 timed floors (every cell of the deck but the
+lifts'), on seven more cells over deck 2: the gallery (N1 to N3, the
+entrance's side), the east pocket (E1, E2) and the west loop (S1, S2).
+There are still no gates up there: a floor's two hours are its gate, and
+they are on deck 3's plan by the dial.
+
+- The rule that makes it a choice: a floor that begins this hour holds
+  through the next bell, one that began the hour before goes at it. So
+  the floor to wait for is the one that is not there yet, and a floor that
+  is there to step onto is often wrong.
+- The way (6 hours from lift B's top, as before): W1 in Green, W2 in
+  Iron, W3 in Gold, W4 in Green, S1 in Iron, then S2, W5 and lift C's gate
+  in Gold. W5 moved from Iron to Gold, so the old last step (W4 straight
+  onto W5) is now the trap by the lift: W5 is there in Green, when the
+  gate is shut, and goes at Iron.
+- The wrong branches: the east pocket (E1 Green, E2 Iron: a dead end
+  that holds through Gold's bell and goes at Green's); the gallery (N1
+  Iron, N2 Green, N3 Gold: at the strike of Iron N1 comes as W2 does, N2
+  is there beyond it, and N2 goes as N3 comes). A wrong branch is a
+  drift down to deck 2, never more: `solo_problems` and `pair_problems`
+  search all 12 floors (no floor is over another timed floor), and
+  `trap_problems` the falls.
+- `deck3()` measures it (best 6 hours with no fall; the bells every way
+  waits on: W2, W4, S1; the dead ends E2 and N1) and `puzzle_problems`
+  refuses a deck 3 with fewer than two dead ends.
+- Deck 3's plan moved a block up (its row 0 is now used and would sit in
+  deck 2's title); "up top" for the two keys is now the whole deck's
+  footprint; the hint at a first fall names the plans.
+- The live check reads every timed floor at every strike of two turns
+  against its hours, takes a stand-in down with E2, N2 and W5 at the
+  bells the plan gives, and reads lift C's gate shut with W5 there.
+- **Not proved**: anything live (`dome_<n>_inside` and the datapack are
+  to be built by the integrator, then `CHECKS=clockwork_maze`); that the
+  branches read as ways on and the plan can be read at that height; the
+  last run on foot within Gold at the high levels.
 
 ### The Gearworks (dome 2): findings
 

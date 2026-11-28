@@ -143,6 +143,54 @@ assert all(cost >= 3 for n in numbers.values() for _, _, cost in n["ahead"])
 # with no plan who starts deck 2 in Iron goes through it to deck 1)
 assert D.naive_step((2, 2, 0), D.GOLD)[0][0] == 2
 assert D.land((2, 1, 0), D.GREEN) == (1, 1, 0)
+# deck 3 is a choice of timed floors, not a row of them: every cell but
+# the lifts' is one, none over another; the way up from lift B's top is 6
+# hours with no fall and waits for a bell on W2, W4 and S1; and three
+# branches look like a way on and are not
+floors = {fl.name: fl for fl in D.FLOORS}
+upper = [fl for fl in D.FLOORS if fl.deck == 3]
+assert len(upper) == 12 and len({fl.node for fl in D.FLOORS}) == len(D.FLOORS)
+lifts3 = {D.LIFT_LIST[1].cell, D.LIFT_LIST[2].cell, D.ATRIUM}
+assert {fl.cell for fl in upper} == D.CELLS[3] - D.MACHINE[3] - lifts3
+assert all(fl.below in D.nodes() and not D.floor_at(fl.below) for fl in upper)
+top = D.deck3()
+assert top == {"best": 6, "bells": ["w2", "w4", "s1"],
+               "dead": [("e2", "IRON"), ("n1", "IRON")]}, top
+b_top, c_low = D.LIFT_LIST[1].high, D.LIFT_LIST[2].low
+on3 = lambda node, hour: {n for n in D.moves(node, hour) if n[0] == 3}  # noqa: E731
+node = {name: fl.node for name, fl in floors.items()}
+# (from B's top in Green: W1 and E1, the two floors that begin then; at
+# the strike of Iron three more begin, one on each branch)
+assert on3(b_top, D.GREEN) == {b_top, node["w1"], node["e1"]}
+begun = {node[n] for n in ("w2", "n1", "e2")}
+assert on3(node["w1"], D.IRON) - on3(b_top, D.GREEN) == begun | {node["n2"]}
+# (the east pocket: E2 holds through Gold's bell with no way on, and goes
+# at Green's)
+assert on3(node["e2"], D.GOLD) == {node["e2"]}
+assert D.strike(node["e2"], D.GOLD) == node["e2"]
+assert D.strike(node["e2"], D.GREEN) == floors["e2"].below == (2, 1, 4)
+# (the gallery: N2 is there in Iron and goes at Gold's bell, as N3 comes)
+assert D.strike(node["n2"], D.GOLD) == floors["n2"].below
+assert on3(node["n1"], D.GOLD) == {node["n1"]}
+assert not floors["n3"].out(D.IRON) and floors["n3"].out(D.GOLD)
+# (the floor at lift C's gate: straight from W4 it is there in Green, when
+# the gate is shut, and gone at Iron's bell; the way is round by S1 and
+# S2, onto it and through the gate in the one hour of Gold)
+assert node["w5"] in D.moves(node["w4"], D.GREEN)
+assert c_low not in D.moves(node["w4"], D.GREEN)
+assert D.strike(node["w5"], D.IRON) == floors["w5"].below
+assert node["s1"] in D.moves(node["w4"], D.IRON)
+assert node["w5"] not in D.moves(node["w4"], D.IRON)
+assert c_low in D.moves(node["s1"], D.GOLD)
+assert D.strike(node["w4"], D.GOLD) == floors["w4"].below
+# (the search finds the old deck, one row of floors with no branch)
+arches = D.ARCHES
+D.ARCHES = {**arches, 3: arches[3][:5]}
+D.edges.cache_clear()
+assert any("deck 3: its dead ends" in p for p in D.puzzle_problems())
+D.ARCHES = arches
+D.edges.cache_clear()
+assert not D.puzzle_problems()
 # (and the searches find a deck made easy: every gate of deck 1 Green)
 D.GATES = tuple(
     D.Gate(g.deck, D.GREEN, g.door, g.piston, g.slot)
@@ -223,6 +271,16 @@ for deck in (1, 2, 3):
     assert blocks == sorted(D.lintel(g)[0] for g in gates), deck
     assert sum(m[1] == D.ARCH_MARK for m in on) == len(D.ARCHES[deck])
 assert len({m[0] for m in marks}) == len(marks)
+# (every timed floor on its deck's plan: grating, with its two hours)
+plan = D.plan_blocks()
+said = {(round(m[0][1] - 0.01), round(m[0][2] - 0.51)): m[2] for m in marks if not m[1]}
+for fl in D.FLOORS:
+    f, r, h = D.PLAN_AT[fl.deck]
+    assert plan[f, r + fl.cell[1], h + fl.cell[0]] == D.GRATE, fl.name
+    hours = " ".join(D.NUMERAL[n] for n in range(3) if fl.out(n))
+    assert said[r + fl.cell[1], h + fl.cell[0]] == hours, (fl.name, said)
+# (deck 3's board stands clear of the title over deck 2's)
+assert not any((-11, r, 10) in plan for r in range(7, 12))
 assert all(fr.at(*at) in b.solid for at in D.plan_blocks())
 signs = " ".join(v for v in b.attached.values() if "sign" in v)
 for words in ("Each gate opens", "in its hour:", "I GREEN", "II IRON", "III GOLD",
@@ -287,7 +345,7 @@ marks = D.plan_marks()
 assert count("summon minecraft:block_display") == 2 + sum(bool(m[1]) for m in marks)
 words = sum(bool(m[2]) for m in marks)
 assert count("summon minecraft:text_display") == 2 * len(D.GATES) + 4 + words
-assert sum(bool(m[1]) for m in marks) == 44 and words == 51, (words,)
+assert sum(bool(m[1]) for m in marks) == 53 and words == 58, (words,)
 assert f"function station:dome/{N}/reset" in rec.commands
 assert all(len(c.encode()) <= B.MAX_COMMAND for c in rec.commands)
 again = B.offline_build(stages=[*stages, f"dome_{N}_inside"], force=False)
@@ -343,6 +401,16 @@ for _ in (0,):
     for hook in game.HOOKS:
         assert f"dome/{N}/{hook}" in F, hook
     assert not V.function_problems(B.pack_files(pack))
+    # every timed floor comes and goes by its own functions, in the table
+    # of each level's early drop; "up top" is the whole of deck 3
+    for fl in D.FLOORS:
+        for e in range(3):
+            table = " ".join(F[f"dome/{N}/floors/e{e}"])
+            assert f"dome/{N}/floor/{fl.name}/out" in table, fl.name
+            assert f"dome/{N}/floor/{fl.name}/drop" in table, fl.name
+    lo, hi = fr.at(-10, -10, 13), fr.at(10, 10, 23)
+    box = D._someone(lo, hi)
+    assert any(f"#maze.top {D.OBJ} if {box}" in line for line in F[f"dome/{N}/held"])
     assert not V.name_problems(mine)
     calls = lambda path, name: any(  # noqa: E731
         line.endswith(f"function station:{name}") for line in F[path]
