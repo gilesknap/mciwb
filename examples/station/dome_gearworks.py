@@ -2378,7 +2378,19 @@ def check(ctx: Any) -> list[str]:
     command tells nothing round it); standing on the Great Gear as its track
     is swapped; titles, chat, sounds, particles, the board and the signs
     as a player reads them; the recall's teleport.
+
+    The layout it forces (``#gear.force``) is let go however it ends: left
+    forced, every later run would draw that layout.
     """
+    try:
+        return _check(ctx)
+    finally:
+        ctx.set_score("#gear.force", 0)
+
+
+def _check(ctx: Any) -> list[str]:
+    """the Gearworks' live check (``check``), which may leave a layout
+    forced"""
     game_checks.no_run(ctx)
     dome = ctx.layout.DOMES[INDEX]
     tunnel = ctx.layout.TUNNELS[INDEX]
@@ -2884,7 +2896,6 @@ def check(ctx: Any) -> list[str]:
     problems += [f"left: {p}" for p in domes.check_shell(ctx, dome, False)]
     left = sum(ctx.count(f"@e[tag={tag}]") for tag in (S1, S2, S3))
     expect("stand-ins left behind", left, 0)
-    ctx.set_score("#gear.force", 0)
     return problems
 
 
