@@ -150,9 +150,12 @@ round finds none (a player on a deck far from its hatch) any hatch with a
 player in reach is used. Any automaton that gets into the pavilion is put
 back at its hatch. None is cast while the fire door's lever stands. Each is
 set on the nearest player in the arena as it comes, and again every two
-seconds while it is not by one (``pour/aim``): a mob forgets a target it has
-not seen for 3 s and never finds one it cannot see, and from the Engine's
-plinth no main's deck is in sight. Their dress, team, loot, count and
+seconds while it is not by one, in phase 1 and in the escort of phase 3
+(``pour/aim``): on the nearest player on its own level, or with nobody
+there the nearest in the arena, so that two players at two mains each
+keep some. A mob forgets a target it has not seen for 3 s and never finds
+one it cannot see, and from the Engine's plinth no main's deck is in
+sight. Their dress, team, loot, count and
 removal are the core's.
 
 **State** (scores in ``st``, all ``#b7.<name>``): ``phase`` 0 watchful,
@@ -163,8 +166,8 @@ since there were two; for each main x: ``g<x>`` its gauge (a lamp is
 ``LAMP``), ``l<x>`` shut or not, ``r<x>`` ready this step, ``w<x>``
 winding this step; ``shut`` how many are shut; ``amb`` which of A and B
 waits for the other; ``t`` steps in the phase; ``next`` steps to the next
-automaton, ``aim`` ``t`` in the round of re-aimings, ``cap`` the cap now, ``hatch`` the place in the hatches' round
-last tried; ``fire`` 1 while the fire door's lever stands (all three mains
+automaton, ``aim`` ``t`` in the round of re-aimings, ``cap`` the cap
+now, ``hatch`` the place in the hatches' round last tried; ``fire`` 1 while the fire door's lever stands (all three mains
 shut, phase 1 still); ``live`` 1
 once the room is set up; ``out`` the lamps of the way out lit; ``lmp<x>``
 and ``was<x>`` the lamps of a gauge now and a step ago; ``an`` the ticks
@@ -436,6 +439,7 @@ RECALL_TAG = "st.recall7"
 GOVERNOR_TAG = "st.b7.gov"
 ARENA = "st.b7.arena"  # a player or stand-in in the dome and out of the pavilion
 LEVEL_TAG = "st.b7.lv"  # and the level they are on: ``st.b7.lv0`` the floor, ...
+AIM_TAG = "st.b7.aim"  # an automaton to be re-aimed, while ``pour/aim`` runs
 FIRE_TAG = "st.b7.fire"  # the label of the fire door's lever
 BOSS, RAVAGER, RIDER = "st.b7.boss", "st.b7.rav", "st.b7.rider"
 #: the governor's turn a tick, in degrees: the speeds the pack uses
@@ -1933,6 +1937,16 @@ def _xyz(cell: Cell) -> str:
     return f"{cell[0]} {cell[1]} {cell[2]}"
 
 
+def _aim_lines(call: Any) -> list[str]:
+    """the re-aiming (``pour/aim``), every ``AIM`` steps of a phase with
+    automatons: phase 1 and phase 3's escort"""
+    return [
+        _op("aim", "=", "#b7.t"),
+        _op("aim", "%=", f"#{AIM}"),
+        f"execute {_if('aim', 0)} run {call('pour/aim')}",
+    ]
+
+
 def _setblock(cell: Cell, block: str) -> str:
     return f"setblock {_xyz(cell)} {block}"
 
@@ -2406,6 +2420,11 @@ def functions(pack: dp.Pack) -> None:
         ],
     )
 
+    def nearest(more: str = "") -> str:
+        """the nearest player in the arena (and ``more``, as ``tag=x,``):
+        whom an automaton is set on, by a touch "by" them"""
+        return f"{game.WHO[0]},tag={ARENA},{more}sort=nearest,limit=1]"
+
     kinds = (automatons.STOKER, automatons.RIVETER, automatons.SLAG_HUSK)
     for i, hatch in enumerate(place.hatches):
         pack.function(
@@ -2427,26 +2446,48 @@ def functions(pack: dp.Pack) -> None:
                 f"execute as {automatons.selector(INDEX, f'tag={automatons.NEW}')} "
                 "run attribute @s minecraft:follow_range base set 48",
                 f"execute as {automatons.selector(INDEX, f'tag={automatons.NEW}')} "
-                "at @s run damage @s 0.01 minecraft:mob_attack by "
-                f"{game.PLAYERS[:-1]},tag={ARENA},sort=nearest,limit=1]",
+                f"at @s run damage @s 0.01 minecraft:mob_attack by {nearest()}",
                 *(automatons.dress_kind_line(INDEX, kind) for kind in kinds),
                 f"particle minecraft:large_smoke {middle(hatch, 1)} 0.3 0.5 0.3 0.02 12",
                 sound("block.iron_trapdoor.open", hatch, 1.5, 0.6),
             ],
         )
+
     # every ``AIM`` steps, each automaton not by a player in the arena is
-    # set on the nearest one again (a touch "by" them, as at its cast; the
-    # generic hurt pushes nobody back). A mob drops a target it has not seen
-    # for 3 s and finds no player it cannot see: round the Engine and
-    # behind a main's valve that is most of them
+    # set on the nearest player on its own level (``pour/levels``), or with
+    # nobody there on the nearest in the arena (a touch "by" them, as at its
+    # cast; the generic hurt pushes nobody back). A mob drops a target it
+    # has not seen for 3 s and finds no player it cannot see: round the
+    # Engine and behind a main's valve that is most of them. By level, two
+    # players at two mains each keep their own (by distance alone, all went
+    # to the nearer one)
+    def on_level(n: int) -> str:
+        return f"{game.WHO[0]},tag={ARENA},tag={LEVEL_TAG}{n}]"
+
     pack.function(
         f"{base}/pour/aim",
         [
-            f"execute as {automatons.selector(INDEX, f'tag={kind.tag}')} at @s "
-            f"unless entity @e[tag={ARENA},distance=..{AIM_NEAR[kind.key]}] "
-            "run damage @s 0.01 minecraft:generic by "
-            f"{game.PLAYERS[:-1]},tag={ARENA},sort=nearest,limit=1]"
-            for kind in kinds
+            call("pour/levels"),
+            *(
+                f"execute as {automatons.selector(INDEX, f'tag={kind.tag}')} at @s "
+                f"unless entity @e[tag={ARENA},distance=..{AIM_NEAR[kind.key]}] "
+                f"run tag @s add {AIM_TAG}"
+                for kind in kinds
+            ),
+            *(
+                line
+                for n, band in enumerate(place.levels)
+                for line in (
+                    f"execute as @e[tag={AIM_TAG},{box(band)}] at @s "
+                    f"if entity {on_level(n)} run damage @s 0.01 minecraft:generic "
+                    f"by {nearest(f'tag={LEVEL_TAG}{n},')}",
+                    f"execute as @e[tag={AIM_TAG},{box(band)}] "
+                    f"if entity {on_level(n)} run tag @s remove {AIM_TAG}",
+                )
+            ),
+            f"execute as @e[tag={AIM_TAG}] at @s "
+            f"run damage @s 0.01 minecraft:generic by {nearest()}",
+            f"tag @e[tag={AIM_TAG}] remove {AIM_TAG}",
         ],
     )
     riveters = automatons.selector(INDEX, f"tag={automatons.RIVETER.tag}")
@@ -2548,6 +2589,7 @@ def functions(pack: dp.Pack) -> None:
             f"{box(place.fence)}] run tp @s {middle(place.back)}",
         ]
     pack.function(f"{base}/fence", fence)
+    aim = _aim_lines(call)
     pack.function(
         f"{base}/p1",
         [
@@ -2556,9 +2598,7 @@ def functions(pack: dp.Pack) -> None:
             call("p1/wind"),
             # (no automaton is cast while the fire door's lever stands)
             f"execute unless score {_s('fire')} matches 1 run {call('pour')}",
-            _op("aim", "=", "#b7.t"),
-            _op("aim", "%=", f"#{AIM}"),
-            f"execute {_if('aim', 0)} run {call('pour/aim')}",
+            *aim,
             call("fence"),
             f"execute {_if('shut', '3..')} run {call('all_shut')}",
         ],
@@ -3444,6 +3484,7 @@ def _phase_2(
             f"run effect give {boss} minecraft:regeneration 2 2 true",
             call("p3/vent"),
             f"execute {_if('esc', '1..')} run {call('p3/escort')}",
+            *_aim_lines(call),  # (the escort comes from the same hatches)
             call("fence"),
         ],
     )
