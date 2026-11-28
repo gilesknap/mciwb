@@ -351,8 +351,8 @@ class Floor:
 #: deck 3 is all timed floors, and a choice of them (``deck3``). The way
 #: is w1 to w4, round by s1 and s2 and onto w5 for lift C's gate in Gold;
 #: three branches look like a way on and are not: the east pocket (e1,
-#: e2: a dead end), the gallery (n1, n2: n2's hours are over when n3's
-#: begin) and the step from w4 straight onto w5 (there in Green, when
+#: e2: a dead end), the gallery (n1 to n3: n2's hours are over when
+#: n3's begin) and the step from w4 straight onto w5 (there in Green, when
 #: the lift's gate is shut, and gone in Iron)
 FLOORS = (
     Floor("t2", 2, (1, 0), IRON),

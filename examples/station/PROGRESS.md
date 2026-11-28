@@ -264,6 +264,7 @@ has its rows in the table below):
 | 3, 4 | The later kits: a shield in the off hand and spectral arrows on first entering the Foundry; the brass helm, cuirass and sabre on first entering the Engine (do they replace what was worn as intended?) | no |
 | 3, 4 | Automatons with a player: they attack, do not fight each other, drop nothing, are gone when everyone leaves their dome, and are cleared from round the entrance when you respawn there | no |
 | 4 | The Engine's phase 1 at level 5 (round 7, `pour/aim`): do the automatons now come to you at main A behind its valve, follow you when you go from A to B to C, and come back after you die or step into the pavilion? Too many now? Does a far automaton's red hurt flash every 2 s show? (The rig showed it with a golem for the player, not with a player) | no |
+| 4 | The Engine with two players at two mains on different levels (round 7, `pour/aim` by level): does each get some automatons, or do they still pile onto one? On the same level they go to the nearer, as before. And the escort in phase 3: does it keep coming at you? (Tested offline only: the level split in the interpreter, not live) | no |
 | 1 | Nothing broken leaves an item (`block_drops` off): a pipe broken with the wrench, a lamp | no |
 | 1 | The reset buttons with two real players, and a late joiner | no |
 | 1 | One player alone (round 2): the reset and the dial's confirm need a second press within the 60 s ("press again to confirm"): understood, and not annoying | no |
@@ -2588,8 +2589,8 @@ and an iron golem on each deck for the player (`NoAI`, 1000 health, not
 
 ## Round 7: the Switchboard, an optional spur (28 Nov 2026)
 
-Issue #177. Written and tested offline; **not yet built live** (see "To
-build live" below).
+Issue #177. Written and tested offline, then built live and its
+`switchboard` check run (see "What the live check showed" below).
 
 - **A spur** (`station_layout.SPURS`): a dome that is not in the ring,
   reached from a ring dome by a dead-end branch tunnel. The Switchboard is
@@ -2643,18 +2644,33 @@ its new page from `function station:dome/9/book`, or the next
 `dome_9_inside`. Checks: `shell_10,tunnel_10,switchboard,shell_7`, and
 `signal_room`.
 
-### Not proven live (nothing of this round has been on a server)
+### What the live check showed
 
-- The redstone itself: the `switchboard` check sets all 64 lever
-  settings on the real board and reads the real lamps against the model.
-  Until it has run, the model is the only proof.
+The `switchboard` check sets all 64 lever settings on the real board and
+reads its four real lamps against the model, plays a solo game to the end
+at level 5 with the duo rule tried on the way, and fires an arc at a
+stand-in automaton. Run live, it showed three things, each now in the
+check:
+
+- A lever set on by command does not tell its brass (a hand's does):
+  the check puts a block over the lever's repeater and takes it away.
+- At 16 ticks a setting a few settings read wrong now and then (the
+  torches flicked that fast misread; at 60 none did): each gets 40.
+- A stand-in on the floor of a desk's box is not in it (a marker has no
+  height; a player is): the duo's stand-ins stand half a block up.
+
+### Not proven live
+
 - A right-click with the rod counted by `minecraft.used:
   minecraft.carrot_on_a_stick` in adventure mode with no pig near; the
   `item_model` (a lightning rod in the hand); `NoAI` set and cleared by
   `data merge`; `damage ... minecraft:lightning_bolt` on the Master and
   the ravager; the stagger itself (Slowness 6, Weakness 2).
-- The mouth cut into a built Signal Room: the door's frame and the
-  engine beside the battery house.
+- The mouth cut into a built Signal Room seen by a player: the door's
+  frame and the engine beside the battery house (`shell_7` and
+  `tunnel_10` count blocks only).
+- A hand on a lever, and anything aimed at players: titles, sounds, the
+  rod's give.
 
 ### For the owner's play-test (the Switchboard)
 
