@@ -338,6 +338,7 @@ has its rows in the table below):
 | 2 | The Flooded Dome's swims: stage B down the well, through the culvert, up the hatch with the gate open and shut, air left, the ladder out of the well; stage C the dive from the lower deck to the bars at the cabin's foot and up the hatch ladder, finding the gate; getting out of the water at every level (the two long ladders, each flight, a deck level with the surface); being in the water as a layer goes (any push, damage or suffocation); nothing spawns in the basin (fish, squid, drowned) |  no |
 | 2 | The Flooded Dome's gates with real bodies: never shutting on you, in its own cells or beyond it; standing against shut bars from outside does not open them; hands on the levers and a player's weight on each plate; the pump lever put back if moved |  no |
 | 2 | The Flooded Dome with two: holder and partner in sight at A, B and C (from plate B only a sliver of gate B shows: review 12); "Hold here. Swap next time." understood; one logging off mid-swim; the second arriving mid-clock (the plate comes only when the spring has run out); is holding three times dull |  no |
+| 7 | The Flooded Dome with two, round 7's hint: is the blinking marker lamp on the gauge noticed and understood (it blinks before anyone has let go, too); does "Keep the plate held / until the water stops!" show on letting go too early, once, and read clearly; "Stage A done / The water has stopped." at each stage's end; solo, "Throw it again until the water stops!" when the spring runs out |  no |
 | 2 | The Flooded Dome as a place: the crown (about 10 walkable cells: cramped for two?); the one-block bar rails, which can be hopped (into the tide clock's open cage from the dam's crest, onto the beam engine past the fence's ends: a repeater clicked there can stop a clock for good, review 4); falls from the high walk and the crown once dry (up to 16 blocks); lag when a stage ends or a player enters (about 1000 fills in one tick); titles, the bell, the gate and pump sounds, the bubbles, the drowned lamps under water, the tide clock's noise in the hall; the log's four pages fit; plaque and signs the right way round; labels readable under water; time, about 8 minutes for a first-time pair |  no |
 | 2 | The Gearworks alone, Easy, level 5: is "steam reaches 67 lengths" understood from the plaque, the steam board and the lit pipe; the steam stopping at the Great Gear's edge read as "find the clutch" (the sign on the back bridge, then the hint); laying 38 lengths while walking: pleasure or chore; about 7 minutes for a first run; the way round falling short read from the red board |  no |
 | 2 | The Gearworks' kit in the room itself: 64 pipe and a wrench lent within a second of entering, given back after being thrown away, taken on leaving and on solving; the pipe placing on rough brass and rough copper and nothing else; the wrench breaking laid pipe (under a second?) and not the built-in pipe, the tunnel's lamps or the pump engine's lamp; a broken pipe never dropping an item |  no |
@@ -1760,6 +1761,27 @@ the fault below); then the whole verify, 46/46 passed (2 TODO: the Gearworks and
   aisles, gate B a sliver from its plate, the entry message, the chase
   beside sluice line A); the `# noqa: E731` lines in the test (as
   `test_station_example.py` has).
+
+**Round 7: hold the plate until the water stops** (after the two-player
+play-test of 28 Nov, where a pair let go of a plate before the stage's
+target and took the stopped pump for a stage done). The gauge's lamp for
+the lowest layer the live stage must clear (layer 8, 4 and 1 for A, B and
+C, in both columns) now blinks, 10 ticks lit and 10 dark (`mark`); the
+water has stopped when it goes out. A plate let go with the pump thrown
+and the water above the target puts a title on the screens in the dome,
+"Keep the plate held / until the water stops!", and a line of chat about
+the blinking lamp: once a release (`let_go`, on the first step after the
+plate comes up). Solo, the spring running out with the pump thrown and
+the water above the target says "The sluice has shut / Throw it again
+until the water stops!" (`spring_out`). A stage done now says "Stage A
+done / The water has stopped." (was "Pump clear"); the duo chat line on
+a change of form says "One holds it until the water stops". All titles,
+not the actionbar, which the core rewrites every second. No block of the
+build changed (the marker is the gauge's own lamps), so only `datapack`
+is needed live. Offline: the live check, run in the simulation, now sees
+marker A lit and dark in both columns, and allows for it in its gauge
+counts (`falls`) and block plan (`as_state`); the test counts the titles
+(each stage done, one let-go, one spring run out) and the pack's lines.
 
 ### The Clockwork Maze (dome 6): findings
 
