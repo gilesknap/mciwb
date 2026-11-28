@@ -34,7 +34,9 @@ change blocks all over it, and a function's block change fails in a chunk
 that is not loaded (PROGRESS.md, "Forceload"). The build
 refuses to run while a player is online, unless
 ``FORCE=1``: with nobody online the server does not tick, and the build
-sprints the ticks it needs, which would wreck a player's game.
+sprints the ticks it needs, which would wreck a player's game. It also
+refuses a world whose ``seed`` is not ``station_layout.WORLD_SEED`` (the
+site was surveyed in that world), unless ``ANY_SEED=1``.
 
 The datapack is made with ``datapack.py`` from the layout alone
 (``new_pack``), whatever stages run, and installed by the ``datapack``
@@ -212,6 +214,30 @@ def players_online() -> list[str]:
     if int(m.group(1)) == 0:
         return []
     return [n.strip() for n in m.group(2).split(",") if n.strip()] or ["?"]
+
+
+_SEED = re.compile(r"Seed: \[(-?\d+)\]")
+
+
+def seed_problem(reply: str) -> str | None:
+    """what is wrong with the world whose ``seed`` reply this is: None if
+    it is the one the station was laid out in"""
+    m = _SEED.search(reply)
+    if not m:
+        return f"cannot read the world's seed from {reply!r}"
+    if int(m.group(1)) != station_layout.WORLD_SEED:
+        return f"the world's seed is {m.group(1)}, not {station_layout.WORLD_SEED}"
+    return None
+
+
+def check_seed() -> None:
+    """refuse to run in a world not made from the station's seed (the site
+    is surveyed in that world alone), unless ``ANY_SEED=1``"""
+    if os.environ.get("ANY_SEED") == "1":
+        return
+    reply = retry_command(lambda: cmd("seed"), reply_matches(_SEED), "seed")
+    if problem := seed_problem(reply):
+        raise SystemExit(f"{problem}: not running (ANY_SEED=1 to)")
 
 
 @dataclass
@@ -649,6 +675,7 @@ def build(
         datapacks_dir=Path(folder) if folder else None,
         pause=pause,
     )
+    check_seed()
     online = players_online()
     if online and not (force if force is not None else os.environ.get("FORCE") == "1"):
         raise SystemExit(f"{', '.join(online)} online: not building (FORCE=1 to)")

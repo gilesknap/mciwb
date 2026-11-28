@@ -14,7 +14,7 @@ from pathlib import Path
 
 STATION = Path(__file__).parents[1] / "examples" / "station"
 # what the example reads from the environment
-SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR")
+SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR", "ANY_SEED")
 
 # An interpreter of the function lines the room generates: scores, blocks
 # and calls, with the game's rules for a score that was never set. What is

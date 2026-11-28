@@ -52,6 +52,9 @@ Pos = tuple[int, int, int]
 # the site: where the station is in this world. Change this block (and only
 # this block) to put the station somewhere else, then run check_site().
 
+#: the seed of the world the site was surveyed in (Minecraft Java 26.3):
+#: the live build and verify refuse a world made from any other
+WORLD_SEED = 4578111213919200824
 #: the sea's surface: the top layer of water blocks is at SEA_LEVEL - 1
 SEA_LEVEL = 63
 #: the x, z of the middle of the start dome: every dome is an offset from it

@@ -9,7 +9,8 @@ What it simulates: ``setblock`` and ``fill`` (with fill's modes and a block
 filter, which may be one of the block tags in ``TAGS``), ``execute if
 block``, ``forceload`` (add, remove and query, with the server's limit of
 256 chunks a command), ``fillbiome`` (its limit and the loaded chunks; the
-boxes are kept in ``biomes``, the world has no biomes), ``list``, and a game clock that only ``tick sprint``
+boxes are kept in ``biomes``, the world has no biomes), ``list``, ``seed`` (the
+station's), and a game clock that only ``tick sprint``
 moves (``time query gametime``, ``tick query``). A block command outside the forceloaded
 chunks is refused as the server refuses it, so a stage that builds outside
 the loaded site fails offline too.
@@ -32,6 +33,7 @@ import re
 from pathlib import Path
 
 import numpy as np
+import station_layout
 from mcipc.rcon.enumerations import FillMode
 
 AIR = "minecraft:air"
@@ -227,6 +229,8 @@ class Recorder:
             return (
                 f"There are {len(self.players)} of a max of 20 players online: {names}"
             )
+        if word == "seed":  # the station's own world
+            return f"Seed: [{station_layout.WORLD_SEED}]"
         if word == "forceload":
             return self._forceload(command.split()[1:])
         if m := re.match(r"setblock (\S+) (\S+) (\S+) (.+)", command):

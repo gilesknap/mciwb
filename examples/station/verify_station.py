@@ -39,7 +39,9 @@ a TODO is not a pass. What RCON cannot stand in for is in PROGRESS.md,
 for a play-test.
 
 Refuses to run the live checks while a player is online or a run is in
-progress (someone's parked game: the checks reset it), unless FORCE=1.
+progress (someone's parked game: the checks reset it), unless FORCE=1,
+and in a world not made from ``station_layout.WORLD_SEED``, unless
+ANY_SEED=1.
 Exits non-zero if any check fails.
 """
 
@@ -446,6 +448,7 @@ def live_checks(world, wanted: list[str] | None = None) -> dict[str, list[str]]:
     names = [n for n in LIVE if n not in todos() and (wanted is None or n in wanted)]
     if not names:
         return {}
+    B.check_seed()
     online = B.players_online()
     if online and os.environ.get("FORCE") != "1":
         raise SystemExit(f"{', '.join(online)} online: not verifying (FORCE=1 to)")

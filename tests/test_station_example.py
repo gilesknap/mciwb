@@ -13,7 +13,7 @@ from pathlib import Path
 
 STATION = Path(__file__).parents[1] / "examples" / "station"
 # what the example reads from the environment
-SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR")
+SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR", "ANY_SEED")
 
 
 def run(code: str, *args: str) -> str:
@@ -98,6 +98,7 @@ assert f"dome_{last}_inside" in B.written()
 # the whole build: the site loaded for it, and left loaded for the game;
 # the pack installed
 rec = B.offline_build(stages=list(B.STAGES), datapacks_dir=sys.argv[1], force=False)
+assert rec.commands[:2] == ["seed", "list"]  # the world's seed asked first
 assert any(c.startswith("forceload add") for c in rec.commands)
 # (the shore, outside the station's box, is loaded only while it is built)
 removes = [c for c in rec.commands if c.startswith("forceload remove")]
@@ -147,7 +148,7 @@ except SystemExit as e:
     assert "Alex" in str(e)
 else:
     raise AssertionError("built with a player online")
-assert rec.commands == ["list"], rec.commands
+assert rec.commands == ["seed", "list"], rec.commands
 rec = Recorder(World(*box), players=("Alex",))
 B.offline_build(recorder=rec, force=True)
 assert not any(c.startswith("tick sprint") for c in rec.commands)
@@ -209,6 +210,37 @@ assert rec.world.dump()[0] == "0 0 0 minecraft:air"
 rec.run("forceload remove 0 0 40 40")
 assert not rec.forceloaded
 assert rec.run("execute if block 1 2 3 minecraft:glass") == NOT_LOADED
+"""
+    )
+
+
+def test_station_seed_check():
+    run(
+        """
+import os
+
+import build_station as B
+import station_layout as L
+from fake_client import Recorder, World
+from mciwb.threads import set_client
+
+seed = L.WORLD_SEED
+assert B.seed_problem(f"Seed: [{seed}]") is None
+assert "not 4578111213919200824" in B.seed_problem("Seed: [-12345]")
+assert "cannot read" in B.seed_problem("Unknown or incomplete command")
+# a live run asks the server, and refuses another world unless ANY_SEED=1
+rec = Recorder(World((0, 0, 0), (1, 1, 1)))
+rec._answer = lambda command: "Seed: [-12345]"
+set_client(rec)
+try:
+    B.check_seed()
+    raise AssertionError("ran in another world")
+except SystemExit as e:
+    assert "ANY_SEED=1" in str(e), e
+assert rec.commands == ["seed"]
+os.environ["ANY_SEED"] = "1"
+B.check_seed()
+assert rec.commands == ["seed"]
 """
     )
 
@@ -1246,6 +1278,7 @@ def raises(c):
 
 
 B.players_online = lambda: []
+B.check_seed = lambda: None
 B.Context = lambda **kw: ctx
 B.new_pack = lambda: None
 B.forceload = lambda c: None

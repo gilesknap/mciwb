@@ -20,7 +20,7 @@ from pathlib import Path
 
 STATION = Path(__file__).parents[1] / "examples" / "station"
 # what the example reads from the environment
-SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR")
+SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR", "ANY_SEED")
 
 SITE = r"""
 import sys
