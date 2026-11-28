@@ -2654,8 +2654,9 @@ check:
 
 - A lever set on by command does not tell its brass (a hand's does):
   the check puts a block over the lever's repeater and takes it away.
-- At 16 ticks a setting a few settings read wrong now and then (the
-  torches flicked that fast misread; at 60 none did): each gets 40.
+- At 16 ticks a setting, a few settings read wrong now and then (the
+  torches flicked that fast misread; at 60 none did), so each now gets
+  40.
 - A stand-in on the floor of a desk's box is not in it (a marker has no
   height; a player is): the duo's stand-ins stand half a block up.
 
