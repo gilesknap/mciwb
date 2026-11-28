@@ -1158,8 +1158,11 @@ def _rod(pack: dp.Pack) -> None:
             f"scoreboard players remove @s {ROD_CHARGES} 1",
             f"scoreboard players set @s {ROD_CLOCK} {COOLDOWN}",
             f"function {pack.id('rod/arc')}",
-            f"execute if score @s {ROD_CHARGES} matches 2.. run "
-            + told.format("Arc rod: charges left", "aqua"),
+            # (the rest of the list takes the first part's colour)
+            f"execute if score @s {ROD_CHARGES} matches 2.. run title @s actionbar "
+            f'[{{text:"Arc rod: ",color:"aqua"}},'
+            f'{{score:{{name:"@s",objective:"{ROD_CHARGES}"}}}},'
+            '{text:" charges left"}]',
             f"execute if score @s {ROD_CHARGES} matches 1 run "
             + told.format("Arc rod: one charge left", "yellow"),
             f"execute if score @s {ROD_CHARGES} matches ..0 "

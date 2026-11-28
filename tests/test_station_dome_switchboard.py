@@ -454,7 +454,7 @@ assert "kit/foundry" in entered and "kit/boss" not in entered
 assert "kit/boss" in "\\n".join(f[f"dome/{L.DOMES[-1].index}/entered"])
 # the arc hook: the Engine's, by the dome the player is in
 boss = L.DOMES[-1].index
-assert f["rod/hooks"][1:] == [
+assert f["rod/hooks"] == [
     f"execute if score @s st.dome matches {boss} run function station:dome/{boss}/arc"
 ]
 assert B.pack_problems() == []
@@ -734,6 +734,12 @@ assert near.nbt == {"NoAI": True} and D.STUNNED in near.tags
 assert {"minecraft:slowness", "minecraft:weakness"} <= set(near.effects)
 assert far.nbt == {} and not far.effects
 assert b.scores[D.ROD_CHARGES] == D.CHARGES  # the other player's is their own
+# what is left is said, as the player's own score
+assert D.CHARGES - 1 >= 2
+said = a.told[-1]
+assert said.startswith('title @s actionbar [{text:"Arc rod: ",color:"aqua"},'), said
+assert f'{{score:{{name:"@s",objective:"{D.ROD_CHARGES}"}}}}' in said, said
+assert said.endswith('{text:" charges left"}]'), said
 # held down: nothing more until the cooldown is over
 a.scores[D.ROD_USE] = 1
 tick()

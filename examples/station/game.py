@@ -426,7 +426,6 @@ def add_functions(pack: dp.Pack, modules: list[Module]) -> None:
     pack.function(
         "rod/hooks",
         [
-            f"scoreboard players add #rod.fired {OBJ} 1",
             *(
                 f"execute if score @s st.dome matches {n} "
                 f"run function {pack.id(f'dome/{n}/arc')}"
