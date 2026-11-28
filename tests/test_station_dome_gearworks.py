@@ -74,6 +74,7 @@ class Model:
         self.world = {c: b.partition("{")[0] for c, b in world.items()}
         self.scores = {}
         self.called = []
+        self.draws = []  # what ``random value`` gives next (else its least)
 
     # -- blocks
     def is_block(self, cell, pattern):
@@ -177,6 +178,11 @@ class Model:
                 i += 6
         if i == len(w):  # no command: the test itself is the result
             return self.stored(store, 1)
+        if w[i + 1] == "random":  # ``random value a..b``, stored
+            lo, hi = map(int, w[i + 3].split(".."))
+            value = self.draws.pop(0) if self.draws else lo
+            assert store and lo <= value <= hi, (w, value)
+            return self.stored(store, value)
         return self.line(w[i + 1:])
 
     def stored(self, store, value):
@@ -188,11 +194,14 @@ pack = datapack.Pack(stamp="t")
 game.add_functions(pack, [D.MODULE])
 
 
-def new_model(level=game.DEFAULT_LEVEL):
-    # a room as built, the dome open, a first player in
+def new_model(level=game.DEFAULT_LEVEL, k=0, draws=None):
+    # a room as built, the dome open, a first player in; layout k forced
+    # (or, with ``draws``, drawn from what ``random`` then gives)
     m = Model(pack.functions, blocks.everything())
     m.scores.update({"#10": 10, "#35": 35, "#100": 100, "#first": 1})
     m.scores.update(game.scaled(level))
+    m.scores["#gear.force"] = 0 if draws else k + 1
+    m.draws = list(draws or [])
     m.run(f"dome/{D.INDEX}/reset")
     m.scores[f"#d{D.INDEX}"] = 1
     m.run(f"dome/{D.INDEX}/enter")
@@ -204,8 +213,8 @@ def score(m, name):
     return m.scores.get(f"#gear.{name}")
 
 
-def lay(m, numbers):
-    laid = {i for i in numbers if every[i].laid}
+def lay(m, numbers, k=0):
+    laid = {i for i in numbers if every[i].lays(k)}
     for i in laid:
         m.setblock(every[i].cell, f"{D.PIPE}[lit=false]")
     return laid
@@ -214,13 +223,13 @@ def lay(m, numbers):
 def lit(m):
     return {
         i for i, ln in enumerate(every)
-        if m.is_block(ln.cell, f"{D.PIPE if ln.laid else D.BUILT}[lit=true]")
+        if any(m.is_block(ln.cell, f"{b}[lit=true]") for b in (D.PIPE, D.BUILT))
     }
 
 
-def want(m, laid, along):
+def want(m, laid, along, k=0):
     n = score(m, "n")
-    return {i for i, d in D.steam(dome, laid, along).items() if d <= n}
+    return {i for i, d in D.steam(dome, laid, along, k).items() if d <= n}
 
 
 def throw_clutch(m):
@@ -261,7 +270,7 @@ assert max(levels) >= D.WALK_H + 3 and len(blocks.everything()) > 2000
 # the main: the short way and the way round, what is laid and what is built
 # in, the metals of the short way shared between two
 assert len(short) == D.ROUTE == 63 and len(round_) == 77
-laying = [every[i] for i in short if every[i].laid]
+laying = [every[i] for i in short if every[i].lays()]
 assert len(laying) == D.TO_LAY == 38 and D.ROUTE - D.TO_LAY == 7 + 7 + 10 + 1
 by_part = [(p, sum(ln.part == p for ln in laying)) for p in dict.fromkeys(
     ln.part for ln in laying)]
@@ -279,14 +288,20 @@ sx, sy, sz = every[D.sink(dome)].cell
 assert any((sx + dx, sy, sz + dz) in engine for dx, dz in domes.COMPASS)
 # every length to lay has a block of the track behind it and air in it; a
 # built-in one is a bulb the wrench cannot break
+# (the room as built is layout 0: the lengths of the other layouts are not
+# there, and no block of track is where layout 0 lays nothing)
 for ln in every:
-    if ln.laid:
+    if ln.lays():
         at = blocks.floor if ln.on[1] == dome.floor_y else blocks.solid
         found = at[ln.on]
         assert found == (D.CUT if ln.line == D.ALONG else D.TRACK[ln.metal])
         assert ln.cell in blocks.clear
-    else:
+    elif ln.kept():
         assert blocks.solid[ln.cell] == f"{D.BUILT}[lit=false]"
+    else:
+        assert blocks.everything().get(ln.cell, "minecraft:air") == ln.gone
+    if ln.on and not ln.lays():
+        assert "raw_" not in blocks.everything()[ln.on], ln
 assert not D.stray_cells(dome)
 # the left side of the ring is torn: no line that way
 left = [i for i in D.part(dome, "ring") if D.fr_of(fr, every[i].cell)[1] == -D.LANE]
@@ -410,8 +425,9 @@ for path, lines in mine.items():
         assert line.count("@a") == line.count("@a[tag=st.in"), (path, line)
 # a function of the room for every length of the main
 for name in ("scan", "relax", "show", "stats", "restart", "dark"):
-    assert len(mine[f"dome/2/{name}"]) >= sum(ln.laid for ln in every), name
-assert len(mine["dome/2/relax"]) < 1000 and len(mine) < 70
+    assert len(mine[f"dome/2/{name}"]) >= sum(ln.ever_laid for ln in every), name
+assert len(mine["dome/2/relax"]) < 1200 and len(mine) < 75, (
+    len(mine["dome/2/relax"]), len(mine))
 
 # what is lent: pipe that sticks to the track, to one metal each for two;
 # a wrench that breaks the laid pipe only; all of it taken back on leaving,
@@ -653,5 +669,215 @@ fast = sum(a != b for a, b in zip(frames, frames[1:]))
 assert fast >= 4 * slow - 1 and teeth == {True, False} == pinion
 for cell, pair in blocks.either.items():
     assert m.world[cell] in pair, cell
+"""
+    )
+
+
+def test_station_gearworks_layouts():
+    run(
+        PRELUDE
+        + MODEL
+        + """
+# three layouts of the main, one drawn for a run: each a different short
+# way over the Great Gear, as long as the plan says, with a way round the
+# gallery that is longer
+count = len(D.LAYOUTS)
+assert count == 3 and D.ROUTES == (63, 61, 77) and D.TO_LAYS == (38, 41, 36)
+ways = [D.line_to_pump(dome, True, k) for k in range(count)]
+rounds = [D.line_to_pump(dome, False, k) for k in range(count)]
+assert [len(w) for w in ways] == list(D.ROUTES)
+assert [len(r) for r in rounds] == list(D.ROUNDS) == [77, 97, 97]
+assert len({tuple(w) for w in ways}) == count
+for k in range(count):
+    assert sum(every[i].lays(k) for i in ways[k]) == D.TO_LAYS[k]
+    assert any(every[i].line == D.ALONG for i in ways[k])
+    assert not any(every[i].line for i in rounds[k])
+    # every length of a layout's two ways is in that layout
+    assert all(every[i].kinds[k] for i in (*ways[k], *rounds[k]))
+assert not D.main_problems(dome)
+
+# the climbs: how often a way goes between the floor and the gallery.
+# Layout 2 (the dip) goes up, down, up and down again
+def climbs(way):
+    at = [every[i].cell[1] - dome.floor_y for i in way]
+    seen = [h for h in at if h in (1, D.DECK_H + 1)]
+    return sum(a != b for a, b in zip(seen, seen[1:]))
+assert [climbs(w) for w in ways] == [2, 2, 4]
+dip = [every[i] for i in ways[2] if every[i].part == "dip"]
+assert len(dip) == 2 * 7 + 2 + 2 and sum(ln.lays(2) for ln in dip) == 2
+assert not any(ln.kinds[0] or ln.kinds[1] for ln in dip)
+
+# the upright run laid by hand: layout 1 (the torn riser) only. Five
+# lengths up the pillar's face, from the floor to under the elbow, of
+# both metals, each on its own block of the pillar
+def upright(k):
+    return [every[i] for i in ways[k]
+            if every[i].lays(k) and every[i].on[1] == every[i].cell[1]]
+assert [len(upright(k)) for k in range(count)] == [0, 5, 0]
+riser = upright(1)
+assert [ln.cell[1] - dome.floor_y for ln in riser] == [1, 2, 3, 4, 5]
+assert [ln.metal for ln in riser] == ["copper"] * 2 + ["brass"] * 3
+assert len({(ln.cell[0], ln.cell[2]) for ln in riser}) == 1
+assert len({(ln.on[0], ln.on[2]) for ln in riser}) == 1
+for ln in riser:
+    assert D.layout_blocks(dome, 1)[ln.on] == D.TRACK[ln.metal]
+    assert "raw_" not in D.layout_blocks(dome, 0)[ln.on]
+    assert D.layout_blocks(dome, 0)[ln.cell] == f"{D.BUILT}[lit=false]"
+    assert D.layout_blocks(dome, 1)[ln.cell] == "minecraft:air"
+# a ladder goes up beside it, on the cage that closes the pillar's faces
+rungs = D.ladders(dome)
+lf, lr = D.LADDER_1
+assert {fr.at(lf, lr, h) for h in range(2, D.DECK_H + 2)} <= set(rungs)
+assert all(blocks.solid[fr.at(lf, lr - 1, h)] == D.GRATE for h in range(1, 8))
+
+# every level, every layout: the steam reaches the pump by the short way
+# (exactly at the top level) and not without the Great Gear, but where the
+# plan says the way round is the gentle answer (layout 0, levels 1 and 2)
+everything = range(len(every))
+for k in range(count):
+    whole = D.steam(dome, ways[k], True, k)
+    assert whole[D.sink(dome)] == D.ROUTES[k]
+    assert D.sink(dome) not in D.steam(dome, ways[k], False, k)
+    about = D.steam(dome, everything, False, k)[D.sink(dome)]
+    for level in game.LEVELS:
+        n = D.scaled(level, k)["n"]
+        assert n >= D.ROUTES[k] and (n >= about) == (level in D.EASY_ROUND[k])
+    assert D.scaled(10, k)["n"] == D.ROUTES[k]
+assert D.EASY_ROUND == ((1, 2), (), ())
+reach = [[D.scaled(level, k)["n"] for level in game.LEVELS] for k in (1, 2)]
+assert reach[0] == [79, 75, 72, 68, 65, 64, 63, 62, 61, 61], reach
+assert reach[1] == [95, 91, 88, 84, 81, 80, 79, 78, 77, 77], reach
+
+# the duo form: the lengths to lay change metal every few lengths, both
+# metals are on every short way, each length's own block is track of its
+# metal, and no face of one metal's track opens on a length of the other
+# (``stray_cells``), so each player's pipe goes only where it is meant to
+for k in range(count):
+    laying = [every[i] for i in ways[k] if every[i].lays(k)]
+    metals = [ln.metal for ln in laying]
+    runs = [1]
+    for a, b in zip(metals, metals[1:]):
+        runs = runs + [1] if a != b else runs[:-1] + [runs[-1] + 1]
+    assert max(runs) <= 6 and len(runs) >= 7, (k, runs)
+    assert min(metals.count("brass"), metals.count("copper")) >= 15, k
+    made = D.layout_blocks(dome, k)
+    for ln in every:
+        if ln.lays(k) and ln.line != D.ALONG:
+            found = made.get(ln.on) or blocks.everything()[ln.on]
+            assert found == D.TRACK[ln.metal], (k, ln)
+            assert made.get(ln.cell, "minecraft:air") == "minecraft:air"
+        elif ln.on and ln.varies:
+            assert "raw_" not in made[ln.on], (k, ln)
+    assert not D.stray_cells(dome, k)
+assert D.TRACK["copper"] not in D.pipe_item("brass")
+assert D.TRACK["brass"] not in D.pipe_item("copper")
+
+# the layouts' own proofs: the walks in each, a hand for every length to
+# lay (to place it on its track, and to take it up) with all the others
+# laid, and nothing new got to by standing on pipe, nor any pit
+assert not D.layout_problems(dome)
+# ... and each finds a fault. No cage round the pillar: open faces of track
+real = D.blocks_in
+cage = {fr.at(f, r, h) for f, r, top in D.CAGE for h in range(1, top + 1)}
+D.blocks_in = lambda d, k=0: {c: b for c, b in real(d, k).items() if c not in cage}
+assert len(D.stray_cells(dome, 1)) >= 10 and not D.stray_cells(dome, 0)
+D.blocks_in = real
+# no ladder: the top of the upright run is out of a hand's reach
+real = D.ladders
+D.ladders = lambda d: {}
+found = D.hand_problems(dome, 1)
+assert found and all("riser 1" in p and "laid" in p for p in found), found
+D.ladders = real
+# a block for pipe to be a step up to: somewhere new is got to
+real = D.solid_in
+f, r = D.RUN[2]
+step = {fr.at(f, r + 1, 1), fr.at(f, r + 1, 2)}
+D.solid_in = lambda d, k=0: real(d, k) | step
+assert any("new cells" in p for p in D.climb_problems(dome, 1))
+D.solid_in = real
+
+# the pack. Each layout forced: its blocks, its reach at every level, its
+# way round falling short, its short way solving; the reset puts layout 0
+# back
+as_built = {c: b.partition("{")[0] for c, b in blocks.everything().items()}
+steps = set(blocks.either)
+LONG = D.STEP * (max(D.ROUNDS) + 12)
+for k in range(count):
+    for level in game.LEVELS:
+        m = new_model(level, k)
+        assert score(m, "lay") == k + 1 and score(m, "route") == D.ROUTES[k]
+        assert score(m, "n") == D.scaled(level, k)["n"], (k, level)
+    m = new_model(k=k)
+    for cell, block in D.layout_blocks(dome, k).items():
+        assert m.is_block(cell, block), (k, cell, block)
+    m.ticks(40)
+    assert lit(m) == set() and score(m, "far") == 0
+    laid = lay(m, rounds[k], k)
+    m.ticks(LONG + COUNT)
+    assert lit(m) == want(m, laid, False, k) and not solved(m)
+    assert score(m, "spent") == 1 and len(lit(m)) == score(m, "n")
+    throw_clutch(m)
+    laid |= lay(m, ways[k], k)
+    m.ticks(LONG + COUNT)
+    assert solved(m) and lit(m) == want(m, laid, True, k)
+    assert m.called.count(SOLVED) == 1
+    for level in (1, 10):
+        m = new_model(level, k)
+        throw_clutch(m)
+        laid = lay(m, ways[k], k)
+        m.ticks(LONG + COUNT)
+        assert solved(m) and lit(m) == want(m, laid, True, k), (k, level)
+    # one length of the short way left out: never solved
+    m = new_model(10, k)
+    throw_clutch(m)
+    gap = [i for i in ways[k] if every[i].lays(k)][D.TO_LAYS[k] // 2]
+    laid = lay(m, ways[k], k) - {gap}
+    m.setblock(every[gap].cell, AIR)
+    m.ticks(LONG + COUNT)
+    assert not solved(m) and lit(m) == want(m, laid, True, k)
+    m.run("dome/2/reset")
+    assert score(m, "lay") == 0 and score(m, "route") == D.ROUTES[0]
+    assert {c: b for c, b in m.world.items() if c not in steps} == {
+        c: b for c, b in as_built.items() if c not in steps}
+
+# the upright run in layout 1, laid a length at a time from the floor up:
+# the steam climbs it with the pipe
+m = new_model(k=1)
+laid = lay(m, D.part(dome, "chest"), 1)
+m.ticks(20)
+assert len(lit(m)) == 4
+for i, ln in enumerate(every):
+    if ln in riser:
+        laid |= lay(m, [i], 1)
+        m.ticks(4 * D.STEP)
+        assert lit(m) == want(m, laid, False, 1) and ln.cell in {
+            every[j].cell for j in lit(m)}
+m.ticks(20)
+assert len(lit(m)) == 4 + 5 + 2  # ... and into the elbow that survives
+
+# the draw: 1 to 3 on the first run; after that never the one before, and
+# either of the other two; kept when the room is left and entered again
+for first in (1, 2, 3):
+    for second in (1, 2):
+        m = new_model(draws=[first])
+        assert score(m, "lay") == first == score(m, "last")
+        m.run("dome/2/empty")
+        m.draws = [3, 2]
+        m.run("dome/2/enter")
+        assert score(m, "lay") == first and len(m.draws) == 2
+        m.run("dome/2/reset")
+        assert score(m, "lay") == 0
+        m.draws = [first, second]
+        m.run("dome/2/enter")
+        others = [x for x in (1, 2, 3) if x != first]
+        assert score(m, "lay") == others[second - 1] == score(m, "last")
+        assert score(m, "route") == D.ROUTES[score(m, "lay") - 1]
+# a line of chat for each layout, and the room's functions for them
+assert len(D.DAMAGE) == count
+mine = pack.functions
+assert sum("layout/draw" in line for line in mine["dome/2/arm"]) == 1
+assert any("layout/0" in line for line in mine["dome/2/reset"])
+assert not any("layout/" in line for line in mine["dome/2/empty"])
+assert sum("random value" in line for line in mine["dome/2/layout/draw"]) == 2
 """
     )

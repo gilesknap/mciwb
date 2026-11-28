@@ -345,6 +345,9 @@ has its rows in the table below):
 | 2 | The Gearworks' clutch by hand: the lever on the catwalk, the bell and lamps, the gear turning for 1.5 s under you (stand on it through the grating), the lever refusing to go back; pipe laid on the gear before the turn thrown off |  no |
 | 2 | The Gearworks with two: each player's pipe sticking to one metal (brass or copper), the bands changing every 5 or 6 lengths, a bay plate at the pipe store changing your kind (stand on it, about a second); one partner idle making the other walk down to the bays at each band (review 1.2: a second pair of bays on the gallery?); one leaving, the one left getting both |  no |
 | 2 | The Gearworks as a place: the climb (both floor stairs, the catwalk stair, the ladder at the right side, the squeeze past the fallen cog); stepping over laid pipe on the ring to reach a bridge; the six-block fall from the gear's rim and from the catwalk; light under the gallery; the steam board readable from the gallery and catwalk; the steam chest found from the entrance (the pipe store's rack hides it: review 5); the running lights and pinions (busy for good after the solve: review 7), the tappets, the tick, the hiss, the bells; the log's pages 3 and 4 fit (review 11); anything decorative taken for an input (the bay plates in solo, the built-in pipe) |  no |
+| 2 | The Gearworks' layouts (round 7, #183): three runs in a row give at least two different mains (never the same twice running), and the line of chat on entering says what is torn; a layout is kept when the room is left and entered again; nothing is seen to change as you walk in (the layout is built in the tick the first player enters) |  no |
+| 2 | The Gearworks, "the torn riser": the five upright lengths laid by hand up riser 1's pillar: the lower ones from the floor, the top one from the ladder up the pillar's cage (offline it is out of reach without the ladder) (aim past the pipe below at the rough face of the pillar); the wrench taking each up again; with two, copper for the lower two and brass for the upper three, without one's pipe shutting the other out; the ladder as a way up to the gallery (over the elbow, onto the ring) and the drop back down it; the pillar reading as track (rough) and not as dressing |  no |
+| 2 | The Gearworks, "the dip" and the drop pipe: the back bridge's gap and the two standpipes at its rail read as "the steam goes down and up here" (two lengths across the deck join them to the track); the gap in the bridge's track not taken for a place to lay; the run across the floor from the drop pipe's foot to the pump's pipe found (its bed is cut copper in the other layout); the standpipes and the floor run stepped over in the aisle; riser 2 missing noticed before the front ring is laid for nothing |  no |
 | 4 | The Clockwork Maze alone, Easy, level 5: is 6 s an hour enough to see a gate open and get through (and at levels 1 and 10)? The three hour colours (oxidised copper, iron, yellow) and the numerals in the tower's light; the Great Dial from the entrance, the atrium's hour lamps on each deck; the bell's three pitches heard over some 25 pistons at a strike (review 6.4: too loud, lost?); about 2 minutes for a clean run |  no |
 | 4 | The Maze's gliding lifts (round 2: there are no ladders, the lifts are the only way up; checked live carrying stand-ins): riding A, B and C up on their seats at the strike of Green (smooth?), being carried down at the strike of Gold (annoying?), getting on and off a seat, the Ram taking you down from the crown 3 s after the Regulator; with no ladders, can a player ever be stuck on a deck with no lift to come |  no |
 | 4 | The Maze, round 2, as a puzzle: the brass plans of each deck on the tower's face read and used to plan the route, against walking through whatever opens (deck 1 best 9 hours, deck 2 12); the clock made plain: the hand on the dial seen to sweep (and the short way from 11 to 12), the rim and every post's light in the hour's colour, the bell counting the hour, the warning in the last quarter |  no |
@@ -2004,6 +2007,53 @@ commit:
   built-in lengths' dead writes, the `# noqa: E731` lambdas in the test).
   The test bench row's other items (the button, dying, the lift, the
   ravager) were not part of the hand test.
+
+#### The Gearworks, round 7: the main's layouts (#183)
+
+The steam's route is no longer the same every run. `LAYOUTS` in
+`dome_gearworks.py` are three mains over the one room; one is drawn when
+the room is first set up after a reset (`layout/draw`: never the one of
+the run before; the score `#gear.force` 1 to 3 draws a given one, for the
+check), built by `layout/<k>` (65 `setblock`s over the cells that
+differ), and kept until the next reset, which puts layout 0 back. The
+reach is the layout's short way and the level's spare lengths, as before.
+
+| Layout | Short way | To lay | Way round | Climbs | What changes |
+|---|---|---|---|---|---|
+| 0 the gallery main | 63 | 38 | 77 (in reach at levels 1, 2) | 2 | the room as it was |
+| 1 the torn riser | 61 | 41 | 97 (never in reach) | 2 | riser 1 laid by hand, upright, 5 lengths up its pillar, from the floor and a new ladder; riser 2 gone: a surviving drop pipe at the front bridge's rail and a floor run to the pump |
+| 2 the dip | 77 | 36 | 97 (never in reach) | 4 | the back bridge's span down: a surviving dip to the floor and up again (16 more lengths of steam); the front as layout 1 |
+
+New in the room in every layout (a rebuild of `dome_2_inside` is
+needed): a cage of grating round riser 1's pillar and a ladder up it
+beside the riser (floor to gallery); a timber under three cells of the
+bridges' decks; cut copper in the floor where layout 1's run lies. The
+main is 199 lengths in all (166 before).
+
+**Proved offline** (`tests/test_station_dome_gearworks.py`, the new
+`test_station_gearworks_layouts` and `layout_problems`), for each layout:
+the short way and the way round as long as the table says; solved by the
+short way in the pack's model at levels 1, 5 and 10 and the reach right
+at all ten; the way round falling short where the table says; a length
+left out never solving; no face of track open but onto a length of its
+own metal (`stray_cells`, which now knows the two metals: the duo form's
+pipe goes only where it is meant to); the walks; a hand for every length
+to lay, to place it on its track and to take it up, with every other
+length already laid (`hand_problems`: a clear line of at most 4 blocks
+from the eye of a player standing in the middle of a cell they can get
+to, the ladders climbed); nothing new got to by standing on pipe but the
+pipe's own top, and no pit made (`climb_problems`); the draw (never the
+last one, either of the others, kept over an empty room).
+
+**Not proved**: anything live. The check (`CHECKS=gearworks`) was
+extended (each layout forced: its blocks, its reach, the way round
+falling short, the short way solving; three free draws) but has not been
+run: the main session builds live. `hand_problems` is geometry, not a
+hand: see the play-test list. To look at after the build: the new ladder
+hangs on grating (a whole cube, so it should hold; solid copper there
+hides the steam board from the riser's foot); and if the check stops
+half way, `#gear.force` is left at 1 (set it to 0, or every run gets
+layout 0).
 
 ### The pump levers (after the play-test)
 

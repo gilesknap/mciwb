@@ -17,9 +17,35 @@ Great Gear, whose own track lies across the line until the clutch on the
 catwalk is thrown. When steam reaches the pump's intake its three lamps
 count up, and at the third the dome is solved.
 
-- The risers and the run to the pump are *surviving pipe*, built in
-  (``BUILT``, which the wrench cannot break), lit like the rest. Of the
-  ``ROUTE`` lengths of the short way a player lays ``TO_LAY``.
+- Some of the main is *surviving pipe*, built in (``BUILT``, which the
+  wrench cannot break), lit like the rest: the run to the pump always,
+  and what the layout leaves standing.
+- *The layouts.* The main is not torn the same way twice running: one of
+  ``LAYOUTS`` is drawn when the room is first set up after a reset
+  (``layout/draw``: never the one of the run before; ``force`` draws a
+  given one, for the check), and kept until the next reset. Each is a
+  different short way of ``ROUTES`` lengths, of which a player lays
+  ``TO_LAYS``; the steam's reach is the layout's short way and the
+  level's ``slack``. A ``Length`` says what each layout makes of it
+  (``kinds``: to lay, surviving, or not there), and ``layout_blocks``
+  what stands in its cell and its track's then.
+
+  0. *The gallery main* (the room as built): up riser 1, the ring, the
+     back bridge, the Great Gear, the front bridge, the ring, down riser
+     2. Both risers survive.
+  1. *The torn riser*: riser 1 is off its pillar below the elbow, and
+     its five lengths are laid upright, each gripping the pillar's rough
+     face, from the floor and from the ladder up the pillar's cage.
+     Riser 2 is gone: a drop pipe survives at the front bridge's rail,
+     and a run is laid across the floor from its foot to the pump's pipe.
+  2. *The dip*: the back bridge's span is down. The old main leaves the
+     bridge, drops to the floor by a standpipe at its rail, runs under
+     the gap and climbs again (all surviving: it costs steam, not work).
+     So the steam goes floor to gallery twice. The front as in layout 1.
+
+  In layouts 1 and 2 the way round the gallery is out of the steam's
+  reach at every level; in layout 0 it is the gentle answer at levels 1
+  and 2, as it always was.
 - *Solo:* the pipe sticks to both metals of the track.
 - *Duo:* each player's pipe sticks to one metal (rough brass, or rough
   copper), and the short way changes metal every few lengths, so the two
@@ -40,9 +66,12 @@ cage working two plain pistons (``fittings.torch_clock``). Nothing reads
 it.
 
 **State** (scores in ``st``, all ``#gear.<name>``): ``c<i>`` 1 while
-length i has pipe in it; ``d<i>`` its distance from the chest along laid
-pipe (``BIG``: not reached); ``m<i>`` scratch; ``n`` how far the steam
-reaches, from the level in force when the room is first entered
+length i has pipe in it, laid or surviving (read from the blocks:
+``scan``); ``d<i>`` its distance from the chest along laid pipe (``BIG``:
+not reached); ``m<i>`` scratch; ``lay`` the layout drawn and one (0: none
+since the reset), ``last`` that of the draw before, ``force`` the check's
+choice, ``route`` the layout's short way; ``n`` how far the steam
+reaches, from the layout and the level in force when the room is entered
 (``scaled``); ``far`` the furthest length lit and ``spent`` 1 while pipe
 lies beyond the steam's reach; ``gear`` 0 across, 1 turning, 2 along;
 ``turn`` ticks of the turn left; ``sink`` steps the intake has been fed;
@@ -52,8 +81,10 @@ up for those in it (a record). Tags ``st.gear.a`` (brass) and
 
 **Functions** (the core calls the hooks, see game.py):
 
-- ``enter``: the first into the unsolved room sets it up (``arm``: the
-  level's ``n``, the plaque, the steam let out to creep anew);
+- ``enter``: the first into the unsolved room sets it up (``arm``: a
+  layout drawn if none is (``layout/draw``, which builds it with
+  ``layout/<k>``), the level's ``n``, the plaque, the steam let out to
+  creep anew), and each who enters is told what the layout has torn;
 - ``tick``: the decoration's beat, the clutch (``turn/start``,
   ``turn/step``, ``turn/end``), every ``STEP`` ticks ``step`` (``scan``
   -> ``restart`` if a lit length was taken -> ``relax`` -> ``show`` ->
@@ -63,7 +94,7 @@ up for those in it (a record). Tags ``st.gear.a`` (brass) and
 - ``solo`` / ``duo``: what the room should become (``want``);
 - ``leave``: what was lent taken back, as each player goes;
 - ``empty``: the steam let out of an unsolved room; ``reset``:
-  everything as built, all pipe up.
+  everything as built (layout 0, and none drawn), all pipe up.
 
 **Places.** Everything is placed in the dome's own frame, from pure data
 (``lengths``, ``room``, ``room_blocks``) that the build, the pack, the
@@ -110,8 +141,17 @@ OBJ = game.OBJ
 
 STEP = 2  # ticks between steps of the steam: a length a step
 BIG = 9999  # the distance of a length the steam has not reached
-ROUTE = 63  # lengths of the short way, chest to pump (checked)
-TO_LAY = 38  # of them, those a player lays (checked)
+#: the layouts of the main, one drawn for each run (``layout/draw``): its
+#: name, the lengths of its short way from chest to pump, those of them a
+#: player lays, the lengths of its way round the gallery, and the levels at
+#: which the way round is within the steam's reach (all checked)
+LAYOUTS = ("the gallery main", "the torn riser", "the dip")
+ROUTES = (63, 61, 77)
+TO_LAYS = (38, 41, 36)
+ROUNDS = (77, 97, 97)
+EASY_ROUND: tuple[tuple[int, ...], ...] = ((1, 2), (), ())
+ROUTE, TO_LAY = ROUTES[0], TO_LAYS[0]  # the room as built: layout 0
+LAY, KEPT = "lay", "built"  # what a layout makes of a length ("": not there)
 SINK_STEPS = 10  # steps of steam at the intake for each of its lamps
 INTAKE_LAMPS = 3
 TURN_TICKS = 30  # the Great Gear's quarter turn
@@ -174,6 +214,13 @@ CHEST = (-9, -9)  # the steam chest's middle (3 by 3)
 CHEST_FEED = ((-9, -7), (-9, -6), (-9, -5), (-10, -5))
 RISERS = ((-11, -5, -1), (11, 5, 1))  # f, r, and the side its pillar is on
 DOOR_FEED_R = 5
+RISER_LAID = DECK_H - 1  # layout 1: riser 1 is torn off its pillar up to this h
+DIP = (-10, -7, 2)  # layout 2: the back bridge's dip: down at f, up at f; r
+DIP_TORN = (8, 9)  # ... and the lengths of the back bridge it goes under
+DROP = (6, 2)  # layouts 1 and 2: the drop pipe at the front bridge's rail
+RUN = ((6, 3), (6, 4), (6, 5), (7, 5), (8, 5), (9, 5), (10, 5))  # its floor run
+CAGE = ((-10, -6, 7), (-11, -7, 5), (-12, -6, 4))  # round riser 1's pillar: f, r, top
+LADDER_1 = (-10, -5)  # the ladder up the cage, beside riser 1
 STORE = (-13, -7)  # the pipe store's rack: its f, its middle's r
 BAYS = {"brass": (-14, -6), "copper": (-14, -8)}  # the plates
 CLUTCH = (2, 0)  # the console's post, in the catwalk's front rail
@@ -195,14 +242,38 @@ class Length:
 
     part: str  # "chest", "ring", "back" (bridge), "along" (the gear) ...
     cell: Cell
-    on: Cell | None  # the track block it grips; None for built-in pipe
-    metal: str  # "brass" or "copper"; "" for built-in pipe
+    on: Cell | None  # the track block it grips; None if never laid by hand
+    metal: str  # "brass" or "copper"; "" if never laid by hand
     line: int = 0  # ACROSS or ALONG: only while the Great Gear lies so
+    #: what each layout makes of it: LAY, KEPT (surviving pipe) or ""
+    kinds: tuple[str, ...] = (LAY,) * len(LAYOUTS)
+    off: str = "minecraft:waxed_cut_copper"  # its track block where not laid
+    gone: str = AIR  # what is in its cell in a layout it has no part in
+
+    def lays(self, layout: int = 0) -> bool:
+        """is this a length a player lays in this layout?"""
+        return self.kinds[layout] == LAY
+
+    def kept(self, layout: int = 0) -> bool:
+        """is this surviving pipe in this layout?"""
+        return self.kinds[layout] == KEPT
 
     @property
-    def laid(self) -> bool:
-        """is this a length a player lays (not surviving pipe)?"""
-        return self.on is not None
+    def ever_laid(self) -> bool:
+        return LAY in self.kinds
+
+    @property
+    def ever_kept(self) -> bool:
+        return KEPT in self.kinds
+
+    @property
+    def fixed(self) -> bool:
+        """surviving pipe in every layout"""
+        return set(self.kinds) == {KEPT}
+
+    @property
+    def varies(self) -> bool:
+        return len(set(self.kinds)) > 1
 
 
 def ring_lane() -> list[tuple[int, int]]:
@@ -229,29 +300,66 @@ def ring_metal(i: int) -> str:
 
 @cache
 def lengths(dome: Dome) -> tuple[Length, ...]:
-    """every length of the main, laid or built in: the one list the
-    build, the pack and the checks share. A length's place in it is its
-    number in the pack's scores"""
+    """every length of the main in any layout, laid or built in: the one
+    list the build, the pack and the checks share. A length's place in it
+    is its number in the pack's scores"""
     fr = frame(dome)
     out: list[Length] = []
+    every, none = (LAY,) * len(LAYOUTS), ("",) * len(LAYOUTS)
 
-    def track(part: str, f: int, r: int, h: int, metal: str, line: int = 0) -> None:
-        out.append(Length(part, fr.at(f, r, h + 1), fr.at(f, r, h), metal, line))
+    def kinds(**given: str) -> tuple[str, ...]:
+        """``l0`` to ``l2``: what a layout makes of a length (default: not there)"""
+        return tuple(given.get(f"l{k}", "") for k in range(len(LAYOUTS)))
 
-    def built(part: str, f: int, r: int, h: int) -> None:
-        out.append(Length(part, fr.at(f, r, h), None, ""))
+    def track(
+        part: str,
+        f: int,
+        r: int,
+        h: int,
+        metal: str,
+        line: int = 0,
+        kinds: tuple[str, ...] = every,
+        off: str = CUT,
+    ) -> None:
+        """a length on top of a block of track"""
+        cell, on = fr.at(f, r, h + 1), fr.at(f, r, h)
+        out.append(Length(part, cell, on, metal, line, kinds, off))
+
+    def built(part: str, f: int, r: int, h: int, kinds: tuple[str, ...] = none) -> None:
+        """surviving pipe (in every layout, if no kinds are given), with
+        the gallery's rail and kerb in its place where it is not there"""
+        gone = {DECK_H + 1: BARS, DECK_H: CUT if abs(f) == KERB_IN else TIMBER}
+        kinds = kinds if any(kinds) else (KEPT,) * len(LAYOUTS)
+        out.append(
+            Length(part, fr.at(f, r, h), None, "", 0, kinds, gone=gone.get(h, AIR))
+        )
 
     for f, r in CHEST_FEED:
         track("chest", f, r, 0, "brass")
-    f, r, _ = RISERS[0]
+    # riser 1: surviving pipe, but in layout 1, where it is torn off its
+    # pillar below the elbow and its lengths grip the pillar's face
+    f, r, side = RISERS[0]
     for h in range(1, DECK_H + 2):
-        built("riser 1", f, r, h)
+        if h > RISER_LAID:
+            built("riser 1", f, r, h)
+            continue
+        out.append(
+            Length(
+                "riser 1",
+                fr.at(f, r, h),
+                fr.at(f, r + side, h),
+                "copper" if h <= RISER_LAID // 2 else "brass",
+                kinds=kinds(l0=KEPT, l1=LAY, l2=KEPT),
+                off=CHISELED if h in (1, DECK_H) else COPPER,
+            )
+        )
     for i, (f, r) in enumerate(ring_lane()):
         if not (r == -LANE and f in TORN):
             track("ring", f, r, DECK_H, ring_metal(i))
     span = range(GEAR_REACH + 1, LANE)  # a bridge: from the gear to the ring
     for a in span:
-        track("back", -a, 0, DECK_H, "brass")
+        dipped = kinds(l0=LAY, l1=LAY) if a in DIP_TORN else every
+        track("back", -a, 0, DECK_H, "brass", kinds=dipped)
         track("front", a, 0, DECK_H, "copper")
         track("left", 0, -a, DECK_H, "copper")
         track("right", 0, a, DECK_H, "brass")
@@ -261,9 +369,42 @@ def lengths(dome: Dome) -> tuple[Length, ...]:
         track("across", 0, -a, DECK_H, "copper", ACROSS)
         track("across", 0, a, DECK_H, "brass", ACROSS)
     built("hub", 0, 0, DECK_H + 1)
-    f, r, _ = RISERS[1]
+    # layout 2's dip: off the back bridge by a length across its deck, down
+    # a standpipe at its rail, along the floor, up another and back on:
+    # surviving pipe, but the two lengths across the deck
+    down, up, r = DIP
+    dip = kinds(l2=KEPT)
+    track("dip", down, r - 1, DECK_H, "brass", kinds=kinds(l2=LAY), off=GRATE)
     for h in range(DECK_H + 1, 0, -1):
-        built("riser 2", f, r, h)
+        built("dip", down, r, h, dip)
+    for f in range(down + 1, up):
+        built("dip", f, r, 1, dip)
+    for h in range(1, DECK_H + 2):
+        built("dip", up, r, h, dip)
+    track("dip", up, r - 1, DECK_H, "brass", kinds=kinds(l2=LAY), off=GRATE)
+    # layouts 1 and 2: the drop pipe at the front bridge's rail (surviving)
+    # and its run across the floor to the pump's own pipe (to lay)
+    low = kinds(l1=LAY, l2=LAY)
+    f, r = DROP
+    track("drop", f, r - 1, DECK_H, "copper", kinds=low, off=GRATE)
+    for h in range(DECK_H + 1, 0, -1):
+        built("drop", f, r, h, kinds(l1=KEPT, l2=KEPT))
+    for i, (f, r) in enumerate(RUN):
+        track("run", f, r, 0, "brass" if i < 4 else "copper", kinds=low)
+    # riser 2: surviving pipe in layout 0 only; its foot is the last
+    # length of the floor run in the others
+    f, r, _ = RISERS[1]
+    for h in range(DECK_H + 1, 1, -1):
+        built("riser 2", f, r, h, kinds(l0=KEPT))
+    out.append(
+        Length(
+            "riser 2",
+            fr.at(f, r, 1),
+            fr.at(f, r, 0),
+            "copper",
+            kinds=kinds(l0=KEPT, l1=LAY, l2=LAY),
+        )
+    )
     engine = fr_of(fr, tunnels.engine_cells(layout.TUNNELS[dome.index])[1, 0])
     for f in range(RISERS[1][0] + 1, engine[0]):
         built("door", f, DOOR_FEED_R, 1)
@@ -308,13 +449,16 @@ def sink(dome: Dome) -> int:
     return part(dome, "door")[-1]
 
 
-def steam(dome: Dome, laid: Iterable[int], along: bool) -> dict[int, int]:
+def steam(
+    dome: Dome, laid: Iterable[int], along: bool, layout: int = 0
+) -> dict[int, int]:
     """
     The rule of steam, as the pack works it out: the distance from the
     chest of every length that steam can come to through laid pipe.
-    ``laid``: the lengths with pipe in them (the built-in ones always
-    have); ``along``: how the Great Gear lies. A length is lit if its
-    distance is no more than ``n``.
+    ``laid``: the lengths with pipe in them (a layout's surviving ones
+    always have); ``along``: how the Great Gear lies; ``layout``: which
+    of the main's layouts is drawn. A length is lit if its distance is no
+    more than ``n``.
     """
     all_lengths = lengths(dome)
     line = ALONG if along else ACROSS
@@ -322,7 +466,7 @@ def steam(dome: Dome, laid: Iterable[int], along: bool) -> dict[int, int]:
     there = {
         i
         for i, ln in enumerate(all_lengths)
-        if (not ln.laid or i in laid) and ln.line in (0, line)
+        if (ln.kept(layout) or (ln.lays(layout) and i in laid)) and ln.line in (0, line)
     }
     start = source(dome)
     if start not in there:
@@ -337,12 +481,13 @@ def steam(dome: Dome, laid: Iterable[int], along: bool) -> dict[int, int]:
     return found
 
 
-def line_to_pump(dome: Dome, along: bool) -> list[int]:
-    """the shortest line from the chest to the pump with every length
-    laid: the short way over the Great Gear (``along``), or the way round
-    the gallery. In order from the chest; empty if there is none"""
+def line_to_pump(dome: Dome, along: bool, layout: int = 0) -> list[int]:
+    """the shortest line from the chest to the pump with every length of
+    a layout laid: the short way over the Great Gear (``along``), or the
+    way round the gallery. In order from the chest; empty if there is
+    none"""
     everything = range(len(lengths(dome)))
-    found = steam(dome, everything, along)
+    found = steam(dome, everything, along, layout)
     at = sink(dome)
     if at not in found:
         return []
@@ -358,16 +503,40 @@ def line_to_pump(dome: Dome, along: bool) -> list[int]:
     return line[::-1]
 
 
-def scaled(level: int) -> dict[str, int]:
-    """the room's value at a level, as the function ``scale`` works it
-    out: how many lengths the steam reaches. At the tuned level 4 to
-    spare over the short way; none at the top; at levels 1 and 2 enough
-    for the way round the gallery, and the clutch is a short cut"""
+def slack(level: int) -> int:
+    """the lengths of steam to spare over the short way at a level: at
+    the tuned level 4; none at the top"""
     timer = game.scaled(level)["#diff.timer"]
-    slack = (timer - 50) // 10 - 1
+    spare = (timer - 50) // 10 - 1
     if timer > 100:
-        slack = (timer - 100) * 35 // 100 + 4
-    return {"n": ROUTE + max(slack, 0)}
+        spare = (timer - 100) * 35 // 100 + 4
+    return max(spare, 0)
+
+
+def scaled(level: int, layout: int = 0) -> dict[str, int]:
+    """the room's value at a level, as the function ``scale`` works it
+    out: how many lengths the steam reaches, which is the layout's short
+    way and the level's ``slack``. In layout 0 that is enough at levels 1
+    and 2 for the way round the gallery, and the clutch is a short cut;
+    in the others the way round is never within reach"""
+    return {"n": ROUTES[layout] + slack(level)}
+
+
+def layout_blocks(dome: Dome, layout: int) -> dict[Cell, str]:
+    """what a layout makes of the cells that differ between layouts, as
+    the function ``layout/<k>`` sets them: cell -> block (air too), with
+    no pipe laid"""
+    out: dict[Cell, str] = {}
+    for ln in lengths(dome):
+        if not ln.varies:
+            continue
+        kind = ln.kinds[layout]
+        out[ln.cell] = f"{BUILT}[lit=false]" if kind == KEPT else AIR
+        if not kind:
+            out[ln.cell] = ln.gone
+        if ln.on is not None:
+            out[ln.on] = TRACK[ln.metal] if kind == LAY else ln.off
+    return out
 
 
 # ---------------------------------------------------------------- the room
@@ -502,6 +671,17 @@ def plaque_signs(n: int) -> tuple[tuple[str, ...], ...]:
     )
 
 
+#: a line of chat for whoever comes in: what the layout drawn has done
+DAMAGE = (
+    "The main is off its track from the chest to the pump. Both risers still stand.",
+    "The riser by the steam chest is torn off its pillar below the elbow: "
+    "its pipe grips the pillar's rough face. A ladder goes up beside it. "
+    "The riser by the far door is gone.",
+    "The back bridge's span is down: the old main dips to the floor there "
+    "and climbs again, and the steam must follow it. The riser by the far "
+    "door is gone.",
+)
+
 LOG_TITLE, LOG_AUTHOR = "Gearworks log", "O. Finch"
 LOG_PAGES = [
     "Gearworks log\nO. Finch, Chief Engineer\n\nThis room was my answer to the "
@@ -631,14 +811,20 @@ def _puzzle(b: Blocks, dome: Dome) -> None:
     fr = place.frame
     back = fr.facing(-1, 0)
 
-    # the main: the track where pipe is to be laid, air over it; the
-    # surviving pipe, dark
+    # the main as layout 0 has it: the track where pipe is to be laid, air
+    # over it; the surviving pipe, dark; of the other layouts' lengths the
+    # bed and the room for them (the gallery's own rail and kerb stand
+    # where a standpipe will come through: ``Length.gone``)
     for ln in lengths(dome):
-        if ln.on is None:
+        if ln.kept():
             b.put(ln.cell, f"{BUILT}[lit=false]")
+        elif ln.lays() or ln.gone == AIR:
+            b.clear.add(ln.cell)
+        if ln.on is None:
             continue
-        b.clear.add(ln.cell)
-        block = CUT if ln.line == ALONG else TRACK[ln.metal]  # as found: across
+        block = TRACK[ln.metal] if ln.lays() else ln.off
+        if ln.line == ALONG:
+            block = CUT  # as found: across
         if ln.on[1] == dome.floor_y:
             b.floor[ln.on] = block
         else:
@@ -646,10 +832,25 @@ def _puzzle(b: Blocks, dome: Dome) -> None:
     # a pillar behind each riser, the floor under the run to the pump
     for f, r, side in RISERS:
         for h in range(1, DECK_H + 2):
-            b.put(fr.at(f, r + side, h), CHISELED if h in (1, DECK_H) else COPPER)
+            if (cell := fr.at(f, r + side, h)) not in b.used():
+                b.put(cell, CHISELED if h in (1, DECK_H) else COPPER)
     for i in part(dome, "door"):
         x, y, z = lengths(dome)[i].cell
         b.floor[x, y - 1, z] = CUT
+    # riser 1's pillar in a cage of grating, which closes the pillar's
+    # other faces (layout 1 makes track of it), and a ladder up the cage
+    # beside the riser (grating, not copper: the steam board is seen
+    # through it from the riser's foot); a timber under each length of
+    # track across a bridge's deck
+    for f, r, top in CAGE:
+        for h in range(1, top + 1):
+            b.put(fr.at(f, r, h), GRATE)
+    f, r = LADDER_1
+    for h in range(2, DECK_H + 2):
+        b.put(fr.at(f, r, h), f"minecraft:ladder[facing={fr.facing(0, 1)}]", True)
+    for ln in lengths(dome):
+        if ln.on is not None and ln.off == GRATE:
+            b.put((ln.on[0], ln.on[1] - 1, ln.on[2]), TIMBER)
     b.put(fr.at(0, 0, DECK_H), CHISELED)  # the hub's seat
 
     # the intake's lamps, in the floor beside the pump engine
@@ -1004,40 +1205,75 @@ def walks(dome: Dome) -> dict[str, Cell]:
     return targets
 
 
-def pipe_states(dome: Dome) -> dict[str, set[int]]:
+def blocks_in(dome: Dome, layout: int = 0) -> dict[Cell, str]:
+    """every block above the floor as a layout has the room, no pipe laid"""
+    b = room_blocks(dome)
+    out = {**b.solid, **b.attached}
+    for cell, block in layout_blocks(dome, layout).items():
+        if cell in b.floor:
+            continue
+        if block == AIR:
+            out.pop(cell, None)
+        else:
+            out[cell] = block
+    return out
+
+
+def solid_in(dome: Dome, layout: int = 0) -> set[Cell]:
+    """the cells of a layout's blocks a player can stand on"""
+    return set(blocks_in(dome, layout)) - set(room_blocks(dome).attached)
+
+
+def blocked_in(dome: Dome, layout: int = 0) -> set[Cell]:
+    """the cells a player cannot be in, in a layout with no pipe laid"""
+    b = room_blocks(dome)
+    blocked = solid_in(dome, layout) | b.swept
+    return blocked | {c for c, block in b.attached.items() if name(block) in IN_THE_WAY}
+
+
+def ladders(dome: Dome) -> dict[Cell, str]:
+    """the room's ladders: cell -> the way each faces (off its wall)"""
+    return {
+        c: block.partition("facing=")[2].partition("]")[0]
+        for c, block in room_blocks(dome).attached.items()
+        if name(block) == "minecraft:ladder"
+    }
+
+
+def pipe_states(dome: Dome, layout: int = 0) -> dict[str, set[int]]:
     """the states of the main a walk is checked in: none laid, and every
-    length laid with the Great Gear each way"""
+    length of the layout laid with the Great Gear each way"""
     every = lengths(dome)
     return {
         "no pipe laid": set(),
         "all pipe laid, the gear across": {
-            i for i, ln in enumerate(every) if ln.laid and ln.line != ALONG
+            i for i, ln in enumerate(every) if ln.lays(layout) and ln.line != ALONG
         },
         "all pipe laid, the gear along": {
-            i for i, ln in enumerate(every) if ln.laid and ln.line != ACROSS
+            i for i, ln in enumerate(every) if ln.lays(layout) and ln.line != ACROSS
         },
     }
 
 
-def walk_problems(dome: Dome, more: Iterable[Cell] = ()) -> list[str]:
+def walk_problems(dome: Dome, more: Iterable[Cell] = (), layout: int = 0) -> list[str]:
     """
-    Every place of ``walks`` can be walked to from the entrance, with no
-    pipe laid and with all of it laid (pipe is a block a player steps
-    over): feet and head in free cells with something to stand on, a step
-    level or one up or down. The two forms are the same room block for
-    block. The ladder is left out: a player who cannot use it has the
-    stair. ``more``: cells to take as full as well (for trying the check).
+    Every place of ``walks`` can be walked to from the entrance, in a
+    layout with no pipe laid and with all of it laid (pipe is a block a
+    player steps over): feet and head in free cells with something to
+    stand on, a step level or one up or down. The two forms are the same
+    room block for block. The ladders are left out: a player who cannot
+    use them has the stairs. ``more``: cells to take as full as well (for
+    trying the check).
     """
-    b = room_blocks(dome)
-    blocked = set(b.solid) | b.swept | set(more)
-    blocked |= {c for c, block in b.attached.items() if name(block) in IN_THE_WAY}
+    solid = solid_in(dome, layout) | set(more)
+    blocked = blocked_in(dome, layout) | set(more)
     problems = []
-    for state, laid in pipe_states(dome).items():
+    for state, laid in pipe_states(dome, layout).items():
         pipe = {lengths(dome)[i].cell for i in laid}
         problems += [
-            f"{state}: {p}"
+            f"{LAYOUTS[layout]}, {state}: {p}"
             for p in rooms.walk_problems(
-                dome, set(b.solid) | set(more) | pipe, walks(dome), blocked | pipe
+                dome, solid | pipe, walks(dome), blocked | pipe
             )
         ]
     return problems
@@ -1067,53 +1303,71 @@ def sight_problems(dome: Dome, more: Iterable[Cell] = ()) -> list[str]:
     return problems + rooms.window_problems(dome, blocks)
 
 
-def stray_cells(dome: Dome) -> set[Cell]:
-    """the cells pipe could be stuck in that are no length of the main:
-    the open faces of a track block other than the one its length is
-    against, with the Great Gear either way. There must be none (the room
+def stray_cells(dome: Dome, layout: int | None = None) -> set[Cell]:
+    """the cells pipe could be stuck in that are no length of the main
+    (or a length of the other metal: in the duo form a face of brass
+    would take brass pipe): the open faces of a block of track other than
+    into a length the layout lays on that metal, with the Great Gear
+    either way, in one layout or in all. There must be none (the room
     closes every such face), so no function has to clear them"""
-    b = room_blocks(dome)
-    full = set(b.everything()) | set(domes.dome_cells(dome).floor)
+    every = lengths(dome)
+    cells = domes.dome_cells(dome)  # (under the floor is ground)
     found = set()
-    for ln in lengths(dome):
-        if ln.on is not None:
-            x, y, z = ln.on
-            found |= {
-                (x + dx, y + dy, z + dz)
-                for dx, dy, dz in rooms.FACES
-                if (x + dx, y + dy, z + dz) not in full
-            }
-    inside = domes.dome_cells(dome).interior  # (under the floor is ground)
-    return (found & inside) - {ln.cell for ln in lengths(dome)}
+    for k in range(len(LAYOUTS)) if layout is None else (layout,):
+        full = set(blocks_in(dome, k)) | set(cells.floor)
+        for line in (ACROSS, ALONG):
+            mine = {ln.cell: ln for ln in every if ln.lays(k) and ln.line in (0, line)}
+            for ln in mine.values():
+                x, y, z = ln.on or ln.cell
+                for dx, dy, dz in rooms.FACES:
+                    at = (x + dx, y + dy, z + dz)
+                    if at in full or at not in cells.interior:
+                        continue
+                    if at not in mine or mine[at].metal != ln.metal:
+                        found.add(at)
+    return found
 
 
 def main_problems(dome: Dome) -> list[str]:
-    """the main's own data: the short way and the way round as long as
-    the plan says, the left side torn, every level's reach, redstone
-    clear of the pipe"""
+    """the main's own data, layout by layout: the short way and the way
+    round as long as the plan says, every level's reach, no open face of
+    the track, the layouts' blocks; the left side torn, redstone clear of
+    the pipe"""
     problems = []
     every = lengths(dome)
-    short, round_ = line_to_pump(dome, True), line_to_pump(dome, False)
-    if len(short) != ROUTE:
-        problems.append(f"the short way is {len(short)} lengths, not {ROUTE}")
-    if sum(every[i].laid for i in short) != TO_LAY:
-        problems.append(f"the short way has not {TO_LAY} lengths to lay")
-    if not any(every[i].line == ALONG for i in short):
-        problems.append("the short way does not cross the Great Gear")
-    if len(round_) <= ROUTE or any(every[i].line for i in round_):
-        problems.append(f"the way round the gallery is {len(round_)} lengths")
-    for level in game.LEVELS:
-        n = scaled(level)["n"]
-        if n < ROUTE:
-            problems.append(f"level {level}: steam for {n} does not reach the pump")
-        if level >= game.DEFAULT_LEVEL and n >= len(round_):
-            problems.append(f"level {level}: the way round works without the gear")
+    b = room_blocks(dome)
+    for k, title in enumerate(LAYOUTS):
+        short, round_ = line_to_pump(dome, True, k), line_to_pump(dome, False, k)
+        if len(short) != ROUTES[k]:
+            problems.append(f"{title}: the short way is {len(short)} lengths")
+        if (count := sum(every[i].lays(k) for i in short)) != TO_LAYS[k]:
+            problems.append(f"{title}: the short way has {count} lengths to lay")
+        if not any(every[i].line == ALONG for i in short):
+            problems.append(f"{title}: the short way does not cross the Great Gear")
+        if len(round_) != ROUNDS[k] or any(every[i].line for i in round_):
+            problems.append(f"{title}: the way round is {len(round_)} lengths")
+        easy = []
+        for level in game.LEVELS:
+            n = scaled(level, k)["n"]
+            if n < ROUTES[k]:
+                problems.append(f"{title}, level {level}: {n} does not reach the pump")
+            if round_ and n >= len(round_):
+                easy.append(level)
+        if tuple(easy) != EASY_ROUND[k]:
+            problems.append(f"{title}: the way round works at levels {easy}")
+        if stray := stray_cells(dome, k):
+            problems.append(f"{title}: {len(stray)} open faces of track: {min(stray)}")
+        # every length the layout lays has its own block of track
+        on = [ln.on for ln in every if ln.lays(k)]
+        if None in on or len(set(on)) != len(on):
+            problems.append(f"{title}: a length to lay without its own track")
+    # the room as built is layout 0
+    for cell, block in layout_blocks(dome, 0).items():
+        if name(b.everything().get(cell, AIR)) != name(block):
+            problems.append(f"the room as built is not layout 0 at {cell}")
     if len({ln.cell for ln in every}) != len(every):
         problems.append("two lengths in one cell")
-    if stray := stray_cells(dome):
-        problems.append(f"{len(stray)} open faces of the track: {min(stray)}")
     # a bulb beside redstone is turned over by it: none within two blocks
-    b = room_blocks(dome)
     words = ("redstone", "repeater", "lever", "piston", "pressure_plate", "button")
     live = [c for c, block in b.everything().items() if any(w in block for w in words)]
     for ln in every:
@@ -1125,6 +1379,188 @@ def main_problems(dome: Dome) -> list[str]:
         if near:
             problems.append(f"redstone at {near[0]} by the length at {ln.cell}")
             break
+    return problems
+
+
+REACH = 4.0  # how far a hand is taken to reach from the eye (the game: 4.5)
+EYE = 1.62
+FALL = 12  # a fall a player may take (for where pipe lets one get to)
+#: the points of a block's face a hand is aimed at: across it, from its middle
+AIMS = (0.0, -0.3, 0.3)
+
+
+def _open_line(a: tuple, b: tuple, full: set[Cell], rungs: dict[Cell, str]) -> bool:
+    """is the line from a to b clear of every block (a ladder is the thin
+    slab against its wall; everything else, bars and signs too, is taken
+    as a whole cube)?"""
+    steps = int(math.dist(a, b) * 32) + 1
+    for i in range(steps + 1):
+        p = [a[k] + (b[k] - a[k]) * i / steps for k in range(3)]
+        cell = (math.floor(p[0]), math.floor(p[1]), math.floor(p[2]))
+        if cell in full:
+            return False
+        if cell in rungs:
+            dx, dz = next(s for s, n in domes.COMPASS.items() if n == rungs[cell])
+            off = (p[0] - cell[0]) * dx + (p[2] - cell[2]) * dz + (dx + dz < 0)
+            if off <= 0.2:  # (the ladder is 3/16 thick)
+                return False
+    return True
+
+
+def _aims(cell: Cell, face: tuple[int, int, int], out: float) -> list[tuple]:
+    """points over the face of a cell (``face``: the way out of it), a
+    little way off it"""
+    mid = [cell[k] + 0.5 + face[k] * (0.5 + out) for k in range(3)]
+    u, v = (k for k in range(3) if not face[k])
+    points = []
+    for du in AIMS:
+        for dv in AIMS:
+            p = list(mid)
+            p[u] += du
+            p[v] += dv
+            points.append(tuple(p))
+    return points
+
+
+def hand_problems(dome: Dome, layout: int) -> list[str]:
+    """
+    Every length a layout lays can be laid and taken up by hand, with
+    every other length of the layout already laid (so in any order): from
+    a cell a player can get to then (``rooms.reach`` from the entrance,
+    the ladders climbed, pipe stood on), standing in its middle, there is
+    a clear line within ``REACH`` from the eye to the face of the track
+    the length grips, through the length's own cell (to place it: the
+    track is what must be clicked); and one to a face of the pipe itself
+    (for the wrench). Lengths on the Great Gear are tried with it lying
+    their way.
+    """
+    every = lengths(dome)
+    cells = domes.dome_cells(dome)
+    rungs = ladders(dome)
+    start = domes.entrance(dome)[:3]
+    walls = (set(blocks_in(dome, layout)) - set(rungs)) | set(cells.floor)
+    walls |= set(cells.shell)
+    solid, blocked = solid_in(dome, layout), blocked_in(dome, layout)
+    problems = []
+
+    def hand(ln: Length, spots: set[Cell], full: set[Cell]) -> tuple[bool, bool]:
+        """can the length be laid, and taken up, from one of these cells?"""
+        x, y, z = ln.cell
+        eyes = sorted(
+            (math.dist((sx, sy + 1, sz), ln.cell), (sx + 0.5, sy + EYE, sz + 0.5))
+            for sx, sy, sz in spots
+            if (sx, sz) != (x, z) or sy not in (y - 1, y)
+            if math.dist((sx, sy + 1, sz), ln.cell) <= REACH + 1
+        )
+        grip = (ln.on[0] - x, ln.on[1] - y, ln.on[2] - z) if ln.on else (0, -1, 0)
+        placed = any(
+            math.dist(eye, aim) <= REACH and _open_line(eye, aim, full, rungs)
+            for _, eye in eyes
+            for aim in _aims(ln.cell, grip, -0.02)
+        )
+        shown = [f for f in rooms.FACES if (x + f[0], y + f[1], z + f[2]) not in full]
+        there = full | {ln.cell}
+        taken = any(
+            math.dist(eye, aim) <= REACH and _open_line(eye, aim, there, rungs)
+            for _, eye in eyes
+            for face in shown
+            for aim in _aims(ln.cell, face, 0.02)
+        )
+        return placed, taken
+
+    for line in (ALONG, ACROSS):
+        there = [i for i, ln in enumerate(every) if ln.line in (0, line)]
+        pipe = {every[i].cell for i in there if every[i].lays(layout)}
+        # first from where a player gets to without standing on pipe at
+        # all (which taking a length out cannot spoil); failing that, from
+        # wherever they get to with that one length out
+        tops = {(x, y + 1, z) for x, y, z in pipe}
+        aside = rooms.reach(dome, start, solid | pipe, blocked | pipe | tops, rungs)
+        for i in there:
+            ln = every[i]
+            if not ln.lays(layout):
+                continue
+            if line == ACROSS and ln.line != ACROSS:
+                continue  # (tried with the gear along)
+            others = pipe - {ln.cell}
+            placed, taken = hand(ln, aside, walls | others)
+            if not (placed and taken):
+                spots = rooms.reach(
+                    dome, start, solid | others, blocked | others, rungs
+                )
+                placed, taken = hand(ln, spots, walls | others)
+            if not (placed and taken):
+                x, y, z = ln.cell
+                what = "taken up" if placed else "laid"
+                problems.append(
+                    f"{LAYOUTS[layout]}: the length of {ln.part} at "
+                    f"{fr_of(frame(dome), ln.cell)}, h {y - dome.floor_y}, "
+                    f"cannot be {what}"
+                )
+    return problems
+
+
+def _ways_back(dome: Dome, goal: Cell, solid: set[Cell], blocked: set[Cell]) -> set:
+    """the cells of a state a player can get to from ``goal`` and back
+    from. (Cells joined by steps of one up or down are one place, walked
+    both ways: one cell of each place is tried.)"""
+    rungs = set(ladders(dome))
+    left = rooms.reach(dome, goal, solid, blocked, rungs, drop=FALL)
+    good: set[Cell] = set()
+    while left:
+        cell = min(left)
+        place = rooms.reach(dome, cell, solid, blocked, rungs, drop=1)
+        if goal in rooms.reach(dome, cell, solid, blocked, rungs, drop=FALL):
+            good |= place
+        left -= place
+    return good
+
+
+def climb_problems(dome: Dome, layout: int) -> list[str]:
+    """
+    Laid pipe is a block a player can stand on. With all of a layout's
+    pipe laid (the Great Gear either way) and a jump, the ladders and any
+    fall allowed: a player gets nowhere they could not get to with none
+    laid, but onto the pipe itself; and from everywhere they can get to
+    they can get back to the entrance, as with none laid (no pit that
+    pipe makes or opens).
+    """
+    every = lengths(dome)
+    start = domes.entrance(dome)[:3]
+    rungs = set(ladders(dome))
+    solid, blocked = solid_in(dome, layout), blocked_in(dome, layout)
+    problems = []
+    found: dict[str, tuple[set, set]] = {}
+    for state, laid in pipe_states(dome, layout).items():
+        pipe = {every[i].cell for i in laid}
+        seen = rooms.reach(dome, start, solid | pipe, blocked | pipe, rungs, drop=FALL)
+        back = _ways_back(dome, start, solid | pipe, blocked | pipe)
+        found[state] = (seen, seen - back)
+        if not laid:
+            continue
+        before, pits = found["no pipe laid"]
+        on_pipe = {(x, y + 1, z) for x, y, z in pipe}
+        if new := seen - before - on_pipe:
+            problems.append(
+                f"{LAYOUTS[layout]}, {state}: pipe lets a player get to "
+                f"{len(new)} new cells: {min(new)}"
+            )
+        if trap := (seen - back) - pits:
+            problems.append(
+                f"{LAYOUTS[layout]}, {state}: no way back from {len(trap)} "
+                f"cells: {min(trap)}"
+            )
+    return problems
+
+
+def layout_problems(dome: Dome) -> list[str]:
+    """every layout's own proofs: the walks, a hand for every length, no
+    climbing by pipe"""
+    problems = []
+    for k in range(1, len(LAYOUTS)):
+        problems += walk_problems(dome, layout=k)
+    for k in range(len(LAYOUTS)):
+        problems += hand_problems(dome, k) + climb_problems(dome, k)
     return problems
 
 
@@ -1211,10 +1647,11 @@ def build(ctx: Any) -> str:
     ctx.function(f"dome/{INDEX}/reset")
     ctx.advance(10)
     ctx.cmd(f"kill @e[type=minecraft:item,{domes.sphere(dome)}]")
-    laid = sum(ln.laid for ln in lengths(dome))
+    laid = sum(ln.lays() for ln in lengths(dome))
+    kept = sum(ln.kept() for ln in lengths(dome))
     return (
-        f"{dome.name}: {len(b.everything())} blocks: the main's track "
-        f"({laid} lengths to lay on, {len(lengths(dome)) - laid} built in), the "
+        f"{dome.name}: {len(b.everything())} blocks: the main's track as layout 0 "
+        f"of {len(LAYOUTS)} has it ({laid} lengths to lay on, {kept} built in), the "
         "steam chest, the pipe store, the clutch, plaque, logbook, recall "
         "button; the Great Gear on its piers, the gallery and its bridges, "
         "the catwalk, 2 floor stairs, the fallen cog, tappets, 4 tanks"
@@ -1269,8 +1706,10 @@ def functions(pack: dp.Pack) -> None:
     def say(text: str, colour: str = "yellow", who: str = here) -> str:
         return f'tellraw {who} {{text:{snbt(text)},color:"{colour}"}}'
 
-    def bulb(ln: Length) -> str:
-        return PIPE if ln.laid else BUILT
+    def bulbs(ln: Length) -> list[str]:
+        """the pipe a length can be: laid by hand, surviving, or (from
+        one layout to another) either"""
+        return [PIPE] * ln.ever_laid + [BUILT] * ln.ever_kept
 
     hub = every[part(dome, "hub")[0]].cell
     chest = every[source(dome)].cell
@@ -1291,7 +1730,7 @@ def functions(pack: dp.Pack) -> None:
             f"execute if score #diff.timer {OBJ} matches 101.. "
             f"run {_op('slack', '=', '#gear.t')}",
             f"execute if score {_s('slack')} matches ..-1 run {_set('slack', 0)}",
-            _set("n", ROUTE),
+            _op("n", "=", "#gear.route"),
             _op("n", "+=", "#gear.slack"),
         ],
     )
@@ -1300,14 +1739,21 @@ def functions(pack: dp.Pack) -> None:
     # was reached and is gone lets the steam out beyond it (``restart``)
     scan = [_set("cut", BIG)]
     for i, ln in enumerate(every):
-        if ln.laid:
-            scan += [
-                f"execute if score {_s(f'c{i}')} matches 1 "
-                f"unless block {_xyz(ln.cell)} {PIPE} "
-                f"run {_op('cut', '<', f'#gear.d{i}')}",
-                f"execute store success score {_s(f'c{i}')} "
-                f"if block {_xyz(ln.cell)} {PIPE}",
-            ]
+        if ln.fixed:
+            continue  # (surviving pipe in every layout: ``c`` is always 1)
+        at = _xyz(ln.cell)
+        kept = f"unless block {at} {BUILT} " if ln.ever_kept else ""
+        if ln.ever_laid:
+            scan.append(
+                f"execute if score {_s(f'c{i}')} matches 1 unless block {at} {PIPE} "
+                f"{kept}run {_op('cut', '<', f'#gear.d{i}')}"
+            )
+        scan.append(
+            f"execute store success score {_s(f'c{i}')} "
+            f"if block {at} {PIPE if ln.ever_laid else BUILT}"
+        )
+        if ln.ever_laid and ln.ever_kept:
+            scan.append(f"execute if block {at} {BUILT} run {_set(f'c{i}', 1)}")
     pack.function(f"{base}/scan", scan)
     pack.function(
         f"{base}/restart",
@@ -1319,7 +1765,7 @@ def functions(pack: dp.Pack) -> None:
             *(
                 f"execute if score {_s(f'c{i}')} matches 0 run {_set(f'd{i}', BIG)}"
                 for i, ln in enumerate(every)
-                if ln.laid
+                if not ln.fixed
             ),
             sound("block.fire.extinguish", chest, 1, 1.4),
         ],
@@ -1339,19 +1785,20 @@ def functions(pack: dp.Pack) -> None:
     for i, ln in enumerate(every):
         fall = _op(f"d{i}", "<", f"#gear.m{i}")
         relax.append(
-            f"execute if score {_s(f'c{i}')} matches 1 run {fall}" if ln.laid else fall
+            fall if ln.fixed else f"execute if score {_s(f'c{i}')} matches 1 run {fall}"
         )
     pack.function(f"{base}/relax", relax)
     # ``show``: a length within reach lit, the rest dark
     show = []
     for i, ln in enumerate(every):
         at, d = _xyz(ln.cell), _s(f"d{i}")
-        show += [
-            f"execute if score {d} <= {_s('n')} if block {at} {bulb(ln)}[lit=false] "
-            f"run setblock {at} {bulb(ln)}[lit=true]",
-            f"execute if score {d} > {_s('n')} if block {at} {bulb(ln)}[lit=true] "
-            f"run setblock {at} {bulb(ln)}[lit=false]",
-        ]
+        for bulb in bulbs(ln):
+            show += [
+                f"execute if score {d} <= {_s('n')} if block {at} {bulb}[lit=false] "
+                f"run setblock {at} {bulb}[lit=true]",
+                f"execute if score {d} > {_s('n')} if block {at} {bulb}[lit=true] "
+                f"run setblock {at} {bulb}[lit=false]",
+            ]
     pack.function(f"{base}/show", show)
     stats = [_set("far", 0), _set("spent", 0)]
     for i in range(len(every)):
@@ -1370,7 +1817,7 @@ def functions(pack: dp.Pack) -> None:
             *(
                 f"execute unless score {_s(f'c{i}')} matches 0..1 run {_set(f'c{i}', 0)}"
                 for i, ln in enumerate(every)
-                if ln.laid
+                if not ln.fixed
             ),
             f"function {fid('show')}",
             f"function {fid('stats')}",
@@ -1766,10 +2213,47 @@ def functions(pack: dp.Pack) -> None:
         ],
     )
     sign = _xyz(place.plaque_sign)
-    reaches = sorted({scaled(level)["n"] for level in game.LEVELS})
+    reaches = sorted(
+        {scaled(level, k)["n"] for level in game.LEVELS for k in range(len(LAYOUTS))}
+    )
+    # -- the layouts: one drawn for a run when the room is first set up
+    # after a reset (never the one of the run before), and kept until the
+    # next reset; ``force`` (1 to 3) draws that one: for the check only.
+    # ``lay`` is the layout drawn and one (0: none yet)
+    drawn = len(LAYOUTS)
+    for k in range(drawn):
+        pack.function(
+            f"{base}/layout/{k}",
+            [
+                *(_setblock(c, block) for c, block in layout_blocks(dome, k).items()),
+                _set("route", ROUTES[k]),
+            ],
+        )
+    was = f"if score {_s('last')} matches 1..{drawn}"
+    pack.function(
+        f"{base}/layout/draw",
+        [
+            f"execute store result score {_s('lay')} run random value 1..{drawn}",
+            f"execute {was} store result score {_s('lay')} "
+            f"run random value 1..{drawn - 1}",
+            f"execute {was} if score {_s('lay')} >= {_s('last')} "
+            f"run scoreboard players add {_s('lay')} 1",
+            f"execute if score {_s('force')} matches 1..{drawn} "
+            f"run {_op('lay', '=', '#gear.force')}",
+            _op("last", "=", "#gear.lay"),
+            *(
+                f"execute if score {_s('lay')} matches {k + 1} "
+                f"run function {fid(f'layout/{k}')}"
+                for k in range(drawn)
+            ),
+        ],
+    )
     pack.function(
         f"{base}/arm",
         [
+            # a layout of the main for this run, if none is drawn yet
+            f"execute unless score {_s('lay')} matches 1..{len(LAYOUTS)} "
+            f"run function {fid('layout/draw')}",
             f"function {fid('scale')}",
             *(
                 f"execute if score {_s('n')} matches {n} run data merge block {sign} "
@@ -1796,6 +2280,12 @@ def functions(pack: dp.Pack) -> None:
             f"execute {unsolved} run tellraw @s "
             '{text:"You take a wrench and a bundle of pipe from the rack.",'
             'color:"gray",italic:true}',
+            # what this run's layout has done to the main
+            *(
+                f"execute {unsolved} if score {_s('lay')} matches {k + 1} run "
+                + say(text, "gray", "@s")
+                for k, text in enumerate(DAMAGE)
+            ),
         ],
     )
     pack.function(f"{base}/solo", [_set("want", 1)])
@@ -1831,8 +2321,10 @@ def functions(pack: dp.Pack) -> None:
             ),
             dp.fill(lo, (hi[0], mid_y, hi[2]), AIR, f"replace {PIPE}"),
             dp.fill((lo[0], mid_y + 1, lo[2]), hi, AIR, f"replace {PIPE}"),
-            *(_set(f"c{i}", 0) for i, ln in enumerate(every) if ln.laid),
-            *(_set(f"c{i}", 1) for i, ln in enumerate(every) if not ln.laid),
+            # the main as layout 0 has it, and no layout drawn
+            f"function {fid('layout/0')}",
+            _set("lay", 0),
+            *(_set(f"c{i}", int(ln.kept())) for i, ln in enumerate(every)),
             *(_set(score, 0) for score in zeroed),
             _set("far.shown", -1),
             _set("form", 1),
@@ -1868,9 +2360,17 @@ def check(ctx: Any) -> list[str]:
     thrown by setting the lever. Leaves the room and its tunnel reset,
     dome 2 as it was found and no stand-in behind.
 
+    The first part is all layout 0, forced; the other layouts are then
+    forced in turn (their blocks, their reach, the way round falling
+    short, the short way solving), and three runs drawn freely.
+
     What stand-ins cannot prove, and this does not: that the pipe in a
     real adventure-mode hand sticks to the track and to nothing else, each
-    duo kind to its own metal; that the wrench breaks pipe and nothing
+    duo kind to its own metal; that a hand reaches every length of layout
+    1's upright run from the floor and the ladder, and the wrench with it
+    (``hand_problems`` shows it offline, for a player standing in the
+    middle of a cell); that a draw is fair (only that it is one of the
+    three and never the last one); that the wrench breaks pipe and nothing
     else; anything about the kit (``give``, ``clear`` and the item tests
     are aimed at players: a stand-in has no inventory, so only their
     loading is known); a real weight on a bay's plate; a hand on the
@@ -1911,9 +2411,10 @@ def check(ctx: Any) -> list[str]:
         stand(tag, entrance)
         ctx.advance(22)  # a second's beat: the form is taken up
 
-    def lay(numbers: Iterable[int]) -> set[int]:
-        """pipe put down as a hand would leave it; gives what was laid"""
-        laid = {i for i in numbers if every[i].laid}
+    def lay(numbers: Iterable[int], k: int = 0) -> set[int]:
+        """pipe put down as a hand would leave it, where layout k has
+        pipe to lay; gives what was laid"""
+        laid = {i for i in numbers if every[i].lays(k)}
         for i in sorted(laid):
             ctx.setblock(every[i].cell, f"{PIPE}[lit=false]")
         return laid
@@ -1926,18 +2427,21 @@ def check(ctx: Any) -> list[str]:
         """long enough for the steam to creep that many lengths"""
         ctx.advance(STEP * lengths_ + 4 * STEP)
 
-    def steam_is(what: str, laid: set[int], along: bool) -> None:
-        """every length lit or dark as the rule of steam says, and the
-        board's numbers with them"""
+    def steam_is(what: str, laid: set[int], along: bool, k: int = 0) -> None:
+        """every length of layout k lit or dark as the rule of steam
+        says (and the cells of the lengths it has not as it leaves them),
+        and the board's numbers with them"""
         n = get("n")
-        want = steam(dome, laid, along)
+        want = steam(dome, laid, along, k)
         wrong = []
         for i, ln in enumerate(every):
-            there = not ln.laid or i in laid
+            there = ln.kept(k) or (ln.lays(k) and i in laid)
             if ln.line and ln.line != (ALONG if along else ACROSS):
                 there = False
             lit = "true" if want.get(i, BIG) <= n else "false"
-            block = f"{PIPE if ln.laid else BUILT}[lit={lit}]" if there else AIR
+            block = name(ln.gone) if not ln.kinds[k] else AIR
+            if there:
+                block = f"{BUILT if ln.kept(k) else PIPE}[lit={lit}]"
             if not ctx.is_block(ln.cell, block):
                 wrong.append((ln.part, ln.cell, block))
         if wrong:
@@ -2025,6 +2529,7 @@ def check(ctx: Any) -> list[str]:
     ctx.advance(game.SOLO_AFTER * game.SCAN_TICKS + 2 * scan)
     if (count := ctx.score("#players")) or ctx.score(f"#form{INDEX}"):
         return [f"{count} players or stand-ins of another check are in the game"]
+    ctx.set_score("#gear.force", 1)  # layout 0, until the layouts' own part
     unsolve()
     ctx.advance(scan)
     as_built("built")
@@ -2119,7 +2624,9 @@ def check(ctx: Any) -> list[str]:
     expect("solved, entered again: the dome", ctx.score(f"#d{INDEX}"), 2)
     expect("solved, entered again: set up anew", get("live"), 0)
     lit = sum(
-        ctx.is_block(every[i].cell, f"{PIPE}[lit=true]") for i in short if every[i].laid
+        ctx.is_block(every[i].cell, f"{PIPE}[lit=true]")
+        for i in short
+        if every[i].lays()
     )
     expect("solved, entered again: the laid pipe lit", lit, TO_LAY)
 
@@ -2266,6 +2773,76 @@ def check(ctx: Any) -> list[str]:
     ctx.function("difficulty/apply")
     game_checks.restore_level(ctx, at_level)  # (apply lowers #run.level in a run)
 
+    # ---- the other layouts, each drawn by force: its blocks, its reach,
+    # its way round falling short, its short way solving; then the draw
+    # itself, three runs running
+    lamps_up = INTAKE_LAMPS * SINK_STEPS * STEP + 10
+
+    def drawn_is(what: str, k: int) -> None:
+        """the cells that differ between layouts are as layout k has them"""
+        wrong = [
+            c
+            for c, block in layout_blocks(dome, k).items()
+            if not ctx.is_block(c, name(block) if name(block) == BARS else block)
+        ]
+        if wrong:
+            problems.append(f"{what}: {len(wrong)} blocks wrong: {wrong[:6]}")
+
+    for k in range(1, len(LAYOUTS)):
+        title = LAYOUTS[k]
+        unsolve()
+        ctx.set_score("#gear.force", k + 1)
+        come_in()
+        expect(f"{title}: drawn", (get("lay"), get("live")), (k + 1, 1))
+        level = ctx.score("#active") or game.DEFAULT_LEVEL
+        expect(f"{title}: the reach", get("n"), scaled(level, k)["n"])
+        drawn_is(title, k)
+        # left and entered again, nothing forced: the layout is kept
+        ctx.set_score("#gear.force", 0)
+        come_in()
+        expect(f"{title}: entered again, not drawn anew", get("lay"), k + 1)
+        drawn_is(f"{title}, entered again", k)
+        way, about = line_to_pump(dome, True, k), line_to_pump(dome, False, k)
+        laid = lay(about, k)
+        creep(len(about) + 20)
+        steam_is(f"{title}: the way round laid whole", laid, False, k)
+        got = (solved(), intake_lit(), get("spent"))
+        expect(f"{title}: the way round falls short", got, (False, 0, 1))
+        throw_clutch()
+        half = [i for i in way if every[i].lays(k)][: TO_LAYS[k] // 2]
+        laid |= lay(half, k)
+        creep(len(way) + 20)
+        steam_is(f"{title}: half the short way laid", laid, True, k)
+        expect(f"{title}: half laid: the dome", solved(), False)
+        laid |= lay(way, k)
+        creep(len(way) + 20)
+        ctx.advance(lamps_up)
+        expect(f"{title}: the short way solves", solved(), True)
+        lit = sum(
+            ctx.is_block(every[i].cell, f"{PIPE}[lit=true]")
+            for i in way
+            if every[i].lays(k)
+        )
+        expect(f"{title}: its laid lengths lit", lit, TO_LAYS[k])
+    unsolve()
+    ctx.advance(scan)
+    as_built("reset after a layout")
+    expect("reset after a layout: none drawn", get("lay"), 0)
+    ctx.set_score("#gear.force", 0)
+    draws = []
+    for _ in range(3):
+        unsolve()
+        come_in()
+        draws.append(get("lay"))
+    in_range = all(1 <= d <= len(LAYOUTS) for d in draws)
+    expect(f"three draws {draws}: each a layout", in_range, True)
+    differ = all(a != b for a, b in zip(draws, draws[1:], strict=False))
+    expect(f"three draws {draws}: none the one before", differ, True)
+    if in_range:
+        drawn_is(f"the draw of {LAYOUTS[draws[-1] - 1]}", draws[-1] - 1)
+        expect("a draw: its reach", get("n"), scaled(level, draws[-1] - 1)["n"])
+    ctx.set_score("#gear.force", 1)
+
     # ---- reset, from a scrambled state; and only this dome's
     unsolve()
     come_in()
@@ -2307,6 +2884,7 @@ def check(ctx: Any) -> list[str]:
     problems += [f"left: {p}" for p in domes.check_shell(ctx, dome, False)]
     left = sum(ctx.count(f"@e[tag={tag}]") for tag in (S1, S2, S3))
     expect("stand-ins left behind", left, 0)
+    ctx.set_score("#gear.force", 0)
     return problems
 
 
