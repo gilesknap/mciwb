@@ -148,8 +148,12 @@ two come up twice in it), and one is used only with a player in reach
 (``NEAR``) who is on its level (``LEVELS``, ``pour/levels``); if the whole
 round finds none (a player on a deck far from its hatch) any hatch with a
 player in reach is used. Any automaton that gets into the pavilion is put
-back at its hatch. None is cast while the fire door's lever stands. Their
-dress, team, loot, count and removal are the core's.
+back at its hatch. None is cast while the fire door's lever stands. Each is
+set on the nearest player in the arena as it comes, and again every two
+seconds while it is not by one (``pour/aim``): a mob forgets a target it has
+not seen for 3 s and never finds one it cannot see, and from the Engine's
+plinth no main's deck is in sight. Their dress, team, loot, count and
+removal are the core's.
 
 **State** (scores in ``st``, all ``#b7.<name>``): ``phase`` 0 watchful,
 1 the mains, 2 the breach, 3 the Master, 4 the Master waiting (the dome
@@ -159,7 +163,7 @@ since there were two; for each main x: ``g<x>`` its gauge (a lamp is
 ``LAMP``), ``l<x>`` shut or not, ``r<x>`` ready this step, ``w<x>``
 winding this step; ``shut`` how many are shut; ``amb`` which of A and B
 waits for the other; ``t`` steps in the phase; ``next`` steps to the next
-automaton, ``cap`` the cap now, ``hatch`` the place in the hatches' round
+automaton, ``aim`` ``t`` in the round of re-aimings, ``cap`` the cap now, ``hatch`` the place in the hatches' round
 last tried; ``fire`` 1 while the fire door's lever stands (all three mains
 shut, phase 1 still); ``live`` 1
 once the room is set up; ``out`` the lamps of the way out lit; ``lmp<x>``
@@ -311,10 +315,20 @@ CAP = {1: 5, 2: 8}  # automatons alive at once with no main shut, by form
 GAP = {1: 5, 2: 4}  # steps between automatons, by form
 FIRST = 8  # steps from the first lever to the first automaton
 NEAR = 30  # a hatch is used with a player this close
+#: steps between re-aimings (``pour/aim``): within the 3 s a mob keeps a
+#: target it cannot see, after which it never finds a player out of its
+#: sight again (the rig: with no aim, none of five came to main A in 2 min)
+AIM = 4
+#: how close to a player in the arena an automaton of each kind must be not
+#: to be re-aimed: a Riveter shoots from up to 15 blocks off
+AIM_NEAR = {"stoker": 6, "riveter": 16, "husk": 6}
 RIVETERS = {1: 2, 2: 3}  # the most Riveters alive, by form
 MEND = 10  # steps with nobody in the arena before the Master mends
 # phase 2
 RAVAGER_HP, RAVAGER_DAMAGE = 100, 120  # as ``mob/dress`` takes them
+#: Old Grinder's pace: a fifth below a ravager's own 0.3, so that a player
+#: can dodge him
+RAVAGER_SPEED = 0.24
 MASTER_HP, MASTER_DAMAGE = 40, 50
 #: who rides the ravager. A husk draws armour, and the rig saw one ride and
 #: strike from a ravager's back; a ravager fights by itself only under a
@@ -2020,6 +2034,7 @@ def pair_summon(
     return (
         f"summon minecraft:ravager {where} "
         f'{{Tags:[{listed}],CustomName:"{MOUNT_NAME}",{common},'
+        f'attributes:[{{id:"minecraft:movement_speed",base:{RAVAGER_SPEED}d}}],'
         f"Passengers:[{master_nbt(rider_tags, common)}]}}"
     )
 
@@ -2063,7 +2078,7 @@ def functions(pack: dp.Pack) -> None:
     boss = f"@e[tag={BOSS}]"
     heart = place.spot  # where the Engine's sounds come from
     torches = clock_torches(place)  # out at the win, back at the reset
-    pack.constants(OBJ, 2, 4, 8, 16, 32, 50, 60, 100, LAMP)
+    pack.constants(OBJ, 2, 4, 8, 16, 32, 50, 60, 100, LAMP, AIM)
 
     def fid(name: str) -> str:
         return pack.id(f"{base}/{name}")
@@ -2419,6 +2434,21 @@ def functions(pack: dp.Pack) -> None:
                 sound("block.iron_trapdoor.open", hatch, 1.5, 0.6),
             ],
         )
+    # every ``AIM`` steps, each automaton not by a player in the arena is
+    # set on the nearest one again (a touch "by" them, as at its cast; the
+    # generic hurt pushes nobody back). A mob drops a target it has not seen
+    # for 3 s and finds no player it cannot see: round the Engine and
+    # behind a main's valve that is most of them
+    pack.function(
+        f"{base}/pour/aim",
+        [
+            f"execute as {automatons.selector(INDEX, f'tag={kind.tag}')} at @s "
+            f"unless entity @e[tag={ARENA},distance=..{AIM_NEAR[kind.key]}] "
+            "run damage @s 0.01 minecraft:generic by "
+            f"{game.PLAYERS[:-1]},tag={ARENA},sort=nearest,limit=1]"
+            for kind in kinds
+        ],
+    )
     riveters = automatons.selector(INDEX, f"tag={automatons.RIVETER.tag}")
     pack.function(
         f"{base}/pour/kind",
@@ -2526,6 +2556,9 @@ def functions(pack: dp.Pack) -> None:
             call("p1/wind"),
             # (no automaton is cast while the fire door's lever stands)
             f"execute unless score {_s('fire')} matches 1 run {call('pour')}",
+            _op("aim", "=", "#b7.t"),
+            _op("aim", "%=", f"#{AIM}"),
+            f"execute {_if('aim', 0)} run {call('pour/aim')}",
             call("fence"),
             f"execute {_if('shut', '3..')} run {call('all_shut')}",
         ],
@@ -3495,8 +3528,9 @@ def check(ctx: Any) -> list[str]:
     and up the ramps, and fight fairly; how the Master looks (that his
     armour, trims and name are drawn, how he sits on the ravager at his
     size) and how dim the room is with the floor's lanterns down; the governor seen turning (its displays are only counted); the
-    automatons set on the nearest player as they come (a stand-in is no
-    ``@a``).
+    automatons set on the nearest player as they come and again every
+    two seconds while not by one (a stand-in is no ``@a``; the re-aiming
+    is only run, to show it loads).
 
     It refuses while a run is in progress (``game_checks.no_run``): the
     scores it puts back are the run's, not the room's or the tunnel's
@@ -3883,6 +3917,10 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         "is ",
     )
     expect(f"an automaton's follow range ({reply!r})", "48" in reply, True)
+    # the re-aiming loaded (a line the game refuses drops the function);
+    # that it sets them on a player only a player can show
+    reply = ctx.function(f"{base}/pour/aim")
+    expect(f"the re-aiming runs ({reply!r})", "Unknown" in (reply or ""), False)
     ctx.cmd(f"tp {automatons.selector(INDEX, 'limit=1')} {entrance}")
     steps(2)
     fenced = ctx.count(automatons.selector(INDEX, dp.box_selector(*place.fence)))

@@ -263,6 +263,7 @@ has its rows in the table below):
 | 4 | The sloping tunnels walked both ways: the stairs under foot, headroom at each step, the falling water seen through the door from the Maze (looking down the slope) and from the Engine (looking up) | no |
 | 3, 4 | The later kits: a shield in the off hand and spectral arrows on first entering the Foundry; the brass helm, cuirass and sabre on first entering the Engine (do they replace what was worn as intended?) | no |
 | 3, 4 | Automatons with a player: they attack, do not fight each other, drop nothing, are gone when everyone leaves their dome, and are cleared from round the entrance when you respawn there | no |
+| 4 | The Engine's phase 1 at level 5 (round 7, `pour/aim`): do the automatons now come to you at main A behind its valve, follow you when you go from A to B to C, and come back after you die or step into the pavilion? Too many now? Does a far automaton's red hurt flash every 2 s show? (The rig showed it with a golem for the player, not with a player) | no |
 | 1 | Nothing broken leaves an item (`block_drops` off): a pipe broken with the wrench, a lamp | no |
 | 1 | The reset buttons with two real players, and a late joiner | no |
 | 1 | One player alone (round 2): the reset and the dial's confirm need a second press within the 60 s ("press again to confirm"): understood, and not annoying | no |
@@ -2554,6 +2555,36 @@ To remember, not changed yet:
   while the plate is held, and the players let go before the water reached
   the stage's target. Consider a hint, such as the gauge or a title "Hold
   the plate until the water stops".
+
+## Round 7: the Engine's automatons lost their players (28 Nov 2026)
+
+The owner, level 5: few automatons bother you at the mains in phase 1,
+though round 6 raised the cap. Measured live with stand-ins at the mains
+and an iron golem on each deck for the player (`NoAI`, 1000 health, not
+`Invulnerable`: an invulnerable mob is no target), 2 minutes each:
+
+- The pour works: 5 cast alone, 8 for two, the cap full the whole time,
+  none removed. The sight is the trouble: no main's deck is in sight from
+  any of the four hatches in the plinth (the Engine, columns and the
+  mains' own valves and gauges are in the way). A mob forgets a target it
+  has not seen for 3 s and finds none it cannot see.
+- Set on a golem that stays put on the deck (the touch at the cast), the
+  automatons reached it: one or more within 4 blocks of A, B or C in 89 to
+  93% of the samples. Never set on it: none came to A in 2 minutes.
+- Set on a golem by the way in that then went to main A or C (as a player
+  walks to a lever), or that went from there to A and B for two: none
+  came to any main in the 1.5 minutes after, and the cap stayed full of
+  them standing idle by the plinth, so none more was cast.
+- With the re-aiming (`pour/aim`: every 2 s each automaton not by a
+  player is touched again by the nearest one in the arena, a generic hurt
+  that pushes nobody), the same moves: 88% at A, 84% at C. For two, both
+  moving to A and B: all eight went to A (the nearest), none to B.
+- The named automatons the server log shows "killed" together at the
+  world spawn's x and z, 120 below: that is `mob/remove` (it is run as the
+  mob but not at it, so its `tp ~ -120 ~` is from the world spawn), the
+  core's removal when a dome empties, on a reset and round the entrance
+  at a respawn, and the Engine's own at
+  the third main, the breach and the win.
 
 ## Round 7: the Switchboard, an optional spur (28 Nov 2026)
 

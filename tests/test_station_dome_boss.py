@@ -34,6 +34,7 @@ def run(code: str, *args: str) -> str:
 def test_station_boss_room():
     run(
         """
+import automatons
 import build_station as B
 import dome_boss as D
 N = D.INDEX  # the dome's place in the ring
@@ -378,6 +379,7 @@ def test_station_boss_pack():
         """
 import re
 
+import automatons
 import build_station as B
 import datapack
 import dome_boss as D
@@ -538,6 +540,23 @@ for phase_2 in (False, True):
     assert len(late) == 6 and not any(D.LEVEL_TAG in l for l in late)
     assert all("#b7.cast st matches 0" in l for l in late)
     assert len(f[f"dome/{N}/pour/levels"]) == 2 * len(D.LEVELS)
+    # every AIM steps (inside the 3 s a mob keeps a target out of sight)
+    # each kind not by a player in the arena is set on the nearest one again,
+    # by a hurt that pushes it nowhere
+    aim = f[f"dome/{N}/pour/aim"]
+    assert D.AIM * D.STEP < 60
+    assert len(aim) == len(automatons.KINDS)
+    for kind in automatons.KINDS:
+        line = next(l for l in aim if f"tag={kind.tag}" in l)
+        near = D.AIM_NEAR[kind.key]
+        assert f"unless entity @e[tag={D.ARENA},distance=..{near}]" in line
+        assert "minecraft:generic by @a[tag=st.in,tag=" + D.ARENA in line
+        assert "sort=nearest,limit=1]" in line
+    assert D.AIM_NEAR["riveter"] > max(D.AIM_NEAR["stoker"], D.AIM_NEAR["husk"])
+    p1 = f[f"dome/{N}/p1"]
+    assert f"scoreboard players operation #b7.aim st %= #{D.AIM} st" in p1
+    assert (f"execute if score #b7.aim st matches 0 run function "
+            f"station:dome/{N}/pour/aim") in p1
     # the ending: after the win the Engine winds down on a falling whine,
     # and a title says the station is saved and where home is
     end = f[f"dome/{N}/end/step"]
@@ -609,7 +628,10 @@ assert D.FIRE_POST_F < min(f_ for f_, _, _ in D.PLATE_LANDS) - 1
 for name, lines in off.items():
     if name.startswith(f"dome/{N}/"):
         text = " ".join(lines)
-        assert "ravager" not in text and "minecraft:generic" not in text, name
+        assert "ravager" not in text, name
+        # (the steam's hurt; the re-aiming's touch is phase 1's own)
+        if name != f"dome/{N}/pour/aim":
+            assert "minecraft:generic" not in text, name
         assert "block_display,tag=" + D.CASE_TAG not in text and D.MUSIC not in text
 # the pair: summoned here with the core's rules, on the automatons' team,
 # and not swept by the core as automatons are
@@ -652,6 +674,8 @@ assert tag not in other.files()
 assert 'Passengers:[{id:"minecraft:vindicator",Tags:[' in D.master_summon(place.spot)
 assert "IsBaby" not in D.master_summon(place.spot)
 assert D.master_summon(place.spot) in other.functions[f"dome/{N}/master/out"]
+# Old Grinder runs a fifth slower than a ravager's own 0.3
+assert 'movement_speed",base:0.24d' in D.master_summon(place.spot)
 D.RIDER_MOB = "minecraft:husk"
 # the transition is plain: when the mains shut the floor's lanterns dim, the
 # players are darkened, the Master's bar comes up empty, a title, a sound
@@ -927,7 +951,10 @@ class Sim:
                 raise ValueError(f"selector argument {key} in {selector}")
         if "distance" in box:
             reach = float(box["distance"].lstrip("."))
-            at = tuple(float(box[k]) for k in "xyz")
+            # (no x, y, z: where the command runs, which here is always
+            # ``at @s`` of the entity it runs as)
+            at = tuple(float(box[k]) if k in box else me["pos"][i]
+                       for i, k in enumerate("xyz"))
             found = [e for e in found
                      if sum((a - b) ** 2 for a, b in zip(e["pos"], at)) <= reach**2]
         elif box:
