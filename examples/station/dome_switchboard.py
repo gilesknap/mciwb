@@ -1256,6 +1256,14 @@ def check(ctx: Any) -> list[str]:
             if not ctx.is_block(cell, lever_block(fr, name, up)):
                 ctx.setblock(cell, AIR)
                 ctx.setblock(cell, lever_block(fr, name, up))
+                if up:
+                    # a lever set on by command does not tell what its
+                    # brass powers (a hand's does; set off, its removal
+                    # did): a block put over the repeater and taken away
+                    side, v = LEVERS[name]
+                    over = board_cell(fr, (side * (EDGE - 1), v), 2)
+                    ctx.setblock(over, "minecraft:stone")
+                    ctx.setblock(over, AIR)
 
     def lamps() -> tuple[bool, ...]:
         return tuple(ctx.is_block(c, f"{LAMP}[lit=true]") for c in lamp_cells(fr))
@@ -1269,7 +1277,9 @@ def check(ctx: Any) -> list[str]:
     wrong = []
     for k, on in enumerate(settings()):
         throw(on)
-        ctx.advance(16)
+        # (at 16 ticks a setting a few came out wrong live, now and then:
+        # the torches flicked that fast misread; at 60 none did)
+        ctx.advance(40)
         if lamps() != table()[k]:
             wrong.append((k, lamps(), table()[k]))
     if wrong:
@@ -1305,11 +1315,17 @@ def check(ctx: Any) -> list[str]:
     ctx.advance(HOLD + 20)
     expect("duo, nobody at the desks: the round", (get("round"), get("man")), (1, 0))
     stands = stand_cells(fr)
-    game_checks.stand_at(ctx, S1, middle(stands["A"]))
-    game_checks.stand_at(ctx, S2, middle(stands["F"]))
+    # (half a block up: a marker has no height, and one on the floor of a
+    # desk's box is not in it; a player is)
+    game_checks.stand_at(ctx, S1, middle(stands["A"], 0.5))
+    game_checks.stand_at(ctx, S2, middle(stands["F"], 0.5))
     ctx.set_score("#sw.form", 2)
     ctx.advance(HOLD + 20)
-    expect("duo, both desks manned: the round", get("round"), 2)
+    expect(
+        "duo, both desks manned: the round, manned",
+        (get("round"), get("man")),
+        (2, 1),
+    )
     # ---- an arc: an automaton stunned, and woken
     spot = middle(fr.at(-4, 0, 1))
     ctx.cmd(
