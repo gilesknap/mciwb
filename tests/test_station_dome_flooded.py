@@ -1090,7 +1090,7 @@ done = [line for line in titles if " done" in line]
 assert [sum(f'"Stage {n} done"' in t for t in done) for n in "ABC"] == [2, 1, 1]
 assert sum("The water has stopped" in line for line in titles) == 4
 assert sum("Keep the plate held" in line for line in titles) == 1, titles
-assert sum("Keep it held until the blinking lamp" in line for line in told) == 1
+assert sum("Keep it held until the stage says" in line for line in told) == 1
 assert sum("The sluice has shut" in line for line in titles) == 1, titles
 assert not any("hint" in line for line in told)  # (nobody dawdled)
 

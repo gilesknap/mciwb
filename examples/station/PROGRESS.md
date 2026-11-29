@@ -1775,8 +1775,9 @@ the lowest layer the live stage must clear (layer 8, 4 and 1 for A, B and
 C, in both columns) now blinks, 10 ticks lit and 10 dark (`mark`); the
 water has stopped when it goes out. A plate let go with the pump thrown
 and the water above the target puts a title on the screens in the dome,
-"Keep the plate held / until the water stops!", and a line of chat about
-the blinking lamp: once a release (`let_go`, on the first step after the
+"Keep the plate held / until the water stops!", and a line of chat to
+hold it until the stage says it is done (the blinking lamp is dark half
+the time, so it is no cue to let go): once a release (`let_go`, on the first step after the
 plate comes up). Solo, the spring running out with the pump thrown and
 the water above the target says "The sluice has shut / Throw it again
 until the water stops!" (`spring_out`). A stage done now says "Stage A
@@ -2053,9 +2054,10 @@ falling short, the short way solving; three free draws) but has not been
 run: the main session builds live. `hand_problems` is geometry, not a
 hand: see the play-test list. To look at after the build: the new ladder
 hangs on grating (a whole cube, so it should hold; solid copper there
-hides the steam board from the riser's foot); and if the check stops
-half way, `#gear.force` is left at 1 (set it to 0, or every run gets
-layout 0).
+hides the steam board from the riser's foot). The check lets go of
+`#gear.force` (and puts `#gear.last` back) however it ends; only if the
+connection drops can it be left forced, at any of 1 to 3: after
+reconnecting, set it to 0, or every run gets that layout.
 
 ### The pump levers (after the play-test)
 
@@ -2642,7 +2644,10 @@ mouth in the Signal Room's north shell and stands the second engine
 there; the Signal Room's own stage need not run. The Engine's log gets
 its new page from `function station:dome/9/book`, or the next
 `dome_9_inside`. Checks: `shell_10,tunnel_10,switchboard,shell_7`, and
-`signal_room`.
+`signal_room`. The spur opens when the Signal Room is restored: on a save
+where it already is, open it by hand with `function
+station:tunnel/10/ready` and `scoreboard players set #d10 st 1` (a new
+run opens it as it plays).
 
 ### What the live check showed
 

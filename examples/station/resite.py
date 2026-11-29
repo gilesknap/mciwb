@@ -125,14 +125,16 @@ def former_domes() -> list[Dome]:
 
 
 def new_tunnels() -> list[Tunnel]:
-    """the tunnels of this ring that run where no previous tunnel ran"""
+    """the tunnels of this ring and its spurs that run where no previous
+    tunnel ran"""
     routes = {_route(t) for t in PREVIOUS_TUNNELS}
-    return [t for t in layout.TUNNELS if _route(t) not in routes]
+    return [t for t in layout.ALL_TUNNELS if _route(t) not in routes]
 
 
 def new_domes() -> list[Dome]:
-    """the domes of this ring where no dome of the previous ring stood"""
-    return [d for d in layout.DOMES if at_place(d, PREVIOUS_DOMES) is None]
+    """the domes of this ring and its spurs where no dome of the previous
+    ring stood"""
+    return [d for d in layout.ALL_DOMES if at_place(d, PREVIOUS_DOMES) is None]
 
 
 def renamed_domes() -> list[Dome]:

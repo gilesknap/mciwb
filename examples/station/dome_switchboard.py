@@ -1000,13 +1000,13 @@ def functions(pack: dp.Pack) -> None:
         ],
     )
     # another level, for the first into an empty room: its values and a
-    # new target; the rounds won are kept (never more than it now asks)
+    # new target; the rounds won are kept, and solve it if they are enough
     pack.function(
         f"{base}/relevel",
         [
             f"function {fid('level')}",
             f"execute if score {_s('round')} > {_s('rounds')} "
-            f"run scoreboard players operation {_s('round')} = {_s('rounds')}",
+            f"run return run function {fid('done')}",
             f"function {fid('draw')}",
         ],
     )

@@ -123,8 +123,10 @@ runbook").
 A stage not written yet would say so and do nothing; every stage is
 written now. A shell stage wipes what is inside its dome (the pump
 engine and the lift's shaft too) and shuts its doors: run `lift` (for
-the start dome), the dome's `_inside` stage and its outgoing tunnel's stage after it, as
-the whole build does. Every stage gives the same result run twice.
+the start dome), the dome's `_inside` stage and the stages of the tunnels
+that leave it after it, as the whole build does (for the Signal Room both
+`tunnel_7` and the Switchboard's branch, `tunnel_10`, which cuts its mouth
+in the Signal Room's shell). Every stage gives the same result run twice.
 Rebuilding a dome also shuts the doors of the tunnels that meet it, and
 an open tunnel stays open behind a shut door: run `function
 station:reset/all` after rebuilding a dome during a game.

@@ -2026,6 +2026,10 @@ def check(ctx: Any) -> list[str]:
     saved = game_checks.scores(ctx, *names)
     saved_level = game_checks.save_level(ctx)
     beside = game_checks.scores(ctx, *others)
+    # a solve opens the spurs (the Switchboard): those locked before are
+    # locked again after, their branches shut; one already open is left
+    spurs = [s.index for s in layout.spurs_of(dome)]
+    locked = [s for s in spurs if not ctx.score(f"#d{s}")]
     ctx.cmd(f"kill @e[tag={S1}]")
     ctx.cmd(f"kill @e[tag={S2}]")
     ctx.advance(after_solo)
@@ -2344,6 +2348,9 @@ def check(ctx: Any) -> list[str]:
     ctx.function(f"tunnel/{INDEX}/reset")
     for name in names:
         ctx.set_score(name, saved[name] or 0)
+    for s in locked:
+        ctx.function(f"tunnel/{s}/reset")
+        ctx.set_score(f"#d{s}", 0)
     ctx.advance(after_solo)
     ctx.function(f"{base}/reset")
     ctx.advance(100)
@@ -2352,6 +2359,11 @@ def check(ctx: Any) -> list[str]:
     got, want = tunnels.counts(ctx, tunnel), tunnels.expected(tunnel, 0)
     expect("its tunnel left shut and flooded", got, want)
     expect("the domes and tunnels beside it", game_checks.scores(ctx, *others), beside)
+    expect(
+        "its spurs locked as they were",
+        [ctx.score(f"#d{s}") for s in locked],
+        [0] * len(locked),
+    )
     problems += [f"left: {p}" for p in domes.check_shell(ctx, dome, False)]
     behind = ctx.count(f"@e[tag={S1}]") + ctx.count(f"@e[tag={S2}]")
     expect("stand-ins left behind", behind, 0)

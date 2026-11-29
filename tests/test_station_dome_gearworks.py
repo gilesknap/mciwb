@@ -253,10 +253,14 @@ def test_station_gearworks_plan():
         + """
 assert B.STAGES["dome_2_inside"] is D.build and V.LIVE["gearworks"] is D.check
 assert "gearworks" not in V.todos()
-# a live check that fails partway lets go of the layout it forced
+# a live check that fails partway lets go of the layout it forced, and
+# puts back the layout of the run before
 class Scores:
     def __init__(self):
-        self.set = {}
+        self.set = {"#gear.last": 3}
+
+    def score(self, name):
+        return self.set.get(name)
 
     def set_score(self, name, value):
         self.set[name] = value
@@ -264,6 +268,7 @@ class Scores:
 
 def fails(ctx):
     ctx.set_score("#gear.force", 2)
+    ctx.set_score("#gear.last", 2)
     raise RuntimeError("partway")
 
 
@@ -274,7 +279,7 @@ try:
     raise AssertionError("the failure was swallowed")
 except RuntimeError:
     pass
-assert ctx.set == {"#gear.force": 0}, ctx.set
+assert ctx.set == {"#gear.force": 0, "#gear.last": 3}, ctx.set
 D._check = real
 
 # the room's cells: inside the dome, off the reserved cells, laid out in

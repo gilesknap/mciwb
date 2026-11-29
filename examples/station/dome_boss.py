@@ -3959,9 +3959,10 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
     )
     expect(f"an automaton's follow range ({reply!r})", "48" in reply, True)
     # the re-aiming loaded (a line the game refuses drops the function);
-    # that it sets them on a player only a player can show
-    reply = ctx.function(f"{base}/pour/aim")
-    expect(f"the re-aiming runs ({reply!r})", "Unknown" in (reply or ""), False)
+    # that it sets them on a player only a player can show. The reply must
+    # name the function (an empty one is sent again): safe, it only re-aims
+    reply = ctx.cmd(f"function {ctx.pack.id(base + '/pour/aim')}", "function")
+    expect(f"the re-aiming runs ({reply!r})", "Unknown" in reply, False)
     ctx.cmd(f"tp {automatons.selector(INDEX, 'limit=1')} {entrance}")
     steps(2)
     fenced = ctx.count(automatons.selector(INDEX, dp.box_selector(*place.fence)))

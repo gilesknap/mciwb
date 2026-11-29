@@ -52,10 +52,10 @@ assert all(L.index_of(d.key) == d.index for d in L.DOMES)
 old = {d.key: d for d in R.PREVIOUS_DOMES}
 assert R.same_place(L.dome("cargo"), old["flooded"])
 assert R.same_place(L.dome("hullbreach"), old["foundry"])
-assert [d.key for d in R.new_domes()] == ["flooded", "foundry"]
+assert [d.key for d in R.new_domes()] == ["flooded", "foundry", "switchboard"]
 assert [d.key for d in R.renamed_domes()] == ["cargo", "hullbreach"]
 assert R.former_domes() == []
-assert [t.index for t in R.new_tunnels()] == [3, 4, 5]
+assert [t.index for t in R.new_tunnels()] == [3, 4, 5, 10]
 gone = R.former_tunnels()
 assert len(gone) == 1 and gone[0].axis == "z"
 assert {gone[0].start, gone[0].end} == {L.index_of("cargo"), L.index_of("hullbreach")}

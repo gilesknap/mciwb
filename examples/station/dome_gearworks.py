@@ -40,8 +40,10 @@ count up, and at the third the dome is solved.
      and a run is laid across the floor from its foot to the pump's pipe.
   2. *The dip*: the back bridge's span is down. The old main leaves the
      bridge, drops to the floor by a standpipe at its rail, runs under
-     the gap and climbs again (all surviving: it costs steam, not work).
-     So the steam goes floor to gallery twice. The front as in layout 1.
+     the gap and climbs again. The standpipes and the floor run survive
+     (they cost steam, not work); the two lengths across the deck that
+     join them to the bridge are laid. So the steam goes floor to gallery
+     twice. The front as in layout 1.
 
   In layouts 1 and 2 the way round the gallery is out of the steam's
   reach at every level; in layout 0 it is the gentle answer at levels 1
@@ -2380,12 +2382,16 @@ def check(ctx: Any) -> list[str]:
     as a player reads them; the recall's teleport.
 
     The layout it forces (``#gear.force``) is let go however it ends: left
-    forced, every later run would draw that layout.
+    forced, every later run would draw that layout. The layout of the run
+    before (``#gear.last``) is put back too, so the next run's draw still
+    leaves that one out.
     """
+    last = ctx.score("#gear.last") or 0
     try:
         return _check(ctx)
     finally:
         ctx.set_score("#gear.force", 0)
+        ctx.set_score("#gear.last", last)
 
 
 def _check(ctx: Any) -> list[str]:

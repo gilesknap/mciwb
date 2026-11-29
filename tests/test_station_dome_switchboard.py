@@ -671,12 +671,18 @@ assert f"dome/{N}/drift" in sim.ran and sim.sw("round") == 1
 reset()
 sim.put(f"#d{N}", "st", 1)
 enter(active=10)
+play_round()
+enter(first=1, active=1)  # one won of two: on to the second, a new target
+assert sim.sw("st", "round", "rounds", "mask") == [1, 2, 2, 2]
+reset()
+sim.put(f"#d{N}", "st", 1)
+enter(active=10)
 play_round(); play_round(); play_round()
 assert sim.sw("round", "rounds") == [4, 4]
 enter(first=0, active=1)
 assert sim.sw("rounds") == 4  # not the first in: nothing changes
-enter(first=1, active=1)
-assert sim.sw("round", "rounds", "mask") == [2, 2, 2]
+enter(first=1, active=1)  # three won, two asked: solved
+assert sim.sw("st", "rounds") == [2, 2]
 # the reset puts the levers back
 throw(dict.fromkeys(D.LEVERS, True))
 reset()

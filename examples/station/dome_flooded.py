@@ -2095,7 +2095,7 @@ def functions(pack: dp.Pack) -> None:
             *banner("Keep the plate held", "until the water stops!", "red"),
             say(
                 "The pump stops when the plate is let go. Keep it held until "
-                "the blinking lamp on the gauge goes out."
+                "the stage says it is done."
             ),
         ],
     )
