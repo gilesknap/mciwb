@@ -46,7 +46,9 @@ and those that are forced to stay loaded. Elsewhere the server replies
 :py:exc:`~mciwb.builders.BuildError` with that reply, and
 :py:meth:`world.set_block <mciwb.Iwb.set_block>` logs it and returns
 ``False``. The functions that come from mcwb (``polygon``, ``Volume.fill``)
-do not check the reply, so they fail without a message.
+carry on without an error, but each command that failed logs a warning::
+
+    WARNING: RCON reply to 'fill ...' looks lost or garbled by another client, retrying: 'That position is not loaded'
 
 Either join the game and stand near the build, or load the chunks in the
 script before building. Give two opposite corners, as x and z::

@@ -130,6 +130,8 @@ on.
     :end-before: # -- tower --
 
 ``polygon`` builds a hollow shape with any number of sides, here a tower.
+Its ``diameter`` is not the width of the shape, except for a square: with 12
+sides a ``diameter`` of 3 gives a tower 9 blocks across.
 ``Direction`` has the six directions as vectors, to add to a position:
 ``centre + Direction.SOUTH * 4`` is the block 4 to the south of the centre.
 :py:meth:`world.place_door <mciwb.Iwb.place_door>` places both halves of a

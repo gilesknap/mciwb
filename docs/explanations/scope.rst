@@ -45,8 +45,8 @@ and the rest) to the server's remote console, RCON. So:
   with one Minecraft release, and its ``Item`` list has that release's
   blocks.
 - It is fast enough for big builds: one ``fill`` command places up to 32768
-  blocks, and a castle of about 30,000 commands builds in under a minute
-  on the server's own machine.
+  blocks, and the castle in the examples, about 30,000 commands, takes 10
+  to 15 seconds to build on the server's own machine.
 - It can do what commands can do, and no more. It cannot react to events in
   the game except by asking the server again and again. For game logic,
   have the script write a datapack, as The Drowned Station does.

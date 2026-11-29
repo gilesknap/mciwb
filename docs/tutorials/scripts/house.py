@@ -66,8 +66,8 @@ for x in (nw.x, se.x):
 walls = placer.volume
 
 # -- door --
-# an arched doorway through the south wall: the arch's feet are 5 blocks
-# apart, and clear=True cuts the opening under it
+# an arched doorway through the south wall: the arch is 5 blocks wide,
+# feet included, and clear=True cuts the opening under it
 foot = Vec3(nw.x + 2, nw.y, se.z)
 arch(foot, foot + Direction.EAST * 4, Item.STONE_BRICKS, style="pointed", clear=True)
 # a sign on the wall beside it. Block entity data, here the sign's text,

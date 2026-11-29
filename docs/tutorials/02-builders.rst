@@ -17,8 +17,11 @@ You need the server and the install from :doc:`01-first-build`. Save
 north or west of the spawn point::
 
     $ mciwb run house.py
+    INFO:   Connected to localhost on 20100
+    INFO:   rendered iso, south, top to /home/you/house.png
     walls 9 x 9, roof up to y = 85
     eaves face east and west
+    INFO:   Stopped all monitoring threads
 
 The house has the same ``ORIGIN`` as the first build, and replaces it.
 Change ``ORIGIN`` to keep both. The rest of this page goes through the
