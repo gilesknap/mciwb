@@ -1,16 +1,21 @@
 """
-Sponge schematic (``.schem``) files: the format that WorldEdit, Litematica
-and most other Minecraft tools exchange structures in.
+Schematics: boxes of blocks to copy, turn, paste, save and load.
 
-A `Schematic` holds a box of block states in memory, indexed
-``blocks[x][y][z]`` from its bottom north west corner, like the cuboids of
-``mcwb.Item`` that ``grab`` returns and ``Blocks`` renders. It can be grabbed from
-the world, pasted into it, converted to and from those cuboids, rotated and
-mirrored, and loaded from and saved to files.
+A :class:`~mciwb.builders.Schematic` holds a box of block states in memory,
+indexed ``blocks[x][y][z]`` from its bottom north west corner, like the
+cuboids of :class:`~mcwb.Item` that ``grab`` returns and
+:class:`~mcwb.Blocks` renders. It can be read from the world, pasted into
+it, converted to and from those cuboids, rotated and mirrored, and loaded
+from and saved to files. Unlike a cuboid of :class:`~mcwb.Item`, it keeps
+block states, so stairs, slabs and logs still face the right way after a
+copy or a turn.
 
-The specification of the format is at
+The files are Sponge schematics (``.schem``): the format that WorldEdit,
+Litematica and most other Minecraft tools exchange structures in. The
+specification of the format is at
 https://github.com/SpongePowered/Schematic-Specification. Files are written
-in version 3, versions 2 and 3 can be read.
+in version 3, and versions 2 and 3 can be read. They are NBT files, read
+and written with :mod:`mciwb.builders.nbtfile`.
 """
 
 from __future__ import annotations
@@ -120,24 +125,46 @@ def _signed_short(value: int) -> Short:
 
 class Schematic:
     """
-    A box of blocks with their block states, e.g. to save to, or load from,
-    a Sponge schematic ``.schem`` file.
+    A box of blocks with their block states.
 
-    For example, copy a building with its stairs and slabs facing the right
-    way, turned a quarter turn clockwise::
+    Make one with :meth:`~mciwb.builders.Schematic.from_world`,
+    :meth:`~mciwb.builders.Schematic.from_cuboid` or
+    :meth:`~mciwb.builders.Schematic.load`, or from an array of your own.
+    :meth:`~mciwb.builders.Schematic.rotate` and
+    :meth:`~mciwb.builders.Schematic.mirror` return a new schematic and
+    leave this one as it was.
 
+    Block entity data (the contents of a chest, the text of a sign) can be
+    held in two ways, which behave differently. Data in
+    :attr:`~mciwb.builders.Schematic.block_entities`, where a file keeps
+    it, is saved but not pasted. Data in the
+    :attr:`~mciwb.builders.BlockState.nbt` of a block state is pasted, but
+    such a schematic cannot be saved.
+
+    Args:
+        blocks: A 3D numpy array of :class:`~mciwb.builders.BlockState`,
+            indexed ``[x, y, z]``. It is used as it is, not copied.
+        block_entities: The block entities, as Sponge BlockEntity
+            compounds. Defaults to none.
+        offset: The Sponge ``Offset`` to save in a file.
+        metadata: The Sponge ``Metadata`` compound. Defaults to empty.
+        data_version: The Minecraft data version that the blocks are from.
+            Defaults to :data:`~mciwb.builders.DATA_VERSION`.
+
+    Raises:
+        ValueError: If *blocks* is not 3 dimensional, or one of its sides
+            has no blocks.
+
+    Example::
+
+        from mciwb.imports import Schematic, Vec3, Volume
+
+        # copy a building with its stairs and slabs facing the right way,
+        # and paste it turned a quarter turn clockwise
+        corner1, corner2 = Vec3(0, 64, 0), Vec3(8, 72, 6)
         house = Schematic.from_world(Volume.from_corners(corner1, corner2))
         house.save("house.schem")
         Schematic.load("house.schem").rotate(1).paste(Vec3(100, 64, 0))
-
-    :ivar blocks: a 3D numpy array of `BlockState`, indexed ``[x][y][z]``
-    :ivar block_entities: the block entities (chests, signs ...) from a
-        file, as Sponge BlockEntity compounds (``Pos``, ``Id``, ``Data``).
-        These are kept when saving, but not pasted into the world
-    :ivar offset: the Sponge ``Offset`` of the file, kept when saving, but
-        not used when pasting
-    :ivar metadata: the Sponge ``Metadata`` compound (``Name``, ``Author``...)
-    :ivar data_version: the Minecraft data version that the blocks are from
     """
 
     def __init__(
@@ -151,15 +178,29 @@ class Schematic:
     ) -> None:
         if blocks.ndim != 3 or 0 in blocks.shape:
             raise ValueError("blocks must be a 3D array with no empty sides")
+        #: The blocks, as a 3D numpy array of
+        #: :class:`~mciwb.builders.BlockState` indexed ``[x, y, z]``.
         self.blocks = blocks
+        #: The block entities (chests, signs and so on) from a file, as
+        #: Sponge BlockEntity compounds: dictionaries with ``Pos`` (the
+        #: position in the schematic), ``Id`` and ``Data``. They are kept
+        #: when saving and moved by
+        #: :meth:`~mciwb.builders.Schematic.rotate` and
+        #: :meth:`~mciwb.builders.Schematic.mirror`, but are not pasted
+        #: into the world.
         self.block_entities = block_entities or []
+        #: The Sponge ``Offset`` of the file, kept when saving, but not
+        #: used when pasting.
         self.offset = offset
+        #: The Sponge ``Metadata`` compound (``Name``, ``Author`` and so
+        #: on), kept when saving.
         self.metadata = metadata or {}
+        #: The Minecraft data version that the blocks are from.
         self.data_version = data_version
 
     @property
     def size(self) -> Vec3:
-        """The size of the schematic, as (width x, height y, length z)"""
+        """The size of the schematic in blocks, as (width x, height y, length z)."""
         return Vec3(*self.blocks.shape)
 
     def __repr__(self) -> str:
@@ -168,7 +209,13 @@ class Schematic:
 
     @property
     def palette(self) -> list[BlockState]:
-        """The different block states in the schematic"""
+        """
+        The different block states in the schematic.
+
+        A new list each time, with each state once, in the order that the
+        states first appear in :attr:`~mciwb.builders.Schematic.blocks`
+        (x slowest, z fastest).
+        """
         return list(dict.fromkeys(self.blocks.ravel()))
 
     # conversions #############################################################
@@ -176,9 +223,31 @@ class Schematic:
     @classmethod
     def from_cuboid(cls, cuboid: Sequence[Any] | np.ndarray) -> Schematic:
         """
-        Make a schematic from a 3D list (or numpy array) of blocks indexed
-        ``[x][y][z]``, e.g. from ``grab`` or ``load_items``. The blocks may be
-        ``Item``, block state strings or `BlockState`.
+        Make a schematic from a 3D list or array of blocks.
+
+        Args:
+            cuboid: The blocks, indexed ``[x][y][z]``: a ``Cuboid`` from
+                ``grab`` or ``load_items``, or any 3D list or numpy array
+                of :class:`~mcwb.Item`, block state strings or
+                :class:`~mciwb.builders.BlockState`.
+
+        Returns:
+            The schematic.
+
+        Raises:
+            ValueError: If *cuboid* is not 3 dimensional, one of its sides
+                has no blocks, or a string in it is not a valid block
+                state.
+
+        Example::
+
+            from mciwb.imports import Item, Schematic, Vec3
+
+            # 2 blocks along x, 1 high, 2 along z
+            pad = Schematic.from_cuboid(
+                [[[Item.STONE, Item.GOLD_BLOCK]], [["oak_slab[type=top]", "air"]]]
+            )
+            pad.paste(Vec3(0, 70, 0))
         """
         items = np.array(cuboid, dtype=object)
         if items.ndim != 3:
@@ -187,10 +256,16 @@ class Schematic:
 
     def to_cuboid(self) -> list:
         """
-        The blocks as a 3D list of ``Item`` indexed ``[x][y][z]``, for use with
-        ``Blocks`` or ``save_items``. This loses the block states.
+        Convert the blocks to a 3D list of items, losing their block states.
 
-        :raises ValueError: if a block is not in ``Item`` e.g. a modded block
+        Returns:
+            The blocks as a 3D list of :class:`~mcwb.Item` indexed
+            ``[x][y][z]``, for use with :class:`~mcwb.Blocks` or
+            ``save_items``.
+
+        Raises:
+            ValueError: If a block is not in :class:`~mcwb.Item`, such as a
+                block from a mod or from a newer Minecraft release.
         """
         return np.vectorize(lambda state: state.item, otypes=[object])(
             self.blocks
@@ -199,18 +274,40 @@ class Schematic:
     @classmethod
     def from_world(cls, volume: Volume, states: bool = True) -> Schematic:
         """
-        Read the blocks in a Volume of the world.
+        Read the blocks in a box of the world.
 
         Reading is slow: one RCON command for each block, and when *states*
         is True a few more for each stairs, slab and log-like block, to find
-        its ``facing``, ``half``, ``shape``, ``type`` or ``axis``. Other block
-        states (e.g. the facing of a door or a furnace) can not be read
-        back, and those blocks take their default state. Block entity data
-        (e.g. chest contents) is not read either. Some blocks read back as
-        a related block, e.g. a wall torch as a torch, see ``get_block``.
+        its ``facing``, ``half``, ``shape``, ``type`` or ``axis``. Other
+        block states, such as the facing of a door or a furnace, cannot be
+        read back, and those blocks take their default state. Block entity
+        data, such as the contents of a chest, is not read either. Some
+        blocks read back as a related block: a wall torch as a torch, and a
+        wall sign as a sign.
 
-        :param volume: the box of the world to read
-        :param states: read the block states of stairs, slabs and logs
+        Uses the RCON client of the current thread, from
+        :func:`~mciwb.get_client`. The box must be in loaded chunks.
+
+        Args:
+            volume: The box of the world to read.
+            states: Whether to read the block states of stairs, slabs and
+                log-like blocks. If False, every block takes its default
+                state, which is quicker.
+
+        Returns:
+            The schematic, with ``blocks[0][0][0]`` at the bottom north
+            west corner of *volume*.
+
+        Raises:
+            ValueError: If a position is not in a loaded chunk, or holds a
+                block that is not in :class:`~mcwb.Item`.
+
+        Example::
+
+            from mciwb.imports import Schematic, Vec3, Volume
+
+            box = Volume.from_corners(Vec3(0, 64, 0), Vec3(8, 72, 6))
+            house = Schematic.from_world(box)
         """
         client = get_client()
         blocks = np.empty(volume.size.i_tuple, dtype=object)
@@ -233,16 +330,37 @@ class Schematic:
 
     def paste(self, position: Vec3, air: bool = False) -> Volume:
         """
-        Place the blocks in the world, with the schematic's bottom north west
-        corner (``blocks[0][0][0]``) at *position*. Uses one ``fill`` for
-        each rectangle of the same block state in each layer, bottom layer
-        first.
+        Place the blocks in the world.
 
-        :param position: where to put the bottom north west corner
-        :param air: if True, also place the air blocks, clearing whatever is
-            in the box. If False, leave the world unchanged where the
-            schematic has air
-        :returns: the box that the schematic covers in the world
+        The blocks are placed a layer at a time, bottom layer first, with
+        :meth:`Placer.layer <mciwb.builders.Placer.layer>`: one command for
+        each rectangle of the same block state. A block state that carries
+        block entity data (:attr:`~mciwb.builders.BlockState.nbt`) is placed
+        with it. The :attr:`~mciwb.builders.Schematic.block_entities` are
+        not placed: if there are any, a warning is logged.
+
+        Args:
+            position: Where to put the schematic's bottom north west corner
+                (``blocks[0][0][0]``). Rounded down to a whole block.
+            air: If True, also place the air blocks, clearing whatever is in
+                the box. If False, leave the world unchanged where the
+                schematic has air.
+
+        Returns:
+            The box that the schematic covers in the world, whether or not
+            every block in it was placed.
+
+        Raises:
+            ~mciwb.builders.BuildError: If the server rejects a command, for
+                example for an unknown block or an unloaded chunk. The
+                layers below the one that failed stay in the world.
+
+        Example::
+
+            from mciwb.imports import Schematic, Vec3
+
+            house = Schematic.load("house.schem")
+            box = house.paste(Vec3(100, 64, 0), air=True)
         """
         position = Vec3(*position).with_ints()
         if self.block_entities:
@@ -291,10 +409,31 @@ class Schematic:
 
     def rotate(self, steps: int = 1) -> Schematic:
         """
-        A copy of the schematic turned about the Y axis by *steps* quarter
-        turns clockwise, viewed from above (so a stairs block facing north
-        faces east after one step). See `BlockState.rotate` for the block
-        states that turn with it.
+        Make a copy of the schematic turned about the y axis.
+
+        The blocks move, and each block state turns too: see
+        :meth:`BlockState.rotate <mciwb.builders.BlockState.rotate>` for the
+        properties that are updated. The ``Pos`` of each of the
+        :attr:`~mciwb.builders.Schematic.block_entities` moves with its
+        block, but their data is not changed. The
+        :attr:`~mciwb.builders.Schematic.offset` is kept as it is.
+
+        Args:
+            steps: The number of quarter turns clockwise, viewed from above,
+                so that a stairs block facing north faces east after one
+                step. Negative numbers turn anticlockwise.
+
+        Returns:
+            The turned schematic. After an odd number of steps its x and z
+            sizes are swapped. After a whole number of full turns it is
+            this schematic itself, not a copy.
+
+        Example::
+
+            from mciwb.imports import Schematic, Vec3
+
+            house = Schematic.load("house.schem")
+            house.rotate(2).paste(Vec3(100, 64, 0))   # facing the other way
         """
         steps %= 4
         result = self
@@ -311,8 +450,32 @@ class Schematic:
 
     def mirror(self, axis: str) -> Schematic:
         """
-        A mirror image copy of the schematic: ``"x"`` swaps east and west,
-        ``"z"`` swaps north and south. See `BlockState.mirror`.
+        Make a mirror image copy of the schematic.
+
+        The blocks move, and each block state is mirrored too: see
+        :meth:`BlockState.mirror <mciwb.builders.BlockState.mirror>` for the
+        properties that are updated. The ``Pos`` of each of the
+        :attr:`~mciwb.builders.Schematic.block_entities` moves with its
+        block, but their data is not changed. The
+        :attr:`~mciwb.builders.Schematic.offset` is kept as it is.
+
+        Args:
+            axis: The axis to mirror along: ``"x"`` swaps east and west,
+                ``"z"`` swaps north and south.
+
+        Returns:
+            The mirrored schematic.
+
+        Raises:
+            ValueError: If *axis* is not ``"x"`` or ``"z"``.
+
+        Example::
+
+            from mciwb.imports import Schematic, Vec3
+
+            wing = Schematic.load("wing.schem")
+            wing.paste(Vec3(100, 64, 0))
+            wing.mirror("x").paste(Vec3(120, 64, 0))
         """
         if axis not in ("x", "z"):
             raise ValueError("axis must be 'x' or 'z'")
@@ -335,7 +498,28 @@ class Schematic:
     @classmethod
     def load(cls, filename: Path | str) -> Schematic:
         """
-        Load a Sponge schematic file (version 2 or 3).
+        Load a Sponge schematic file, version 2 or 3.
+
+        Args:
+            filename: The file to read, usually a ``.schem`` file. It may
+                be gzip compressed (as they normally are) or not.
+
+        Returns:
+            The schematic, with the file's block entities, offset, metadata
+            and data version.
+
+        Raises:
+            ValueError: If the file is not NBT, is not a Sponge schematic
+                of version 2 or 3, or does not hold as many blocks as its
+                size says.
+            OSError: If the file cannot be read.
+
+        Example::
+
+            from mciwb.imports import Schematic
+
+            house = Schematic.load("house.schem")
+            print(house.size, house.palette)
         """
         _, root = load_nbt(filename)
         if "Schematic" in root:  # version 3 nests everything in 'Schematic'
@@ -374,11 +558,28 @@ class Schematic:
 
     def save(self, filename: Path | str) -> None:
         """
-        Save as a Sponge schematic version 3 file (``.schem``).
+        Save as a Sponge schematic version 3 file.
 
-        :raises ValueError: if a block state carries block entity data
-            (``BlockState.nbt``): a Sponge palette holds block states only,
-            and its block entities are NBT compounds in ``block_entities``
+        The file is gzip compressed NBT. An existing file is replaced.
+
+        Args:
+            filename: The file to write, usually named ``.schem``.
+
+        Raises:
+            ValueError: If a block state carries block entity data
+                (:attr:`~mciwb.builders.BlockState.nbt`): a Sponge palette
+                holds block states only, and its block entities are NBT
+                compounds in
+                :attr:`~mciwb.builders.Schematic.block_entities`. Also if a
+                side of the schematic is longer than 65535 blocks.
+            OSError: If the file cannot be written.
+
+        Example::
+
+            from mciwb.imports import Schematic, Vec3, Volume
+
+            box = Volume.from_corners(Vec3(0, 64, 0), Vec3(8, 72, 6))
+            Schematic.from_world(box).save("house.schem")
         """
         palette: dict[BlockState, int] = {}
         ordered = self.blocks.transpose(1, 2, 0).ravel()

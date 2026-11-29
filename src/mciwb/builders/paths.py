@@ -7,12 +7,17 @@ corner. The path is the line of blocks that people walk on top of, and it is
 *width* blocks wide, centred on the line (an even width has its extra block
 on the right, looking along the path).
 
+:func:`~mciwb.builders.stairway` builds at the heights of its points,
+climbing between them. :func:`~mciwb.builders.road` ignores their heights
+and lays its blocks in the ground, following the terrain. Both return the
+bounding box of the blocks they placed, as a :class:`~mcwb.Volume`.
+:func:`~mciwb.builders.trace_path` gives the blocks along the middle of a
+path without building anything.
+
 The middle and the outside of a wide path climb one block at a time round a
 corner, but the inside of the corner is shorter, so it climbs too steeply
 to walk up. For a wide stairway that is easy to walk all the way across,
 make it level for a few blocks either side of each corner.
-
-Each function returns the bounding box (a ``Volume``) of the blocks it placed.
 """
 
 from __future__ import annotations
@@ -38,12 +43,18 @@ __all__ = ["PathStep", "road", "stairway", "trace_path"]
 
 @dataclass(frozen=True)
 class PathStep:
-    """One block along the middle of a path"""
+    """
+    One block along the middle of a path.
 
-    #: the position of the block
+    :func:`~mciwb.builders.trace_path` returns a list of these, in order
+    along the path.
+    """
+
+    #: The position of the block.
     pos: Vec3
-    #: the horizontal direction of travel into this block (out of it, for
-    #: the first block)
+    #: The horizontal direction of travel into this block (out of it, for
+    #: the first block): a unit vector along x or z, equal to one of
+    #: ``Direction.NORTH``, ``EAST``, ``SOUTH`` and ``WEST``.
     direction: Vec3
 
 
@@ -53,15 +64,39 @@ def _sign(value: int) -> int:
 
 def trace_path(points: Sequence[Vec3]) -> list[PathStep]:
     """
-    The blocks along the middle of a path through *points*, with the
-    heights of the blocks spread evenly between the heights of the points.
+    List the blocks along the middle of a path through some points.
 
-    In a section that climbs (or descends) by less than its length, the last
-    block before each point (the first block after it, when descending)
-    stays level, so that a corner is a landing.
+    The heights of the blocks are spread evenly between the heights of the
+    points. In a section that climbs (or descends) by less than its length,
+    the last block before each point (the first block after it, when
+    descending) stays level, so that a corner is a landing.
 
-    :raises ValueError: if a section is diagonal, or climbs more than one
-        block for each block along
+    Nothing is sent to the server. :func:`~mciwb.builders.stairway` and
+    :func:`~mciwb.builders.road` use this to follow their paths.
+
+    Args:
+        points: The start of the path, each corner and the end, in order.
+            Each section between two points runs along x or along z, and
+            climbs or descends at most one block for each block along it.
+            Positions are rounded down to whole blocks, and a point that
+            repeats the one before it is ignored.
+
+    Returns:
+        One :class:`~mciwb.builders.PathStep` for each block of the path,
+        from the first point to the last.
+
+    Raises:
+        ValueError: If there are fewer than two points, a section is
+            diagonal or vertical, a section climbs or descends more than
+            one block for each block along it, or all the points are the
+            same block.
+
+    Example:
+        >>> steps = trace_path([Vec3(0, 64, 0), Vec3(4, 66, 0)])
+        >>> [tuple(step.pos) for step in steps]
+        [(0, 64, 0), (1, 65, 0), (2, 65, 0), (3, 66, 0), (4, 66, 0)]
+        >>> steps[1].direction
+        Vec3(x=1, y=0, z=0)
     """
     points = [Vec3(*p).with_ints() for p in points]
     if len(points) < 2:
@@ -160,15 +195,14 @@ def stairway(
     clearance: int = 0,
 ) -> Volume:
     """
-    A stairway along a path, climbing (or descending) between the heights
-    of its points.
+    Build a stairway along a path, climbing between the heights of its points.
 
     Each point is a block of the walkway, the block that people stand on, so
     the walkway's surface is one block above it. Each section between two
-    points climbs at most one block for each block along it. Where a block
-    is higher than the one before it there is a stairs block (facing the way
-    up), elsewhere a level *landing* block. So ``points`` at the same height
-    give a level path.
+    points climbs (or descends) at most one block for each block along it.
+    Where a block is higher than the one before it there is a stairs block
+    (facing the way up), elsewhere a level *landing* block. So *points* at
+    the same height give a level path.
 
     The path may pass over itself, as in a spiral staircase round a tower
     or a switchback: each pass gets its own blocks. Choose the points so
@@ -180,18 +214,49 @@ def stairway(
                   ◢ #        y = 65: stairs, landing
                 #            y = 64: a landing at the start
 
-    :param points: the walkway blocks at the start, each corner and the end
-    :param stairs: the stairs to climb with
-    :param landing: the block for the level parts, defaults to the full block
-        matching *stairs* e.g. ``Item.STONE_BRICKS``
-    :param width: the width of the stairway
-    :param support: if given, fill the space under the stairway with this
-        block, down to the height of its lowest block (only replacing air).
-        Where the stairway passes over itself, the support stops above the
-        headroom of the pass below
-    :param clearance: set this many blocks above the walkway to air, to
-        make headroom through the terrain
-    :returns: the bounding box of the stairway
+    Args:
+        points: The walkway blocks at the start, each corner and the end.
+            Each section runs along x or along z, see
+            :func:`~mciwb.builders.trace_path`.
+        stairs: The stairs to climb with.
+        landing: The block for the level parts. Defaults to the full block
+            matching *stairs*, from :func:`~mciwb.builders.full_block_of`:
+            ``Item.STONE_BRICKS`` for the default stairs.
+        width: The width of the stairway, in blocks. It is centred on the
+            path, and an even width has its extra block on the right,
+            looking along the path.
+        support: If given, fill the space under the stairway with this
+            block, down to the height of its lowest block (only replacing
+            air). Where the stairway passes over itself, the support stops
+            above the headroom of the pass below. By default nothing is
+            built under the stairway.
+        clearance: Set this many blocks above the walkway to air, to make
+            headroom through the terrain. The default, 0, clears nothing.
+
+    Returns:
+        The bounding box of the stairway, including its support and the
+        space it cleared.
+
+    Raises:
+        ValueError: If the path is not valid (see
+            :func:`~mciwb.builders.trace_path`), *width* is less than 1, or
+            *landing* is not given and *stairs* is not a stairs block with
+            a matching full block.
+        ~mciwb.builders.BuildError: If the server rejects a command, for
+            example for an unknown block or an unloaded chunk.
+
+    Example::
+
+        from mciwb.imports import Item, Vec3, stairway
+
+        # up 4 blocks going east, a level corner, then up 3 going south
+        steps = stairway(
+            [Vec3(0, 64, 0), Vec3(5, 68, 0), Vec3(7, 68, 0), Vec3(7, 71, 4)],
+            Item.SANDSTONE_STAIRS,
+            width=2,
+            support=Item.SANDSTONE,
+            clearance=3,
+        )
     """
     steps = trace_path(points)
     landing_state = BlockState.parse(
@@ -272,22 +337,50 @@ def road(
     heightmap: Heightmap | str = Heightmap.MOTION_BLOCKING_NO_LEAVES,
 ) -> Volume:
     """
-    A road along a path that follows the terrain: each block of the road
-    replaces the top ground block of its column. The y of *points* is
-    ignored.
+    Build a road along a path, following the terrain.
 
-    The road does not smooth the terrain, it steps up and down with it.
-    Use `stairway` for a path at fixed heights.
+    Each block of the road replaces the top ground block of its column, so
+    the road does not smooth the terrain: it steps up and down with it. Use
+    :func:`~mciwb.builders.stairway` for a path at fixed heights.
 
-    :param points: the start, each corner and the end of the road
-    :param block: the road surface
-    :param width: the width of the road
-    :param border: if given, the blocks along both edges of the road
-    :param clearance: set this many blocks above the road to air, clearing
-        grass, flowers and snow
-    :param heightmap: what counts as the ground, see `Heightmap`. The
-        default ignores leaves, but the road goes over the top of water
-    :returns: the bounding box of the road
+    The ground is read with :func:`~mciwb.builders.ground_heights`, so
+    every column of the road must be in a loaded chunk.
+
+    Args:
+        points: The start, each corner and the end of the road, as
+            :class:`~mcwb.Vec3`. Their y is ignored. Each section runs
+            along x or along z, see :func:`~mciwb.builders.trace_path`.
+        block: The road surface.
+        width: The width of the road, in blocks. It is centred on the
+            path, and an even width has its extra block on the right,
+            looking along the path.
+        border: If given, the block along both edges of the road, in place
+            of *block*. The edges are part of the *width*, so a road less
+            than 3 wide is all border.
+        clearance: Set this many blocks above the road to air, clearing
+            grass, flowers and snow. 0 clears nothing.
+        heightmap: What counts as the ground: a
+            :class:`~mciwb.builders.Heightmap` or its name. The default
+            ignores leaves, but the road goes over the top of water.
+
+    Returns:
+        The bounding box of the road and the space it cleared.
+
+    Raises:
+        ValueError: If the path is not valid (see
+            :func:`~mciwb.builders.trace_path`), *width* is less than 1, or
+            *heightmap* is not the name of a heightmap.
+        ~mciwb.builders.BuildError: If a column of the road is not in a
+            loaded chunk, or the server rejects a command, for example for
+            an unknown block.
+
+    Example::
+
+        from mciwb.imports import Item, Vec3, road
+
+        # the y of the points does not matter
+        path = [Vec3(0, 0, 0), Vec3(20, 0, 0), Vec3(20, 0, 15)]
+        road(path, Item.GRAVEL, width=5, border=Item.COBBLESTONE)
     """
     steps = trace_path([Vec3(p.x, 0, p.z) for p in points])
     cells = _spread(steps, width)

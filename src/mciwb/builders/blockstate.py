@@ -1,13 +1,26 @@
 """
-Block states: a block id plus properties, e.g.
-``minecraft:oak_stairs[facing=east,half=bottom,shape=straight]``, and
-optionally block entity data, e.g.
+Block states: a block id with its properties and block entity data.
+
+A block state is written as Minecraft's ``setblock`` command takes it: the
+block id, then any properties in square brackets, then any block entity
+data in braces. For example
+``minecraft:oak_stairs[facing=east,half=bottom,shape=straight]``, or
 ``minecraft:oak_sign[rotation=4]{front_text:{messages:["Hi","","",""]}}``.
 
-`BlockState` parses and formats these strings, and rotates and mirrors them
-about the Y axis (used to rotate schematics). `stair_shapes` works out the
-``shape`` that Minecraft gives a layer of stairs, so that the builders can
-emit the states that the server would settle on anyway.
+Every builder takes its blocks as a :data:`~mciwb.builders.Block`: an
+:class:`~mcwb.Item`, a string in this form (``minecraft:`` may be left
+out), or a :class:`~mciwb.builders.BlockState`.
+:class:`~mciwb.builders.BlockState` parses and formats these strings,
+changes their properties, and rotates and mirrors them about the y axis,
+which is how a :class:`~mciwb.builders.Schematic` is turned.
+
+The functions here help with stairs. :func:`~mciwb.builders.facing_name`
+gives the property value for a direction,
+:func:`~mciwb.builders.slab_of` and :func:`~mciwb.builders.full_block_of`
+find the slab and the full block of the same material, and
+:func:`~mciwb.builders.stair_shapes` works out the ``shape`` that Minecraft
+gives each block in a layer of stairs, so that a builder can send the
+states that the server would settle on anyway.
 """
 
 from __future__ import annotations
@@ -48,10 +61,24 @@ _HANDED = {"left": "right", "right": "left"}
 
 def facing_name(direction: Vec3) -> str:
     """
-    The block state name of a ``Direction``, e.g. ``"east"`` for
-    ``Direction.EAST``
+    Give the block state name of a direction.
 
-    :raises ValueError: if *direction* is not one of the six Directions
+    This is the value that properties such as ``facing`` take.
+
+    Args:
+        direction: One of the six values of :class:`~mcwb.Direction`, or a
+            :class:`~mcwb.Vec3` equal to one.
+
+    Returns:
+        ``"north"``, ``"east"``, ``"south"``, ``"west"``, ``"up"`` or
+        ``"down"``.
+
+    Raises:
+        ValueError: If *direction* is not one of the six directions.
+
+    Example:
+        >>> facing_name(Direction.EAST)
+        'east'
     """
     for name, vector in _VECTORS.items():
         if tuple(vector) == tuple(direction):
@@ -88,8 +115,9 @@ def _snbt_end(text: str, start: int) -> int:
     *text[start]*. Skips quoted strings (``"..."`` or ``'...'``, with
     backslash escapes), so brackets and braces inside them do not count.
 
-    :raises ValueError: if the compound is not closed, or its brackets do
-        not match
+    Raises:
+        ValueError: If the compound is not closed, or its brackets do not
+            match.
     """
     if text[start : start + 1] != "{":
         raise ValueError("block entity data must start with '{'")
@@ -127,11 +155,24 @@ def _check_nbt(nbt: str) -> str:
 @dataclass(frozen=True)
 class BlockState:
     """
-    A block id, its block state properties and optionally its block entity
-    data (the contents of a chest, the text of a sign ...).
+    A block id, its block state properties and its block entity data.
+
+    Make one with :meth:`~mciwb.builders.BlockState.parse` or
+    :meth:`~mciwb.builders.BlockState.of`, which add ``minecraft:`` to a
+    bare block id and check the block entity data. The constructor itself
+    stores what it is given, unchecked. A state cannot be changed:
+    :meth:`~mciwb.builders.BlockState.with_props`,
+    :meth:`~mciwb.builders.BlockState.with_nbt`,
+    :meth:`~mciwb.builders.BlockState.rotate` and
+    :meth:`~mciwb.builders.BlockState.mirror` return a new one.
+
+    States are equal when their id, properties and block entity data are
+    equal, whatever the order of the properties, and they can be used as
+    dictionary keys.
 
     ``str(state)`` gives the form that ``setblock`` and ``fill`` accept, and
-    that Sponge schematic palettes use::
+    that Sponge schematic palettes use, with the properties in alphabetical
+    order::
 
         >>> state = BlockState.of(Item.OAK_STAIRS, facing="east", half="bottom")
         >>> str(state)
@@ -143,29 +184,46 @@ class BlockState:
         >>> sign = BlockState.parse("oak_sign[rotation=4]{front_text:{}}")
         >>> sign.nbt
         '{front_text:{}}'
-
-    :ivar name: the namespaced block id, e.g. ``minecraft:oak_stairs``
-    :ivar props: the block state properties, e.g. ``{"facing": "east"}``.
-        Properties that are not given take the block's default value.
-    :ivar nbt: the block entity data as SNBT text, including its braces,
-        e.g. ``{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}``, or ``""``
-        for none. ``setblock`` and ``fill`` give it to every block they
-        place. It is compared as text, so states that differ only in the
-        spacing or order of their NBT are not equal.
     """
 
+    #: The namespaced block id, for example ``"minecraft:oak_stairs"``.
     name: str
+    #: The block state properties, for example ``{"facing": "east"}``.
+    #: Properties that are not given take the block's default value when
+    #: the block is placed.
     props: Mapping[str, str] = field(default_factory=dict)
+    #: The block entity data (the contents of a chest, the text of a sign)
+    #: as SNBT text, including its braces, for example
+    #: ``'{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}'``, or ``""`` for
+    #: none. ``setblock`` and ``fill`` give it to every block they place.
+    #: It is compared as text, so states that differ only in the spacing or
+    #: order of their NBT are not equal.
     nbt: str = ""
 
     @classmethod
     def parse(cls, block: Block) -> BlockState:
         """
-        Make a BlockState from an ``Item``, a block state string or a BlockState.
-        A string may end with block entity data in SNBT, as ``setblock``
-        takes it, e.g. ``chest[facing=west]{Items:[...]}``.
+        Make a block state from any kind of block.
 
-        :raises ValueError: if the string is not a valid block state
+        Args:
+            block: An :class:`~mcwb.Item`, a block state string, or a
+                :class:`~mciwb.builders.BlockState`, which is returned as it
+                is. A string may leave out ``minecraft:``, and may end with
+                block entity data in SNBT, as ``setblock`` takes it:
+                ``"chest[facing=west]{Items:[...]}"``.
+
+        Returns:
+            The block state. Whether the block and its properties exist is
+            not checked: the server does that when the block is placed.
+
+        Raises:
+            ValueError: If a string is not in the form of a block state: no
+                block id, a property without ``=``, brackets or braces that
+                do not match, or text after the block entity data.
+
+        Example:
+            >>> BlockState.parse("oak_stairs[facing=east]").props
+            {'facing': 'east'}
         """
         if isinstance(block, BlockState):
             return block
@@ -203,19 +261,55 @@ class BlockState:
     @classmethod
     def of(cls, block: Block, **props: PropValue) -> BlockState:
         """
-        Make a BlockState from a block and extra properties, e.g.
-        ``BlockState.of(Item.OAK_STAIRS, facing=Direction.EAST)``. A Direction
-        is converted to its name, a bool to ``true``/``false`` and an int to
-        its digits, e.g. ``BlockState.of(Item.SNOW, layers=3)``. The new
-        properties replace any that the block already has, and any block
-        entity data is kept.
+        Make a block state from a block and extra properties.
+
+        Args:
+            block: The block, as for
+                :meth:`~mciwb.builders.BlockState.parse`. Its block entity
+                data is kept.
+            **props: The properties to set, replacing any that the block
+                already has. A value may be a string, a
+                :class:`~mcwb.Direction` (converted to its name, as by
+                :func:`~mciwb.builders.facing_name`), a bool (``true`` or
+                ``false``) or an int (its digits).
+
+        Returns:
+            The block state.
+
+        Raises:
+            ValueError: If *block* is a string that is not a valid block
+                state, or a value is a :class:`~mcwb.Vec3` that is not a
+                direction.
+
+        Example:
+            >>> str(BlockState.of(Item.OAK_STAIRS, facing=Direction.EAST))
+            'minecraft:oak_stairs[facing=east]'
+            >>> str(BlockState.of(Item.SNOW, layers=3))
+            'minecraft:snow[layers=3]'
         """
         return cls.parse(block).with_props(**props)
 
     def with_props(self, **props: PropValue) -> BlockState:
         """
-        A copy of this state with some properties added or replaced, e.g.
-        ``.with_props(half="top", waterlogged=True, rotation=4)``
+        Make a copy of this state with some properties added or replaced.
+
+        Args:
+            **props: The properties to set. A value may be a string, a
+                :class:`~mcwb.Direction` (converted to its name), a bool
+                (``true`` or ``false``) or an int (its digits).
+
+        Returns:
+            The new block state. The other properties and the block entity
+            data are kept.
+
+        Raises:
+            ValueError: If a value is a :class:`~mcwb.Vec3` that is not a
+                direction.
+
+        Example:
+            >>> slab = BlockState.parse("oak_slab[type=bottom]")
+            >>> str(slab.with_props(type="top", waterlogged=True))
+            'minecraft:oak_slab[type=top,waterlogged=true]'
         """
         new = dict(self.props)
         for key, value in props.items():
@@ -224,11 +318,23 @@ class BlockState:
 
     def with_nbt(self, nbt: str | None) -> BlockState:
         """
-        A copy of this state with its block entity data replaced, e.g.
-        ``.with_nbt('{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}')``.
-        ``None`` or ``""`` removes it.
+        Make a copy of this state with its block entity data replaced.
 
-        :raises ValueError: if *nbt* is not one SNBT compound ``{...}``
+        Args:
+            nbt: The block entity data as SNBT text, one compound in braces.
+                ``None`` or ``""`` removes the data.
+
+        Returns:
+            The new block state.
+
+        Raises:
+            ValueError: If *nbt* is not one SNBT compound ``{...}``.
+
+        Example:
+            >>> apple = '{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}'
+            >>> chest = BlockState.parse("chest[facing=west]").with_nbt(apple)
+            >>> str(chest.with_nbt(None))
+            'minecraft:chest[facing=west]'
         """
         return replace(self, nbt=_check_nbt(nbt or ""))
 
@@ -238,14 +344,17 @@ class BlockState:
     @property
     def item(self) -> Item:
         """
-        The ``Item`` for this block, without its properties
+        The :class:`~mcwb.Item` for this block, without its properties.
 
-        :raises ValueError: if the block is not in ``Item`` e.g. a modded block
+        Raises:
+            ValueError: If the block is not in :class:`~mcwb.Item`, such as
+                a block from a mod or from a newer Minecraft release.
         """
         return Item(self.name)
 
     @property
     def is_air(self) -> bool:
+        """Whether this is ``air``, ``cave_air`` or ``void_air``."""
         return self.name in (
             "minecraft:air",
             "minecraft:cave_air",
@@ -289,11 +398,25 @@ class BlockState:
 
     def rotate(self, steps: int = 1) -> BlockState:
         """
-        Rotate the block about the Y axis by *steps* quarter turns clockwise,
-        viewed from above (north becomes east). Updates ``facing``, ``axis``,
-        ``rotation`` (signs, banners, heads), direction named connections
-        (fences, walls, panes, redstone) and rail ``shape``. Block entity
-        data is kept unchanged.
+        Make a copy of this state turned about the y axis.
+
+        Updates ``facing``, ``axis``, ``rotation`` (signs, banners, heads),
+        the connections named after directions (fences, walls, panes,
+        redstone) and the ``shape`` of rails. Block entity data is kept
+        unchanged.
+
+        Args:
+            steps: The number of quarter turns clockwise, viewed from above,
+                so that north becomes east. Negative numbers turn
+                anticlockwise.
+
+        Returns:
+            The turned block state: this one itself after a whole number of
+            full turns.
+
+        Example:
+            >>> str(BlockState.parse("oak_fence[east=true]").rotate(1))
+            'minecraft:oak_fence[south=true]'
         """
         steps %= 4
         if steps == 0:
@@ -309,9 +432,27 @@ class BlockState:
 
     def mirror(self, axis: str) -> BlockState:
         """
-        Mirror the block along the ``"x"`` axis (east and west swap) or the
-        ``"z"`` axis (north and south swap). Also swaps left and right, e.g.
-        the stairs shape ``outer_left`` becomes ``outer_right``.
+        Make a mirror image copy of this state.
+
+        Updates the same properties as
+        :meth:`~mciwb.builders.BlockState.rotate`, and also swaps left and
+        right: the corner ``shape`` of stairs (``outer_left`` becomes
+        ``outer_right``), the ``hinge`` of a door and the ``type`` of a
+        double chest. Block entity data is kept unchanged.
+
+        Args:
+            axis: The axis to mirror along: ``"x"`` swaps east and west,
+                ``"z"`` swaps north and south.
+
+        Returns:
+            The mirrored block state.
+
+        Raises:
+            ValueError: If *axis* is not ``"x"`` or ``"z"``.
+
+        Example:
+            >>> str(BlockState.parse("oak_door[facing=east,hinge=left]").mirror("x"))
+            'minecraft:oak_door[facing=west,hinge=right]'
         """
         if axis not in _MIRRORS:
             raise ValueError("axis must be 'x' or 'z'")
@@ -335,18 +476,33 @@ def _turn(name: str, quarter_turns: int) -> str:
 
 def stair_shapes(stairs: Mapping[tuple[int, int], str]) -> dict[tuple[int, int], str]:
     """
-    Work out the ``shape`` of each stairs block in one horizontal layer of
-    stairs of the same ``half``, as Minecraft does when the blocks are placed.
+    Work out the ``shape`` that Minecraft gives each block in a layer of stairs.
 
-    :param stairs: the ``facing`` of each stairs block, keyed by ``(x, z)``
-    :returns: the ``shape`` of each stairs block, keyed by ``(x, z)``
+    The layer is one horizontal layer of stairs that all have the same
+    ``half``. Nothing is sent to the server.
 
     A stairs block's ``facing`` is the side of its full height step, so
     people walking up it travel in that direction. A corner forms when the
     stairs in front of (or behind) it face across it: ``outer_left`` has its
-    high corner on the ``facing`` side and the side counterclockwise from
-    it, ``outer_right`` on the clockwise side. This follows
+    high corner on the ``facing`` side and the side anticlockwise from it,
+    ``outer_right`` on the clockwise side. This follows
     ``StairBlock.getStairsShape`` in Minecraft.
+
+    Args:
+        stairs: The ``facing`` of each stairs block (``"north"``,
+            ``"east"``, ``"south"`` or ``"west"``), keyed by ``(x, z)``.
+
+    Returns:
+        The ``shape`` of each stairs block, keyed by ``(x, z)``:
+        ``"straight"``, ``"inner_left"``, ``"inner_right"``,
+        ``"outer_left"`` or ``"outer_right"``.
+
+    Example:
+        The north west corner of a ring of stairs that face inwards, as in
+        a hip roof:
+
+        >>> stair_shapes({(0, 0): "south", (1, 0): "south", (0, 1): "east"})
+        {(0, 0): 'outer_left', (1, 0): 'straight', (0, 1): 'straight'}
     """
 
     def neighbour(pos: tuple[int, int], name: str) -> str | None:
@@ -388,10 +544,21 @@ def _stairs_base(stairs: Block) -> str:
 
 def slab_of(stairs: Block) -> Item:
     """
-    The slab made of the same material as a stairs block, e.g.
-    ``Item.OAK_SLAB`` for ``Item.OAK_STAIRS``
+    Find the slab made of the same material as a stairs block.
 
-    :raises ValueError: if there is no matching slab
+    Args:
+        stairs: A stairs block. Its properties are ignored.
+
+    Returns:
+        The slab, for example ``Item.OAK_SLAB`` for ``Item.OAK_STAIRS``.
+
+    Raises:
+        ValueError: If *stairs* is not a stairs block, or there is no
+            matching slab in :class:`~mcwb.Item`.
+
+    Example:
+        >>> slab_of(Item.OAK_STAIRS)
+        <Item.OAK_SLAB: 'minecraft:oak_slab'>
     """
     base = _stairs_base(stairs)
     try:
@@ -402,11 +569,27 @@ def slab_of(stairs: Block) -> Item:
 
 def full_block_of(stairs: Block) -> Item:
     """
-    The full block made of the same material as a stairs block, e.g.
-    ``Item.OAK_PLANKS`` for ``Item.OAK_STAIRS``, ``Item.STONE_BRICKS`` for
-    ``Item.STONE_BRICK_STAIRS``
+    Find the full block made of the same material as a stairs block.
 
-    :raises ValueError: if there is no matching block
+    The block is found by its name: for ``<name>_stairs`` it is the first
+    of ``<name>_planks``, ``<name>s``, ``<name>_block`` and ``<name>`` that
+    is in :class:`~mcwb.Item`.
+
+    Args:
+        stairs: A stairs block. Its properties are ignored.
+
+    Returns:
+        The full block, for example ``Item.OAK_PLANKS`` for
+        ``Item.OAK_STAIRS``.
+
+    Raises:
+        ValueError: If *stairs* is not a stairs block, or no block matches.
+
+    Example:
+        >>> full_block_of(Item.OAK_STAIRS)
+        <Item.OAK_PLANKS: 'minecraft:oak_planks'>
+        >>> full_block_of("stone_brick_stairs")
+        <Item.STONE_BRICKS: 'minecraft:stone_bricks'>
     """
     base = _stairs_base(stairs)
     for name in (f"{base}_planks", f"{base}s", f"{base}_block", base):
