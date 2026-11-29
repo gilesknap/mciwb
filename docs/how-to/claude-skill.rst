@@ -13,7 +13,7 @@ blocks north of me, my player is called steve"*, and it follows this loop:
 3. survey the site: where the players are, the ground height and what the
    ground is made of, and an image of the area
 4. write a Python build script, starting from the skill's template and
-   using the builders (see :doc:`builders`) for roofs, arches, stairways,
+   using the builders (see :doc:`../tutorials/02-builders`) for roofs, arches, stairways,
    roads and foundations that follow the terrain
 5. run it with ``mciwb run``
 6. render the build to an image (see `render_howto`) and look at it
@@ -46,8 +46,8 @@ The skill is in the mciwb repository, in
 Install the skill
 -----------------
 
-First install mciwb so that the ``mciwb`` command is on your path (see
-:doc:`../tutorials/installation`), and set up Podman as in `podman`. Then either:
+First install mciwb so that the ``mciwb`` command is on your path, and set
+up Podman (see :doc:`../tutorials/01-first-build`). Then either:
 
 Use it in this repository
     Open Claude Code in a clone of mciwb. Claude Code finds project skills

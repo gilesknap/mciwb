@@ -81,7 +81,7 @@ that a build contains what it should.
 For other servers, or to draw the same blocks several ways, use the functions
 `mciwb.render.scan` and `mciwb.render.render` directly::
 
-    from mciwb.render import render, scan
+    from mciwb.imports import render, scan
 
     vol = Volume.from_corners(start, end)
     grid = scan(vol, Path("~/mciwb-server/world").expanduser(), get_client())
