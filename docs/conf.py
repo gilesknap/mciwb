@@ -221,9 +221,14 @@ def write_cli_reference(app: Sphinx) -> None:
 
 
 def check_imports_page(app: Sphinx) -> None:
-    """Fail the build if reference/api/imports.rst misses a name."""
+    """Fail the build if reference/api/imports.rst has no entry for a name.
+
+    An entry is a line of a summary table, a ``py:`` directive, or a
+    ``:data:`` link (for the two names that a summary table cannot show).
+    """
     page = (Path(app.srcdir) / "reference" / "api" / "imports.rst").read_text()
-    listed = set(re.findall(r"\w+", page))
+    entry = r"^    ~?[\w.]+\.(\w+)$|^\.\. py:\w+:: (\w+)|:data:`~[\w.]+\.(\w+)`"
+    listed = {name for found in re.findall(entry, page, re.M) for name in found}
     missing = sorted(set(mciwb.imports.__all__) - listed)
     if missing:
         raise ExtensionError(f"reference/api/imports.rst does not list {missing}")

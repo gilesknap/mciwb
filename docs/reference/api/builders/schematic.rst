@@ -10,9 +10,10 @@ Schematics
 .. py:currentmodule:: mciwb.builders
 
 .. py:data:: DATA_VERSION
-    :value: 5023
+    :type: int
 
-    The data version of Minecraft 26.3, written in saved schematics.
+    The data version of the Minecraft release that mciwb supports
+    (:data:`mciwb.server.MINECRAFT_VERSION`), written in saved schematics.
 
 NBT files
 ---------
