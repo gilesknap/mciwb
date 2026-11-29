@@ -96,6 +96,10 @@ calls them; it never calls one that is not defined:
 - ``dome/<n>/died``: as a player in dome n who has died and is alive
   again (the core has just given them 5 s of Resistance and cleared the
   automatons from round the entrance spot): the room's own penalty;
+- ``dome/<n>/arc``: as and at a player in dome n who has just fired an
+  arc rod (the Switchboard's prize, dome_switchboard.py), after the
+  automatons round them are stunned: what else in the room answers it
+  (the Engine's Master). ``station:rod/hooks`` calls it;
 - ``dome/<n>/empty``: when dome n has had nobody in it for
   ``EMPTY_AFTER`` scans (3 s: a step into the tunnel or a dropped
   connection is not leaving; until then ``#first`` stays 0 for whoever
@@ -161,6 +165,18 @@ module only places a recall post (``fittings.recall_post_blocks`` and
 was offline when the game was reset is put on the shore with nothing when
 they come back (``players/stale``).
 
+**Spurs** (``layout.SPURS``: optional side domes off the ring, the
+Switchboard). A spur is a dome like any other to everything above: its own
+index (on from the ring's), ``st.dome``, ``#occ<n>``, ``#form<n>``, hooks
+and ``#d<n>``. It differs in what its progress means: it is *open* when
+its parent dome is solved (``dome/<parent>/solved`` also wakes the pump of
+its branch tunnel, whose lever stands by its own airlock in the parent
+dome and is not counted in ``#pumps``); ``dome/<n>/solved`` marks it
+solved with the usual title and nothing more: ``#solved`` and "Domes x of
+9" do not count it, it opens nothing, moves no respawn point, and the win
+does not wait for it. Entering it gives the kits of its parent's place in
+the ring and no later one's.
+
 **Modules.** A file ``shore.py`` or ``dome_<key>.py`` (``MODULE_FILES``)
 beside this one that defines ``MODULE = game.Module(...)`` is found by the
 build; see `Module`. Nothing else needs editing to add one.
@@ -206,7 +222,7 @@ SCALED = {
 }
 HOOKS = ("enter", "tick", "solo", "duo", "empty", "reset")
 #: a hook few domes need (those that lend a player something)
-MORE_HOOKS = ("leave", "died")
+MORE_HOOKS = ("leave", "died", "arc")
 #: the kits after the start kit: the dome on entering which each is
 #: given -> its name (``kit/<name>``, and the objective ``st.kit.<name>``)
 KITS = {layout.index_of(key): key for key in ("foundry", "boss")}
@@ -214,7 +230,7 @@ KITS = {layout.index_of(key): key for key in ("foundry", "boss")}
 ROUTE_MARGIN = 24
 
 #: the files a module may be in: the way in, then a file for each dome
-MODULE_FILES = ("shore", *(f"dome_{d.key}" for d in layout.DOMES))
+MODULE_FILES = ("shore", *(f"dome_{d.key}" for d in layout.ALL_DOMES))
 
 
 @dataclass
@@ -385,17 +401,17 @@ def add_functions(pack: dp.Pack, modules: list[Module]) -> None:
     for module in modules:
         if module.functions:
             module.functions(pack)
-    for tunnel in layout.TUNNELS:
+    for tunnel in layout.ALL_TUNNELS:
         if tunnel.index in tunnels.BUILT:
             tunnels.add_functions(pack, tunnel, PLAYERS)
         else:
             tunnels.add_stub_functions(pack, tunnel)
     tunnels.add_tick_function(pack)
     for index in domes.BUILT:
-        domes.add_check_functions(pack, layout.DOMES[index], tunnels.BUILT)
+        domes.add_check_functions(pack, layout.ALL_DOMES[index], tunnels.BUILT)
     hooks = {
         (d.index, h)
-        for d in layout.DOMES
+        for d in layout.ALL_DOMES
         for h in (*HOOKS, *MORE_HOOKS)
         if f"dome/{d.index}/{h}" in pack.functions
     }
@@ -406,6 +422,18 @@ def add_functions(pack: dp.Pack, modules: list[Module]) -> None:
     _difficulty(pack)
     _reset(pack, modules, hooks)
     _clock(pack, hooks)
+    # the arc rod's hook: the dome the player who fired is in
+    pack.function(
+        "rod/hooks",
+        [
+            *(
+                f"execute if score @s st.dome matches {n} "
+                f"run function {pack.id(f'dome/{n}/arc')}"
+                for n, h in sorted(hooks)
+                if h == "arc"
+            ),
+        ],
+    )
 
 
 def _set(name: str, value: int) -> str:
@@ -421,7 +449,7 @@ def _players(pack: dp.Pack, hooks: set[tuple[int, str]]) -> None:
     lines.append("tag @a[tag=st.in] remove st.in")
     for where in (station, route):
         lines.append(f"tag @a[gamemode=adventure,{where}] add st.in")
-    leavers = [d.index for d in layout.DOMES if (d.index, "leave") in hooks]
+    leavers = [d.index for d in layout.ALL_DOMES if (d.index, "leave") in hooks]
     lines += [
         f"tag @e[type=minecraft:armor_stand,tag={STANDIN}] add st.in",
         # a player back from an earlier run (offline when it was reset):
@@ -437,7 +465,7 @@ def _players(pack: dp.Pack, hooks: set[tuple[int, str]]) -> None:
         "scoreboard players reset @a[tag=!st.in] st.dome",
         "scoreboard players reset @a[tag=!st.in] st.vote",
         _set("#players", 0),
-        *(_set(f"#occ{d.index}", 0) for d in layout.DOMES),
+        *(_set(f"#occ{d.index}", 0) for d in layout.ALL_DOMES),
         *(f"function {pack.id('players/locate')} {{who:'{who}'}}" for who in WHO),
     ]
     # those in the game are found twice over by the same lines: the
@@ -463,7 +491,7 @@ def _players(pack: dp.Pack, hooks: set[tuple[int, str]]) -> None:
             f"execute in minecraft:overworld run tp @s {sx} {sy} {sz}",
         ],
     )
-    for dome in layout.DOMES:
+    for dome in layout.ALL_DOMES:
         n = dome.index
         here = domes.sphere(dome)
         occ, was, form = f"#occ{n} {OBJ}", f"#was{n} {OBJ}", f"#form{n} {OBJ}"
@@ -553,7 +581,7 @@ def _players(pack: dp.Pack, hooks: set[tuple[int, str]]) -> None:
             f"execute unless score @s st.kit.{name} = #runid {OBJ} "
             f"run function {pack.id(f'kit/{name}')}"
             for k, name in sorted(KITS.items())
-            if k <= n
+            if k <= (layout.parent(dome).index if layout.is_spur(dome) else n)
         ]
         if (n, "enter") in hooks:
             # #first: this player is the first into an empty dome
@@ -568,7 +596,7 @@ def _players(pack: dp.Pack, hooks: set[tuple[int, str]]) -> None:
     # a death answered, the first tick the player is alive again (``@e``
     # does not find the dead)
     respawned = ["effect give @s minecraft:resistance 5 4 true"]
-    for dome in layout.DOMES:
+    for dome in layout.ALL_DOMES:
         n = dome.index
         after = automatons.respawn_lines(dome)
         if (n, "died") in hooks:
@@ -606,6 +634,13 @@ def _progress(
             "minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 1 1",
             f"function {pack.id(f'tunnel/{n}/ready')}",
         ]
+        # its spurs open with it: each one's branch pump waits for its lever
+        for spur in layout.spurs_of(dome):
+            s = spur.index
+            lines += [
+                f"function {pack.id(f'tunnel/{s}/ready')}",
+                f"execute if score #d{s} {OBJ} matches 0 run {_set(f'#d{s}', 1)}",
+            ]
         if n < last:
             x, y, z, yaw = domes.entrance(layout.DOMES[n + 1])
             lines += [
@@ -615,6 +650,21 @@ def _progress(
         else:
             lines.append(f"function {pack.id('run/win')}")
         pack.function(f"dome/{n}/solved", lines)
+    # a spur: solved is a title and its own score, and nothing of the ring's
+    for spur in layout.SPUR_DOMES:
+        s = spur.index
+        pack.function(
+            f"dome/{s}/solved",
+            [
+                f"execute unless score #d{s} {OBJ} matches 1 run return 0",
+                _set(f"#d{s}", 2),
+                f"title {PLAYERS} times 10 60 20",
+                f'title {PLAYERS} subtitle {{text:"restored",color:"aqua"}}',
+                f'title {PLAYERS} title {{text:"{spur.name}",color:"gold"}}',
+                f"execute as {PLAYERS} at @s run playsound "
+                "minecraft:ui.toast.challenge_complete master @s ~ ~ ~ 1 1",
+            ],
+        )
 
     pack.function(
         "run/start",
@@ -885,7 +935,9 @@ def _reset(pack: dp.Pack, modules: list[Module], hooks: set[tuple[int, str]]) ->
     # the tunnels first (their doors shut and their water back before a
     # dome's reset moves anything), then the domes, then the modules' own.
     # Nothing here kills by position: entities go by their tags
-    lines = [f"function {pack.id(f'tunnel/{t.index}/reset')}" for t in layout.TUNNELS]
+    lines = [
+        f"function {pack.id(f'tunnel/{t.index}/reset')}" for t in layout.ALL_TUNNELS
+    ]
     lines += [
         f"function {pack.id(f'dome/{n}/reset')}"
         for n, h in sorted(hooks)
@@ -896,12 +948,12 @@ def _reset(pack: dp.Pack, modules: list[Module], hooks: set[tuple[int, str]]) ->
             lines.append(f"function {pack.id(path)}")
     lines += [
         f"function {pack.id(f'dome/{d.index}/bar/hide')}"
-        for d in layout.DOMES
+        for d in layout.ALL_DOMES
         if f"dome/{d.index}/bar/hide" in pack.functions
     ]
     lines.append(f"function {pack.id('vote/close')}")
     lines += [_set(name, 0) for name in ("#run", "#secs", "#solved", "#second")]
-    for dome in layout.DOMES:
+    for dome in layout.ALL_DOMES:
         n = dome.index
         lines += [
             _set(f"#d{n}", 1 if n == 0 else 0),
@@ -950,8 +1002,8 @@ def _clock(pack: dp.Pack, hooks: set[tuple[int, str]]) -> None:
     ]
     # a score that was never set matches nothing: give each its zero
     zeroed = ["#run", "#secs", "#solved", "#vote.kind", "#runid", "#players", "#best"]
-    zeroed += [f"#d{d.index}" for d in layout.DOMES]
-    zeroed += [f"#t{t.index}" for t in layout.TUNNELS]
+    zeroed += [f"#d{d.index}" for d in layout.ALL_DOMES]
+    zeroed += [f"#t{t.index}" for t in layout.ALL_TUNNELS]
     zeroed += [f"#best{level}" for level in LEVELS]
     load += [f"scoreboard players add {name} {OBJ} 0" for name in zeroed]
     load += [
@@ -994,7 +1046,7 @@ def _clock(pack: dp.Pack, hooks: set[tuple[int, str]]) -> None:
     second += [
         f"execute if score #bar{d.index} {OBJ} matches 1 run bossbar set "
         f"{automatons.bar_id(d.index)} players {in_dome(d.index)}"
-        for d in layout.DOMES
+        for d in layout.ALL_DOMES
         if f"dome/{d.index}/bar/show" in pack.functions
     ]
     pack.function("game/second", second)

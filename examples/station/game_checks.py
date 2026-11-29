@@ -59,7 +59,7 @@ def stand_at(ctx: Any, tag: str, where: str, gravity: bool = False) -> None:
 
 def stand_in(ctx: Any, tag: str, dome_index: int, gravity: bool = False) -> None:
     """put a stand-in at a dome's entrance (see ``stand_at``)"""
-    cell = domes.entrance(layout.DOMES[dome_index])[:3]
+    cell = domes.entrance(layout.ALL_DOMES[dome_index])[:3]
     stand_at(ctx, tag, domes.middle(cell), gravity)
 
 
@@ -166,7 +166,7 @@ def pull_pump(ctx: Any, index: int) -> list[str]:
     if index not in tunnels.LEVERED:
         return []
     problems: list[str] = []
-    tunnel = layout.TUNNELS[index]
+    tunnel = layout.ALL_TUNNELS[index]
     cell = tunnels.lever_cell(tunnel)
     got = (
         ctx.score(f"#t{index}"),
@@ -529,20 +529,20 @@ def check_reset(ctx: Any) -> list[str]:
     ctx.function("reset/all")
     ctx.advance(tunnels.event_ticks(second))  # nothing left scheduled
     names = ["#run", "#secs", "#solved", "#vote.kind"]
-    names += [f"#d{d.index}" for d in layout.DOMES]
-    names += [f"#t{t.index}" for t in layout.TUNNELS]
+    names += [f"#d{d.index}" for d in layout.ALL_DOMES]
+    names += [f"#t{t.index}" for t in layout.ALL_TUNNELS]
     names += [f"#t{n}.ready" for n in tunnels.LEVERED]
     want = dict.fromkeys(names, 0) | {"#d0": 1}
     expect(problems, "after the reset", scores(ctx, *names), want)
     for n in tunnels.LEVERED:
         # (air, or the Flooded Dome's water: its tunnel's is in its basin)
-        if ctx.is_block(tunnels.lever_cell(layout.TUNNELS[n]), "minecraft:lever"):
+        if ctx.is_block(tunnels.lever_cell(layout.ALL_TUNNELS[n]), "minecraft:lever"):
             problems.append(f"tunnel {n}: its lever is there after the reset")
     expect(problems, "the run's number", ctx.score("#runid"), (runid or 0) + 1)
     expect(problems, "the level", ctx.score("#level"), level)
     expect(problems, "the bar shown", bar(ctx)[2], False)
     for index in tunnels.BUILT:
-        tunnel = layout.TUNNELS[index]
+        tunnel = layout.ALL_TUNNELS[index]
         got, want_counts = tunnels.counts(ctx, tunnel), tunnels.expected(tunnel, 0)
         expect(problems, f"tunnel {index} after the reset", got, want_counts)
     # the players are still in the game, and come into their domes anew

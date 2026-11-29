@@ -14,7 +14,7 @@ from pathlib import Path
 
 STATION = Path(__file__).parents[1] / "examples" / "station"
 # what the example reads from the environment
-SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR")
+SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR", "ANY_SEED")
 
 
 def run(code: str, *args: str) -> str:
@@ -913,6 +913,18 @@ assert all(
 )
 # three hints, one a stage
 assert sum(n.endswith("/say") for n in mine) == 3
+# the gauge's marker: the lamp of each stage's lowest layer to clear,
+# in both columns, blinked by the step while that stage is live
+assert mine[f"dome/{N}/step"][-1] == f"function station:dome/{N}/mark"
+for s in place.sluices:
+    cells = D.marks(place, s)
+    assert cells == tuple(col[s.target] for col in place.gauge)
+    for xyz in map(D._xyz, cells):
+        assert sum(f" {xyz} " in line for line in mine[f"dome/{N}/mark"]) == 2
+# a plate let go says to keep it held, once a release, only while pumping
+let_go = [line for line in mine[f"dome/{N}/read_duo"] if "let_go" in line]
+assert len(let_go) == 1
+assert all(f"#fl.{n} st matches 1 " in let_go[0] for n in ("rel", "pump"))
 """
     )
 
@@ -945,7 +957,9 @@ real_fill = world.fill
 def watched_fill(lo, hi, block, mode=None, filter=None):
     if block == D.WATER:
         for x, y, z in fixture_cells:
-            if lo[1] <= y <= hi[1]:
+            # (in the fill's own box: the Switchboard's branch tunnel is
+            # flooded at these heights too, far from this dome)
+            if all(lo[i] <= v <= hi[i] for i, v in enumerate((x, y, z))):
                 assert not any(
                     w in world.at((x, y, z)) for w in ("lever", "plate", "sign")
                 ), (x, y, z)
@@ -1068,7 +1082,16 @@ told = [line for line in sim.other if line.startswith("tellraw")]
 assert any("plate now" in line for line in told) and any(
     "on a spring" in line for line in told
 )
-assert sum("Pump clear" in line for line in sim.other) == 4
+# each stage done says so; a plate let go with the water still above the
+# target (once, in the duo pass) and a spring run out with the pump thrown
+# say to keep at it
+titles = [line for line in sim.other if line.startswith("title")]
+done = [line for line in titles if " done" in line]
+assert [sum(f'"Stage {n} done"' in t for t in done) for n in "ABC"] == [2, 1, 1]
+assert sum("The water has stopped" in line for line in titles) == 4
+assert sum("Keep the plate held" in line for line in titles) == 1, titles
+assert sum("Keep it held until the stage says" in line for line in told) == 1
+assert sum("The sluice has shut" in line for line in titles) == 1, titles
 assert not any("hint" in line for line in told)  # (nobody dawdled)
 
 # a few paths the check does not take. A second player comes in while the

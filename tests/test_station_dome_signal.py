@@ -14,7 +14,7 @@ from pathlib import Path
 
 STATION = Path(__file__).parents[1] / "examples" / "station"
 # what the example reads from the environment
-SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR")
+SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR", "ANY_SEED")
 
 # An interpreter of the function lines the room generates: scores, blocks
 # and calls, with the game's rules for a score that was never set. What is
@@ -502,7 +502,8 @@ kill = f"kill @e[tag={game.stub_tag(D.INDEX)}]"
 assert kill in rec.commands
 for cell in post.cells:
     assert rec.world.at(cell) == blocks.everything().get(cell, "minecraft:air")
-inside = domes.dome_cells(dome).interior - set(engine.values())
+# (every engine in the dome: the Switchboard's branch pump too)
+inside = domes.dome_cells(dome).interior - tunnels.engines_in(dome)
 built = {c for c in inside if rec.world.name_at(c) != "minecraft:air"}
 assert built == set(blocks.above()), sorted(built ^ set(blocks.above()))[:5]
 # what it summons: the recall button's entity and the board's words, once

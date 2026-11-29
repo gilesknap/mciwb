@@ -27,11 +27,13 @@ what it has found and what is still to do.
 The station is laid out for one world, not any world: `ANCHOR` (63,
 -109), `SPAWN` (-32, 63, 81) and the mineshaft's spawners in
 `station_layout.py` were surveyed in a **Minecraft Java 26.3** world with
-the seed **4578111213919200824** (normal terrain). Make a world from that
-seed on a 26.3 server; the build and the datapack need 26.3.
+the seed **4578111213919200824** (normal terrain; `WORLD_SEED`). Make a
+world from that seed on a 26.3 server; the build and the datapack need
+26.3, and the live build and checks refuse another seed.
 
-- **The build overwrites the box (16, 21, -240) to (383, 72, -65)**,
-  whatever is in it, and keeps it forceloaded for good.
+- **The build overwrites the box (16, 21, -272) to (383, 72, -65)**,
+  whatever is in it, and keeps it forceloaded for good: 299 chunks (the
+  Switchboard's spur grew it 2 chunks north).
 - **The `rules` stage sets world-wide game rules**: keep inventory on, mob
   griefing off, monster spawning off, fire spread off and block drops off
   (`RULES` in `build_station.py`); the live checks expect the difficulty
@@ -99,6 +101,7 @@ world, the layout and the datapack under construction.
 | `start_dome_inside`, `dome_1_inside` | the Pump House; the Boiler Room |
 | `dome_2_inside` | the Gearworks (after `datapack`: it ends with the pack's `dome/2/reset`) |
 | `dome_3_inside` | the Cargo Hold (after `datapack`; `dome_cargo.py`) |
+| `dome_10`, `dome_10_inside`, `tunnel_10` | the Switchboard (`dome_switchboard.py`): an optional side dome north of the Signal Room, its shell, its logic board and its branch tunnel (which cuts its mouth in the Signal Room's shell) |
 | `dome_6_inside` | Hull Breach (after `datapack`; `dome_hullbreach.py`) |
 | `dome_4_inside` | the Flooded Dome (after `datapack`: it ends with the pack's `dome/4/reset`) |
 | `dome_5_inside` | the Foundry |
@@ -120,8 +123,10 @@ runbook").
 A stage not written yet would say so and do nothing; every stage is
 written now. A shell stage wipes what is inside its dome (the pump
 engine and the lift's shaft too) and shuts its doors: run `lift` (for
-the start dome), the dome's `_inside` stage and its outgoing tunnel's stage after it, as
-the whole build does. Every stage gives the same result run twice.
+the start dome), the dome's `_inside` stage and the stages of the tunnels
+that leave it after it, as the whole build does (for the Signal Room both
+`tunnel_7` and the Switchboard's branch, `tunnel_10`, which cuts its mouth
+in the Signal Room's shell). Every stage gives the same result run twice.
 Rebuilding a dome also shuts the doors of the tunnels that meet it, and
 an open tunnel stays open behind a shut door: run `function
 station:reset/all` after rebuilding a dome during a game.
@@ -130,6 +135,9 @@ station:reset/all` after rebuilding a dome during a game.
   With nobody online the server does not tick, so the build sprints the
   ticks it needs (`tick sprint`), which would wreck a player's game; with
   `FORCE=1` and a player online it waits for the game's own ticks instead.
+- The build **refuses a world whose `seed` is not `WORLD_SEED`** (in
+  `station_layout.py`: the world the site was surveyed in), unless
+  `ANY_SEED=1`; so do the live checks.
 - The station's box (the dock, the domes and the tunnels) is
   **forceloaded by the build, for good** (in commands of at most 256
   chunks, the server's limit): the game's functions change blocks all
@@ -289,7 +297,8 @@ MODULE = game.Module(
 
 **Live checks** work each mechanism in place over RCON. They refuse to
 run with a player online or with a run in progress (`FORCE=1` overrides),
-since the core's checks reset the game before and after.
+since the core's checks reset the game before and after, and in a world
+of another seed (`ANY_SEED=1` overrides).
 
 | Check | What |
 | --- | --- |
@@ -327,7 +336,8 @@ from one anchor, so the layout moves as a whole:
 1. Survey the sea there with `survey_site.py`; it writes
    `site_survey.npz`.
 2. Set the site block at the top of `station_layout.py`, and nothing
-   else: `ANCHOR` (the x, z of the middle of the start dome),
+   else: `WORLD_SEED` (the world's `seed`), `ANCHOR` (the x, z of the
+   middle of the start dome),
    `BASE_FLOOR_Y` (the y of its floor), `SEA_LEVEL`, `SPAWN`,
    `SHORE_LANDING` and the site's hazards (`MINESHAFT_SPAWNERS`, empty if
    there are none). The shape block (`RING`: each dome's offset from the

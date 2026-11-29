@@ -29,6 +29,12 @@ comes back up, and a pump once thrown stays thrown.
 - *Duo:* the control is a plate: the gate is open and the pump runs only
   while one player stands on it, and the other goes through.
 
+The gauge's lamp for the layer the stage must clear blinks (the
+*marker*, ``mark``): the water has stopped when it goes out. A plate let
+go, or a spring run out, with the pump thrown and the water still above
+the stage's target says so on the screen (``let_go``, ``spring_out``); a
+stage done says "Stage A done: the water has stopped".
+
 A gate is open whenever anyone is on its inner side, and never shuts on
 a cell with a player in it: nobody is ever shut in. Stage A is all in the
 dry; B is through a culvert under the machine deck; C is a dive to a
@@ -65,8 +71,8 @@ spring; ``pump`` the live pump lever thrown; ``in`` players on the inner
 side of the live gate, ``g`` in its own cells; ``gate`` the live gate
 drawn open; ``d`` ticks to the next layer; ``rel`` steps since the plate
 was last held; ``tgt`` and ``tt`` the live stage's target layer and full
-clock; from the level (``scaled``): ``per`` ticks a layer, ``ta`` ``tb``
-``tc`` the clocks in steps.
+clock; ``bl`` the marker's blink; from the level (``scaled``): ``per``
+ticks a layer, ``ta`` ``tb`` ``tc`` the clocks in steps.
 
 **Functions** (the core calls the hooks, see game.py):
 
@@ -148,6 +154,7 @@ GRACE = 50  # steps after a plate was let go in which duo to solo throws the lev
 LINE = 8  # lamps in a sluice line
 NEVER = 1000  # ``rel`` when no plate has been held
 DECO_STEPS = 10  # steps between the drowned lamps' turns
+BLINK_STEPS = 5  # steps the gauge's marker is lit, then dark
 DECO_PHASES = 7
 
 WATER = "minecraft:water"
@@ -390,6 +397,12 @@ def room(dome: Dome) -> Room:
         lamps=tuple(lamps),
         vents=tuple(at(f, r, 1) for f, r in VENTS),
     )
+
+
+def marks(place: Room, s: Sluice) -> tuple[Cell, ...]:
+    """the gauge's lamps (one a column) for the lowest layer stage ``s``
+    must clear: they blink while it is live, and go out when it is done"""
+    return tuple(column[s.target] for column in place.gauge)
 
 
 def scaled(level: int) -> dict[str, int]:
@@ -1752,6 +1765,15 @@ def functions(pack: dp.Pack) -> None:
         """the clauses that are true while stage i is the live one"""
         return _is("stage", i)
 
+    def banner(title: str, subtitle: str, colour: str = "gold") -> list[str]:
+        """a title on the screen of everyone in the dome (the core writes
+        the actionbar every second, so not there)"""
+        return [
+            f"title {here} times 5 50 10",
+            f'title {here} subtitle {{text:{snbt(subtitle)},color:"aqua"}}',
+            f"title {here} title {{text:{snbt(title)},color:{snbt(colour)}}}",
+        ]
+
     top = place.gauge[0][-1]
 
     # -- the values of the level in force
@@ -1861,6 +1883,19 @@ def functions(pack: dp.Pack) -> None:
     for column in place.gauge:
         gauge += fittings.gauge_lines(column, _s("w"), 1, lit, dark)
     pack.function(f"{base}/gauge", gauge)
+    # the marker: the live stage's lowest layer to clear blinks while wet
+    mark = [
+        f"scoreboard players add {_s('bl')} 1",
+        f"execute {_is('bl', f'{2 * BLINK_STEPS}..')} run {_set('bl', 0)}",
+    ]
+    for i, s in enumerate(sluices):
+        wet_ = f"execute {live(i)} {_is('w', f'{s.target + 1}..')}"
+        for cell in marks(place, s):
+            mark += [
+                f"{wet_} {_is('bl', 0)} run {_setblock(cell, lit)}",
+                f"{wet_} {_is('bl', BLINK_STEPS)} run {_setblock(cell, dark)}",
+            ]
+    pack.function(f"{base}/mark", mark)
     for s in sluices:
         pack.function(
             f"{base}/line_{s.key}",
@@ -2031,7 +2066,13 @@ def functions(pack: dp.Pack) -> None:
                 for i, s in enumerate(sluices)
             ),
             sound("block.iron_trapdoor.close", top, 2, 0.6),
+            f"execute {_is('pump', 1)} if score {_s('w')} > {_s('tgt')} "
+            f"run {call('spring_out')}",
         ],
+    )
+    pack.function(
+        f"{base}/spring_out",
+        banner("The sluice has shut", "Throw it again until the water stops!"),
     )
     duo = [_set("held", 0)]
     duo += [
@@ -2043,8 +2084,21 @@ def functions(pack: dp.Pack) -> None:
         f"execute {_is('held', 0)} {_is('rel', f'..{NEVER - 1}')} "
         f"run scoreboard players add {_s('rel')} 1",
         _op("ctl", "=", "#fl.held"),
+        # let go a step ago, the pump thrown and the water not yet down: once
+        f"execute {_is('rel', 1)} {_is('pump', 1)} if score {_s('w')} > "
+        f"{_s('tgt')} run {call('let_go')}",
     ]
     pack.function(f"{base}/read_duo", duo)
+    pack.function(
+        f"{base}/let_go",
+        [
+            *banner("Keep the plate held", "until the water stops!", "red"),
+            say(
+                "The pump stops when the plate is let go. Keep it held until "
+                "the stage says it is done."
+            ),
+        ],
+    )
 
     # -- a change of form, at a safe point. Solo to duo: not while the
     # spring's clock runs. Duo to solo: at once, and if the plate was held
@@ -2067,7 +2121,7 @@ def functions(pack: dp.Pack) -> None:
             call("fixtures"),
             say(
                 "Two engineers: the sluice handle is a plate now. One holds "
-                "it, the other goes through."
+                "it until the water stops, the other goes through."
             ),
         ],
     )
@@ -2154,10 +2208,15 @@ def functions(pack: dp.Pack) -> None:
             call("engine_off"),
             call("draw"),
             call("hint_arm"),
-            f"title {here} times 5 40 10",
-            f'title {here} subtitle {{text:"The water rests. Find the next sluice.",'
-            'color:"aqua"}',
-            f'title {here} title {{text:"Pump clear",color:"gold"}}',
+            *(
+                f"execute {_is('stage', i + 1)} run {line}"
+                for i, s in enumerate(sluices)
+                for line in banner(
+                    f"Stage {s.name} done",
+                    "The water has stopped."
+                    + (" Find the next sluice." if i < 2 else ""),
+                )
+            ),
             sound("block.note_block.bell", top, 3, 0.8),
             f"execute {_is('stage', '3..')} run {call('done')}",
         ],
@@ -2224,7 +2283,7 @@ def functions(pack: dp.Pack) -> None:
     # -- a step, and the hooks
     pack.function(
         f"{base}/step",
-        [call(name) for name in ("swap", "read", "gate", "drain", "line")],
+        [call(name) for name in ("swap", "read", "gate", "drain", "line", "mark")],
     )
     is_open = f"if score {open_dome} matches 1"
     pack.function(
@@ -2265,7 +2324,7 @@ def functions(pack: dp.Pack) -> None:
         ],
     )
     # the scores as a new game has them
-    zeroed = ("ctl", "t", "pump", "gate", "in", "g", "run", "held", "open", "ln")
+    zeroed = ("ctl", "t", "pump", "gate", "in", "g", "run", "held", "open", "ln", "bl")
     pack.function(
         f"{base}/zero",
         [
@@ -2307,6 +2366,7 @@ def functions(pack: dp.Pack) -> None:
             call("engine_off"),
             call("fixtures"),
             call("gates"),
+            call("gauge"),
             call("lines_rest"),
         ],
     )
@@ -2454,6 +2514,8 @@ def _check(ctx: Any) -> list[str]:
         want = want or state()
         moving = b.moving - {c for col in place.gauge for c in col}
         moving -= {c for s in place.sluices for c in s.line}
+        # (the gauge's markers blink: the same lamp, lit or not)
+        moving |= {c for s in place.sluices for c in marks(place, s)}
         # (a piston caught in mid stroke reads as a ``moving_piston``)
         wrong = [
             cell
@@ -2481,10 +2543,15 @@ def _check(ctx: Any) -> list[str]:
             while get("w") == w0 and waited <= per + 4 * STEP:
                 ctx.advance(STEP)
                 waited += STEP
-            lamps = sum(ctx.is_block(c, f"{BULB}[lit=true]") for c in place.gauge[0])
-            expect(
-                f"{what}: a layer gone from {w0}", (get("w"), lamps), (w0 - 1, w0 - 1)
+            # (the live stage's marker blinks while wet: not counted)
+            mark = get("tgt") + 1
+            lamps = sum(
+                ctx.is_block(c, f"{BULB}[lit=true]")
+                for h, c in enumerate(place.gauge[0], 1)
+                if h != mark
             )
+            want = w0 - 1 - (w0 - 1 >= mark)
+            expect(f"{what}: a layer gone from {w0}", (get("w"), lamps), (w0 - 1, want))
             if get("w") == w0:
                 break
 
@@ -2758,6 +2825,15 @@ def _check(ctx: Any) -> list[str]:
     shape_ = (ctx.is_block(a_.plate, PLATE), ctx.is_block(a_.lever, AIR))
     expect("duo: plate down, lever gone", shape_, (True, True))
     as_state("duo")
+    # the gauge's marker for stage A blinks, in both columns
+    seen: list[set[bool]] = [set(), set()]
+    for _ in range(2 * BLINK_STEPS + 2):
+        ctx.advance(STEP)
+        for cell, states in zip(marks(place, a_), seen, strict=True):
+            states.add(ctx.is_block(cell, f"{BULB}[lit=true]"))
+    expect(
+        "duo: the gauge's marker for stage A, lit and dark", seen, [{True, False}] * 2
+    )
     throw(a_.pump, a_.pump_facing)
     ctx.advance(get("per") + 4 * STEP)
     expect("duo: pump thrown, nobody on the plate", (get("pump"), get("w")), (1, TOP))

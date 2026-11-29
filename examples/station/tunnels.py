@@ -137,11 +137,15 @@ LEVER_HEIGHT = 2  # the pump lever's height above the floor
 
 STAIRS = "minecraft:polished_deepslate_stairs"
 
-#: the tunnels that are built: all of the ring
-BUILT = tuple(t.index for t in layout.TUNNELS)
+#: the tunnels that are built: all of the ring, and the spurs' branches
+BUILT = tuple(t.index for t in layout.ALL_TUNNELS)
 #: the tunnels whose pump waits for a lever by the airlock: all but
 #: tunnel 0, which the Pump House's master lever pumps at once
 LEVERED = tuple(i for i in BUILT if i != 0)
+#: the branch tunnels to the spurs. Each one's pump is made ready with its
+#: parent dome's own, waits for its lever like any other, and is left out
+#: of ``#pumps``: a side room nobody means to visit must not nag
+BRANCHES = tuple(t.index for t in layout.SPUR_TUNNELS)
 
 # the engine: blocks by (place along the wall 0..2, height 0..3)
 ENGINE_IDLE = "minecraft:waxed_cut_copper"
@@ -185,7 +189,7 @@ class TunnelCells:
 
 def ends(tunnel: Tunnel) -> tuple[Dome, Dome]:
     """the domes a tunnel leaves and arrives at"""
-    return layout.DOMES[tunnel.start], layout.DOMES[tunnel.end]
+    return layout.ALL_DOMES[tunnel.start], layout.ALL_DOMES[tunnel.end]
 
 
 def floor_y(tunnel: Tunnel, s: int) -> int:
@@ -355,13 +359,31 @@ def lever_problems(tunnel: Tunnel) -> list[str]:
 def reserved_cells(dome: Dome) -> set[Cell]:
     """the cells inside a dome that an interior must keep clear: the spot
     a player is put at, a way in from each mouth, and the pump engine of
-    its outgoing tunnel"""
+    its outgoing tunnel (and of each branch to a spur; a spur has none)"""
     x, y, z, _ = domes.entrance(dome)
     keep = {(x, y, z), (x, y + 1, z)}
     for tunnel in domes.touching(dome):
-        keep.update(way_in(dome, tunnel).values())
-    keep.update(engine_cells(layout.TUNNELS[dome.index]).values())
+        # a branch's side door into its parent dome is kept clear two deep,
+        # not three: the room was there first (the Signal Room's battery
+        # house stands three cells in from its north wall)
+        side_door = tunnel.index in BRANCHES and tunnel.start == dome.index
+        keep.update(
+            cell
+            for (depth, _, _), cell in way_in(dome, tunnel).items()
+            if depth < (2 if side_door else 3)
+        )
+    keep.update(engines_in(dome))
     return keep
+
+
+def engines_in(dome: Dome) -> set[Cell]:
+    """the cells of every pump engine that stands in a dome: its outgoing
+    tunnel's, and that of each branch to a spur. A room's build must leave
+    them all standing when it wipes the inside"""
+    cells: set[Cell] = set()
+    for tunnel in layout.tunnels_from(dome):
+        cells.update(engine_cells(tunnel).values())
+    return cells
 
 
 # ----------------------------------------------------------------------- build
@@ -684,10 +706,11 @@ def add_tick_function(pack: dp.Pack) -> None:
     has been pulled"""
     lines = [f"scoreboard players set #pumps {OBJECTIVE} 0"]
     for n in LEVERED:
-        x, y, z = lever_cell(layout.TUNNELS[n])
+        x, y, z = lever_cell(layout.ALL_TUNNELS[n])
         waits = f"execute if score {score(n, '.ready')} matches 1"
+        if n not in BRANCHES:
+            lines.append(f"{waits} run scoreboard players add #pumps {OBJECTIVE} 1")
         lines += [
-            f"{waits} run scoreboard players add #pumps {OBJECTIVE} 1",
             f"{waits} if block {x} {y} {z} minecraft:lever[powered=true] "
             f"run function {pack.id(f'tunnel/{n}/open')}",
         ]
@@ -764,7 +787,8 @@ def _check_lever(ctx: Any, tunnel: Tunnel) -> list[str]:
             f"{name} ready: (state, ready, lever, engine lamp lit) {got()}, "
             "not (0, 1, True, True)"
         )
-    if not ctx.score("#pumps"):
+    # (a branch to a spur waits for its lever uncounted: see ``BRANCHES``)
+    if n not in BRANCHES and not ctx.score("#pumps"):
         problems.append(f"{name} ready: #pumps is {ctx.score('#pumps')}")
     ctx.setblock(cell, lever_block(tunnel, True))
     ctx.advance(2)

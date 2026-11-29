@@ -34,6 +34,14 @@ Conventions:
 - The ring is walked in order: dome 0 (the start), 1 ... 9 (the boss), and
   the last tunnel leads from the boss back into dome 0. A module finds its
   dome's place with ``index_of(key)``, never by number.
+- A *spur* (`SPURS`) is a dome that is not in the ring: an optional side
+  room, reached from one dome of the ring (its parent) by a dead-end
+  branch tunnel. Spur domes and their tunnels are numbered on from the
+  ring's (the first spur is dome 10, its tunnel is tunnel 10), so every
+  score, function and stage name made from an index is its own.
+  ``DOMES`` and ``TUNNELS`` are the ring alone (what must be solved, in
+  order); ``ALL_DOMES`` and ``ALL_TUNNELS`` add the spurs, and are what
+  anything that builds, locates or resets goes through.
 """
 
 from dataclasses import dataclass
@@ -44,6 +52,9 @@ Pos = tuple[int, int, int]
 # the site: where the station is in this world. Change this block (and only
 # this block) to put the station somewhere else, then run check_site().
 
+#: the seed of the world the site was surveyed in (Minecraft Java 26.3):
+#: the live build and verify refuse a world made from any other
+WORLD_SEED = 4578111213919200824
 #: the sea's surface: the top layer of water blocks is at SEA_LEVEL - 1
 SEA_LEVEL = 63
 #: the x, z of the middle of the start dome: every dome is an offset from it
@@ -168,17 +179,69 @@ DOMES: tuple[Dome, ...] = make_domes()
 START, BOSS = DOMES[0], DOMES[-1]
 
 
+# The spurs: optional side domes, off the ring. Each as its key, its name,
+# the key of the ring dome it branches from (its parent), the offset (x, z)
+# of its centre from the anchor (in line with its parent's, on a side of
+# the parent that no ring tunnel uses), its diameter and ``sunk`` (negative:
+# its floor stands that far above the base floor, and its tunnel climbs).
+SPURS: tuple[tuple[str, str, str, tuple[int, int], int, int], ...] = (
+    # north of the Signal Room, outside the ring, up on the shelf the sea
+    # floor climbs to there (y 45 to 47), beside the ravine
+    ("switchboard", "The Switchboard", "signal", (144, -136), 32, -8),
+)
+
+
+def make_spurs(
+    domes: tuple[Dome, ...] = DOMES,
+    anchor: tuple[int, int] = ANCHOR,
+    base_floor_y: int = BASE_FLOOR_Y,
+    spurs: tuple[tuple[str, str, str, tuple[int, int], int, int], ...] = SPURS,
+) -> tuple[Dome, ...]:
+    """the spur domes of a ring of domes, numbered on from the ring's"""
+    return tuple(
+        Dome(
+            len(domes) + i,
+            key,
+            name,
+            (anchor[0] + dx, anchor[1] + dz),
+            diameter,
+            base_floor_y - sunk,
+        )
+        for i, (key, name, _, (dx, dz), diameter, sunk) in enumerate(spurs)
+    )
+
+
+SPUR_DOMES: tuple[Dome, ...] = make_spurs()
+#: every dome: the ring, then the spurs. A dome's index is its place here
+ALL_DOMES: tuple[Dome, ...] = DOMES + SPUR_DOMES
+
+
 def dome(key: str) -> Dome:
-    """the dome with a key, e.g. ``dome("boiler")``"""
-    for each in DOMES:
+    """the dome with a key, e.g. ``dome("boiler")``: of the ring or a spur"""
+    for each in ALL_DOMES:
         if each.key == key:
             return each
     raise KeyError(key)
 
 
+def is_spur(dome: Dome) -> bool:
+    """is a dome a spur (an optional side room), not one of the ring?"""
+    return dome.index >= len(DOMES)
+
+
+def parent(spur: Dome) -> Dome:
+    """the ring dome a spur branches from"""
+    return dome(SPURS[spur.index - len(DOMES)][2])
+
+
+def spurs_of(ring_dome: Dome) -> tuple[Dome, ...]:
+    """the spurs that branch from a dome of the ring"""
+    return tuple(s for s in SPUR_DOMES if parent(s).index == ring_dome.index)
+
+
 def dome_at(x: float, y: float, z: float) -> Dome | None:
     """the dome that a position is inside, if any"""
-    for each in DOMES:
+    for each in ALL_DOMES:
         if each.contains(x, y, z):
             return each
     return None
@@ -245,6 +308,25 @@ def make_tunnels(domes: tuple[Dome, ...] = DOMES) -> tuple[Tunnel, ...]:
 
 
 TUNNELS: tuple[Tunnel, ...] = make_tunnels()
+#: the branch tunnels, each from a spur's parent to the spur, numbered on
+#: from the ring's: tunnel ``spur.index`` arrives at dome ``spur.index``
+SPUR_TUNNELS: tuple[Tunnel, ...] = tuple(
+    tunnel_between(s.index, parent(s), s) for s in SPUR_DOMES
+)
+#: every tunnel: the ring's, then the spurs'. A tunnel's index is its place
+ALL_TUNNELS: tuple[Tunnel, ...] = TUNNELS + SPUR_TUNNELS
+
+
+def tunnel_into(dome: Dome) -> Tunnel:
+    """the tunnel a dome is reached by: the ring's from the dome before
+    it, or a spur's branch (the start dome: the last tunnel, back home)"""
+    return ALL_TUNNELS[dome.index] if is_spur(dome) else TUNNELS[dome.index - 1]
+
+
+def tunnels_from(dome: Dome) -> tuple[Tunnel, ...]:
+    """the tunnels that leave a dome: the ring's first, then the branches
+    to its spurs. A spur has none"""
+    return tuple(t for t in ALL_TUNNELS if t.start == dome.index)
 
 
 # ----------------------------------------------------------------------------
@@ -259,24 +341,30 @@ LIFT_TOP_Y: int = DOCK[1]
 LIFT_BOTTOM_Y: int = START.floor_y
 
 
-def station_bounds(margin: int = MARGIN) -> tuple[Pos, Pos]:
+def station_bounds(
+    margin: int = MARGIN, domes: tuple[Dome, ...] = ALL_DOMES
+) -> tuple[Pos, Pos]:
     """
-    The box that holds the dock, the domes and the tunnels (not the shore):
+    The box that holds the dock, the domes (the spurs too) and the tunnels
+    (not the shore):
     its low and high corners. Players inside it are "in the game". It
     reaches at least ``margin`` beyond the outermost shells, and across x
     and z out to whole chunks: the forceload keeps whole chunks anyway,
     and the craters round the domes dug into the sea floor need the room.
     """
-    low_x = (min(d.centre[0] - d.radius for d in DOMES) - margin) >> 4 << 4
-    high_x = (max(d.centre[0] + d.radius for d in DOMES) + margin) | 15
-    low_z = (min(d.centre[1] - d.radius for d in DOMES) - margin) >> 4 << 4
-    high_z = (max(d.centre[1] + d.radius for d in DOMES) + margin) | 15
-    low_y = min(d.floor_y for d in DOMES) - margin
-    high_y = max(DOCK[1], *(d.top_y for d in DOMES)) + margin
+    low_x = (min(d.centre[0] - d.radius for d in domes) - margin) >> 4 << 4
+    high_x = (max(d.centre[0] + d.radius for d in domes) + margin) | 15
+    low_z = (min(d.centre[1] - d.radius for d in domes) - margin) >> 4 << 4
+    high_z = (max(d.centre[1] + d.radius for d in domes) + margin) | 15
+    low_y = min(d.floor_y for d in domes) - margin
+    high_y = max(DOCK[1], *(d.top_y for d in domes)) + margin
     return (low_x, low_y, low_z), (high_x, high_y, high_z)
 
 
 BOUNDS: tuple[Pos, Pos] = station_bounds()
+#: the box of the ring alone, as it was before any spur: the craters are
+#: carved within it (seabed.py), so a spur never moves a crater's edge
+RING_BOUNDS: tuple[Pos, Pos] = station_bounds(domes=DOMES)
 
 
 def in_station(x: float, y: float, z: float) -> bool:
@@ -362,6 +450,35 @@ def check_layout(
     for d in domes:
         if d.floor_y >= SEA_LEVEL - 1:
             problems.append(f"dome {d.key}: floor y {d.floor_y} is not under the sea")
+    if domes is DOMES:
+        problems += check_spurs()
+    return problems
+
+
+def check_spurs() -> list[str]:
+    """the spurs against the same rules: each in line with its parent, on a
+    side of it no ring tunnel uses, a tunnel's length away, clear of every
+    other dome and tunnel, and under the sea"""
+    problems = []
+    for s, t in zip(SPUR_DOMES, SPUR_TUNNELS, strict=True):
+        name = f"spur {s.key}"
+        if s.diameter not in (32, 48, 64):
+            problems.append(f"{name}: diameter {s.diameter} is not 32, 48 or 64")
+        if not TUNNEL_MIN <= t.length <= TUNNEL_MAX:
+            problems.append(
+                f"{name}: its tunnel is {t.length} long, not {TUNNEL_MIN} to "
+                f"{TUNNEL_MAX}"
+            )
+        if any(o.a == t.a or o.b == t.a for o in ALL_TUNNELS if o.index != t.index):
+            problems.append(f"{name}: its tunnel shares a mouth of {parent(s).key}")
+        for d in ALL_DOMES:
+            if d.index in (s.index, t.start):
+                continue
+            apart = (d.centre[0] - s.centre[0]) ** 2 + (d.centre[1] - s.centre[1]) ** 2
+            if apart**0.5 - d.radius - s.radius < DOME_GAP_MIN:
+                problems.append(f"{name} is less than {DOME_GAP_MIN} from {d.key}")
+        if s.floor_y >= SEA_LEVEL - 1 or s.top_y > SEA_LEVEL - 1:
+            problems.append(f"{name}: not under the sea")
     return problems
 
 
@@ -372,15 +489,15 @@ def describe() -> str:
         f"lift at {LIFT_XZ} from y {LIFT_TOP_Y} down to y {LIFT_BOTTOM_Y}",
         f"station box {BOUNDS[0]} to {BOUNDS[1]}",
     ]
-    for d in DOMES:
+    for d in ALL_DOMES:
         lines.append(
             f"dome {d.index} {d.name} ({d.key}): centre {d.centre}, "
             f"diameter {d.diameter}, floor y {d.floor_y}, top y {d.top_y}, "
             f"water above {d.water_above}"
         )
-    for t in TUNNELS:
+    for t in ALL_TUNNELS:
         lines.append(
-            f"tunnel {t.index} {DOMES[t.start].key} to {DOMES[t.end].key}: "
+            f"tunnel {t.index} {ALL_DOMES[t.start].key} to {ALL_DOMES[t.end].key}: "
             f"{t.a} to {t.b}, along {t.axis}, length {t.length}, rise {t.rise}"
         )
     return "\n".join(lines)
@@ -439,7 +556,7 @@ def survey_site(survey_path: str | None = None) -> tuple[list[str], list[str]]:
         ], notes
 
     surface = SEA_LEVEL - 1
-    for d in DOMES:
+    for d in ALL_DOMES:
         (cx, cz), r = d.centre, d.radius
         xs, zs = np.arange(cx - r, cx + r + 1), np.arange(cz - r, cz + r + 1)
         disc = (xs[:, None] - cx) ** 2 + (zs[None, :] - cz) ** 2 <= r * r
@@ -466,12 +583,12 @@ def survey_site(survey_path: str | None = None) -> tuple[list[str], list[str]]:
             f"{d.floor_y} is {middle - d.floor_y} below that; {ravine:.0%} ravine"
         )
 
-    for t in TUNNELS:
+    for t in ALL_TUNNELS:
         (dx, dz), steps = t.step, range(t.length + 1)
         xs = np.array([t.a[0] + dx * i for i in steps]) - x0
         zs = np.array([t.a[2] + dz * i for i in steps]) - z0
         under, low = floor[xs, zs], min(t.a[1], t.b[1])
-        name = f"tunnel {t.index} ({DOMES[t.start].key} to {DOMES[t.end].key})"
+        name = f"tunnel {t.index} ({ALL_DOMES[t.start].key} to {ALL_DOMES[t.end].key})"
         if not wet[xs, zs].all():
             problems.append(f"{name} crosses land")
         gap = (under < low - RAVINE_DROP).mean()
@@ -533,7 +650,7 @@ def survey_site(survey_path: str | None = None) -> tuple[list[str], list[str]]:
                 f"{len({(row[0], row[1]) for row in near})} cells of 16 x 16 in or "
                 f"beside the station's box, y {min(row[2] for row in near)}.."
                 f"{max(row[3] for row in near)} (the lowest dome floor is y "
-                f"{min(d.floor_y for d in DOMES)})"
+                f"{min(d.floor_y for d in ALL_DOMES)})"
             )
     for spawner in MINESHAFT_SPAWNERS:
         if in_station(*spawner) or dome_at(spawner[0], BASE_FLOOR_Y, spawner[2]):

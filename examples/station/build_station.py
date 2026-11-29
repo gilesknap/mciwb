@@ -12,6 +12,9 @@ for each dome its shell (start_dome, dome_1 to dome_9) and what is inside
 it (start_dome_inside, dome_1_inside ...), with the lift between the start
 dome's shell and its inside, then a stage for each tunnel (tunnel_0 to
 tunnel_9; ``tunnels`` in ``STAGES`` is short for all of them), then
+the same for each spur (an optional side dome: ``dome_10``,
+``dome_10_inside`` and its branch ``tunnel_10``, which also cuts the mouth
+in its parent dome's shell and stands its pump engine there), then
 ``seabed`` (lights, coral and seagrass on the sea floor round it all) and
 ``seabed_water`` (the water's biome), see seabed.py. One more,
 ``rollback``, runs only when ``STAGES`` names it (``MANUAL_STAGES``): it
@@ -31,7 +34,9 @@ change blocks all over it, and a function's block change fails in a chunk
 that is not loaded (PROGRESS.md, "Forceload"). The build
 refuses to run while a player is online, unless
 ``FORCE=1``: with nobody online the server does not tick, and the build
-sprints the ticks it needs, which would wreck a player's game.
+sprints the ticks it needs, which would wreck a player's game. It also
+refuses a world whose ``seed`` is not ``station_layout.WORLD_SEED`` (the
+site was surveyed in that world), unless ``ANY_SEED=1``.
 
 The datapack is made with ``datapack.py`` from the layout alone
 (``new_pack``), whatever stages run, and installed by the ``datapack``
@@ -209,6 +214,30 @@ def players_online() -> list[str]:
     if int(m.group(1)) == 0:
         return []
     return [n.strip() for n in m.group(2).split(",") if n.strip()] or ["?"]
+
+
+_SEED = re.compile(r"Seed: \[(-?\d+)\]")
+
+
+def seed_problem(reply: str) -> str | None:
+    """what is wrong with the world whose ``seed`` reply this is: None if
+    it is the one the station was laid out in"""
+    m = _SEED.search(reply)
+    if not m:
+        return f"cannot read the world's seed from {reply!r}"
+    if int(m.group(1)) != station_layout.WORLD_SEED:
+        return f"the world's seed is {m.group(1)}, not {station_layout.WORLD_SEED}"
+    return None
+
+
+def check_seed() -> None:
+    """refuse to run in a world not made from the station's seed (the site
+    is surveyed in that world alone), unless ``ANY_SEED=1``"""
+    if os.environ.get("ANY_SEED") == "1":
+        return
+    reply = retry_command(lambda: cmd("seed"), reply_matches(_SEED), "seed")
+    if problem := seed_problem(reply):
+        raise SystemExit(f"{problem}: not running (ANY_SEED=1 to)")
 
 
 @dataclass
@@ -487,7 +516,7 @@ def dome_stage(index: int) -> Callable[[Context], str]:
     """the stage that builds a dome's empty shell"""
 
     def stage(ctx: Context) -> str:
-        return domes.build_shell(ctx, ctx.layout.DOMES[index])
+        return domes.build_shell(ctx, ctx.layout.ALL_DOMES[index])
 
     return stage
 
@@ -496,7 +525,7 @@ def tunnel_stage(index: int) -> Callable[[Context], str]:
     """the stage that builds one tunnel, flooded and shut, with its engine"""
 
     def stage(ctx: Context) -> str:
-        line = tunnels.build_tunnel(ctx, ctx.layout.TUNNELS[index])
+        line = tunnels.build_tunnel(ctx, ctx.layout.ALL_TUNNELS[index])
         # the pack's own idea of the tunnel, if the pack is installed
         ctx.function(f"tunnel/{index}/reset")
         return line
@@ -534,6 +563,7 @@ _PLAN_STAGE = {
     "boss": 4,
     "cargo": 5,
     "hullbreach": 5,
+    "switchboard": 6,
 }
 
 
@@ -549,7 +579,7 @@ def make_stages() -> dict[str, Callable[[Context], str | None]]:
         "shore": not_built("the shore landing and its boat", 1),
         "dock": not_built("the dock offshore", 1),
     }
-    for d in station_layout.DOMES:
+    for d in station_layout.ALL_DOMES:
         name = dome_stage_name(d.index)
         stages[name] = (
             dome_stage(d.index)
@@ -645,6 +675,7 @@ def build(
         datapacks_dir=Path(folder) if folder else None,
         pause=pause,
     )
+    check_seed()
     online = players_online()
     if online and not (force if force is not None else os.environ.get("FORCE") == "1"):
         raise SystemExit(f"{', '.join(online)} online: not building (FORCE=1 to)")

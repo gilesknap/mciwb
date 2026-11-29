@@ -39,7 +39,9 @@ a TODO is not a pass. What RCON cannot stand in for is in PROGRESS.md,
 for a play-test.
 
 Refuses to run the live checks while a player is online or a run is in
-progress (someone's parked game: the checks reset it), unless FORCE=1.
+progress (someone's parked game: the checks reset it), unless FORCE=1,
+and in a world not made from ``station_layout.WORLD_SEED``, unless
+ANY_SEED=1.
 Exits non-zero if any check fails.
 """
 
@@ -102,9 +104,10 @@ def functions(pack: dict[str, str]) -> dict[str, list[str]]:
 
 
 def stage_problems() -> list[str]:
-    """a shell stage and an inside stage for every dome, in ring order"""
+    """a shell stage and an inside stage for every dome, in ring order,
+    then the spurs'"""
     wanted = []
-    for i in range(len(B.dome_names())):
+    for i in range(len(B.station_layout.ALL_DOMES)):
         name = B.dome_stage_name(i)
         wanted += [name, f"{name}_inside"]
     found = [name for name in B.STAGES if "dome" in name]
@@ -234,13 +237,20 @@ def geometry_problems() -> list[str]:
     def beside(cell):
         return {(cell[0] + f[0], cell[1] + f[1], cell[2] + f[2]) for f in faces}
 
-    for dome in B.station_layout.DOMES:
+    for dome in B.station_layout.ALL_DOMES:
         cells = domes.dome_cells(dome)
         solid = cells.shell | cells.floor
         if any(not beside(c) <= cells.all for c in cells.interior):
             problems.append(f"{dome.name}: an inside cell has a face on the sea")
-        if len(domes.openings(dome)) != 2:
-            problems.append(f"{dome.name}: not two mouths")
+        # a ring dome has two mouths and one more for each spur off it; a
+        # spur has the one it is reached by
+        mouths = (
+            1
+            if B.station_layout.is_spur(dome)
+            else 2 + len(B.station_layout.spurs_of(dome))
+        )
+        if len(domes.openings(dome)) != mouths:
+            problems.append(f"{dome.name}: not {mouths} mouths")
         for index, mouth in domes.openings(dome).items():
             if not mouth or not mouth <= cells.shell:
                 problems.append(f"{dome.name}: mouth {index} is not in its shell")
@@ -248,7 +258,7 @@ def geometry_problems() -> list[str]:
         reserved = tunnels.reserved_cells(dome)
         if not reserved <= cells.interior or (x, y - 1, z) not in solid:
             problems.append(f"{dome.name}: a reserved cell is not inside it")
-    for tunnel in B.station_layout.TUNNELS:
+    for tunnel in B.station_layout.ALL_TUNNELS:
         cells = tunnels.tunnel_cells(tunnel)
         a, b = tunnels.ends(tunnel)
         closed = cells.ring | cells.floor | cells.inside | set(cells.stairs)
@@ -379,14 +389,14 @@ def shell_check(index: int) -> Callable[[B.Context], list[str]]:
     def check(ctx: B.Context) -> list[str]:
         inside = B.STAGES[f"{B.dome_stage_name(index)}_inside"]
         empty = getattr(inside, "placeholder", False)
-        return domes.check_shell(ctx, ctx.layout.DOMES[index], empty)
+        return domes.check_shell(ctx, ctx.layout.ALL_DOMES[index], empty)
 
     return check
 
 
 def tunnel_check(index: int) -> Callable[[B.Context], list[str]]:
     def check(ctx: B.Context) -> list[str]:
-        return tunnels.check_tunnel(ctx, ctx.layout.TUNNELS[index])
+        return tunnels.check_tunnel(ctx, ctx.layout.ALL_TUNNELS[index])
 
     return check
 
@@ -438,6 +448,7 @@ def live_checks(world, wanted: list[str] | None = None) -> dict[str, list[str]]:
     names = [n for n in LIVE if n not in todos() and (wanted is None or n in wanted)]
     if not names:
         return {}
+    B.check_seed()
     online = B.players_online()
     if online and os.environ.get("FORCE") != "1":
         raise SystemExit(f"{', '.join(online)} online: not verifying (FORCE=1 to)")

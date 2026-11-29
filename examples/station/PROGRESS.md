@@ -263,6 +263,8 @@ has its rows in the table below):
 | 4 | The sloping tunnels walked both ways: the stairs under foot, headroom at each step, the falling water seen through the door from the Maze (looking down the slope) and from the Engine (looking up) | no |
 | 3, 4 | The later kits: a shield in the off hand and spectral arrows on first entering the Foundry; the brass helm, cuirass and sabre on first entering the Engine (do they replace what was worn as intended?) | no |
 | 3, 4 | Automatons with a player: they attack, do not fight each other, drop nothing, are gone when everyone leaves their dome, and are cleared from round the entrance when you respawn there | no |
+| 4 | The Engine's phase 1 at level 5 (round 7, `pour/aim`): do the automatons now come to you at main A behind its valve, follow you when you go from A to B to C, and come back after you die or step into the pavilion? Too many now? Does a far automaton's red hurt flash every 2 s show? (The rig showed it with a golem for the player, not with a player) | no |
+| 4 | The Engine with two players at two mains on different levels (round 7, `pour/aim` by level): does each get some automatons, or do they still pile onto one? On the same level they go to the nearer, as before. And the escort in phase 3: does it keep coming at you? (Tested offline only: the level split in the interpreter, not live) | no |
 | 1 | Nothing broken leaves an item (`block_drops` off): a pipe broken with the wrench, a lamp | no |
 | 1 | The reset buttons with two real players, and a late joiner | no |
 | 1 | One player alone (round 2): the reset and the dial's confirm need a second press within the 60 s ("press again to confirm"): understood, and not annoying | no |
@@ -338,16 +340,21 @@ has its rows in the table below):
 | 2 | The Flooded Dome's swims: stage B down the well, through the culvert, up the hatch with the gate open and shut, air left, the ladder out of the well; stage C the dive from the lower deck to the bars at the cabin's foot and up the hatch ladder, finding the gate; getting out of the water at every level (the two long ladders, each flight, a deck level with the surface); being in the water as a layer goes (any push, damage or suffocation); nothing spawns in the basin (fish, squid, drowned) |  no |
 | 2 | The Flooded Dome's gates with real bodies: never shutting on you, in its own cells or beyond it; standing against shut bars from outside does not open them; hands on the levers and a player's weight on each plate; the pump lever put back if moved |  no |
 | 2 | The Flooded Dome with two: holder and partner in sight at A, B and C (from plate B only a sliver of gate B shows: review 12); "Hold here. Swap next time." understood; one logging off mid-swim; the second arriving mid-clock (the plate comes only when the spring has run out); is holding three times dull |  no |
+| 7 | The Flooded Dome with two, round 7's hint: is the blinking marker lamp on the gauge noticed and understood (it blinks before anyone has let go, too); does "Keep the plate held / until the water stops!" show on letting go too early, once, and read clearly; "Stage A done / The water has stopped." at each stage's end; solo, "Throw it again until the water stops!" when the spring runs out |  no |
 | 2 | The Flooded Dome as a place: the crown (about 10 walkable cells: cramped for two?); the one-block bar rails, which can be hopped (into the tide clock's open cage from the dam's crest, onto the beam engine past the fence's ends: a repeater clicked there can stop a clock for good, review 4); falls from the high walk and the crown once dry (up to 16 blocks); lag when a stage ends or a player enters (about 1000 fills in one tick); titles, the bell, the gate and pump sounds, the bubbles, the drowned lamps under water, the tide clock's noise in the hall; the log's four pages fit; plaque and signs the right way round; labels readable under water; time, about 8 minutes for a first-time pair |  no |
 | 2 | The Gearworks alone, Easy, level 5: is "steam reaches 67 lengths" understood from the plaque, the steam board and the lit pipe; the steam stopping at the Great Gear's edge read as "find the clutch" (the sign on the back bridge, then the hint); laying 38 lengths while walking: pleasure or chore; about 7 minutes for a first run; the way round falling short read from the red board |  no |
 | 2 | The Gearworks' kit in the room itself: 64 pipe and a wrench lent within a second of entering, given back after being thrown away, taken on leaving and on solving; the pipe placing on rough brass and rough copper and nothing else; the wrench breaking laid pipe (under a second?) and not the built-in pipe, the tunnel's lamps or the pump engine's lamp; a broken pipe never dropping an item |  no |
 | 2 | The Gearworks' clutch by hand: the lever on the catwalk, the bell and lamps, the gear turning for 1.5 s under you (stand on it through the grating), the lever refusing to go back; pipe laid on the gear before the turn thrown off |  no |
 | 2 | The Gearworks with two: each player's pipe sticking to one metal (brass or copper), the bands changing every 5 or 6 lengths, a bay plate at the pipe store changing your kind (stand on it, about a second); one partner idle making the other walk down to the bays at each band (review 1.2: a second pair of bays on the gallery?); one leaving, the one left getting both |  no |
 | 2 | The Gearworks as a place: the climb (both floor stairs, the catwalk stair, the ladder at the right side, the squeeze past the fallen cog); stepping over laid pipe on the ring to reach a bridge; the six-block fall from the gear's rim and from the catwalk; light under the gallery; the steam board readable from the gallery and catwalk; the steam chest found from the entrance (the pipe store's rack hides it: review 5); the running lights and pinions (busy for good after the solve: review 7), the tappets, the tick, the hiss, the bells; the log's pages 3 and 4 fit (review 11); anything decorative taken for an input (the bay plates in solo, the built-in pipe) |  no |
+| 2 | The Gearworks' layouts (round 7, #183): three runs in a row give at least two different mains (never the same twice running), and the line of chat on entering says what is torn; a layout is kept when the room is left and entered again; nothing is seen to change as you walk in (the layout is built in the tick the first player enters) |  no |
+| 2 | The Gearworks, "the torn riser": the five upright lengths laid by hand up riser 1's pillar: the lower ones from the floor, the top one from the ladder up the pillar's cage (offline it is out of reach without the ladder) (aim past the pipe below at the rough face of the pillar); the wrench taking each up again; with two, copper for the lower two and brass for the upper three, without one's pipe shutting the other out; the ladder as a way up to the gallery (over the elbow, onto the ring) and the drop back down it; the pillar reading as track (rough) and not as dressing |  no |
+| 2 | The Gearworks, "the dip" and the drop pipe: the back bridge's gap and the two standpipes at its rail read as "the steam goes down and up here" (two lengths across the deck join them to the track); the gap in the bridge's track not taken for a place to lay; the run across the floor from the drop pipe's foot to the pump's pipe found (its bed is cut copper in the other layout); the standpipes and the floor run stepped over in the aisle; riser 2 missing noticed before the front ring is laid for nothing |  no |
 | 4 | The Clockwork Maze alone, Easy, level 5: is 6 s an hour enough to see a gate open and get through (and at levels 1 and 10)? The three hour colours (oxidised copper, iron, yellow) and the numerals in the tower's light; the Great Dial from the entrance, the atrium's hour lamps on each deck; the bell's three pitches heard over some 25 pistons at a strike (review 6.4: too loud, lost?); about 2 minutes for a clean run |  no |
 | 4 | The Maze's gliding lifts (round 2: there are no ladders, the lifts are the only way up; checked live carrying stand-ins): riding A, B and C up on their seats at the strike of Green (smooth?), being carried down at the strike of Gold (annoying?), getting on and off a seat, the Ram taking you down from the crown 3 s after the Regulator; with no ladders, can a player ever be stuck on a deck with no lift to come |  no |
 | 4 | The Maze, round 2, as a puzzle: the brass plans of each deck on the tower's face read and used to plan the route, against walking through whatever opens (deck 1 best 9 hours, deck 2 12); the clock made plain: the hand on the dial seen to sweep (and the short way from 11 to 12), the rim and every post's light in the hour's colour, the bell counting the hour, the warning in the last quarter |  no |
 | 4 | The Maze's timed floors: the thud and sparks over a floor in its last quarter (enough warning, at levels 7 to 10 too?), the drift down a deck read as "caught", not hurt; the wave w1 to w5 alone and as a pair |  no |
+| 7 | The Maze's deck 3 as a choice (round 7, not built live by its author): from lift B's top, do the east pocket (E1, E2), the gallery (N1, N2, N3) and the step from W4 straight onto W5 each look like a way on? Is the way (W1, W2, W3, W4, round by S1 and S2, onto W5 and through lift C's gate in Gold) found from deck 3's plan by the dial, read from the ground or the Walk (the plan is now 4 rows, 11 to 14 up)? The last run on foot: S1 to S2 to W5 and into lift C inside the one hour of Gold, after the lift has come down (at levels 7 to 10 too); the falls from the gallery into deck 2's two dead-end cells (a turn of the clock to get out: too hard a price?); two players on different branches |  no |
 | 4 | The Maze with two: the tower door's and F to K's plates (gold only while there), the signs changing, the Regulator's lever turning into two keys as the second arrives up top and back; stepping into a doorway as a gate shuts (it waits) |  no |
 | 4 | The Maze as a place: the closed bands over the wall tops and the lids on the machine cells (do the cells still read as machinery behind bars?), light under deck 2, the Tally Engine (does it count; its new lid), the pendulum's swing, the Walk (found, used, gives too much away?), the falls from the Walk's stairs (4 to 5 blocks, unrailed); the descent after solving and the pump event on the way; the lever, the recall button and the log by hand |  no |
 | 3 (round 3) | The Cargo Hold's crane as seen (built offline only so far): the glide of some 50 displays (the bridge 15 blocks in 3 s, the trolley 3 in 0.6 s, the hook a block in 0.2 s) smooth or juddering; the bridge passing over the funnel and over heads on the gantry walk; the chain a display a block (good enough?); the moment a crate turns from blocks to displays and back (a flicker?); the drum turning; the displays' light under the dome |  no |
@@ -1761,6 +1768,28 @@ the fault below); then the whole verify, 46/46 passed (2 TODO: the Gearworks and
   beside sluice line A); the `# noqa: E731` lines in the test (as
   `test_station_example.py` has).
 
+**Round 7: hold the plate until the water stops** (after the two-player
+play-test of 28 Nov, where a pair let go of a plate before the stage's
+target and took the stopped pump for a stage done). The gauge's lamp for
+the lowest layer the live stage must clear (layer 8, 4 and 1 for A, B and
+C, in both columns) now blinks, 10 ticks lit and 10 dark (`mark`); the
+water has stopped when it goes out. A plate let go with the pump thrown
+and the water above the target puts a title on the screens in the dome,
+"Keep the plate held / until the water stops!", and a line of chat to
+hold it until the stage says it is done (the blinking lamp is dark half
+the time, so it is no cue to let go): once a release (`let_go`, on the first step after the
+plate comes up). Solo, the spring running out with the pump thrown and
+the water above the target says "The sluice has shut / Throw it again
+until the water stops!" (`spring_out`). A stage done now says "Stage A
+done / The water has stopped." (was "Pump clear"); the duo chat line on
+a change of form says "One holds it until the water stops". All titles,
+not the actionbar, which the core rewrites every second. No block of the
+build changed (the marker is the gauge's own lamps), so only `datapack`
+is needed live. Offline: the live check, run in the simulation, now sees
+marker A lit and dark in both columns, and allows for it in its gauge
+counts (`falls`) and block plan (`as_state`); the test counts the titles
+(each stage done, one let-go, one spring run out) and the pack's lines.
+
 ### The Clockwork Maze (dome 6): findings
 
 **Round 1 only.** This section records the first Clockwork Maze. Round 2
@@ -1867,6 +1896,45 @@ review's 1.1 and 3.1):
   standing on a lift's top at the strike of Gold is carried down a deck
   (they climb back up the ladder); the pair search does not model it.
 
+**Round 7: deck 3 with real choices** (issue #182; offline only, not yet
+built or checked live). The play-test found the timed-floor deck "a
+straight route with no dead ends". Deck 3 grew from the ring of 5 floors
+round the atrium to 12 timed floors (every cell of the deck but the
+lifts'), on seven more cells over deck 2: the gallery (N1 to N3, the
+entrance's side), the east pocket (E1, E2) and the west loop (S1, S2).
+There are still no gates up there: a floor's two hours are its gate, and
+they are on deck 3's plan by the dial.
+
+- The rule that makes it a choice: a floor that begins this hour holds
+  through the next bell, one that began the hour before goes at it. So
+  the floor to wait for is the one that is not there yet, and a floor that
+  is there to step onto is often wrong.
+- The way (6 hours from lift B's top, as before): W1 in Green, W2 in
+  Iron, W3 in Gold, W4 in Green, S1 in Iron, then S2, W5 and lift C's gate
+  in Gold. W5 moved from Iron to Gold, so the old last step (W4 straight
+  onto W5) is now the trap by the lift: W5 is there in Green, when the
+  gate is shut, and goes at Iron.
+- The wrong branches: the east pocket (E1 Green, E2 Iron: a dead end
+  that holds through Gold's bell and goes at Green's); the gallery (N1
+  Iron, N2 Green, N3 Gold: at the strike of Iron N1 comes as W2 does, N2
+  is there beyond it, and N2 goes as N3 comes). A wrong branch is a
+  drift down to deck 2, never more: `solo_problems` and `pair_problems`
+  search all 12 floors (no floor is over another timed floor), and
+  `trap_problems` the falls.
+- `deck3()` measures it (best 6 hours with no fall; the bells every way
+  waits on: W2, W4, S1; the dead ends E2 and N1) and `puzzle_problems`
+  refuses a deck 3 with fewer than two dead ends.
+- Deck 3's plan moved a block up (its row 0 is now used and would sit in
+  deck 2's title); "up top" for the two keys is now the whole deck's
+  footprint; the hint at a first fall names the plans.
+- The live check reads every timed floor at every strike of two turns
+  against its hours, takes a stand-in down with E2, N2 and W5 at the
+  bells the plan gives, and reads lift C's gate shut with W5 there.
+- **Not proved**: anything live (`dome_<n>_inside` and the datapack are
+  to be built by the integrator, then `CHECKS=clockwork_maze`); that the
+  branches read as ways on and the plan can be read at that height; the
+  last run on foot within Gold at the high levels.
+
 ### The Gearworks (dome 2): findings
 
 `dome_gearworks.py` (its docstring has the puzzle and the functions),
@@ -1942,6 +2010,54 @@ commit:
   built-in lengths' dead writes, the `# noqa: E731` lambdas in the test).
   The test bench row's other items (the button, dying, the lift, the
   ravager) were not part of the hand test.
+
+#### The Gearworks, round 7: the main's layouts (#183)
+
+The steam's route is no longer the same every run. `LAYOUTS` in
+`dome_gearworks.py` are three mains over the one room; one is drawn when
+the room is first set up after a reset (`layout/draw`: never the one of
+the run before; the score `#gear.force` 1 to 3 draws a given one, for the
+check), built by `layout/<k>` (65 `setblock`s over the cells that
+differ), and kept until the next reset, which puts layout 0 back. The
+reach is the layout's short way and the level's spare lengths, as before.
+
+| Layout | Short way | To lay | Way round | Climbs | What changes |
+|---|---|---|---|---|---|
+| 0 the gallery main | 63 | 38 | 77 (in reach at levels 1, 2) | 2 | the room as it was |
+| 1 the torn riser | 61 | 41 | 97 (never in reach) | 2 | riser 1 laid by hand, upright, 5 lengths up its pillar, from the floor and a new ladder; riser 2 gone: a surviving drop pipe at the front bridge's rail and a floor run to the pump |
+| 2 the dip | 77 | 36 | 97 (never in reach) | 4 | the back bridge's span down: a surviving dip to the floor and up again (16 more lengths of steam); the front as layout 1 |
+
+New in the room in every layout (a rebuild of `dome_2_inside` is
+needed): a cage of grating round riser 1's pillar and a ladder up it
+beside the riser (floor to gallery); a timber under three cells of the
+bridges' decks; cut copper in the floor where layout 1's run lies. The
+main is 199 lengths in all (166 before).
+
+**Proved offline** (`tests/test_station_dome_gearworks.py`, the new
+`test_station_gearworks_layouts` and `layout_problems`), for each layout:
+the short way and the way round as long as the table says; solved by the
+short way in the pack's model at levels 1, 5 and 10 and the reach right
+at all ten; the way round falling short where the table says; a length
+left out never solving; no face of track open but onto a length of its
+own metal (`stray_cells`, which now knows the two metals: the duo form's
+pipe goes only where it is meant to); the walks; a hand for every length
+to lay, to place it on its track and to take it up, with every other
+length already laid (`hand_problems`: a clear line of at most 4 blocks
+from the eye of a player standing in the middle of a cell they can get
+to, the ladders climbed); nothing new got to by standing on pipe but the
+pipe's own top, and no pit made (`climb_problems`); the draw (never the
+last one, either of the others, kept over an empty room).
+
+**Not proved**: anything live. The check (`CHECKS=gearworks`) was
+extended (each layout forced: its blocks, its reach, the way round
+falling short, the short way solving; three free draws) but has not been
+run: the main session builds live. `hand_problems` is geometry, not a
+hand: see the play-test list. To look at after the build: the new ladder
+hangs on grating (a whole cube, so it should hold; solid copper there
+hides the steam board from the riser's foot). The check lets go of
+`#gear.force` (and puts `#gear.last` back) however it ends; only if the
+connection drops can it be left forced, at any of 1 to 3: after
+reconnecting, set it to 0, or every run gets that layout.
 
 ### The pump levers (after the play-test)
 
@@ -2442,6 +2558,137 @@ To remember, not changed yet:
   while the plate is held, and the players let go before the water reached
   the stage's target. Consider a hint, such as the gauge or a title "Hold
   the plate until the water stops".
+
+## Round 7: the Engine's automatons lost their players (28 Nov 2026)
+
+The owner, level 5: few automatons bother you at the mains in phase 1,
+though round 6 raised the cap. Measured live with stand-ins at the mains
+and an iron golem on each deck for the player (`NoAI`, 1000 health, not
+`Invulnerable`: an invulnerable mob is no target), 2 minutes each:
+
+- The pour works: 5 cast alone, 8 for two, the cap full the whole time,
+  none removed. The sight is the trouble: no main's deck is in sight from
+  any of the four hatches in the plinth (the Engine, columns and the
+  mains' own valves and gauges are in the way). A mob forgets a target it
+  has not seen for 3 s and finds none it cannot see.
+- Set on a golem that stays put on the deck (the touch at the cast), the
+  automatons reached it: one or more within 4 blocks of A, B or C in 89 to
+  93% of the samples. Never set on it: none came to A in 2 minutes.
+- Set on a golem by the way in that then went to main A or C (as a player
+  walks to a lever), or that went from there to A and B for two: none
+  came to any main in the 1.5 minutes after, and the cap stayed full of
+  them standing idle by the plinth, so none more was cast.
+- With the re-aiming (`pour/aim`: every 2 s each automaton not by a
+  player is touched again by the nearest one in the arena, a generic hurt
+  that pushes nobody), the same moves: 88% at A, 84% at C. For two, both
+  moving to A and B: all eight went to A (the nearest), none to B.
+- The named automatons the server log shows "killed" together at the
+  world spawn's x and z, 120 below: that is `mob/remove` (it is run as the
+  mob but not at it, so its `tp ~ -120 ~` is from the world spawn), the
+  core's removal when a dome empties, on a reset and round the entrance
+  at a respawn, and the Engine's own at
+  the third main, the breach and the win.
+
+## Round 7: the Switchboard, an optional spur (28 Nov 2026)
+
+Issue #177. Written and tested offline, then built live and its
+`switchboard` check run (see "What the live check showed" below).
+
+- **A spur** (`station_layout.SPURS`): a dome that is not in the ring,
+  reached from a ring dome by a dead-end branch tunnel. The Switchboard is
+  dome 10, north of the Signal Room; its branch is tunnel 10, 24 long,
+  climbing 8 by stairs to a floor at y 45 on the shelf the sea floor
+  rises to there. `DOMES` and `TUNNELS` are still the ring; `ALL_DOMES`
+  and `ALL_TUNNELS` add the spurs. The station's box grows two chunks
+  north (299 chunks forceloaded); the craters are carved within the
+  ring's own box (`RING_BOUNDS`) so none moves.
+- **Optional in the core** (game.py, "Spurs"): its own `st.dome`,
+  `#occ10`, `#form10`, hooks and `#d10`; open when the Signal Room is
+  solved (its pump wakes with the Signal Room's own, and is left out of
+  `#pumps`); solved is a title and `#d10` 2. Not in "Domes x of 9", not
+  needed to win, no kit beyond the Signal Room's place.
+- **Not on the Pump House's map, no fast travel**: at the map's scale it
+  falls below the frame, and the map was to be left as it is. It is a
+  secret: the second pump engine in the Signal Room and the Engine's log
+  give it away.
+- **The board** (dome_switchboard.py): real levers, dust, repeaters,
+  torches and lamps on the floor; AND, OR and NOT gates; the datapack
+  only reads the four lamps. `simulate` is a model of the board as built;
+  the tests hold it to the truth table for all 64 settings and prove
+  every target of every level can be met.
+- **The arc rod**: a new core hook, `dome/<n>/arc`; the Engine's staggers
+  the Master and Old Grinder (dome_boss.py); a fifth page in the Engine's
+  log says where to find one.
+- **Shared files touched**: station_layout.py (spurs, `RING_BOUNDS`),
+  domes.py and tunnels.py (`ALL_*`, `engines_in`, `BRANCHES`, a branch's
+  side door reserved two deep), game.py (spurs, the `arc` hook),
+  build_station.py and verify_station.py (stages and checks by
+  `ALL_*`), seabed.py (the spur in the plan; craters within the ring's
+  box), game_checks.py (`ALL_*` lookups), dome_signal.py (its build
+  keeps every engine in the dome), dome_boss.py (`arc`, the log's page).
+  dome_start.py is untouched. Five other tests took a line each: the
+  Engine's log may have five pages; the Signal Room's build leaves every
+  engine in the dome; the ring helpers look a branch's lever up in
+  `ALL_TUNNELS`; the resite's chunk count (299); and the Flooded Dome's
+  "no water over a fixture" looks at the fill's own box, not only its
+  heights (the branch tunnel is flooded at y 43 and up, far away).
+- **Not redrawn**: `layout_plan.png` and `seabed_plan.png`
+  (`render_layout.py`, `render_seabed.py` still draw the ring alone).
+
+### To build live
+
+Stages, in order: `site,datapack,dome_10,dome_10_inside,tunnel_10`, then
+`seabed,seabed_water` (the plan changed with the box: the seabed stage
+clears what it left before and lays the new plan). `tunnel_10` cuts the
+mouth in the Signal Room's north shell and stands the second engine
+there; the Signal Room's own stage need not run. The Engine's log gets
+its new page from `function station:dome/9/book`, or the next
+`dome_9_inside`. Checks: `shell_10,tunnel_10,switchboard,shell_7`, and
+`signal_room`. The spur opens when the Signal Room is restored: on a save
+where it already is, open it by hand with `function
+station:tunnel/10/ready` and `scoreboard players set #d10 st 1` (a new
+run opens it as it plays).
+
+### What the live check showed
+
+The `switchboard` check sets all 64 lever settings on the real board and
+reads its four real lamps against the model, plays a solo game to the end
+at level 5 with the duo rule tried on the way, and fires an arc at a
+stand-in automaton. Run live, it showed three things, each now in the
+check:
+
+- A lever set on by command does not tell its brass (a hand's does):
+  the check puts a block over the lever's repeater and takes it away.
+- At 16 ticks a setting, a few settings read wrong now and then (the
+  torches flicked that fast misread; at 60 none did), so each now gets
+  40.
+- A stand-in on the floor of a desk's box is not in it (a marker has no
+  height; a player is): the duo's stand-ins stand half a block up.
+
+### Not proven live
+
+- A right-click with the rod counted by `minecraft.used:
+  minecraft.carrot_on_a_stick` in adventure mode with no pig near; the
+  `item_model` (a lightning rod in the hand); `NoAI` set and cleared by
+  `data merge`; `damage ... minecraft:lightning_bolt` on the Master and
+  the ravager; the stagger itself (Slowness 6, Weakness 2).
+- The mouth cut into a built Signal Room seen by a player: the door's
+  frame and the engine beside the battery house (`shell_7` and
+  `tunnel_10` count blocks only).
+- A hand on a lever, and anything aimed at players: titles, sounds, the
+  rod's give.
+
+### For the owner's play-test (the Switchboard)
+
+- Is the second pump lever in the Signal Room found, and is two pumps
+  waking at once confusing?
+- Can the board be read from the floor, or does it want a gallery?
+- Walking on the board: does anything get in the way (the torches, the
+  gates)?
+- Levers at foot height on the brass: are they easy to hit?
+- Does the rod help against the Master without making him easy? Is 3
+  charges right?
+- Two players: does MAN BOTH DESKS read, and is the split fun?
 
 ## Known problems / notes
 

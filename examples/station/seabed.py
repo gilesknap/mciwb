@@ -74,7 +74,7 @@ SEED = 20261126
 #: clear blocks between the dressing and a dome's shell or a tunnel's glass
 MARGIN = 3
 #: the sea floor that is dressed: not the ravines, and nothing near the top
-FLOOR_LOW = min(d.floor_y for d in layout.DOMES) - 2
+FLOOR_LOW = min(d.floor_y for d in layout.ALL_DOMES) - 2
 FLOOR_HIGH = layout.SEA_LEVEL - 12
 MOUND_MAX = 4  # the most coral blocks in a column
 #: the water's biome (None: leave the sea as it is)
@@ -185,11 +185,11 @@ def protected() -> np.ndarray:
     xs = np.arange(x1, x2 + 1)[:, None]
     zs = np.arange(z1, z2 + 1)[None, :]
     out = np.zeros((x2 - x1 + 1, z2 - z1 + 1), bool)
-    for d in layout.DOMES:
+    for d in layout.ALL_DOMES:
         reach = d.radius + 0.5 + MARGIN + 1
         out |= (xs - d.centre[0]) ** 2 + (zs - d.centre[1]) ** 2 < reach**2
     half = tunnels.DOOR_HALF_WIDTH + 1 + MARGIN  # the glass, and the margin
-    for t in layout.TUNNELS:
+    for t in layout.ALL_TUNNELS:
         lo_x, hi_x = sorted((t.a[0], t.b[0]))
         lo_z, hi_z = sorted((t.a[2], t.b[2]))
         ax, az = domes.across(t.step)
@@ -296,8 +296,12 @@ def carved(surveyed: np.ndarray) -> np.ndarray:
         along_z = np.maximum(0, np.maximum(lo_z - zs, zs - hi_z))
         out = np.hypot(along_x, along_z) - (tunnels.DOOR_HALF_WIDTH + 1.5)
         target = np.minimum(target, rise(min(t.a[1], t.b[1]), out, TRENCH_FLAT))
-    # the box's edge is the survey's floor: the terraces climb to it there
+    # the ring's box's edge is the survey's floor: the terraces climb to it
+    # there (the ring's, not the whole box: a spur, which widens the box,
+    # must not move a crater that is already carved)
+    (x1, _, z1), (x2, _, z2) = layout.RING_BOUNDS
     edge = np.minimum(np.minimum(xs - x1, x2 - xs), np.minimum(zs - z1, z2 - zs))
+    edge = np.maximum(edge, 0)
     target = np.maximum(target, surveyed - CRATER_RISE * edge)
     target = np.maximum(target, CARVE_ABOVE + 1)
     return np.minimum(surveyed, target).astype(int)
@@ -546,14 +550,14 @@ def plan() -> dict[Cell, str]:
     """
     p = _Plan(site())
     # the lights first: the reefs leave their columns alone
-    for dome in layout.DOMES:
+    for dome in layout.ALL_DOMES:
         p.lanterns_round(dome, MARGIN + 1, RING_GAP)
-    for tunnel in layout.TUNNELS:
+    for tunnel in layout.ALL_TUNNELS:
         p.lanterns_beside(tunnel)
-    for dome in layout.DOMES:
+    for dome in layout.ALL_DOMES:
         p.lanterns_round(dome, MARGIN + 10, OUTER_GAP)
     p.lanterns_over()
-    for dome in layout.DOMES:
+    for dome in layout.ALL_DOMES:
         p.reefs_round(dome)
         p.pickles_round(dome)
     for x, z in p.squares(REEF_GRID):
@@ -609,9 +613,9 @@ def census(blocks: dict[Cell, str] | None = None) -> dict[str, int]:
 def structure_cells() -> frozenset[Cell]:
     """every cell of the domes and the tunnels"""
     cells: set[Cell] = set()
-    for d in layout.DOMES:
+    for d in layout.ALL_DOMES:
         cells |= domes.dome_cells(d).all
-    for t in layout.TUNNELS:
+    for t in layout.ALL_TUNNELS:
         c = tunnels.tunnel_cells(t)
         cells |= c.ring | c.floor | c.inside | set(c.stairs)
     return frozenset(cells)

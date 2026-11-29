@@ -148,8 +148,15 @@ two come up twice in it), and one is used only with a player in reach
 (``NEAR``) who is on its level (``LEVELS``, ``pour/levels``); if the whole
 round finds none (a player on a deck far from its hatch) any hatch with a
 player in reach is used. Any automaton that gets into the pavilion is put
-back at its hatch. None is cast while the fire door's lever stands. Their
-dress, team, loot, count and removal are the core's.
+back at its hatch. None is cast while the fire door's lever stands. Each is
+set on the nearest player in the arena as it comes, and again every two
+seconds while it is not by one, in phase 1 and in the escort of phase 3
+(``pour/aim``): on the nearest player on its own level, or with nobody
+there the nearest in the arena, so that two players at two mains each
+keep some. A mob forgets a target it has not seen for 3 s and never finds
+one it cannot see, and from the Engine's plinth no main's deck is in
+sight. Their dress, team, loot, count and
+removal are the core's.
 
 **State** (scores in ``st``, all ``#b7.<name>``): ``phase`` 0 watchful,
 1 the mains, 2 the breach, 3 the Master, 4 the Master waiting (the dome
@@ -159,8 +166,8 @@ since there were two; for each main x: ``g<x>`` its gauge (a lamp is
 ``LAMP``), ``l<x>`` shut or not, ``r<x>`` ready this step, ``w<x>``
 winding this step; ``shut`` how many are shut; ``amb`` which of A and B
 waits for the other; ``t`` steps in the phase; ``next`` steps to the next
-automaton, ``cap`` the cap now, ``hatch`` the place in the hatches' round
-last tried; ``fire`` 1 while the fire door's lever stands (all three mains
+automaton, ``aim`` ``t`` in the round of re-aimings, ``cap`` the cap
+now, ``hatch`` the place in the hatches' round last tried; ``fire`` 1 while the fire door's lever stands (all three mains
 shut, phase 1 still); ``live`` 1
 once the room is set up; ``out`` the lamps of the way out lit; ``lmp<x>``
 and ``was<x>`` the lamps of a gauge now and a step ago; ``an`` the ticks
@@ -311,10 +318,20 @@ CAP = {1: 5, 2: 8}  # automatons alive at once with no main shut, by form
 GAP = {1: 5, 2: 4}  # steps between automatons, by form
 FIRST = 8  # steps from the first lever to the first automaton
 NEAR = 30  # a hatch is used with a player this close
+#: steps between re-aimings (``pour/aim``): within the 3 s a mob keeps a
+#: target it cannot see, after which it never finds a player out of its
+#: sight again (the rig: with no aim, none of five came to main A in 2 min)
+AIM = 4
+#: how close to a player in the arena an automaton of each kind must be not
+#: to be re-aimed: a Riveter shoots from up to 15 blocks off
+AIM_NEAR = {"stoker": 6, "riveter": 16, "husk": 6}
 RIVETERS = {1: 2, 2: 3}  # the most Riveters alive, by form
 MEND = 10  # steps with nobody in the arena before the Master mends
 # phase 2
 RAVAGER_HP, RAVAGER_DAMAGE = 100, 120  # as ``mob/dress`` takes them
+#: Old Grinder's pace: a fifth below a ravager's own 0.3, so that a player
+#: can dodge him
+RAVAGER_SPEED = 0.24
 MASTER_HP, MASTER_DAMAGE = 40, 50
 #: who rides the ravager. A husk draws armour, and the rig saw one ride and
 #: strike from a ravager's back; a ravager fights by itself only under a
@@ -422,6 +439,7 @@ RECALL_TAG = "st.recall7"
 GOVERNOR_TAG = "st.b7.gov"
 ARENA = "st.b7.arena"  # a player or stand-in in the dome and out of the pavilion
 LEVEL_TAG = "st.b7.lv"  # and the level they are on: ``st.b7.lv0`` the floor, ...
+AIM_TAG = "st.b7.aim"  # an automaton to be re-aimed, while ``pour/aim`` runs
 FIRE_TAG = "st.b7.fire"  # the label of the fire door's lever
 BOSS, RAVAGER, RIDER = "st.b7.boss", "st.b7.rav", "st.b7.rider"
 #: the governor's turn a tick, in degrees: the speeds the pack uses
@@ -925,6 +943,9 @@ def plaque_signs() -> tuple[tuple[str, ...], ...]:
 
 
 LOG_TITLE, LOG_AUTHOR = "Engine House log", "O. Finch"
+#: the arc rod's stagger of the Master and Old Grinder (see ``arc``): how
+#: far from the player it reaches, how long it lasts (s), what it hurts
+ARC_REACH, ARC_STAGGER, ARC_HURT = 10, 4, 8
 
 
 def log_pages(dome: Dome) -> list[str]:
@@ -951,6 +972,10 @@ def log_pages(dome: Dome) -> list[str]:
         "It had stopped listening to me. It listens to Marsh. He wears our "
         "brass, rides what it cast him, and calls himself the Master.\n"
         f"{end}\nGo home by the {exit_name(dome)} airlock.\nO. Finch",
+        "A note, pinned in.\n\nThe Switchboard, north of the Signal Room, "
+        "kept the arc rods. A jolt stops his automatons where they stand and "
+        "staggers what he rides. Three charges each. Fetch one first, if he "
+        "is too much for you.",
     ]
 
 
@@ -1912,6 +1937,16 @@ def _xyz(cell: Cell) -> str:
     return f"{cell[0]} {cell[1]} {cell[2]}"
 
 
+def _aim_lines(call: Any) -> list[str]:
+    """the re-aiming (``pour/aim``), every ``AIM`` steps of a phase with
+    automatons: phase 1 and phase 3's escort"""
+    return [
+        _op("aim", "=", "#b7.t"),
+        _op("aim", "%=", f"#{AIM}"),
+        f"execute {_if('aim', 0)} run {call('pour/aim')}",
+    ]
+
+
 def _setblock(cell: Cell, block: str) -> str:
     return f"setblock {_xyz(cell)} {block}"
 
@@ -2013,6 +2048,7 @@ def pair_summon(
     return (
         f"summon minecraft:ravager {where} "
         f'{{Tags:[{listed}],CustomName:"{MOUNT_NAME}",{common},'
+        f'attributes:[{{id:"minecraft:movement_speed",base:{RAVAGER_SPEED}d}}],'
         f"Passengers:[{master_nbt(rider_tags, common)}]}}"
     )
 
@@ -2056,7 +2092,7 @@ def functions(pack: dp.Pack) -> None:
     boss = f"@e[tag={BOSS}]"
     heart = place.spot  # where the Engine's sounds come from
     torches = clock_torches(place)  # out at the win, back at the reset
-    pack.constants(OBJ, 2, 4, 8, 16, 32, 50, 60, 100, LAMP)
+    pack.constants(OBJ, 2, 4, 8, 16, 32, 50, 60, 100, LAMP, AIM)
 
     def fid(name: str) -> str:
         return pack.id(f"{base}/{name}")
@@ -2384,6 +2420,11 @@ def functions(pack: dp.Pack) -> None:
         ],
     )
 
+    def nearest(more: str = "") -> str:
+        """the nearest player in the arena (and ``more``, as ``tag=x,``):
+        whom an automaton is set on, by a touch "by" them"""
+        return f"{game.WHO[0]},tag={ARENA},{more}sort=nearest,limit=1]"
+
     kinds = (automatons.STOKER, automatons.RIVETER, automatons.SLAG_HUSK)
     for i, hatch in enumerate(place.hatches):
         pack.function(
@@ -2405,13 +2446,50 @@ def functions(pack: dp.Pack) -> None:
                 f"execute as {automatons.selector(INDEX, f'tag={automatons.NEW}')} "
                 "run attribute @s minecraft:follow_range base set 48",
                 f"execute as {automatons.selector(INDEX, f'tag={automatons.NEW}')} "
-                "at @s run damage @s 0.01 minecraft:mob_attack by "
-                f"{game.PLAYERS[:-1]},tag={ARENA},sort=nearest,limit=1]",
+                f"at @s run damage @s 0.01 minecraft:mob_attack by {nearest()}",
                 *(automatons.dress_kind_line(INDEX, kind) for kind in kinds),
                 f"particle minecraft:large_smoke {middle(hatch, 1)} 0.3 0.5 0.3 0.02 12",
                 sound("block.iron_trapdoor.open", hatch, 1.5, 0.6),
             ],
         )
+
+    # every ``AIM`` steps, each automaton not by a player in the arena is
+    # set on the nearest player on its own level (``pour/levels``), or with
+    # nobody there on the nearest in the arena (a touch "by" them, as at its
+    # cast; the generic hurt pushes nobody back). A mob drops a target it
+    # has not seen for 3 s and finds no player it cannot see: round the
+    # Engine and behind a main's valve that is most of them. By level, two
+    # players at two mains each keep their own (by distance alone, all went
+    # to the nearer one)
+    def on_level(n: int) -> str:
+        return f"{game.WHO[0]},tag={ARENA},tag={LEVEL_TAG}{n}]"
+
+    pack.function(
+        f"{base}/pour/aim",
+        [
+            call("pour/levels"),
+            *(
+                f"execute as {automatons.selector(INDEX, f'tag={kind.tag}')} at @s "
+                f"unless entity @e[tag={ARENA},distance=..{AIM_NEAR[kind.key]}] "
+                f"run tag @s add {AIM_TAG}"
+                for kind in kinds
+            ),
+            *(
+                line
+                for n, band in enumerate(place.levels)
+                for line in (
+                    f"execute as @e[tag={AIM_TAG},{box(band)}] at @s "
+                    f"if entity {on_level(n)} run damage @s 0.01 minecraft:generic "
+                    f"by {nearest(f'tag={LEVEL_TAG}{n},')}",
+                    f"execute as @e[tag={AIM_TAG},{box(band)}] "
+                    f"if entity {on_level(n)} run tag @s remove {AIM_TAG}",
+                )
+            ),
+            f"execute as @e[tag={AIM_TAG}] at @s "
+            f"run damage @s 0.01 minecraft:generic by {nearest()}",
+            f"tag @e[tag={AIM_TAG}] remove {AIM_TAG}",
+        ],
+    )
     riveters = automatons.selector(INDEX, f"tag={automatons.RIVETER.tag}")
     pack.function(
         f"{base}/pour/kind",
@@ -2511,6 +2589,7 @@ def functions(pack: dp.Pack) -> None:
             f"{box(place.fence)}] run tp @s {middle(place.back)}",
         ]
     pack.function(f"{base}/fence", fence)
+    aim = _aim_lines(call)
     pack.function(
         f"{base}/p1",
         [
@@ -2519,6 +2598,7 @@ def functions(pack: dp.Pack) -> None:
             call("p1/wind"),
             # (no automaton is cast while the fire door's lever stands)
             f"execute unless score {_s('fire')} matches 1 run {call('pour')}",
+            *aim,
             call("fence"),
             f"execute {_if('shut', '3..')} run {call('all_shut')}",
         ],
@@ -2724,6 +2804,32 @@ def functions(pack: dp.Pack) -> None:
         ],
     )
     pack.function(f"{base}/book", [_setblock(place.lectern, logbook(dome))])
+    # the arc rod (the Switchboard's prize, dome_switchboard.py) fired in
+    # this dome: the core's ``arc`` hook, as and at the player. The Master
+    # and Old Grinder within ``ARC_REACH`` are staggered: all but rooted
+    # and striking weakly for ``ARC_STAGGER`` s, and hurt a little
+    # (``ARC_HURT``; nothing while nobody is in the arena: they are then
+    # past hurting). It helps, a few times; it does not win the fight
+    # (with phase 2 off there is no Master: it then finds nobody)
+    pack.function(
+        f"{base}/arc",
+        [
+            f"execute as @e[tag={BOSS},distance=..{ARC_REACH}] at @s "
+            f"run function {fid('arc/hit')}"
+        ],
+    )
+    pack.function(
+        f"{base}/arc/hit",
+        [
+            f"effect give @s minecraft:slowness {ARC_STAGGER} 5 true",
+            f"effect give @s minecraft:weakness {ARC_STAGGER} 1 true",
+            f"effect give @s minecraft:glowing {ARC_STAGGER} 0 true",
+            f"damage @s {ARC_HURT} minecraft:lightning_bolt",
+            "particle minecraft:cloud ~ ~1.5 ~ 0.8 1 0.8 0.05 40",
+            "playsound minecraft:entity.iron_golem.damage hostile "
+            f"{game.in_dome(INDEX)} ~ ~ ~ 2 0.8",
+        ],
+    )
     # the brow: the run's clock in binary, minutes over seconds
     brow = [
         _op("m", "=", "#secs"),
@@ -3378,6 +3484,7 @@ def _phase_2(
             f"run effect give {boss} minecraft:regeneration 2 2 true",
             call("p3/vent"),
             f"execute {_if('esc', '1..')} run {call('p3/escort')}",
+            *_aim_lines(call),  # (the escort comes from the same hatches)
             call("fence"),
         ],
     )
@@ -3462,8 +3569,9 @@ def check(ctx: Any) -> list[str]:
     and up the ramps, and fight fairly; how the Master looks (that his
     armour, trims and name are drawn, how he sits on the ravager at his
     size) and how dim the room is with the floor's lanterns down; the governor seen turning (its displays are only counted); the
-    automatons set on the nearest player as they come (a stand-in is no
-    ``@a``).
+    automatons set on the nearest player as they come and again every
+    two seconds while not by one (a stand-in is no ``@a``; the re-aiming
+    is only run, to show it loads).
 
     It refuses while a run is in progress (``game_checks.no_run``): the
     scores it puts back are the run's, not the room's or the tunnel's
@@ -3850,6 +3958,11 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         "is ",
     )
     expect(f"an automaton's follow range ({reply!r})", "48" in reply, True)
+    # the re-aiming loaded (a line the game refuses drops the function);
+    # that it sets them on a player only a player can show. The reply must
+    # name the function (an empty one is sent again): safe, it only re-aims
+    reply = ctx.cmd(f"function {ctx.pack.id(base + '/pour/aim')}", "function")
+    expect(f"the re-aiming runs ({reply!r})", "Unknown" in reply, False)
     ctx.cmd(f"tp {automatons.selector(INDEX, 'limit=1')} {entrance}")
     steps(2)
     fenced = ctx.count(automatons.selector(INDEX, dp.box_selector(*place.fence)))

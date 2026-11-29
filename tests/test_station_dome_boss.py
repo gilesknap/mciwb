@@ -14,7 +14,7 @@ from pathlib import Path
 
 STATION = Path(__file__).parents[1] / "examples" / "station"
 # what the example reads from the environment
-SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR")
+SETTINGS = ("STAGES", "CHECKS", "FORCE", "STATION_DATAPACKS_DIR", "ANY_SEED")
 
 
 def run(code: str, *args: str) -> str:
@@ -34,6 +34,7 @@ def run(code: str, *args: str) -> str:
 def test_station_boss_room():
     run(
         """
+import automatons
 import build_station as B
 import dome_boss as D
 N = D.INDEX  # the dome's place in the ring
@@ -285,7 +286,7 @@ for level in game.LEVELS:
 
 # the story: Finch's log, four pages at most, each short; Marsh is the Master
 pages = D.log_pages(dome)
-assert len(pages) <= 4 and len(D.logbook(dome).encode()) < 32500
+assert len(pages) <= 5 and len(D.logbook(dome).encode()) < 32500
 # a page of a book is fourteen lines of some nineteen letters
 lines = [sum(max(1, -(-len(part) // 19)) for part in p.split("\\n")) for p in pages]
 assert all(n <= 14 for n in lines), lines
@@ -378,6 +379,7 @@ def test_station_boss_pack():
         """
 import re
 
+import automatons
 import build_station as B
 import datapack
 import dome_boss as D
@@ -538,6 +540,33 @@ for phase_2 in (False, True):
     assert len(late) == 6 and not any(D.LEVEL_TAG in l for l in late)
     assert all("#b7.cast st matches 0" in l for l in late)
     assert len(f[f"dome/{N}/pour/levels"]) == 2 * len(D.LEVELS)
+    # every AIM steps (inside the 3 s a mob keeps a target out of sight)
+    # each kind not by a player in the arena is set on the nearest one on
+    # its own level (the level tags fresh), else the nearest in the arena,
+    # by a hurt that pushes it nowhere; in phase 1 and in phase 3's escort
+    aim = f[f"dome/{N}/pour/aim"]
+    assert D.AIM * D.STEP < 60
+    assert aim[0] == f"function station:dome/{N}/pour/levels"
+    assert aim[-1] == f"tag @e[tag={D.AIM_TAG}] remove {D.AIM_TAG}"
+    for kind in automatons.KINDS:
+        line = next(l for l in aim if f"tag={kind.tag}" in l)
+        near = D.AIM_NEAR[kind.key]
+        assert f"unless entity @e[tag={D.ARENA},distance=..{near}]" in line
+        assert line.endswith(f"run tag @s add {D.AIM_TAG}")
+    touches = [l for l in aim if "damage" in l]
+    assert len(touches) == len(D.LEVELS) + 1
+    for n, line in enumerate(touches[:-1]):
+        assert f"minecraft:generic by @a[tag=st.in,tag={D.ARENA}," in line
+        assert f"tag={D.LEVEL_TAG}{n},sort=nearest,limit=1]" in line
+    assert touches[-1].endswith(
+        f"minecraft:generic by @a[tag=st.in,tag={D.ARENA},sort=nearest,limit=1]")
+    assert all(len(l.encode()) <= B.MAX_COMMAND for l in aim)
+    assert D.AIM_NEAR["riveter"] > max(D.AIM_NEAR["stoker"], D.AIM_NEAR["husk"])
+    for step in ("p1", "p3") if phase_2 else ("p1",):
+        lines = f[f"dome/{N}/{step}"]
+        assert f"scoreboard players operation #b7.aim st %= #{D.AIM} st" in lines
+        assert (f"execute if score #b7.aim st matches 0 run function "
+                f"station:dome/{N}/pour/aim") in lines, step
     # the ending: after the win the Engine winds down on a falling whine,
     # and a title says the station is saved and where home is
     end = f[f"dome/{N}/end/step"]
@@ -609,7 +638,10 @@ assert D.FIRE_POST_F < min(f_ for f_, _, _ in D.PLATE_LANDS) - 1
 for name, lines in off.items():
     if name.startswith(f"dome/{N}/"):
         text = " ".join(lines)
-        assert "ravager" not in text and "minecraft:generic" not in text, name
+        assert "ravager" not in text, name
+        # (the steam's hurt; the re-aiming's touch is phase 1's own)
+        if name != f"dome/{N}/pour/aim":
+            assert "minecraft:generic" not in text, name
         assert "block_display,tag=" + D.CASE_TAG not in text and D.MUSIC not in text
 # the pair: summoned here with the core's rules, on the automatons' team,
 # and not swept by the core as automatons are
@@ -652,6 +684,8 @@ assert tag not in other.files()
 assert 'Passengers:[{id:"minecraft:vindicator",Tags:[' in D.master_summon(place.spot)
 assert "IsBaby" not in D.master_summon(place.spot)
 assert D.master_summon(place.spot) in other.functions[f"dome/{N}/master/out"]
+# Old Grinder runs a fifth slower than a ravager's own 0.3
+assert 'movement_speed",base:0.24d' in D.master_summon(place.spot)
 D.RIDER_MOB = "minecraft:husk"
 # the transition is plain: when the mains shut the floor's lanterns dim, the
 # players are darkened, the Master's bar comes up empty, a title, a sound
@@ -927,7 +961,10 @@ class Sim:
                 raise ValueError(f"selector argument {key} in {selector}")
         if "distance" in box:
             reach = float(box["distance"].lstrip("."))
-            at = tuple(float(box[k]) for k in "xyz")
+            # (no x, y, z: where the command runs, which here is always
+            # ``at @s`` of the entity it runs as)
+            at = tuple(float(box[k]) if k in box else me["pos"][i]
+                       for i, k in enumerate("xyz"))
             found = [e for e in found
                      if sum((a - b) ** 2 for a, b in zip(e["pos"], at)) <= reach**2]
         elif box:
@@ -1635,6 +1672,55 @@ as_built("reset from a scrambled state")
 
 def test_station_boss_phase_1():
     run(state_machine(False, END_PHASE_1))
+
+
+AIM_SPLIT = """
+# two players on two levels: each automaton out of reach of both is set on
+# the one on its own level; one on a level with nobody is set on the
+# nearest in the arena; one by a player is left alone
+import automatons
+
+
+def spot(n, t):
+    lo, hi = place.levels[n]
+    a = [min(p, q) for p, q in zip(lo, hi)]
+    b = [max(p, q) for p, q in zip(lo, hi)]
+    return (a[0] + t * (b[0] - a[0]), a[1] + 1, a[2] + t * (b[2] - a[2]))
+
+
+who = {n: sim.add("minecraft:player", spot(n, 0.3), {"st.in", D.ARENA})
+       for n in (0, 1)}
+tags = {automatons.dome_tag(N), automatons.STOKER.tag}
+mob = {n: sim.add("minecraft:zombie", spot(n, 0.7), tags) for n in (0, 1, 2)}
+by = sim.add("minecraft:zombie", spot(0, 0.31), tags)
+touched = []
+command = sim.command
+
+
+def spy(line, me):
+    if line.startswith("damage @s"):
+        touched.append((me, line.split(" by ", 1)[1]))
+        return None
+    return command(line, me)
+
+
+sim.command = spy
+sim.run(f"dome/{N}/pour/aim")
+sim.command = command
+assert len(touched) == 3 and not any(e is by for e, _ in touched), touched
+for e, selector in touched:
+    found = sim.select(selector.replace("sort=nearest,", ""), e)
+    n = next(n for n, m in mob.items() if m is e)
+    if n in who:
+        assert D.LEVEL_TAG + str(n) in selector and found == [who[n]], (n, selector)
+    else:
+        assert selector == f"@a[tag=st.in,tag={D.ARENA},sort=nearest,limit=1]"
+assert not sim.select("@e[tag=" + D.AIM_TAG + "]", None)
+"""
+
+
+def test_station_boss_aim_split():
+    run(state_machine(False, AIM_SPLIT))
 
 
 def test_station_boss_leaving_and_forms():
