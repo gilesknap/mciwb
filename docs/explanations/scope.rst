@@ -56,7 +56,8 @@ What it is not
 
 - Not for Bedrock Edition, or Minecraft Education Edition.
 - Not a mod, and not a map editor that changes world files: the server does
-  all the building. mciwb only reads world files, for renders.
+  all the building. mciwb reads the world's files to draw renders, and
+  zips them for backups.
 - Not a renderer of pretty pictures. Its images are for checking a build:
   each block is one flat colour, with no textures or lighting.
 - No longer a Python course. The interactive classes still work, but they
