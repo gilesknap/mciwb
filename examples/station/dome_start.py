@@ -42,7 +42,8 @@ sees them.
   eye height, a copper bulb over it that is lit while a trophy waits, a
   text display ("YOUR TROPHY") and a button under it. See "The trophy".
 - **The sealed door** in the north: the last tunnel's mouth, dressed and left
-  shut.
+  shut; its plaque says SEALED until the win opens the last tunnel, then
+  OPEN (``SEAL_TEXT``, written by ``dome/0/show``).
 - **The arrival point**: a brass pad round ``domes.entrance``, where the
   recall and a respawn put a player.
 
@@ -333,6 +334,17 @@ def door(half: str, open_: bool = False) -> str:
     return _state(
         DOOR, half=half, facing=_COMPASS[back], hinge="left", open=str(open_).lower()
     )
+
+
+def cabinet_board() -> set[Cell]:
+    """the reset cabinet's header board: over the cupboard, both its cells
+    deep, the cabinet's width, from the cupboard's roof to the deck"""
+    return {
+        CABINET.front(k, h, depth)
+        for k in range(CABINET.width)
+        for h in (CABINET.height, CABINET.height + 1)
+        for depth in (1, 2)
+    }
 
 
 def door_cells() -> tuple[Cell, Cell]:
@@ -748,8 +760,9 @@ def dressing() -> tuple[dict[Cell, str], dict[Cell, str]]:
             solid[at(e, n, h)] = _state(PIPE, facing="up")
     lantern = "minecraft:waxed_copper_lantern[hanging=true]"
     arc = sorted(c for c in g.walk if 16.5 <= math.hypot(*c) < 17.5)
+    board = cabinet_board()  # the reset cabinet's board stands under one
     for e, n in [*arc[::5], (0, 7), (0, 11)]:
-        if not in_cage(e, n):
+        if not in_cage(e, n) and at(e, n, DECK - 1) not in board:
             fit[at(e, n, DECK - 1)] = lantern
 
     # -- the tanks: brass-banded copper, a cap, a pipe up to the runs
@@ -919,6 +932,11 @@ def blocks() -> tuple[dict[Cell, str], dict[Cell, str]]:
             put({CABINET.front(k, h, depth) for h in (1, 2, 3)}, DARK)
         solid[CABINET.front(2, 3, depth)] = DARK
     solid[CABINET.cell(2, 2)] = BRASS
+    # over the cupboard a header board, its whole width, up to the gallery's
+    # deck, that carries the notice: on the back wall the cupboard's roof
+    # hid it from anyone at the door (the gallery hangs no lantern there)
+    for cell in cabinet_board():
+        solid[cell] = "minecraft:polished_blackstone_bricks"
     lower, upper = door_cells()
     fit[RESET] = button(CABINET)
     fit[lower] = door("lower")
@@ -1121,6 +1139,20 @@ SHOWN = {
     "st.ph.dial": "the level set and the dial's proposal",
     "st.ph.status": "what the run is doing",
     "st.ph.prize": "whether a trophy waits in the dispenser",
+    "st.ph.seal": "whether the north door is shut (the Engine not yet won)",
+    "st.ph.sealn": "the north door's note, shut or open",
+}
+#: the north door's plaque, by ``#run``: shut until the win opens the last
+#: tunnel, then the way home
+SEAL_TEXT = {
+    False: (
+        _t("SEALED", "red", bold="true"),
+        _t("Return line from the Engine. Opens from the far side.", "white"),
+    ),
+    True: (
+        _t("OPEN", "green", bold="true"),
+        _t("Return line from the Engine: the way home.", "white"),
+    ),
 }
 #: the trophy dispenser's display, idle and with a trophy waiting
 PRIZE_TEXT = (
@@ -1157,7 +1189,7 @@ def entities() -> tuple[str, ...]:
     for d in layout.DOMES:
         k, y = map_names()[d.index]
         spot, name = MAP.spot(k, y, proud), _t(d.name, "white")
-        out.append(display("st.ph.l", spot, MAP.face, name, 0.8, shadow=True))
+        out.append(display("st.ph.l", spot, MAP.face, name, 1.04, shadow=True))
     pk, ph = m.pin
     side = -1 if m.route and m.route[0][0] > pk else 1  # away from the row out
     here = "YOU ARE HERE >" if side < 0 else "< YOU ARE HERE"
@@ -1176,18 +1208,18 @@ def entities() -> tuple[str, ...]:
     lower = [i for i, (_, h) in m.places.items() if h == rows[0]]
     top = max(max(hs[i]) for i in upper)
     between = min(min(hs[i]) for i in upper) - max(max(hs[i]) for i in lower) - 1
-    band = (rows[0] + rows[-1]) / 2 + 0.5
+    band = middle = (rows[0] + rows[-1]) / 2 + 0.5
     if MAP.height - 1 - top > between:
         band = (top + 1 + MAP.height) / 2 - 0.15
     ring = [k for k, _ in m.places.values()]
     mid = (min(ring) + max(ring)) / 2 + 0.5
     label(
-        MAP, mid, band + 0.75, _t("Pull the master lever", "white"), 1.0, "st.ph.status"
+        MAP, mid, band + 0.7, _t("Pull the master lever", "white"), 1.56, "st.ph.status"
     )
     label(
         MAP,
         mid,
-        band + 0.2,
+        band + 0.05,
         "["
         + ",".join(
             (
@@ -1201,23 +1233,25 @@ def entities() -> tuple[str, ...]:
             )
         )
         + "]",
-        0.8,
+        1.26,
     )
     label(
         MAP,
         mid,
-        band - 0.25,
+        band - 0.5,
         _t("A lit pipe is a tunnel pumped dry; a dim one, its pump ready", "gray"),
-        0.8,
+        1.26,
     )
     ahead = _COMPASS[(-MAP.face[0], -MAP.face[1])]
     left = _COMPASS[(-MAP.right[0], -MAP.right[1])]
+    # which way is up: in the band between the rows, clear of the domes
+    # that stand out of the wall (under the legend if that is there too)
     label(
         MAP,
         mid,
-        band - 0.7,
+        middle - 0.2 if band != middle else band - 0.95,
         _t(f"Drawn as you stand: {ahead} is up, {left} is left", "aqua"),
-        0.8,
+        1.05,
     )
     # the clock board
     mid = CLOCK.width / 2
@@ -1287,31 +1321,21 @@ def entities() -> tuple[str, ...]:
             1.0,
         )
     )
-    label(CABINET, 2.5, 4.5, _t("STATION RESET", "red", bold="true"), 1.2)
-    label(
-        CABINET, 2.5, 4.2, _t("Puts the whole station back to the start.", "white"), 0.6
-    )
-    label(
-        CABINET,
-        2.5,
-        4.0,
-        _t("Every player must press. Open the door first.", "white"),
-        0.6,
-    )
+    # the notice, on the face of the header board (``cabinet_board``)
+    for y, text, scale in (
+        (5.3, _t("STATION RESET", "red", bold="true"), 1.2),
+        (4.95, _t("Puts the whole station back to the start.", "white"), 0.6),
+        (4.72, _t("Every player must press. Open the door first.", "white"), 0.6),
+    ):
+        out.append(
+            display("st.ph.l", CABINET.spot(2.5, y, 2.52), CABINET.face, text, scale)
+        )
     # the sealed door: on the lintel, facing the room
     x, y, z = sealed_lintel()
     spot = (x + 0.5 + 0.52 * SOUTH[0], y + 0.5, z + 0.5 + 0.52 * SOUTH[1])
-    out.append(display("st.ph.l", spot, SOUTH, _t("SEALED", "red", bold="true"), 1.4))
+    out.append(display("st.ph.seal", spot, SOUTH, SEAL_TEXT[False][0], 1.4))
     spot = (spot[0], y + 0.15, spot[2])
-    out.append(
-        display(
-            "st.ph.l",
-            spot,
-            SOUTH,
-            _t("Return line from the Engine. Opens from the far side.", "white"),
-            0.6,
-        )
-    )
+    out.append(display("st.ph.sealn", spot, SOUTH, SEAL_TEXT[False][1], 0.6))
     # the arrival point: over the pad, turning to face whoever looks
     x, y, z, _ = domes.entrance(DOME)
     out.append(
@@ -1589,6 +1613,11 @@ def functions(pack: dp.Pack) -> None:
         show.append(
             f"execute if {score('#run', str(state))} run " + write("st.ph.status", text)
         )
+    # the north door: open once the station is restored (the win)
+    for won, (head, note) in SEAL_TEXT.items():
+        when = score("#run", "2" if won else "..1")
+        show.append(f"execute if {when} run " + write("st.ph.seal", head))
+        show.append(f"execute if {when} run " + write("st.ph.sealn", note))
     pack.function(f"{base}/show", show)
     pack.function(
         f"{base}/show/levels",
