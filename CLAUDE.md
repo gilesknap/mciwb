@@ -225,7 +225,6 @@ the same shapes (`stair_shapes`), so grabbing back gives what was sent.
 
 ## Examples
 
-The demos in `src/mciwb/demo` are the idiomatic examples: `pagoda.py`
-(polygon and fill), `house.py` (Wall profiles and signs), `walls.py`,
-`gate.py` (load a saved structure, add a lever), `village.py` (all of them
-together), `follow.py` and `background.py` (Monitor threads).
+The idiomatic examples are the tutorial scripts in `docs/tutorials/scripts`
+(small and tested) and the large builds in `examples/`. The demos in
+`src/mciwb/demo` are frozen with the interactive classes: do not copy them.
