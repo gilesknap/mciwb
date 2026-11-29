@@ -264,7 +264,7 @@ has its rows in the table below):
 | 3, 4 | The later kits: a shield in the off hand and spectral arrows on first entering the Foundry; the brass helm, cuirass and sabre on first entering the Engine (do they replace what was worn as intended?) | no |
 | 3, 4 | Automatons with a player: they attack, do not fight each other, drop nothing, are gone when everyone leaves their dome, and are cleared from round the entrance when you respawn there | no |
 | 4 | The Engine's phase 1 at level 5 (round 7, `pour/aim`): do the automatons now come to you at main A behind its valve, follow you when you go from A to B to C, and come back after you die or step into the pavilion? Too many now? Does a far automaton's red hurt flash every 2 s show? (The rig showed it with a golem for the player, not with a player) | no |
-| 4 | The Engine with two players at two mains on different levels (round 7, `pour/aim` by level): does each get some automatons, or do they still pile onto one? On the same level they go to the nearer, as before. And the escort in phase 3: does it keep coming at you? (Tested offline only: the level split in the interpreter, not live) | no |
+| 4 | The Engine with two players at two mains on different levels (round 7, `pour/aim` by level): does each get some automatons, or do they still pile onto one? On the same level they go to the nearer, as before. And the escort in phase 3: does it keep coming at you? (Round 7 tuning: the escort shares `pour/wait`, so a killed escort now comes back after 5 s, not 2 to 2.5 s: too slow?) (Tested offline only: the level split in the interpreter, not live) | no |
 | 1 | Nothing broken leaves an item (`block_drops` off): a pipe broken with the wrench, a lamp | no |
 | 1 | The reset buttons with two real players, and a late joiner | no |
 | 1 | One player alone (round 2): the reset and the dial's confirm need a second press within the 60 s ("press again to confirm"): understood, and not annoying | no |
@@ -325,7 +325,7 @@ has its rows in the table below):
 | 3 | Leaving the Foundry mid-fight: back within 3 s nothing changes; after that the charge falls to the last quarter, a breaker left out is still out, "the charge is where you left it" and 5 s to the fight; a level voted in the Pump House meanwhile takes force when it goes on |  no |
 | 3 | The Foundry as a place: the stairs now climb straight onto the gallery (no step up at the top); the stamp battery's cage now has a grating lid (hop the rail onto it and walk back: is that fine, or should the rail be higher?); light under the gallery and in the moulds; the ladle as a ladle, its pour; the mast read as a progress bar from the floor, gallery and top deck; sounds (bell, thunder) too loud or too often; the log's fourth page fits ("O.F." may be cut) |  no |
 | 3 | Dying in the Foundry: a cell lost (never below the quarter), no automaton on the respawn spot, the shield against Riveters |  no |
-| 4 | The Engine alone, Easy, level 5: is it plain from the plaque, the log and the signs what to do (throw a lever, stand on its copper deck till five lamps light)? Main A is on the floor under the gallery to the right, B on the gallery to the left, C up the one-wide stair behind the Engine. Is 5 to 7 automatons at once fair for a younger player; levels 1 and 10 |  no |
+| 4 | The Engine alone, Easy, level 5: is it plain from the plaque, the log and the signs what to do (throw a lever, stand on its copper deck till five lamps light)? Main A is on the floor under the gallery to the right, B on the gallery to the left, C up the one-wide stair behind the Engine. Is 4 to 6 automatons at once fair for a younger player; levels 1 and 10 |  no |
 | 4 | The Engine's automatons with a real player: do they come out of the hatch notches in the plinth, find a player round the Engine, up the ramps and the one-wide stair (each is set on the nearest player as it comes: does that work, or do they stand at the far hatches)? Do Riveters shoot into the pavilion while someone respawns or reads the log there (review 4: the dial would be no Riveter while someone is out of the arena)? |  no |
 | 4 | The Engine's win: the Engine stopping, the way out lighting, tunnel 7's pump lever pulled and the tunnel pumping, the walk home to the trophy waiting in the Pump House's dispenser (named with the level and the time) |  no |
 | 4 | The Engine with two: A and B only together (the amber lamp blinking at the side that is ready, the chat hint), a partner in the pavilion not counting, one dying or leaving; the form's chat line at each change (too chatty?) |  no |
@@ -2548,6 +2548,10 @@ and played before it went into the build:
 - **More automatons in the Engine** while the mains are wound: the cap
   with no main shut is 5 alone and 8 for two (it was 3 and 5) at level 5,
   one cast every 5 steps alone and every 4 for two (it was 10 and 7).
+- **Round 7 tuning, after the re-aim**: the cap with no main shut is 4
+  alone and 6 for two (CAP {1: 4, 2: 6}), one cast every 10 steps (5 s)
+  for both forms; the Foundry's waves are the comparison. Phase 3's
+  escort shares the same wait, so a killed escort comes back after 5 s.
 
 To remember, not changed yet:
 

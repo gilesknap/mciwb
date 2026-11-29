@@ -4022,7 +4022,11 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         stand(S1, floor)
         steps(2 * GAP[1] + FIRST)
         got = {"phase": get("phase"), "mobs": ctx.count(mobs), "dim": dimmed()}
-        expect("the lever up, 10 s on", got, {"phase": 1, "mobs": 0, "dim": 0})
+        expect(
+            f"the lever up, {(2 * GAP[1] + FIRST) * STEP / 20:g} s on",
+            got,
+            {"phase": 1, "mobs": 0, "dim": 0},
+        )
         expect("the lever up: the heartbeat", get("per"), BEAT + 3 * BEAT_SLOWER)
         # the dome emptied: it stays up, and is there for whoever comes back
         stand(S1, outside)
