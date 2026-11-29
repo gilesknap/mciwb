@@ -953,8 +953,9 @@ def functions(pack: dp.Pack) -> None:
         f"execute if {_is('mask', '..3')} run {_set('want4', -1)}",
         f"function {fid('match')}",
         f"scoreboard players add {_s('try')} 1",
-        # the lamps show it already: another (a few tries, then let it be)
-        f"execute if {_is('ok', 1)} if {_is('try', '..15')} "
+        # the lamps show it already: another (64 tries: at levels 1-2, 40
+        # of the 64 settings show the same two lamps, so 16 were too few)
+        f"execute if {_is('ok', 1)} if {_is('try', '..63')} "
         f"run return run function {fid('draw/pick')}",
         f"function {fid('show')}",
     ]
