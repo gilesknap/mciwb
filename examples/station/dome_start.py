@@ -42,7 +42,8 @@ sees them.
   eye height, a copper bulb over it that is lit while a trophy waits, a
   text display ("YOUR TROPHY") and a button under it. See "The trophy".
 - **The sealed door** in the north: the last tunnel's mouth, dressed and left
-  shut; its plaque says SEALED until the win opens the last tunnel, then
+  shut; its plaque says SEALED until the last tunnel is pumped dry (its
+  lever pulled in the Engine after the win) and its doors slide open, then
   OPEN (``SEAL_TEXT``, written by ``dome/0/show``).
 - **The arrival point**: a brass pad round ``domes.entrance``, where the
   recall and a respawn put a player.
@@ -1139,11 +1140,11 @@ SHOWN = {
     "st.ph.dial": "the level set and the dial's proposal",
     "st.ph.status": "what the run is doing",
     "st.ph.prize": "whether a trophy waits in the dispenser",
-    "st.ph.seal": "whether the north door is shut (the Engine not yet won)",
+    "st.ph.seal": "whether the north door is shut (the last tunnel not dry)",
     "st.ph.sealn": "the north door's note, shut or open",
 }
-#: the north door's plaque, by ``#run``: shut until the win opens the last
-#: tunnel, then the way home
+#: the north door's plaque: shut until the last tunnel is dry and its doors
+#: open (``#t<last>`` 2), then the way home
 SEAL_TEXT = {
     False: (
         _t("SEALED", "red", bold="true"),
@@ -1613,9 +1614,11 @@ def functions(pack: dp.Pack) -> None:
         show.append(
             f"execute if {score('#run', str(state))} run " + write("st.ph.status", text)
         )
-    # the north door: open once the station is restored (the win)
-    for won, (head, note) in SEAL_TEXT.items():
-        when = score("#run", "2" if won else "..1")
+    # the north door: open once the last tunnel is dry (after the win, its
+    # lever pulled in the Engine), shut again after a reset
+    last = layout.TUNNELS[-1].index
+    for dry, (head, note) in SEAL_TEXT.items():
+        when = f"score {tunnels.score(last)} matches {'2' if dry else '..1'}"
         show.append(f"execute if {when} run " + write("st.ph.seal", head))
         show.append(f"execute if {when} run " + write("st.ph.sealn", note))
     pack.function(f"{base}/show", show)
