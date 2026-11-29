@@ -42,8 +42,10 @@ Minecraft 26.x pitfalls see the `minecraft-26-datapack` skill.
   the arc rod (`rod/...`, scores `st.sw.chg` charges, `st.sw.rod` the run it
   belongs to), stuns the automatons round its user and staggers the Master
   in the Engine. A rod belongs to a game (`#runid`, which only `reset/all`
-  moves): one from before the last reset is dead at its first use, and
-  `dome/<n>/reset` takes the rods. It works only for a player tagged
+  moves), but through its holder's `st.sw.rod`, not the item: a rod from
+  before the last reset is dead at its first use unless its holder has had
+  a new one since. `dome/<n>/reset` takes the rods online players carry,
+  not those in chests. It works only for a player tagged
   `st.in`, i.e. in **adventure** mode inside `BOUNDS` (or on the way in,
   `game.route_box()`): in creative a right-click does nothing, silently.
 - **Frames, not world coordinates.** Every dome places things in its own
