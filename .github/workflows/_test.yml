@@ -30,8 +30,9 @@ env:
 jobs:
   run:
     runs-on: ${{ inputs.runs-on }}
-    # system tests download and launch a Minecraft server so allow plenty of time
-    timeout-minutes: 30
+    # system tests download and launch a Minecraft server, and the offline
+    # station builds take over 25 minutes under coverage before python 3.14
+    timeout-minutes: 45
 
     steps:
       - name: Checkout
