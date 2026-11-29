@@ -21,8 +21,9 @@ example::
 
     In [3]: world.set_block(world.player.pos + Direction.NORTH * 2, Item.GLOWSTONE)
 
-``--player`` names a player who is in the game. It gives ``world.player``,
-and it gives that player a set of action signs. Placing one of them in the
+``--player`` names a player who is in the game. It makes that player a
+server operator in creative mode, and they stay one afterwards. It gives
+``world.player``, and it gives the player a set of action signs. Placing one of them in the
 world, within 3 blocks in front of the player, runs some Python:
 
 ``select``

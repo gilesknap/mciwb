@@ -17,8 +17,8 @@ What it does
 ------------
 
 Runs a server
-    ``mciwb start`` runs a Minecraft server in a container, with nothing
-    else to install or configure, and ``mciwb backup`` and ``mciwb restore``
+    ``mciwb start`` runs a Minecraft server in a Podman container, with no
+    server to install or configure, and ``mciwb backup`` and ``mciwb restore``
     make experiments safe.
 
 Builds from scripts

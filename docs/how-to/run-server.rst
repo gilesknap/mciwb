@@ -33,7 +33,8 @@ Useful options (``mciwb start --help`` lists them all):
 
 These options are only used when the server's container is made. If the
 container is already there, ``mciwb start`` starts it as it was made and
-warns about the options that differ: run ``mciwb stop`` first.
+warns about the options that differ: run ``mciwb stop`` first (with its
+``--server-name``, if you gave it one).
 
 .. _podman:
 

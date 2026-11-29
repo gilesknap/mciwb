@@ -34,7 +34,8 @@ Restore
 This stops the server, replaces the world with the backup, and starts the
 server again. Without a name it restores the newest backup. The world that
 it replaces is deleted: add ``--keep-old`` to keep it as
-``~/mciwb-server/world-old``.
+``~/mciwb-server/world-old``, in place of any ``world-old`` from an earlier
+restore.
 
 Players are disconnected while the server restarts, and can join again
 afterwards.
@@ -54,9 +55,10 @@ Both commands assume the server of a plain ``mciwb start``. If you gave
 - ``mciwb restore`` starts the server again, so it also takes
   ``--server-name``, ``--world-type`` and ``--minecraft-version``.
 
-``world.backup()`` only works for a server in ``~/mciwb-server``. For any
-other, mciwb logs ``backups disabled`` when it connects and
-``world.backup()`` does nothing: use ``mciwb backup --folder``.
+``world.backup()`` always backs up the world in ``~/mciwb-server``, so only
+use it with that server. Where there is no world in that folder, mciwb logs
+``backups disabled`` when it connects and ``world.backup()`` does nothing.
+For a server in another folder, use ``mciwb backup --folder``.
 
 Both commands work on the world's files, so they need a server on this
 machine.

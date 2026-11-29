@@ -42,7 +42,8 @@ mciwb run build.py     # run a build script
 mciwb render --centre 637 78 -1658 --size 30 20 30   # draw it to render.png
 ```
 
-where `build.py` is:
+Join the game at `localhost:20101` before you run the script: Minecraft only
+builds near a player. `build.py` is:
 
 ```python
 from mciwb.imports import (
