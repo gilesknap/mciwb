@@ -1,145 +1,93 @@
 .. _coordinates:
 
-Minecraft's Coordinate System
-=============================
+Coordinates
+===========
 
-To get into programming blocks in the Minecraft world you will need to
-understand how to refer to a particular block in the world.
+Every block in a Minecraft world has a position: three whole numbers x, y
+and z.
 
-For help in understanding this lets turn on some diagnostic information in
-the Minecraft client by hitting the F3 key. You will see panels of text on
-the left and right. Use F3 again to hide the diagnostic information.
-
-In the picture below we have picked out the information regarding player's
-position and which direction they are facing, plus the target block position.
-
-
-.. image:: ../images/coords.excalidraw.png
-    :alt: Coordinate System Diagnostics
-    :width: 700px
-    :align: center
-
-
-Cardinals
-~~~~~~~~~
-
-The cardinal directions are North East South and West. They are used on maps
-in the real world where North is the direction that a magnetic compass points.
-
-Minecraft uses the same cardinal directions, you can see in the picture above
-that the player is facing North. In the MCIWB world North is facing along the 
-shore with the sea to your right. Its useful to keep in mind the arrangement
-of the cardinals which is as follows:
-
+- **x** grows to the **east**
+- **y** grows **upwards**
+- **z** grows to the **south**, so north is towards negative z
 
 .. image:: ../images/compass.png
-    :alt: Compass
+    :alt: a compass: north at the top, east on the right
     :width: 250px
     :align: center
 
-From the above you can see that facing North means that:
+In a normal world y runs from -64 to 319, and sea level is y = 63. In a
+flat world the top of the ground is at y = -61. The `Minecraft wiki
+<https://minecraft.wiki/w/Coordinates>`_ has more.
 
-- moving to the right is traveling East
-- moving to the left is traveling West
-- moving forward is traveling North
-- moving backward is traveling South
+Finding a position in the game
+------------------------------
 
-Generally, when describing things we will usually face North because it is 
-easy to relate the directions back to the above picture.
+Press F3 in the Minecraft client. The debug screen shows the position of
+your player's feet, the direction you face, and the position of the block
+that you are looking at, as "Targeted Block":
 
-Coordinates
-~~~~~~~~~~~
+.. image:: ../images/coords.excalidraw.png
+    :alt: the F3 debug screen, with the player's position and facing on the
+          left and the targeted block on the right
+    :width: 700px
+    :align: center
 
-A **coordinate** is a set of 3 numbers named X, Y, Z that represent a 
-position in the world. In Minecraft they represent the position of a block
-(even if that block contains air!).
+Here the player stands at x 653, y 72, z -1640 facing north, and looks at
+the block at 653, 74, -1643: 2 blocks up and 3 to the north.
 
-The previous screenshot shows the player's position As
-653 72 -1640. This is shorthand for X=653, Y=72, Z=-1640. Strictly speaking
-it is the position of the player's feet as a player is 2 blocks tall. 
+Vec3 and Direction
+------------------
 
-There is a direct relationship between the Cardinals and the coordinate system
-as follows:
+In mciwb a position is a ``Vec3(x, y, z)``. A ``Vec3`` is also used for the
+difference between two positions, and they add, subtract and multiply by a
+number::
 
-    - Moving East increases your X coordinate, so West decreases X
-    - Moving Up increases your Y coordinate, so Down decreases Y
-    - Moving South increases your Z coordinate, so North decreases Z
+    from mciwb.imports import Direction, Vec3
 
-The minecraft Wiki has a useful diagram of the coordinate system, see
-https://minecraft.wiki/w/Coordinates.
+    feet = Vec3(653, 72, -1640)
+    target = Vec3(653, 74, -1643)
+    target - feet                   # Vec3(x=0, y=2, z=-3)
+    feet + Vec3(0, 2, -3)           # the target again
 
-If you consider the coordinate X=0, Y=0, Z=0 to be the centre of the world
-then our player's position is 653 blocks to the East of the centre, 72 blocks
-above the centre and 1640 blocks North the centre. Note that the Z
-coordinate is negative because it is North of the centre and moving North 
-decreases the Z coordinate.
+``Direction`` names the six unit vectors: ``Direction.NORTH`` is ``Vec3(0,
+0, -1)``, ``SOUTH`` (0, 0, 1), ``EAST`` (1, 0, 0), ``WEST`` (-1, 0, 0),
+``UP`` (0, 1, 0) and ``DOWN`` (0, -1, 0). They make positions easy to read::
 
+    feet + Direction.DOWN               # the block that the player stands on
+    feet + Direction.NORTH * 5          # 5 blocks to the north
+    feet + Direction.EAST * 3 + Direction.UP * 2
 
-Vector Math
-~~~~~~~~~~~
+Build scripts usually name one position, the origin of the build, and work
+out every other position from it, so that changing one line moves the
+whole build.
 
-It is more useful to think of a coordinate as a vector. A 3D vector is a
-set of 3 numbers that represents a direction and distance in 3d space. 
-The coordinates we discussed above can be thought of as a vector from the
-0, 0, 0 centre point of the world.
+Boxes
+-----
 
-The reason vectors are useful is that you can use addition and subtraction
-(and other operations) to do useful things with them, we will show one
-example here.
+A ``Volume`` is a box of blocks, given by two opposite corners. Both corners
+are part of the box, so a box from x = 0 to x = 10 is 11 blocks wide::
 
-Note the coordinates of the target block in the screenshot above are 
-653 74 -1643. The target 
-block is the block that the player is looking at and is highlighted with 
-a black outline (it is the block you will hit if you click left button).
+    from mciwb.imports import Vec3, Volume
 
-You can subtraction of coordinates to work out distances between them.
-If we subtract the player's position from the target block's position we get::
+    box = Volume.from_corners(Vec3(10, 70, 5), Vec3(0, 64, 0))
+    box.start                       # Vec3(x=0, y=64, z=0): the lowest corner
+    box.end                         # Vec3(x=10, y=70, z=5): the highest
+    box.size                        # Vec3(x=11, y=7, z=6)
 
-    X=0, Y=2, Z=-3. 
+The corners can be given in either order. ``start`` is always the bottom
+north west corner and ``end`` the top south east one. The builders return
+the box that they built in as a ``Volume``.
 
-So this is the difference between the player's position and
-the target block's position. The difference between to positions is how frameborder
-apart they are so this tells us that the target block is 2 blocks above the
-player and 3 blocks to the North of the player. **Don't worry!**, we won't have 
-to do any math like that because Python will do it all for us.
+The builders that cover a rectangle of ground (roofs and foundations) also
+take two opposite corners, and use the y of the first one only.
 
+Arrays of blocks
+----------------
 
-Using Coordinates (Vectors) in Python
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-
-In MCIWB Python we have a class called Vec3 to represent a set of Coordinates.
-
-.. note::
-    A class is just a type of thing that Python can understand. We will
-    go into detail on the meaning of class in an advanced tutorial.
-
-You can create a Vec3 by typing at the Python prompt for example this is
-the Vec3 representing my Player's position in the screenshot above::
-
-    Vec3(653, 72, -1640)
-
-Note that like the shortcuts before, we did not specify X, Y, Z but you can
-see if you type the above that it is creating a Vec3 and puts the values
-in to X , Y, Z in that order::
-
-    In [2]: Vec3(653, 72, -1640)
-    Out[2]: Vec3(x=653, y=72, z=-1640)
-
-You can use a Vec3 to ask for information about a block in the world e.g.::
-    
-    In [3]: world.get_block(Vec3(x=646, y=72, z=-1638))
-    Out[3]: <Item.CACTUS: 'minecraft:cactus'>
-
-Also you can get the location of things, like the player::
-
-    In [1]: world.player.pos
-    Out[1]: Vec3(x=646, y=72, z=-1640)
-
-You can combine the above two commands and find out what type of block the 
-player is standing on::
-
-    In [5]: world.get_block(world.player.pos + Direction.DOWN)
-    Out[5]: <Item.SAND: 'minecraft:sand'>
-
-Note the use of addition of the Direction.DOWN to get the block below the
-player's feet.
+Functions that read or write many blocks at once use 3D arrays, indexed
+``[x][y][z]`` from the bottom north west corner: the cuboids that ``grab``
+returns and ``Blocks`` places, and the ``blocks`` of a
+:py:class:`~mciwb.builders.Schematic`. A :py:class:`~mciwb.BlockGrid`, which
+:py:meth:`world.scan <mciwb.Iwb.scan>` and :py:meth:`world.render
+<mciwb.Iwb.render>` return, is indexed with a world position instead:
+``grid[Vec3(653, 74, -1643)]`` is the name of the block there.
