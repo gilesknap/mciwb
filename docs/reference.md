@@ -1,13 +1,12 @@
 # Reference
 
-Technical reference material including APIs and release notes.
+The Python API, generated from the docstrings, and the `mciwb` command.
 
 ```{toctree}
-:maxdepth: 1
-:glob:
+:maxdepth: 2
 
-API <_api/mciwb>
-reference/demo
+API <reference/api/index>
+reference/cli
 genindex
 Release Notes <https://github.com/gilesknap/mciwb/releases>
 ```

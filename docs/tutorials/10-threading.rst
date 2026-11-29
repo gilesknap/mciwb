@@ -57,5 +57,5 @@ Things to Know About Threads
 - ``Monitor.stop_all()`` stops every monitor. Leaving ``mciwb shell`` does
   this for you.
 
-The demo `mciwb.demo.follow` uses a Monitor to make a pyramid of pumpkins
+The demo ``mciwb.demo.follow`` uses a Monitor to make a pyramid of pumpkins
 that always faces the player.
