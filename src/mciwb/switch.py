@@ -1,3 +1,8 @@
+"""
+Switches in the world (levers, buttons, pressure plates and tripwire hooks)
+that call a Python function when they are used.
+"""
+
 from collections.abc import Callable
 
 from mcipc.rcon.enumerations import SetblockMode
@@ -24,26 +29,54 @@ supported switch types and the properties to set on them
 
 class Switch:
     """
-    Defines a class for representing a lever, button or any other activator
-    in the world. Implements monitoring of the switch's state with callbacks.
+    A lever, button, pressure plate or tripwire hook that calls a function.
 
-    :param position: the position of the switch in the world
-    :param item: the item type of the switch (must be one of ``item_types``)
-    :param callback: the callback to call when the switch's state changes
-    :param name: the name of the switch (defaults to "switch" + id)
+    Creating a Switch places the block in the world, replacing whatever is
+    at *position*, and starts a :class:`~mciwb.Monitor` thread that reads
+    the block's ``powered`` state about five times a second. Each time the
+    state changes, *callback* is called in that thread with the Switch as
+    its only argument, and :attr:`~mciwb.Switch.powered` holds the new
+    state. A lever calls it once for on and once for off. A button or a
+    pressure plate calls it when pressed and again when it springs back.
 
-    :ivar id: the id of the switch
-    :ivar name: the name of the switch
-    :ivar pos: the position of the switch in the world
-    :ivar powered: the current state of the switch (True if powered)
-    :ivar callback: the callback to call when the switch's state changes
-    :ivar monitor: the `Monitor` object for the switch
-    :ivar switches: the list of all switches in the world
-    :ivar next_id: the next id to assign to a switch
-    :ivar on: the state to check for a powered switch
-    :ivar off: the state to check for an un-powered switch
+    The block is placed with the properties in
+    :data:`~mciwb.switch.item_types`: a lever or button always sits on top
+    of the block below it, facing north.
+
+    Args:
+        position: Where to place the switch.
+        item: The kind of switch. Its name must contain one of the keys of
+            :data:`~mciwb.switch.item_types`, so ``Item.LEVER``,
+            ``Item.STONE_BUTTON`` and ``Item.OAK_PRESSURE_PLATE`` are all
+            accepted.
+        callback: The function to call, with this Switch, when the state
+            of the switch changes.
+        name: A name for the switch and its monitor thread, for
+            :meth:`~mciwb.Switch.remove_named`. Defaults to ``"switch"``
+            followed by :attr:`~mciwb.Switch.id`.
+
+    Raises:
+        ValueError: If *item* is not a supported kind of switch. Nothing
+            is placed in the world.
+
+    Example::
+
+        from mciwb.imports import Item, Switch, Vec3, get_world
+
+        world = get_world()
+
+        def lamp(switch: Switch) -> None:
+            block = Item.GLOWSTONE if switch.powered else Item.STONE
+            world.set_block(switch.pos + Vec3(0, 3, 0), block)
+
+        Switch(Vec3(10, 64, 10), Item.LEVER, lamp, name="lamp")
+        ...
+        Switch.remove_named("lamp")
     """
 
+    #: The switches made by this process that have not been removed, in the
+    #: order they were made. Switches made by another script, or in an
+    #: earlier run, are not in it.
     switches: list["Switch"] = []
 
     next_id: int = 0
@@ -55,11 +88,18 @@ class Switch:
         callback: SwitchCallback,
         name: str = "",
     ) -> None:
+        #: The position of the switch in the world.
         self.pos = position
+        #: The function called with this Switch when its state changes.
         self.callback = callback
         Switch.next_id += 1
+        #: The number of the switch. It is 1 for the first one made by this
+        #: process, 2 for the next and so on.
         self.id = Switch.next_id
+        #: The name of the switch, which is also the name of its monitor.
         self.name = name if name else f"switch{self.id}"
+        #: The state of the switch when it was last read. True if it is on
+        #: (powered), and False until the monitor first sees it on.
         self.powered = False
 
         for key, val in item_types.items():
@@ -69,7 +109,12 @@ class Switch:
         else:
             raise ValueError(f"{item} is not a supported type of switch")
 
+        #: The block state of the switch when on, such as
+        #: ``minecraft:lever[powered=true]``, for
+        #: :meth:`~mciwb.Switch.check_state`.
         self.on = str(item) + "[powered=true]"
+        #: The block state of the switch when off, such as
+        #: ``minecraft:lever[powered=false]``.
         self.off = str(item) + "[powered=false]"
 
         # TODO pass properties for orientation to the constructor
@@ -79,13 +124,20 @@ class Switch:
             log.warning(res)
         log.info(f"Created switch {self.name}, id {self.id} at {position}")
 
+        #: The :class:`~mciwb.Monitor` whose thread reads the switch's state.
         self.monitor = Monitor(self._poll, name=self.name)
         Switch.switches.append(self)
 
     @classmethod
     def remove_named(cls, name: str):
         """
-        Remove a switch by name.
+        Remove every switch with the given name from the world.
+
+        Does nothing if there is no such switch in
+        :attr:`~mciwb.Switch.switches`.
+
+        Args:
+            name: The name given to the switch when it was made.
         """
         for switch in list(cls.switches):
             if switch.name == name:
@@ -94,7 +146,10 @@ class Switch:
 
     def remove(self):
         """
-        Remove the switch from the world. Clean up the monitor.
+        Remove the switch from the world and stop watching it.
+
+        The switch is taken out of :attr:`~mciwb.Switch.switches`, its
+        monitor is stopped and its block is replaced with air.
         """
         if self in self.switches:
             self.switches.remove(self)
@@ -105,18 +160,27 @@ class Switch:
     @classmethod
     def stop(cls):
         """
-        Stop monitoring the state of all switches. The switches stay in the
-        world but their callbacks are no longer called.
+        Stop monitoring the state of all switches.
+
+        The switches stay in the world, and in
+        :attr:`~mciwb.Switch.switches`, but their callbacks are no longer
+        called. Monitoring can not be started again: make new switches
+        instead.
         """
         for switch in cls.switches:
             switch.monitor.stop()
 
     def check_state(self, state: str) -> bool:
         """
-        Test the state of one of the switch's properties.
+        Test whether the switch's block is in a given state.
 
-        :param state: the state to test for, should be one of
-            *self.on* or *self.off*
+        Args:
+            state: The block and state to test for, as in the ``execute if
+                block`` command: normally :attr:`~mciwb.Switch.on` or
+                :attr:`~mciwb.Switch.off`.
+
+        Returns:
+            True if the block at :attr:`~mciwb.Switch.pos` matches *state*.
         """
         res = get_client().execute.if_.block(self.pos, state).run("seed")
         return "Seed" in res
