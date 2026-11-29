@@ -517,6 +517,16 @@ for name, lines in f.items():
 for i, cell in m.lamps.items():
     at = f"setblock {cell[0]} {cell[1]} {cell[2]} "
     assert sum(at in l and f"#d{i} " in l for l in f["dome/0/show"]) == 3
+# the north door's plaque: OPEN only once the last tunnel is dry
+last = S.layout.TUNNELS[-1].index
+for tag in ("st.ph.seal", "st.ph.sealn"):
+    for when, shown in (("2", True), ("..1", False)):
+        line = (
+            f"execute if score #t{last} st matches {when} run data modify entity "
+            f"@e[type=minecraft:text_display,tag={tag},limit=1] text set value "
+        )
+        text = S.SEAL_TEXT[shown][0 if tag == "st.ph.seal" else 1]
+        assert line + text in f["dome/0/show"], (tag, when)
 # the machinery: stepped by the tick, and no reset touches the dressing
 assert {"dome/0/machine/step", "dome/0/machine/gauge"} <= set(f)
 assert any("dome/0/machine/step" in l for l in f["dome/0/tick"])
