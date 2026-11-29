@@ -80,7 +80,9 @@ def check_house(site: Vec3, out: str, grid: BlockGrid, folder: Path) -> None:
     # the arched doorway is 3 wide, and 3 high in the middle
     assert block(4, 3, 10) == block(6, 6, 10) == "stone_bricks"
     assert block(5, 3, 10) == block(7, 4, 10) == block(6, 5, 10) == "air"
-    assert block(9, 4, 11) == "oak_wall_sign"
+    # a real server reads a wall sign back as a sign: grab_blocks names a
+    # block by its loot table, which the two share
+    assert block(9, 4, 11) in ("oak_wall_sign", "oak_sign")
     # the roof: eaves beyond the walls, gables, and a ridge of slabs
     assert block(1, 7, 5) == block(11, 7, 11) == "dark_oak_stairs"
     assert block(6, 8, 2) == block(6, 8, 10) == "dark_oak_planks"
