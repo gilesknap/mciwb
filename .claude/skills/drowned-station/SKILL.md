@@ -1,6 +1,6 @@
 ---
 name: drowned-station
-description: Work on The Drowned Station (examples/station), the mciwb adventure of ten glass domes under the sea - change a dome, build it into the live world, play-test with the owner, bake live hand edits back into the code, and run a round of parallel agents to a merged PR. Use when the user mentions the Drowned Station, a dome by name (Pump House, Boiler Room, Gearworks, Cargo Hold, Flooded Dome, Foundry, Hull Breach, Signal Room, Clockwork Maze, the Engine), the station's datapack, its live checks or a play-test of it.
+description: Work on The Drowned Station (examples/station), the mciwb adventure of ten glass domes under the sea and a secret side dome - change a dome, build it into the live world, play-test with the owner, bake live hand edits back into the code, and run a round of parallel agents to a merged PR. Use when the user mentions the Drowned Station, a dome by name (Pump House, Boiler Room, Gearworks, Cargo Hold, Flooded Dome, Foundry, Hull Breach, Signal Room, Clockwork Maze, the Engine, the Switchboard), the arc rod, the station's datapack, its live checks or a play-test of it.
 ---
 
 # Working on The Drowned Station
@@ -17,6 +17,37 @@ Minecraft 26.x pitfalls see the `minecraft-26-datapack` skill.
 - **The ring.** `station_layout.RING` lists the domes in play order; a
   dome's index is its place (`layout.index_of("<key>")`, never a literal),
   and tunnel n runs from dome n to n+1.
+- **Spurs.** `station_layout.SPURS` adds optional side domes off the ring,
+  each reached from its *parent* ring dome by a dead-end branch tunnel.
+  Spur domes and tunnels are numbered on from the ring's: the Switchboard
+  (`dome_switchboard.py`, parent the Signal Room) is dome 10 today, but code
+  takes `layout.dome("switchboard").index`. A spur's tunnel *arrives at* the
+  dome of its own index (from the parent), unlike a ring tunnel.
+  `DOMES`/`TUNNELS` are the ring alone (what must be solved, in order);
+  `ALL_DOMES`/`ALL_TUNNELS` add the spurs, and anything that builds,
+  locates, resets or rolls back must go through them. `BOUNDS` (who is in
+  the game) includes the spurs; `RING_BOUNDS` is the ring alone (the seabed's
+  craters). Helpers: `SPUR_DOMES`, `SPUR_TUNNELS`, `is_spur`, `parent`,
+  `spurs_of`, `tunnel_into`, `tunnels_from`, `layout.dome(key)`.
+- **How a spur plays.** Not counted in "Domes x of 9", opens nothing, not on
+  the Pump House's map, no fast travel. When its parent is solved it opens
+  (`#d<n>` 1) and its branch's pump waits for its lever, outside `#pumps`
+  (`tunnels.BRANCHES`). Entering it gives the kits of its parent's place in
+  the ring, no later ones. Stages: `dome_<n>` (shell), `dome_<n>_inside`,
+  `tunnel_<n>`. The branch's mouth and pump engine are in the *parent's*
+  shell, so rebuilding the parent's shell needs `tunnel_<n>` again after it.
+  Live check: `CHECKS=switchboard`.
+- **The Switchboard and the arc rod.** A floor of real redstone (six
+  levers, four lamps, AND/OR/NOT gates) to set to a drawn target. Its prize,
+  the arc rod (`rod/...`, scores `st.sw.chg` charges, `st.sw.rod` the run it
+  belongs to), stuns the automatons round its user and staggers the Master
+  in the Engine. A rod belongs to a game (`#runid`, which only `reset/all`
+  moves), but through its holder's `st.sw.rod`, not the item: a rod from
+  before the last reset is dead at its first use unless its holder has had
+  a new one since. `dome/<n>/reset` takes the rods online players carry,
+  not those in chests. It works only for a player tagged
+  `st.in`, i.e. in **adventure** mode inside `BOUNDS` (or on the way in,
+  `game.route_box()`): in creative a right-click does nothing, silently.
 - **Frames, not world coordinates.** Every dome places things in its own
   frame (`fittings.frame(dome)`: f forward from the entrance, r right, h up
   from the floor). To turn a world position into a frame one (or back) use
@@ -91,7 +122,11 @@ commands that touch only them or what they asked for):
   `solved` function, in ring order, with the run not started. Replaying a
   solved dome may need its outgoing tunnel reset too
   (`station:tunnel/<n>/reset`): some rooms restore themselves while their
-  tunnel's pump is ready.
+  tunnel's pump is ready. For a test that starts later in the ring, start
+  the run after pre-opening (`station:run/start`) and open the tunnels
+  behind (`station:tunnel/<n>/open`). To hand a tester the arc rod, run
+  `execute as <player> run function station:dome/<n>/prize` (the
+  Switchboard's n) after the last `reset/all`, with them in adventure mode.
 - **Find what they mean:** read their `Pos` and `Rotation`, then scan the
   blocks or entities in front of them (`execute if block ... #minecraft:all_signs`,
   `data get block`, nearest `text_display`) rather than guessing.
