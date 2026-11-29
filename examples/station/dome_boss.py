@@ -314,8 +314,8 @@ SOLO_STEPS = game.SOLO_AFTER  # steps with fewer than two in the arena: solo
 # at level 5, scaled by the core's percentages (``scaled``)
 WIND = 100  # a step of winding: a lamp every 3 s
 DRAIN = 150  # a step left alone: a lamp every 2 s
-CAP = {1: 5, 2: 8}  # automatons alive at once with no main shut, by form
-GAP = {1: 5, 2: 4}  # steps between automatons, by form
+CAP = {1: 4, 2: 6}  # automatons alive at once with no main shut, by form
+GAP = {1: 10, 2: 10}  # steps between automatons, by form
 FIRST = 8  # steps from the first lever to the first automaton
 NEAR = 30  # a hatch is used with a player this close
 #: steps between re-aimings (``pour/aim``): within the 3 s a mob keeps a
@@ -4022,7 +4022,11 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         stand(S1, floor)
         steps(2 * GAP[1] + FIRST)
         got = {"phase": get("phase"), "mobs": ctx.count(mobs), "dim": dimmed()}
-        expect("the lever up, 10 s on", got, {"phase": 1, "mobs": 0, "dim": 0})
+        expect(
+            f"the lever up, {(2 * GAP[1] + FIRST) * STEP / 20:g} s on",
+            got,
+            {"phase": 1, "mobs": 0, "dim": 0},
+        )
         expect("the lever up: the heartbeat", get("per"), BEAT + 3 * BEAT_SLOWER)
         # the dome emptied: it stays up, and is there for whoever comes back
         stand(S1, outside)
