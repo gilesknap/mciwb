@@ -132,7 +132,9 @@ class CopyPaste:
 
         Args:
             pos: The new start corner. Its coordinates are rounded down to
-                whole numbers.
+                whole numbers for the start corner. On the first call the
+                stop corner is *pos* as it was given, not rounded, so pass
+                whole numbers to select exactly one block.
         """
         self.stop_pos = self.start_pos or pos  # init both to the same for first time
         self.start_pos = pos.with_ints()

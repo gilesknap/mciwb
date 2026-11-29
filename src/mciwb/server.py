@@ -362,8 +362,9 @@ class MinecraftServer:
         A new world is created if the server folder has none. A new server
         also gets a few settings over RCON: the chunk at the world origin is
         kept loaded, and the world spawn is set to (632, 73, -1658), a good
-        place to start in the seed 0 world. (In test mode, the blocks from
-        -48 to 47 in x and z are kept loaded and mobs do not spawn.)
+        place to start in the seed 0 world. A test mode server gets
+        different ones: the blocks from -48 to 47 in x and z are kept loaded
+        and mobs do not spawn, and its world spawn is not set.
 
         If a container of this name already exists it is reused (and started
         if it is stopped) with the settings that it was created with: this

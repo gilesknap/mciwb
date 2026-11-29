@@ -369,7 +369,7 @@ def restore(
     ),
 ):
     """
-    Stop the minecraft server. Restore from backup and restart.
+    Restore the world from a backup, stopping and restarting the server.
 
     Use the same options that you gave to `mciwb start`.
     """
