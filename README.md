@@ -5,84 +5,92 @@
 
 # mciwb
 
-Minecraft Interactive World Builder.
+Minecraft Interactive World Builder: build in a Minecraft Java Edition world
+from Python scripts.
 
-This project is intended as a fun way to learn the Python Programming Language.
+mciwb places blocks by sending commands to a Minecraft server over RCON, so
+it works with an unmodified server and the current Minecraft release. It
+starts a local server for you, runs your build scripts against it, backs the
+world up and restores it, and draws what you built to an image.
 
-Experienced Python programmers can also use this library to create
-Minecraft worlds with interactive Python features.
+It is for two kinds of builder:
+
+- **People directing an AI agent.** An agent cannot see the game, so it
+  builds with a script, renders the result to an image and checks the
+  blocks in code. mciwb comes with a
+  [skill](https://gilesknap.github.io/mciwb/main/how-to/claude-skill.html)
+  that teaches [Claude Code](https://claude.com/claude-code) this loop.
+- **Python developers writing build scripts by hand**, with builders for
+  roofs, arches, stairways, roads and foundations that follow the terrain.
 
 What            | Where
 :---:           | :---:
 Source          | <https://github.com/gilesknap/mciwb>
 Install         | `pip install git+https://github.com/gilesknap/mciwb.git`
-Container       | `podman run --rm -it --network host ghcr.io/gilesknap/mciwb:latest shell`
+Container       | `podman run --rm ghcr.io/gilesknap/mciwb:latest --version`
 Documentation   | <https://gilesknap.github.io/mciwb>
 Releases        | <https://github.com/gilesknap/mciwb/releases>
 
+## Quick start
 
-## Quick Start
-
-To get started learning Python, see
-[Introduction](https://gilesknap.github.io/mciwb/main/tutorials/00-prereq.html)
-
-For existing Python developers, see
-[API documentation](https://gilesknap.github.io/mciwb/main/_api/mciwb.html)
-
-In short: start a local Minecraft server and build in it from a script:
+Start a local Minecraft server (it runs in [Podman](https://podman.io)) and
+build in it from a script:
 
 ```bash
-mciwb start            # a Minecraft 26.3 server in podman, on localhost
-mciwb run build.py     # run a build script, or `mciwb shell` for IPython
+mciwb start            # a Minecraft 26.3 server on localhost
+mciwb run build.py     # run a build script
+mciwb render --centre 637 78 -1658 --size 30 20 30   # draw it to render.png
 ```
 
-where `build.py` uses the `world` object and the names from `mciwb.imports`:
+where `build.py` is:
 
 ```python
-pos = Vec3(632, 73, -1658)
+from mciwb.imports import (
+    Direction, Item, Vec3, gable_roof, get_client, get_world, polygon,
+)
+
+world = get_world()
+pos = Vec3(632, 73, -1658)  # the spawn point of the default world
 world.set_block(pos, Item.GOLD_BLOCK)
-polygon(get_client(), pos + Direction.EAST * 10, height=5, diameter=7)
+# a hollow square tower 7 wide and 5 high, with a roof on top
+tower = pos + Direction.EAST * 10
+polygon(get_client(), tower, height=5, diameter=7, item=Item.STONE_BRICKS)
+gable_roof(tower + Vec3(-3, 4, -3), tower + Vec3(3, 4, 3), Item.SPRUCE_STAIRS)
 ```
 
 The commands use the RCON password `default_pass` unless you give one. Give
 it with `--password-file FILE` or the `MCIWB_PASSWORD` environment variable
 rather than `--password`, which other users can see with `ps`.
 
-## Example Build
+The [tutorials](https://gilesknap.github.io/mciwb/main/tutorials.html) go
+through this step by step, and the
+[reference](https://gilesknap.github.io/mciwb/main/reference.html) describes
+every function.
 
-The pagoda and castle with working portcullis were all created programmatically
-with Python and the current version of MCIWB.
+## Built with mciwb
 
-https://github.com/gilesknap/mciwb/assets/964827/026b3551-f514-403a-bebe-8d168c7170b0
+These were all built by an AI agent writing mciwb scripts. Their source is in
+[examples](https://github.com/gilesknap/mciwb/tree/main/examples).
 
-An earlier video shows the castle being built; the source code for the village
-is in [src/mciwb/demo/village.py](https://github.com/gilesknap/mciwb/blob/main/src/mciwb/demo/village.py).
+![Castle Fable II seen from the south west](https://raw.githubusercontent.com/gilesknap/mciwb/main/docs/images/castle2.png)
 
-https://user-images.githubusercontent.com/964827/225131152-677da86e-a6b5-44c2-baf1-8da2eb4e221b.mov
-
-## Goals
-
-Minecraft Interactive World Builder's goals are:
-
- - Use Python to create anything inside of Minecraft worlds.
- - Call Python code when events occur inside the world.
- - Use an iPython prompt to interact with the world by typing Python commands
- - Have your player inside the world execute Python code by placing command
-   signs or activating switches/levers with Python actions.
-
-All instructions on how to set up a Minecraft Server and the Python developer
-environment are included. There are step by step tutorials to
-introduce Python Programming and the features of Minecraft Interactive World
-Builder.
-
-**Note:** this is a work in progress. There are now enough tutorials to learn
-the fundamentals of Python and enough functionality to have some fun
-interacting with Minecraft from Python code.
+- [Castle Fable](https://github.com/gilesknap/mciwb/tree/main/examples/castle):
+  a hillside castle about 140 x 165 blocks, with a moat, a working
+  portcullis, traps and secret passages, and a script that checks every
+  mechanism.
+- [Castle Fable II](https://github.com/gilesknap/mciwb/tree/main/examples/castle2)
+  (above, drawn with `mciwb render`): the same castle with a village of 32
+  timber-framed houses, farm animals, people at work and ten puzzle machines.
+  It reuses the first castle's modules.
+- [The Drowned Station](https://github.com/gilesknap/mciwb/tree/main/examples/station):
+  an adventure game for one or two players, in a ring of glass domes on the
+  floor of an ocean. mciwb places the blocks and the redstone, and generates
+  the datapack that runs the game.
 
 ## Credits
 
-This project would not be possible without [mcipc](https://github.com/conqp/mcipc/),
-which provides the client library for Minecraft RCON.
+mciwb is built on [mcipc](https://github.com/conqp/mcipc/), the client
+library for Minecraft RCON, and [mcwb](https://github.com/gilesknap/mcwb).
 
 <!-- README only content. Anything below this line won't be included in index.md -->
 
