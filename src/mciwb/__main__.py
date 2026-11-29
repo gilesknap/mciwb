@@ -276,7 +276,10 @@ def stop(
     debug: bool = False,
 ):
     """
-    Stop the minecraft server started by `mciwb start`.
+    Stop the minecraft server started by `mciwb start` and remove its container.
+
+    The server folder and its world are kept, so `mciwb start` with the same
+    --folder brings the world back in a new container.
     """
     init_logging(debug)
 

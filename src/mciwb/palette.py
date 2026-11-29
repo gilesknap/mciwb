@@ -4,13 +4,13 @@ Colours for rendering blocks: a map from block name to an RGBA colour.
 mciwb does not ship Minecraft's textures. Instead each block gets a single
 colour, close to the average colour of its texture, from:
 
-1. a curated table of common blocks (`BLOCK_COLOURS`),
+1. a curated table of common blocks (:data:`~mciwb.palette.BLOCK_COLOURS`),
 2. rules for families of blocks: the 16 dye colours (``red_wool``,
    ``blue_concrete``, ``lime_stained_glass`` ...), the wood types
    (``spruce_planks``, ``cherry_log``, ``birch_leaves`` ...), shapes made from
    another block (``stone_brick_stairs`` is coloured like ``stone_bricks``),
-   and waxed or weathered copper,
-3. keywords in the name (``_ore``, ``glass``, ``coral`` ...),
+   ores, and waxed or weathered copper,
+3. keywords in the name (``glass``, ``sapling``, ``coral`` ...),
 4. otherwise a muted colour made from a hash of the name, so that unknown
    blocks (e.g. from mods) still differ from each other.
 
@@ -19,8 +19,8 @@ solid block. Translucent blocks such as glass and water, and small blocks such
 as torches, flowers and fences, are partly transparent, so the blocks behind
 them show through.
 
-Add or change colours for one render with a `Palette`, or for every render
-with `set_colour`::
+Add or change colours for one render with a :class:`~mciwb.Palette`, or for
+every render with :func:`~mciwb.palette.set_colour`::
 
     from mciwb.palette import set_colour
     set_colour("minecraft:gold_block", (255, 215, 0))
@@ -118,8 +118,12 @@ WOODS: dict[str, Wood] = {
     "warped": Wood((43, 104, 99), (58, 58, 77)),
 }
 
-# the average colours of common blocks, by name without the namespace.
-# Alpha is 255 unless given.
+#: The curated colours of about 250 common blocks, close to the average
+#: colour of each block's texture. The keys are block names without the
+#: ``minecraft:`` namespace, such as ``"stone"``. The values are
+#: ``(r, g, b)`` or ``(r, g, b, a)`` tuples of 0 to 255: alpha is 255
+#: (solid) when it is left out. To change a colour, use
+#: :func:`~mciwb.palette.set_colour` or a :class:`~mciwb.Palette`.
 BLOCK_COLOURS: dict[str, RGB | RGBA] = {
     # stone and friends
     "stone": (125, 125, 125),
@@ -635,11 +639,49 @@ def _hashed(name: str) -> RGB:
 
 class Palette:
     """
-    The colours of blocks, see the module documentation for the rules.
+    The colour that each block is drawn in by :func:`mciwb.render.render`.
 
-    :param colours: colours that take precedence over the defaults, keyed by
-        block name (with or without the ``minecraft:`` namespace), as (r, g, b)
-        or (r, g, b, a) with values 0-255
+    mciwb does not ship Minecraft's textures. Each block gets one colour,
+    close to the average colour of its texture, from the first of these
+    that knows the block:
+
+    1. the colours given to this palette,
+    2. a curated table of common blocks
+       (:data:`~mciwb.palette.BLOCK_COLOURS`),
+    3. rules for families of blocks: the 16 dye colours (``red_wool``,
+       ``blue_concrete``, ``lime_stained_glass``), the wood types
+       (``spruce_planks``, ``cherry_log``, ``birch_leaves``), shapes made
+       from another block (``stone_brick_stairs`` is coloured like
+       ``stone_bricks``), ores, and waxed or weathered copper,
+    4. keywords in the name (``glass``, ``sapling``, ``coral``),
+    5. a muted colour made from a hash of the name, so that unknown blocks
+       (from mods, say) still differ from each other.
+
+    The alpha value says how much light a block stops: 0 for air and the
+    other blocks that are never drawn, 255 for a solid block. Translucent
+    blocks such as glass (80) and water (150), and small blocks such as
+    torches, flowers and fences (170), are partly transparent, so the blocks
+    behind them show through.
+
+    Pass a palette to :func:`mciwb.render.render` to use it for one render.
+    To change a colour for every render, use
+    :func:`~mciwb.palette.set_colour`.
+
+    Args:
+        colours: Colours that take precedence over the defaults, keyed by
+            block name (with or without the ``minecraft:`` namespace), as
+            ``(r, g, b)`` or ``(r, g, b, a)`` with values from 0 to 255.
+
+    Raises:
+        ValueError: If a colour is not 3 or 4 values from 0 to 255.
+
+    >>> palette = Palette({"gold_block": (255, 215, 0)})
+    >>> palette.colour("minecraft:gold_block")
+    (255, 215, 0, 255)
+    >>> palette.colour("minecraft:stone")
+    (125, 125, 125, 255)
+    >>> palette.colour("glass")
+    (200, 220, 230, 80)
     """
 
     def __init__(self, colours: Mapping[str, RGB | RGBA] | None = None):
@@ -650,10 +692,19 @@ class Palette:
 
     def set(self, name: str, colour: RGB | RGBA) -> None:
         """
-        Set the colour of a block
+        Set the colour of a block in this palette.
 
-        :param name: the block name, e.g. "minecraft:stone" or "stone"
-        :param colour: (r, g, b) or (r, g, b, a), values 0-255
+        Shapes made from the block follow it: setting ``"stone_bricks"``
+        also colours ``stone_brick_stairs`` and ``stone_brick_slab``.
+
+        Args:
+            name: The block name, with or without the namespace:
+                ``"minecraft:stone"`` or ``"stone"``.
+            colour: ``(r, g, b)`` or ``(r, g, b, a)``, with values from 0 to
+                255. Without an alpha the block is solid (255).
+
+        Raises:
+            ValueError: If *colour* is not 3 or 4 values from 0 to 255.
         """
         if len(colour) not in (3, 4) or not all(0 <= c <= 255 for c in colour):
             raise ValueError(f"colour must be (r, g, b[, a]) 0-255, not {colour}")
@@ -662,12 +713,16 @@ class Palette:
 
     def colour(self, name: str) -> RGBA:
         """
-        The colour of a block
+        Return the colour of a block.
 
-        :param name: the block name, e.g. "minecraft:red_wool"; any block
-            states, e.g. "[facing=north]", are ignored
-        :returns: (r, g, b, a) with values 0-255. a is 0 for blocks that are
-            not drawn, 255 for solid blocks
+        Args:
+            name: The block name, with or without the namespace, such as
+                ``"minecraft:red_wool"``. Any block states, such as
+                ``[facing=north]``, are ignored.
+
+        Returns:
+            ``(r, g, b, a)`` with values from 0 to 255. The alpha is 0 for
+            blocks that are not drawn, and 255 for solid blocks.
         """
         short = _short(name)
         if short not in self._cache:
@@ -747,15 +802,33 @@ def _is_thin(name: str) -> bool:
     return any(keyword in name for keyword in THIN)
 
 
+#: The :class:`~mciwb.Palette` that :func:`mciwb.render.render` uses when it
+#: is not given one. Change its colours with
+#: :func:`~mciwb.palette.set_colour`.
 default_palette = Palette()
 
 
 def set_colour(name: str, colour: RGB | RGBA) -> None:
     """
-    Set the colour of a block in the default palette, used by every render
-    that is not given a palette of its own
+    Set the colour of a block for every render in this process.
 
-    :param name: the block name, e.g. "minecraft:stone" or "stone"
-    :param colour: (r, g, b) or (r, g, b, a), values 0-255
+    This changes :data:`~mciwb.palette.default_palette`, which is used by
+    every render that is not given a :class:`~mciwb.Palette` of its own.
+
+    Args:
+        name: The block name, with or without the namespace:
+            ``"minecraft:stone"`` or ``"stone"``.
+        colour: ``(r, g, b)`` or ``(r, g, b, a)``, with values from 0 to
+            255. Without an alpha the block is solid (255).
+
+    Raises:
+        ValueError: If *colour* is not 3 or 4 values from 0 to 255.
+
+    Example::
+
+        from mciwb.palette import set_colour
+
+        set_colour("minecraft:gold_block", (255, 215, 0))
+        world.render(Vec3(0, 64, 0), Vec3(9, 75, 9), "gold.png")
     """
     default_palette.set(name, colour)
