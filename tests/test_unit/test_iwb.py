@@ -169,7 +169,7 @@ def test_no_player(world: Iwb):
     gilesknap/mciwb#108: using world.player before add_player says what to
     do, rather than "'NoneType' object has no attribute 'pos'"
     """
-    with pytest.raises(AttributeError, match=r"no player is connected.*add_player"):
+    with pytest.raises(AttributeError, match=r"no player has been added.*add_player"):
         _ = world.player.pos
     assert world.players == []
 

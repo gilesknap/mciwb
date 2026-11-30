@@ -279,7 +279,7 @@ class Iwb:
         """
         if self._player is None:
             raise AttributeError(
-                "no player is connected: call world.add_player(name) first, "
+                "no player has been added: call world.add_player(name) first, "
                 "or give --player NAME to mciwb shell or mciwb run"
             )
         return self._player
