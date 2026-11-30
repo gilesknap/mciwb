@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Run a server &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+    <title>Run a server &#8212; mciwb 0.9.2.dev185+gc650a62e5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../_static/documentation_options.js?v=e77b7f2c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -536,7 +536,9 @@ $ systemctl --user enable --now podman.socket
 <p>To have the Minecraft server start again after a reboot, also run
 <code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">--user</span> <span class="pre">enable</span> <span class="pre">podman-restart.service</span></code>.</p>
 </dd>
-<dt>Windows</dt><dd><p>Use WSL2 with Ubuntu: <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span> <span class="pre">-d</span> <span class="pre">Ubuntu-24.04</span></code> in PowerShell.
+<dt>Windows</dt><dd><p>Use WSL2 with Ubuntu: <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--install</span> <span class="pre">-d</span> <span class="pre">Ubuntu</span></code> in PowerShell, which
+installs the current Ubuntu (<code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--list</span> <span class="pre">--online</span></code> shows the others on
+offer).
 Then follow the Linux steps in the Ubuntu terminal, and install and run
 mciwb there too. If <code class="docutils literal notranslate"><span class="pre">systemctl</span></code> says that systemd is not running, add
 these lines to <code class="docutils literal notranslate"><span class="pre">/etc/wsl.conf</span></code> in Ubuntu, then run <code class="docutils literal notranslate"><span class="pre">wsl</span> <span class="pre">--shutdown</span></code>

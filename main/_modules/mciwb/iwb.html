@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev185+gc650a62e5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../../_static/documentation_options.js?v=e77b7f2c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -483,8 +483,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.server</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">HOST</span><span class="p">,</span>
     <span class="n">backup_folder_default</span><span class="p">,</span>
-    <span class="n">def_pass</span><span class="p">,</span>
     <span class="n">def_port</span><span class="p">,</span>
+    <span class="n">default_password</span><span class="p">,</span>
     <span class="n">default_server_folder</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.signs</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signs</span>
@@ -582,7 +582,10 @@
 <span class="sd">            the server that ``mciwb start`` runs on this machine.</span>
 <span class="sd">        port: The RCON port of the server (not the game port that players</span>
 <span class="sd">            use, which is one higher for a ``mciwb start`` server).</span>
-<span class="sd">        passwd: The RCON password of the server.</span>
+<span class="sd">        passwd: The RCON password of the server. Defaults to the</span>
+<span class="sd">            ``MCIWB_PASSWORD`` environment variable, or to ``default_pass``</span>
+<span class="sd">            if that is not set, as the ``mciwb`` commands do. It is never</span>
+<span class="sd">            logged.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ConnectionRefusedError: If nothing is listening on that port, for</span>
@@ -593,7 +596,7 @@
 
 <span class="sd">        from mciwb.imports import Item, Iwb, Vec3</span>
 
-<span class="sd">        world = Iwb("localhost", 20100, "default_pass")</span>
+<span class="sd">        world = Iwb()  # or Iwb("localhost", 20100, "my_password")</span>
 <span class="sd">        world.set_block(Vec3(0, 70, 0), Item.GOLD_BLOCK)</span>
 <span class="sd">        world.stop()</span>
 <span class="sd">    """</span>
@@ -601,19 +604,17 @@
     <span class="n">the_world</span><span class="p">:</span> <span class="s2">"Iwb"</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
-        <span class="bp">self</span><span class="p">,</span> <span class="n">server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HOST</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">def_port</span><span class="p">,</span> <span class="n">passwd</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">def_pass</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HOST</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">def_port</span><span class="p">,</span> <span class="n">passwd</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">Iwb</span><span class="o">.</span><span class="n">the_world</span> <span class="o">=</span> <span class="bp">self</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">server</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">port</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_passwd</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">passwd</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_passwd</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">default_password</span><span class="p">()</span> <span class="k">if</span> <span class="n">passwd</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">passwd</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 
-        <span class="c1">#: The default :class:`~mciwb.Player` (frozen interactive feature).</span>
-        <span class="c1">#: None until :meth:`~mciwb.Iwb.add_player` is called.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="p">:</span> <span class="n">Player</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_player</span><span class="p">:</span> <span class="n">Player</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="c1">#: The :class:`~mciwb.CopyPaste` of the default player (frozen</span>
         <span class="c1">#: interactive feature). None until a player is added. When there is</span>
         <span class="c1">#: one, :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default</span>
@@ -742,6 +743,29 @@
 
 
     <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">player</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Player</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        The default :class:`~mciwb.Player` (frozen interactive feature).</span>
+
+<span class="sd">        There is none until :meth:`~mciwb.Iwb.add_player` is called, which</span>
+<span class="sd">        ``mciwb run`` and ``mciwb shell`` do when given ``--player``. Check</span>
+<span class="sd">        :attr:`~mciwb.Iwb.players` to see whether any player has been added.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            AttributeError: If no player has been added.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span>
+                <span class="s2">"no player has been added: call world.add_player(name) first, "</span>
+                <span class="s2">"or give --player NAME to mciwb shell or mciwb run"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span>
+
+    <span class="nd">@player</span><span class="o">.</span><span class="n">setter</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">player</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="n">Player</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="o">=</span> <span class="n">player</span>
+
+    <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">players</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        The names of the players added with :meth:`~mciwb.Iwb.add_player`.</span>
@@ -786,7 +810,7 @@
         <span class="n">Monitor</span><span class="p">(</span><span class="n">signs</span><span class="o">.</span><span class="n">poll</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_copiers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">signs</span><span class="o">.</span><span class="n">copy</span>
 
-        <span class="k">if</span> <span class="n">me</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">player</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">me</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">player</span> <span class="o">=</span> <span class="n">player</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">copier</span> <span class="o">=</span> <span class="n">signs</span><span class="o">.</span><span class="n">copy</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">signs</span> <span class="o">=</span> <span class="n">signs</span>

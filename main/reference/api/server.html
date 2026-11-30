@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Server and backups &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+    <title>Server and backups &#8212; mciwb 0.9.2.dev185+gc650a62e5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../../_static/documentation_options.js?v=e77b7f2c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -984,6 +984,27 @@ commands with it, so choose another for a server that others can reach.</p>
 </dd></dl>
 
 <dl class="py data">
+<dt class="sig sig-object py" id="mciwb.server.PASSWORD_ENV">
+<span class="sig-prename descclassname"><span class="pre">mciwb.server.</span></span><span class="sig-name descname"><span class="pre">PASSWORD_ENV</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'MCIWB_PASSWORD'</span></span><a class="headerlink" href="#mciwb.server.PASSWORD_ENV" title="Link to this definition">#</a></dt>
+<dd><p>The environment variable that holds the RCON password.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.server.default_password">
+<span class="sig-prename descclassname"><span class="pre">mciwb.server.</span></span><span class="sig-name descname"><span class="pre">default_password</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/server.html#default_password"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.server.default_password" title="Link to this definition">#</a></dt>
+<dd><p>The RCON password to use when none is given.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The value of the <code class="docutils literal notranslate"><span class="pre">MCIWB_PASSWORD</span></code> environment variable, or
+<a class="reference internal" href="#mciwb.server.def_pass" title="mciwb.server.def_pass"><code class="xref py py-data docutils literal notranslate"><span class="pre">def_pass</span></code></a> if that is unset or empty.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
 <dt class="sig sig-object py" id="mciwb.server.def_world_type">
 <span class="sig-prename descclassname"><span class="pre">mciwb.server.</span></span><span class="sig-name descname"><span class="pre">def_world_type</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'normal'</span></span><a class="headerlink" href="#mciwb.server.def_world_type" title="Link to this definition">#</a></dt>
 <dd><p>The default world preset, which gives Minecraft’s normal terrain.</p>
@@ -1117,6 +1138,8 @@ is in its <code class="docutils literal notranslate"><span class="pre">world</sp
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.HOST"><code class="docutils literal notranslate"><span class="pre">HOST</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.def_port"><code class="docutils literal notranslate"><span class="pre">def_port</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.def_pass"><code class="docutils literal notranslate"><span class="pre">def_pass</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.PASSWORD_ENV"><code class="docutils literal notranslate"><span class="pre">PASSWORD_ENV</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.default_password"><code class="docutils literal notranslate"><span class="pre">default_password()</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.def_world_type"><code class="docutils literal notranslate"><span class="pre">def_world_type</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.server_name"><code class="docutils literal notranslate"><span class="pre">server_name</span></code></a></li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.server.MINECRAFT_VERSION"><code class="docutils literal notranslate"><span class="pre">MINECRAFT_VERSION</span></code></a></li>

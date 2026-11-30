@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>The server and its settings &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+    <title>The server and its settings &#8212; mciwb 0.9.2.dev185+gc650a62e5 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../_static/documentation_options.js?v=e77b7f2c"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -547,8 +547,9 @@ line, for example with <code class="docutils literal notranslate"><span class="p
 </div>
 <p>mciwb never prints or logs the password, even with <code class="docutils literal notranslate"><span class="pre">--debug</span></code>.</p>
 <p>A script that makes its own connection, rather than using the <code class="docutils literal notranslate"><span class="pre">world</span></code> of
-<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code>, passes the password itself:
-<code class="docutils literal notranslate"><span class="pre">Iwb(passwd=os.environ[&quot;MCIWB_PASSWORD&quot;])</span></code>.</p>
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code>, gets the same default: <code class="docutils literal notranslate"><span class="pre">Iwb()</span></code> uses <code class="docutils literal notranslate"><span class="pre">MCIWB_PASSWORD</span></code> if it
+is set, otherwise <code class="docutils literal notranslate"><span class="pre">default_pass</span></code>. It does not read a password file, so pass
+any other password yourself: <code class="docutils literal notranslate"><span class="pre">Iwb(passwd=my_password)</span></code>.</p>
 </section>
 <section id="minecraft-version">
 <span id="id1"></span><h2>Minecraft version<a class="headerlink" href="#minecraft-version" title="Link to this heading">#</a></h2>

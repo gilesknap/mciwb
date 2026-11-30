@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.server &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+    <title>mciwb.server &#8212; mciwb 0.9.2.dev185+gc650a62e5 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../../_static/documentation_options.js?v=e77b7f2c"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -514,6 +514,8 @@
 <span class="c1">#: The default RCON password. Anyone who can reach the RCON port can run</span>
 <span class="c1">#: commands with it, so choose another for a server that others can reach.</span>
 <span class="n">def_pass</span> <span class="o">=</span> <span class="s2">"default_pass"</span>
+<span class="c1">#: The environment variable that holds the RCON password.</span>
+<span class="n">PASSWORD_ENV</span> <span class="o">=</span> <span class="s2">"MCIWB_PASSWORD"</span>
 <span class="c1">#: The default RCON port. The game port, which players connect to, is one</span>
 <span class="c1">#: higher: 20101.</span>
 <span class="n">def_port</span> <span class="o">=</span> <span class="mi">20100</span>
@@ -521,6 +523,20 @@
 <span class="n">def_world_type</span> <span class="o">=</span> <span class="s2">"normal"</span>
 <span class="c1"># seconds to wait for a server to save and shut down before it is killed</span>
 <span class="n">stop_timeout</span> <span class="o">=</span> <span class="mi">60</span>
+
+
+<div class="viewcode-block" id="default_password">
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.default_password">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">default_password</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The RCON password to use when none is given.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The value of the ``MCIWB_PASSWORD`` environment variable, or</span>
+<span class="sd">        :data:`~mciwb.server.def_pass` if that is unset or empty.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">PASSWORD_ENV</span><span class="p">)</span> <span class="ow">or</span> <span class="n">def_pass</span></div>
+
 
 
 <div class="viewcode-block" id="PodmanNotAvailableError">
