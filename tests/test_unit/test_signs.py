@@ -3,9 +3,9 @@ Unit tests for Player and Signs using a MockClient that returns the same
 responses as a Minecraft 26.3 server.
 """
 
-import mcwb
 import pytest
 
+from mciwb import item
 from mciwb.imports import Direction, Item, Vec3
 from mciwb.player import Player
 from mciwb.server import MINECRAFT_VERSION
@@ -15,8 +15,8 @@ from tests.mockclient import MockClient
 
 
 def test_minecraft_version():
-    # the server must run the release that mcwb.Item was generated from
-    assert MINECRAFT_VERSION == mcwb.MINECRAFT_VERSION
+    # the server must run the release that Item was generated from
+    assert MINECRAFT_VERSION == item.MINECRAFT_VERSION
 
 
 def test_player_pos(mock_client: MockClient):

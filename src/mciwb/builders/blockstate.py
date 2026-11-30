@@ -8,7 +8,7 @@ data in braces. For example
 ``minecraft:oak_sign[rotation=4]{front_text:{messages:["Hi","","",""]}}``.
 
 Every builder takes its blocks as a :data:`~mciwb.builders.Block`: an
-:class:`~mcwb.Item`, a string in this form (``minecraft:`` may be left
+:class:`~mciwb.item.Item`, a string in this form (``minecraft:`` may be left
 out), or a :class:`~mciwb.builders.BlockState`.
 :class:`~mciwb.builders.BlockState` parses and formats these strings,
 changes their properties, and rotates and mirrors them about the y axis,
@@ -28,7 +28,8 @@ from __future__ import annotations
 from collections.abc import Mapping
 from dataclasses import dataclass, field, replace
 
-from mcwb import Direction, Item, Vec3
+from mciwb.geometry import Direction, Vec3
+from mciwb.item import Item
 
 __all__ = [
     "Block",
@@ -66,8 +67,8 @@ def facing_name(direction: Vec3) -> str:
     This is the value that properties such as ``facing`` take.
 
     Args:
-        direction: One of the six values of :class:`~mcwb.Direction`, or a
-            :class:`~mcwb.Vec3` equal to one.
+        direction: One of the six values of :class:`~mciwb.geometry.Direction`, or a
+            :class:`~mciwb.geometry.Vec3` equal to one.
 
     Returns:
         ``"north"``, ``"east"``, ``"south"``, ``"west"``, ``"up"`` or
@@ -206,7 +207,7 @@ class BlockState:
         Make a block state from any kind of block.
 
         Args:
-            block: An :class:`~mcwb.Item`, a block state string, or a
+            block: An :class:`~mciwb.item.Item`, a block state string, or a
                 :class:`~mciwb.builders.BlockState`, which is returned as it
                 is. A string may leave out ``minecraft:``, and may end with
                 block entity data in SNBT, as ``setblock`` takes it:
@@ -269,7 +270,7 @@ class BlockState:
                 data is kept.
             **props: The properties to set, replacing any that the block
                 already has. A value may be a string, a
-                :class:`~mcwb.Direction` (converted to its name, as by
+                :class:`~mciwb.geometry.Direction` (converted to its name, as by
                 :func:`~mciwb.builders.facing_name`), a bool (``true`` or
                 ``false``) or an int (its digits).
 
@@ -278,7 +279,7 @@ class BlockState:
 
         Raises:
             ValueError: If *block* is a string that is not a valid block
-                state, or a value is a :class:`~mcwb.Vec3` that is not a
+                state, or a value is a :class:`~mciwb.geometry.Vec3` that is not a
                 direction.
 
         Example:
@@ -295,7 +296,7 @@ class BlockState:
 
         Args:
             **props: The properties to set. A value may be a string, a
-                :class:`~mcwb.Direction` (converted to its name), a bool
+                :class:`~mciwb.geometry.Direction` (converted to its name), a bool
                 (``true`` or ``false``) or an int (its digits).
 
         Returns:
@@ -303,7 +304,7 @@ class BlockState:
             data are kept.
 
         Raises:
-            ValueError: If a value is a :class:`~mcwb.Vec3` that is not a
+            ValueError: If a value is a :class:`~mciwb.geometry.Vec3` that is not a
                 direction.
 
         Example:
@@ -344,10 +345,10 @@ class BlockState:
     @property
     def item(self) -> Item:
         """
-        The :class:`~mcwb.Item` for this block, without its properties.
+        The :class:`~mciwb.item.Item` for this block, without its properties.
 
         Raises:
-            ValueError: If the block is not in :class:`~mcwb.Item`, such as
+            ValueError: If the block is not in :class:`~mciwb.item.Item`, such as
                 a block from a mod or from a newer Minecraft release.
         """
         return Item(self.name)
@@ -554,7 +555,7 @@ def slab_of(stairs: Block) -> Item:
 
     Raises:
         ValueError: If *stairs* is not a stairs block, or there is no
-            matching slab in :class:`~mcwb.Item`.
+            matching slab in :class:`~mciwb.item.Item`.
 
     Example:
         >>> slab_of(Item.OAK_STAIRS)
@@ -573,7 +574,7 @@ def full_block_of(stairs: Block) -> Item:
 
     The block is found by its name: for ``<name>_stairs`` it is the first
     of ``<name>_planks``, ``<name>s``, ``<name>_block`` and ``<name>`` that
-    is in :class:`~mcwb.Item`.
+    is in :class:`~mciwb.item.Item`.
 
     Args:
         stairs: A stairs block. Its properties are ignored.

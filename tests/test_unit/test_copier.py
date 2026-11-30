@@ -4,11 +4,8 @@ Unit tests for the CopyPaste class
 
 import logging
 
-from mcwb import Item
-from mcwb.types import Anchor3, Vec3
-from mcwb.volume import Volume
-
 from mciwb.copier import CopyPaste
+from mciwb.imports import Anchor3, Item, Vec3, Volume
 from tests.cube import SampleCube
 
 

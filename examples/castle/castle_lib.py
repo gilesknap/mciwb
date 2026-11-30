@@ -15,10 +15,10 @@ from collections.abc import Iterable
 
 from castle_layout import TAG, seat_facing
 from mcipc.rcon.enumerations import FillMode
-from mcwb import Vec3
 
 from mciwb.builders.paths import stairway, trace_path
 from mciwb.builders.placer import Placer, rectangles
+from mciwb.imports import Vec3
 from mciwb.threads import get_client, reply_matches, retry_command
 
 AIR = "minecraft:air"

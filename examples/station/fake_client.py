@@ -123,9 +123,8 @@ class World:
 
     def grid(self, lo=None, hi=None):
         """the blocks (without their states) as a BlockGrid, to render"""
-        from mcwb import Vec3
-
         from mciwb.blockgrid import BlockGrid
+        from mciwb.imports import Vec3
 
         box = self._box(lo, hi) if lo is not None else (slice(None),) * 3
         assert box is not None
@@ -189,7 +188,7 @@ class Recorder:
             for cz in range(cz1, cz2 + 1)
         )
 
-    # the two commands that mcwb and mciwb's Placer send by method
+    # the two commands that mciwb and its Placer send by method
     def setblock(self, pos, block, mode=None) -> str:
         x, y, z = _ints(pos)
         self.commands.append(f"setblock {x} {y} {z} {block}")

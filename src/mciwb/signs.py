@@ -7,9 +7,9 @@ import re
 from collections.abc import Callable
 from time import sleep
 
-from mcwb import Item, Vec3
-
 from mciwb.copier import CopyPaste
+from mciwb.geometry import Vec3
+from mciwb.item import Item
 from mciwb.logging import log
 from mciwb.player import Player
 from mciwb.threads import get_client
@@ -170,7 +170,7 @@ class Signs:
             name: The text of the sign.
             function: The function to call when the player places the
                 sign. It is called, in the thread that polls, with one
-                argument: the position (a :class:`~mcwb.Vec3`) of the block
+                argument: the position (a :class:`~mciwb.geometry.Vec3`) of the block
                 that the sign points at.
         """
         # don't allow multiple signs with the same name

@@ -20,9 +20,9 @@ import time
 from pathlib import Path
 
 import numpy as np
-from mcwb.api import get_block
 
 from mciwb.blockgrid import BlockGrid
+from mciwb.cuboids import get_block
 from mciwb.imports import Heightmap, Vec3, get_client, ground_heights
 from mciwb.render import render
 

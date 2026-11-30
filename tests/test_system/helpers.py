@@ -2,10 +2,10 @@ from collections.abc import Callable
 from pathlib import Path
 from time import monotonic, sleep
 
-from mcwb import Item, Vec3
 from typer.testing import CliRunner
 
 from mciwb.__main__ import cli
+from mciwb.imports import Item, Vec3
 from mciwb.threads import get_client
 from tests.conftest import HOST, RCON_P, RCON_PORT
 

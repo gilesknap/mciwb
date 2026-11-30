@@ -15,9 +15,9 @@ from dataclasses import dataclass
 from time import monotonic
 
 import numpy as np
-from mcwb import Vec3, Volume
-from mcwb.itemlists import grab
 
+from mciwb.cuboids import grab
+from mciwb.geometry import Vec3, Volume
 from mciwb.logging import log
 from mciwb.threads import Client
 
@@ -29,7 +29,7 @@ def block_name(name: object) -> str:
     Normalise a block name to its namespaced id, without block states.
 
     Args:
-        name: A block, as an :class:`~mcwb.Item` or as text. Any block
+        name: A block, as an :class:`~mciwb.item.Item` or as text. Any block
             states (``[...]``) or NBT data (``{...}``) after the name are
             dropped.
 
@@ -85,7 +85,8 @@ class BlockGrid:
     #: to whole blocks.
     origin: Vec3
     #: An integer array of shape (size x, size y, size z), indexed
-    #: ``ids[x][y][z]`` like a ``Cuboid`` of mcwb. Each value is an index
+    #: ``ids[x][y][z]`` like a :data:`~mciwb.geometry.Cuboid`. Each value
+    #: is an index
     #: into :attr:`~mciwb.BlockGrid.names`.
     ids: np.ndarray
     #: The namespaced block id for each index in :attr:`~mciwb.BlockGrid.ids`, for
@@ -104,8 +105,8 @@ class BlockGrid:
 
         Args:
             blocks: A nested list or numpy array, indexed ``[x][y][z]``, of
-                block names or :class:`~mcwb.Item`: for example the
-                ``Cuboid`` that ``grab`` of mcwb returns. Each entry is
+                block names or :class:`~mciwb.item.Item`: for example the
+                cuboid that :func:`~mciwb.cuboids.grab` returns. Each entry is
                 normalised with :func:`~mciwb.blockgrid.block_name`.
             origin: The world position of ``blocks[0][0][0]``.
 
@@ -145,7 +146,7 @@ class BlockGrid:
 
     @property
     def volume(self) -> Volume:
-        """The region as a :class:`~mcwb.Volume`."""
+        """The region as a :class:`~mciwb.geometry.Volume`."""
         return Volume.from_corners(self.origin, self.end)
 
     def __getitem__(self, pos: Vec3) -> str:

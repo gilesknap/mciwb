@@ -1,8 +1,4 @@
-from mcwb import Item, Volume
-from mcwb.api import polygon
-from mcwb.itemlists import grab
-from mcwb.types import Direction, Vec3
-
+from mciwb.imports import Direction, Item, Vec3, Volume, grab, polygon
 from mciwb.threads import get_client
 from tests.test_system.helpers import is_block
 

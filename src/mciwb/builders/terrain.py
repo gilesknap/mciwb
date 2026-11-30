@@ -24,16 +24,16 @@ from enum import Enum
 from math import floor
 from uuid import uuid4
 
-from mcwb import Item, Vec3, Volume
-
 from mciwb.builders.blockstate import Block
 from mciwb.builders.placer import BuildError, Placer, rectangles
+from mciwb.geometry import Vec3, Volume
+from mciwb.item import Item
 from mciwb.threads import ReplyCheck, get_client, reply_matches, retry_command
 
 __all__ = ["Heightmap", "foundation", "ground_height", "ground_heights"]
 
 
-class Heightmap(str, Enum):  # noqa: UP042 - str, like mcwb.Item
+class Heightmap(str, Enum):  # noqa: UP042 - str, like Item
     """
     The Minecraft heightmaps: what counts as the ground.
 

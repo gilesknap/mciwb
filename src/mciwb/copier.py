@@ -3,8 +3,9 @@ Copy and paste of a selected box of blocks, as used by the command signs.
 """
 
 from mcipc.rcon.enumerations import CloneMode, MaskMode
-from mcwb import Item, Vec3, Volume
 
+from mciwb.geometry import Vec3, Volume
+from mciwb.item import Item
 from mciwb.logging import log
 from mciwb.threads import get_client
 
@@ -80,7 +81,7 @@ class CopyPaste:
         Get the selection as a volume.
 
         Returns:
-            The :class:`~mcwb.Volume` with the selection's two corners as
+            The :class:`~mciwb.geometry.Volume` with the selection's two corners as
             its opposite corners.
         """
         v = Volume.from_corners(self.start_pos, self.stop_pos)

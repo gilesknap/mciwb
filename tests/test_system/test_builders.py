@@ -12,7 +12,6 @@ from typing import Any
 
 import numpy as np
 import pytest
-from mcwb import Item, Vec3, Volume
 
 from mciwb.builders import (
     BlockState,
@@ -29,6 +28,7 @@ from mciwb.builders import (
     road,
     stairway,
 )
+from mciwb.imports import Item, Vec3, Volume
 from mciwb.threads import get_client, set_client
 from tests.mockclient import MockClient
 from tests.test_system.helpers import is_block

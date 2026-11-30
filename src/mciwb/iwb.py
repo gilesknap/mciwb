@@ -7,14 +7,15 @@ from collections.abc import Sequence
 from pathlib import Path
 
 from mcipc.rcon.exceptions import NoPlayerFound
-from mcwb import Anchor3, Blocks, Direction, Item, Vec3, Volume
-from mcwb.itemlists import grab, load_items, save_items
 from rcon.exceptions import SessionTimeout
 
 from mciwb.backup import Backup
 from mciwb.blockgrid import BlockGrid
 from mciwb.builders.schematic import Schematic
 from mciwb.copier import CopyPaste
+from mciwb.cuboids import Blocks, grab, load_items, save_items
+from mciwb.geometry import Anchor3, Direction, Vec3, Volume
+from mciwb.item import Item
 from mciwb.logging import init_logging, log
 from mciwb.monitor import Monitor
 from mciwb.player import Player
@@ -358,7 +359,7 @@ class Iwb:
             block: The type of block.
             facing: The direction that the block should face, for blocks
                 that have a ``facing`` state such as stairs and doors: one
-                of the horizontal :class:`~mcwb.Direction` values, for
+                of the horizontal :class:`~mciwb.geometry.Direction` values, for
                 example ``Direction.NORTH``.
             nbt: A list of block states to apply to the block, each as
                 ``"name=value"``. (Despite the name these are block states,
@@ -386,9 +387,10 @@ class Iwb:
                 nbt=["half=upper", "hinge=left", "open=true"],
             )
         """
-        # TODO at present the nbt are free form strings. In the spirit of mcwb
-        # we should provide a set of types that represent the block states and
-        # provide a way to convert them to strings (but that is a large task)
+        # TODO at present the nbt are free form strings. In the spirit of
+        # mciwb.geometry we should provide a set of types that represent the
+        # block states and provide a way to convert them to strings (but that
+        # is a large task)
         client = get_client()
 
         pos = Vec3(*pos)
@@ -513,9 +515,10 @@ class Iwb:
         """
         Save the blocks of a region of the world to a file.
 
-        The file is saved in the mcwb format, which is a JSON file
-        containing a 3D array of :class:`~mcwb.Item` names. If the filename
-        ends in ``.schem`` it is saved as a Sponge schematic instead, with
+        The file is saved in the format of
+        :func:`~mciwb.cuboids.save_items`, which is a JSON file containing a
+        3D array of :class:`~mciwb.item.Item` names. If the filename ends in
+        ``.schem`` it is saved as a Sponge schematic instead, with
         the block states of stairs, slabs and logs (see
         :meth:`~mciwb.builders.Schematic.from_world`), which other Minecraft
         tools such as WorldEdit can load.
@@ -560,10 +563,11 @@ class Iwb:
         """
         Load a saved set of blocks into the world.
 
-        The blocks are loaded from a file in the mcwb format, which is a
-        JSON file containing a 3D array of :class:`~mcwb.Item` names, and
-        placed with :class:`~mcwb.Blocks`. If the filename ends in
-        ``.schem`` they are loaded from a Sponge schematic instead (see
+        The blocks are loaded from a file in the format of
+        :func:`~mciwb.cuboids.save_items`, which is a JSON file containing a
+        3D array of :class:`~mciwb.item.Item` names, and placed with
+        :class:`~mciwb.cuboids.Blocks`. If the filename ends in ``.schem``
+        they are loaded from a Sponge schematic instead (see
         :class:`~mciwb.builders.Schematic`).
 
         If a player has been added, the copy buffer is then set to the

@@ -10,7 +10,7 @@ on the right, looking along the path).
 :func:`~mciwb.builders.stairway` builds at the heights of its points,
 climbing between them. :func:`~mciwb.builders.road` ignores their heights
 and lays its blocks in the ground, following the terrain. Both return the
-bounding box of the blocks they placed, as a :class:`~mcwb.Volume`.
+bounding box of the blocks they placed, as a :class:`~mciwb.geometry.Volume`.
 :func:`~mciwb.builders.trace_path` gives the blocks along the middle of a
 path without building anything.
 
@@ -26,7 +26,6 @@ from collections.abc import Sequence
 from dataclasses import dataclass
 
 from mcipc.rcon.enumerations import FillMode
-from mcwb import Item, Vec3, Volume
 
 from mciwb.builders.blockstate import (
     Block,
@@ -37,6 +36,8 @@ from mciwb.builders.blockstate import (
 )
 from mciwb.builders.placer import Placer, rectangles
 from mciwb.builders.terrain import Heightmap, ground_heights
+from mciwb.geometry import Vec3, Volume
+from mciwb.item import Item
 
 __all__ = ["PathStep", "road", "stairway", "trace_path"]
 
@@ -348,7 +349,7 @@ def road(
 
     Args:
         points: The start, each corner and the end of the road, as
-            :class:`~mcwb.Vec3`. Their y is ignored. Each section runs
+            :class:`~mciwb.geometry.Vec3`. Their y is ignored. Each section runs
             along x or along z, see :func:`~mciwb.builders.trace_path`.
         block: The road surface.
         width: The width of the road, in blocks. It is centred on the

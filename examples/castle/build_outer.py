@@ -45,10 +45,10 @@ from castle_layout import (
     centre,
     site_box,
 )
-from mcwb import Vec3
 
 from mciwb.builders import arch, foundation, ground_height, road, stairway
 from mciwb.builders.placer import BuildError, rectangles
+from mciwb.imports import Vec3
 
 N, S, E, Wd = Vec3(0, 0, -1), Vec3(0, 0, 1), Vec3(1, 0, 0), Vec3(-1, 0, 0)
 

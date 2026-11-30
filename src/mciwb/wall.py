@@ -6,9 +6,9 @@ from typing import Any
 
 import numpy as np
 from mcipc.rcon.enumerations import SetblockMode
-from mcwb import Item, Vec3
-from mcwb.types import Direction
 
+from mciwb.geometry import Direction, Vec3
+from mciwb.item import Item
 from mciwb.iwb import get_world
 from mciwb.logging import log
 from mciwb.threads import get_client
@@ -24,7 +24,7 @@ class Wall:
 
     - the profile is a list of columns
     - each column is a list of blocks, from the top of the column down
-    - each block is an :class:`~mcwb.Item` (or a block string), or a list of
+    - each block is an :class:`~mciwb.item.Item` (or a block string), or a list of
       them to make the wall more than one block thick (extending to the
       right of the direction of drawing)
 
@@ -196,12 +196,12 @@ class Wall:
                 c.setblock(pos, level_profile[i], mode=SetblockMode.REPLACE)
 
     def _rot_left(self, direction: Vec3) -> Vec3:
-        # TODO this function should be a member of Direction in mcwb
+        # TODO this function should be a member of Direction
         index = Direction.cardinals().index(direction)
         return Direction.cardinals()[(index - 1) % 4]
 
     def _rot_right(self, direction: Vec3) -> Vec3:
-        # TODO this function should be a member of Direction in mcwb
+        # TODO this function should be a member of Direction
         index = Direction.cardinals().index(direction)
         return Direction.cardinals()[(index + 1) % 4]
 

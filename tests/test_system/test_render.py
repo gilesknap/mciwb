@@ -8,9 +8,9 @@ import os
 from time import monotonic
 
 import numpy as np
-from mcwb import Item, Vec3, Volume
 
 from mciwb.blockgrid import grab_blocks
+from mciwb.imports import Item, Vec3, Volume
 from mciwb.iwb import _rcon_port
 from mciwb.palette import BLOCK_COLOURS, DYE_COLOURS
 from mciwb.render import render_view, scan

@@ -19,9 +19,9 @@ from __future__ import annotations
 from collections.abc import Iterable, Mapping
 
 from mcipc.rcon.enumerations import FillMode
-from mcwb import Vec3, Volume
 
 from mciwb.builders.blockstate import Block, BlockState
+from mciwb.geometry import Vec3, Volume
 from mciwb.logging import log
 from mciwb.threads import Client, get_client
 

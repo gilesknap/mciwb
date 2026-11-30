@@ -5,7 +5,7 @@ Arches that stand in a wall, and columns.
 blocks at its feet, and can cut its opening through a wall that is already
 there. :func:`~mciwb.builders.column` builds a square column, with an
 optional plinth and capital. Both return the bounding box of the blocks
-they placed, as a :class:`~mcwb.Volume`.
+they placed, as a :class:`~mciwb.geometry.Volume`.
 
 An arch has short legs, so a tall archway is an arch on top of walls or
 columns: start the arch at the height where the curve should begin (the
@@ -17,10 +17,10 @@ from __future__ import annotations
 
 from math import ceil
 
-from mcwb import Item, Vec3, Volume
-
 from mciwb.builders.blockstate import Block
 from mciwb.builders.placer import Placer
+from mciwb.geometry import Vec3, Volume
+from mciwb.item import Item
 
 __all__ = ["arch", "arch_profile", "column"]
 

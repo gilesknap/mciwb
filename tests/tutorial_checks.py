@@ -7,9 +7,8 @@ tests/test_unit against the mock world
 from collections.abc import Callable
 from pathlib import Path
 
-from mcwb import Vec3
-
 from mciwb.blockgrid import BlockGrid
+from mciwb.imports import Vec3
 
 SCRIPTS = Path(__file__).parents[1] / "docs" / "tutorials" / "scripts"
 # the line of a script that the tests change, to move its build

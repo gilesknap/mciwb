@@ -15,11 +15,11 @@ from pathlib import Path
 from time import monotonic, sleep
 from typing import Any
 
-from mcwb import Vec3
 from podman import PodmanClient
 from podman.domain.containers import Container
 from rcon.exceptions import WrongPassword
 
+from mciwb.geometry import Vec3
 from mciwb.logging import log
 from mciwb.threads import Client
 
@@ -36,8 +36,8 @@ server_name = "mciwb-server"
 default_server_folder = Path.home() / server_name
 
 #: The Minecraft Java Edition release that mciwb servers run. Keep this in
-#: step with ``mcwb.MINECRAFT_VERSION``, the release that ``mcwb.Item`` is
-#: generated from.
+#: step with :data:`mciwb.item.MINECRAFT_VERSION`, the release that
+#: :class:`~mciwb.item.Item` is generated from.
 MINECRAFT_VERSION = "26.3"
 #: The itzg/minecraft-server image, pinned for reproducibility. Minecraft 26.x
 #: needs Java 25, hence the java25 variant.
@@ -465,7 +465,7 @@ class MinecraftServer:
             "SPAWN_PROTECTION": 0,
             # keep ticking with no players online so that scripted builds
             # behave (e.g. falling blocks, flowing water) and the items
-            # dropped by mcwb.get_block fall out of the world
+            # dropped by get_block fall out of the world
             "PAUSE_WHEN_EMPTY_SECONDS": 0,
         }
 

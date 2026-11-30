@@ -10,17 +10,22 @@ have every one of these names, plus ``world``: the :class:`~mciwb.Iwb` that
 is connected to the server. (A module that the script imports does not: it
 uses the import above, and :func:`~mciwb.get_world` for ``world``.)
 
-The names come from three places:
+The names come from two places:
 
 - mciwb itself: :class:`~mciwb.Iwb`, :func:`~mciwb.get_world`,
   :func:`~mciwb.get_client`, :func:`~mciwb.render.scan`,
   :func:`~mciwb.render.render`, :class:`~mciwb.BlockGrid`, the interactive
   classes, and everything in :mod:`mciwb.builders`. Note that ``render``
-  here is the function, not the :mod:`mciwb.render` module.
-- mcwb: :class:`~mcwb.Vec3`, :class:`~mcwb.Item`, :class:`~mcwb.Direction`,
-  :class:`~mcwb.Volume`, :class:`~mcwb.Anchor3`, :class:`~mcwb.Blocks`,
-  :class:`~mcwb.Planes3d`, ``Cuboid``, :func:`~mcwb.polygon`,
-  :func:`~mcwb.make_tunnel`, ``grab``, ``load_items`` and ``save_items``.
+  here is the function, not the :mod:`mciwb.render` module. Also
+  :class:`~mciwb.geometry.Vec3`, :class:`~mciwb.geometry.Direction`,
+  :class:`~mciwb.geometry.Volume`, :class:`~mciwb.geometry.Anchor3` and
+  :class:`~mciwb.geometry.Planes3d` from :mod:`mciwb.geometry`,
+  :class:`~mciwb.item.Item` from :mod:`mciwb.item`,
+  :func:`~mciwb.shapes.polygon` from :mod:`mciwb.shapes`, and
+  :class:`~mciwb.cuboids.Blocks`,
+  :data:`~mciwb.geometry.Cuboid`, :func:`~mciwb.cuboids.grab`,
+  :func:`~mciwb.cuboids.load_items` and :func:`~mciwb.cuboids.save_items`,
+  the frozen cuboid helpers of :mod:`mciwb.cuboids`.
 - mcipc: :class:`~mcipc.rcon.enumerations.FillMode` and
   :class:`~mcipc.rcon.enumerations.SetblockMode`.
 
@@ -32,10 +37,6 @@ A few names are not here. Import :class:`~mciwb.Backup`,
 """
 
 from mcipc.rcon.enumerations import FillMode, SetblockMode
-from mcwb import Anchor3, Blocks, Cuboid, Item, Vec3, Volume
-from mcwb.api import make_tunnel, polygon
-from mcwb.itemlists import grab, load_items, save_items
-from mcwb.types import Direction, Planes3d
 
 from mciwb.blockgrid import BlockGrid
 from mciwb.builders import (
@@ -65,11 +66,15 @@ from mciwb.builders import (
     trace_path,
 )
 from mciwb.copier import CopyPaste
+from mciwb.cuboids import Blocks, grab, load_items, save_items
+from mciwb.geometry import Anchor3, Cuboid, Direction, Planes3d, Vec3, Volume
+from mciwb.item import Item
 from mciwb.iwb import Iwb, get_world
 from mciwb.monitor import Monitor
 from mciwb.nbt import parse_nbt
 from mciwb.player import Player
 from mciwb.render import render, scan
+from mciwb.shapes import polygon
 from mciwb.signs import Signs
 from mciwb.switch import Switch
 from mciwb.threads import Client, get_client
@@ -119,7 +124,6 @@ __all__ = [
     "ground_heights",
     "hip_roof",
     "load_items",
-    "make_tunnel",
     "parse_nbt",
     "polygon",
     "render",

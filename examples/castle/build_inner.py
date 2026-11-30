@@ -61,9 +61,9 @@ from castle_layout import (
     V,
     W,
 )
-from mcwb import Vec3
 
 from mciwb.builders import column, gable_roof, hip_roof, stairway
+from mciwb.imports import Vec3
 
 N, S, E, Wd = Vec3(0, 0, -1), Vec3(0, 0, 1), Vec3(1, 0, 0), Vec3(-1, 0, 0)
 

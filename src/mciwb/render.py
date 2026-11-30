@@ -42,11 +42,11 @@ from functools import cache
 from pathlib import Path
 
 import numpy as np
-from mcwb import Volume
 from PIL import Image, ImageDraw, ImageFont
 
 from mciwb.anvil import read_world_blocks
 from mciwb.blockgrid import BlockGrid, grab_blocks
+from mciwb.geometry import Volume
 from mciwb.logging import log
 from mciwb.palette import Palette, default_palette
 from mciwb.threads import Client
