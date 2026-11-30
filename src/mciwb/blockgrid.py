@@ -86,8 +86,7 @@ class BlockGrid:
     origin: Vec3
     #: An integer array of shape (size x, size y, size z), indexed
     #: ``ids[x][y][z]`` like a :data:`~mciwb.geometry.Cuboid`. Each value
-    #: is an index
-    #: into :attr:`~mciwb.BlockGrid.names`.
+    #: is an index into :attr:`~mciwb.BlockGrid.names`.
     ids: np.ndarray
     #: The namespaced block id for each index in :attr:`~mciwb.BlockGrid.ids`, for
     #: example ``"minecraft:stone"``.
