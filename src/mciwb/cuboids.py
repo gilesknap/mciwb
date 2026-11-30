@@ -137,7 +137,7 @@ def save_items(items: Items, filename: Path | str) -> None:
 
     Raises:
         ValueError: If *items* is not a regular 1D, 2D or 3D array of
-            items.
+            items. The file is then not written.
     """
 
     if isinstance(items, np.ndarray):
@@ -146,8 +146,10 @@ def save_items(items: Items, filename: Path | str) -> None:
     if validate(items) == 0:
         raise ValueError("items is not a valid Row, Profile or Cuboid")
 
+    # convert before opening the file, so that a bad item leaves it as it was
+    converted = _to_json(items)
     with open(filename, "w", encoding="utf-8") as file:
-        json.dump(_to_json(items), file, separators=(",", ":"), indent=4)
+        json.dump(converted, file, separators=(",", ":"), indent=4)
 
 
 def load_items(filename: Path | str, dimensions: int | None = None) -> Items:
