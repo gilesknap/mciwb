@@ -397,7 +397,8 @@ def test_direction_name():
     # anything equal to a direction will do
     assert Direction.name((0, 0, -1)) == "north"  # type: ignore
     assert Direction.name(Vec3(1.0, 0, 0)) == "east"
-    with pytest.raises(ValueError, match="is not in list"):
+    # the message is list.index's own, which differs between Python versions
+    with pytest.raises(ValueError, match="not in list"):
         Direction.name(Vec3(1, 1, 0))
 
 
