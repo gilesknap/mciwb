@@ -220,24 +220,19 @@ def shift(arr: np.ndarray, vec: Vec3, fill: Item = Item.AIR) -> np.ndarray:
     # this is the fastest approach in python, see 1d Benchmark at
     # https://stackoverflow.com/questions/30399534/shift-elements-in-a-numpy-array
     result: np.ndarray = np.array(np.full_like(arr, fill), dtype=Item)
-    if vec.y > 0:
-        result[:, : vec.y, :] = fill
-        result[:, vec.y :, :] = arr[:, : -vec.y, :]
-    elif vec.y < 0:
-        result[:, vec.y :, :] = fill
-        result[:, : vec.y, :] = arr[:, -vec.y :, :]
-    if vec.x > 0:
-        result[: vec.x, :, :] = fill
-        result[vec.x :, :, :] = arr[: -vec.x, :, :]
-    elif vec.x < 0:
-        result[vec.x :, :, :] = fill
-        result[: vec.x, :, :] = arr[-vec.x :, :, :]
-    if vec.z > 0:
-        result[:, :, : vec.z :] = fill
-        result[:, :, vec.z :] = arr[:, :, : -vec.z]
-    elif vec.z < 0:
-        result[:, :, vec.z :] = fill
-        result[:, :, : vec.z] = arr[:, :, -vec.z :]
+    # the cells that stay in the array: where they come from and go to
+    source, target = [], []
+    for distance in (vec.x, vec.y, vec.z):
+        if distance > 0:
+            source.append(slice(None, -distance))
+            target.append(slice(distance, None))
+        elif distance < 0:
+            source.append(slice(-distance, None))
+            target.append(slice(None, distance))
+        else:
+            source.append(slice(None))
+            target.append(slice(None))
+    result[tuple(target)] = arr[tuple(source)]
 
     return result
 

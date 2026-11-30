@@ -200,3 +200,17 @@ def test_move_to_keeps_the_blocks_where_old_and_new_overlap(mock_client: MockCli
     blocks.move_to(Vec3(1, 0, 0))
 
     assert stone_at(mock_client, Vec3(0, 0, 0), Vec3(4, 1, 1)) == {(1, 0, 0), (2, 0, 0)}
+
+
+def test_move_along_two_axes_clears_all_that_is_left_behind(mock_client: MockClient):
+    square = np.full((2, 2, 1), Item.STONE, dtype=object)
+    blocks = Blocks(cast(Client, mock_client), Vec3(5, 5, 5), square)
+
+    blocks.move(Vec3(1, 1, 0))
+
+    assert stone_at(mock_client, Vec3(5, 5, 5), Vec3(3, 3, 1)) == {
+        (1, 1, 0),
+        (2, 1, 0),
+        (1, 2, 0),
+        (2, 2, 0),
+    }
