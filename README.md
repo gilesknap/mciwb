@@ -70,23 +70,26 @@ every function.
 
 ## Built with mciwb
 
-These were all built by an AI agent writing mciwb scripts. Their source is in
-[examples](https://github.com/gilesknap/mciwb/tree/main/examples).
+The two castles in
+[examples](https://github.com/gilesknap/mciwb/tree/main/examples) were built
+by an AI agent writing mciwb scripts, and are the examples to read for the
+building API.
 
 ![Castle Fable II seen from the south west](https://raw.githubusercontent.com/gilesknap/mciwb/main/docs/images/castle2.png)
 
 - [Castle Fable](https://github.com/gilesknap/mciwb/tree/main/examples/castle):
   a hillside castle about 140 x 165 blocks, with a moat, a working
-  portcullis, traps and secret passages, and a script that checks every
-  mechanism.
+  portcullis, traps and secret passages. It shows the builders on uneven
+  ground: `foundation` and `ground_height` for the earthworks, `stairway`
+  and `road` between the wards, `gable_roof`, `hip_roof`, `arch` and
+  `column` for the buildings, and `Placer` for its own parts. A second
+  script checks every mechanism.
 - [Castle Fable II](https://github.com/gilesknap/mciwb/tree/main/examples/castle2)
   (above, drawn with `mciwb render`): the same castle with a village of 32
   timber-framed houses, farm animals, people at work and ten puzzle machines.
-  It reuses the first castle's modules.
-- [The Drowned Station](https://github.com/gilesknap/mciwb/tree/main/examples/station):
-  an adventure game for one or two players, in a ring of glass domes on the
-  floor of an ocean. mciwb places the blocks and the redstone, and generates
-  the datapack that runs the game.
+  It shows a large build made from another's modules, houses in many
+  variants from one function, `BlockState` for blocks with states, and
+  `world.render` to check the result.
 
 ## Credits
 
