@@ -188,6 +188,14 @@ class TestVolumeFill(TestCase):
             self.assertEqual(min(covered), tuple(start))
             self.assertEqual(max(covered), tuple(start + size - 1))
 
+    def test_fill_of_a_volume_with_no_blocks_does_nothing(self):
+        for size in (Vec3(0, 0, 0), Vec3(0, 2, 2), Vec3(2, 0, 2), Vec3(2, 2, 0)):
+            vol = Volume.from_anchor(Vec3(5, 5, 5), size, anchor=Anchor3.BOTTOM_NW)
+            vol.fill(self.client, Item.STONE)  # type: ignore
+        Volume().fill(self.client, Item.STONE)  # type: ignore
+
+        self.assertEqual(self.client.block_commands, [])
+
 
 class TestDirection(TestCase):
     """Tests the Direction class methods."""

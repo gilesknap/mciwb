@@ -561,7 +561,8 @@ class Volume:
         Fill the box with one type of block, replacing every block in it.
 
         A box of any size can be filled: one that is too big for a single
-        ``/fill`` command is split into boxes that are small enough.
+        ``/fill`` command is split into boxes that are small enough. A box
+        with no blocks, such as ``Volume()``, sends no command.
 
         Args:
             client: The RCON client, from :func:`~mciwb.get_client`.
@@ -569,6 +570,8 @@ class Volume:
         """
         limit = MAX_MINECRAFT_FILL_COMMAND - 1
         x, y, z = int(self.size.x), int(self.size.y), int(self.size.z)
+        if 0 in (x, y, z):
+            return  # no blocks to fill
         # box dimensions: whole layers of the volume where they fit, else rows
         sx = min(x, limit)
         sz = min(z, max(1, limit // sx))
