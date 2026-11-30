@@ -1,25 +1,29 @@
-Minecraft Server Config
-=======================
+The server and its settings
+===========================
 
-If you have experience of Minecraft Servers and want to make changes to
-the defaults used by MCIWB then read on.
+What ``mciwb start`` makes
+--------------------------
 
-Configuration of the default server
------------------------------------
+``mciwb start`` runs the `itzg/minecraft-server
+<https://github.com/itzg/docker-minecraft-server>`_ container image with
+Podman. The server's files, the world among them, are in ``~/mciwb-server``
+on your machine, so they outlive the container. The server is set up for
+building:
 
-Your server installation is created in ``$HOME/mciwb-server`` if you want to 
-change the world settings then you can go into that folder and alter the
-``server.properties``.
+- a normal world with the seed 0, so every new world is the same, with its
+  spawn point moved to a flat place at x 632, y 73, z -1658;
+- creative mode, with no protected area around the spawn point;
+- RCON on port 20100 and the game on port 20101;
+- it keeps running when nobody is in the game, so that water flows, sand
+  falls and redstone works while a script builds.
 
-Perform the following to pick up the changes::
+To change anything else, edit ``~/mciwb-server/server.properties`` and
+restart the server with ``mciwb stop`` then ``mciwb start``.
 
-    mciwb stop
-    mciwb start
-
-The options of ``mciwb start`` (``--port``, ``--password``, ``--folder`` and
-``--minecraft-version``) only take effect when it creates the server
+The options of ``mciwb start`` (``--port``, the password, ``--folder`` and
+``--minecraft-version``) only take effect when it makes the server's
 container. ``mciwb stop`` removes the container, so while it exists
-``mciwb start`` starts it with the settings it was created with, and warns
+``mciwb start`` starts it with the settings that it was made with, and warns
 about any options that differ. Run ``mciwb stop`` first to change them.
 
 .. _rcon_password:
@@ -28,7 +32,7 @@ The RCON password
 -----------------
 
 mciwb talks to the server over RCON, which needs a password. ``mciwb start``
-sets the server's password, and the other commands (``shell``, ``run``,
+sets the server's password, and the other commands (``run``, ``shell``,
 ``backup``, ``restore`` and ``render``) must use the same one. Every one of
 these commands takes the password from the first of these that is given:
 
@@ -57,41 +61,47 @@ own password, put it in a file that only you can read, or set
 
 mciwb never prints or logs the password, even with ``--debug``.
 
+A script that makes its own connection, rather than using the ``world`` of
+``mciwb run``, passes the password itself:
+``Iwb(passwd=os.environ["MCIWB_PASSWORD"])``.
+
 .. _minecraft_version:
 
 Minecraft version
 -----------------
 
 ``mciwb start`` runs the Minecraft Java Edition release that this version of
-MCIWB was tested with, currently **26.3**. This is the release that the
-``Item`` enum of block and item names comes from (``mcwb.MINECRAFT_VERSION``).
-The server runs in the ``itzg/minecraft-server`` container image, see
-``MINECRAFT_VERSION`` and ``SERVER_IMAGE`` in ``mciwb/server.py``.
+mciwb was tested with, currently **26.3**. This is the release that the
+``Item`` list of block names comes from.
 
 Your Minecraft client must run the same release as the server. If the
 Minecraft Launcher's "Latest release" is newer, add an installation for
 release 26.3 in the Launcher's "Installations" tab and play with that.
 
-To run a different release, pass it to ``mciwb start``. ``mciwb stop``
-removes the server container, so the new release is used the next time the
-server starts::
+To run a different release, pass it to ``mciwb start`` after a ``mciwb
+stop``, which removes the server's container::
 
     mciwb stop
     mciwb start --minecraft-version 26.3
 
-Your world is kept in ``$HOME/mciwb-server`` and is upgraded when a newer
-release opens it. Worlds cannot be downgraded, so take a backup first
-(see `backups`).
+The world is upgraded when a newer release opens it. Worlds cannot be
+downgraded, so take a backup first (see `backups`).
 
-Running your own Server
------------------------
-
-TODO
-
-
-.. _my_server_backups:
-
-Backups of your own custom server
+A server that mciwb did not start
 ---------------------------------
 
-TODO
+``mciwb run`` and ``mciwb shell`` only need RCON, so they work with any
+Java Edition server: give them ``--server``, ``--port`` and the password
+(see `run_server`). What differs is everything that uses the server's files:
+
+- ``mciwb start``, ``stop`` and ``restore`` manage a Podman container on
+  this machine, and nothing else.
+- ``mciwb backup`` zips the world folder of a server on this machine: give
+  it ``--folder`` and the server's RCON ``--port``.
+- Renders read blocks from the world's files when they can, which is fast,
+  and over RCON otherwise, which is limited to 32768 blocks at a time. In a
+  script, point mciwb at the files if they are on this machine::
+
+      from pathlib import Path
+
+      world.world_folder = Path("/my/server/world")

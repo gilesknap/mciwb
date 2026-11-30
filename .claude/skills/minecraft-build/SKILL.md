@@ -110,5 +110,5 @@ the image to check every step.
   castle with working redstone, built and verified in stages: read its
   `README.md`).
 - For other helpers, read `CLAUDE.md` in the mciwb repository and the API
-  docs at https://gilesknap.github.io/mciwb/main/_api/mciwb.html. Every
+  docs at https://gilesknap.github.io/mciwb/main/reference.html. Every
   name in `mciwb.imports` is available to `mciwb run` scripts.

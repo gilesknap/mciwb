@@ -6,7 +6,6 @@ html_theme.sidebar_secondary.remove: true
 :end-before: <!-- README only content
 ```
 
-
 How the documentation is structured
 -----------------------------------
 
@@ -23,7 +22,7 @@ Documentation is split into [four categories](https://diataxis.fr), also accessi
 tutorials
 ```
 +++
-Tutorials for installation and typical usage. New users start here.
+Two tutorials: a first build, then the builders. New users start here.
 :::
 
 :::{grid-item-card} {material-regular}`directions;2em`
@@ -32,7 +31,7 @@ Tutorials for installation and typical usage. New users start here.
 how-to
 ```
 +++
-Practical step-by-step guides for the more experienced user.
+Short guides to one task each: servers, backups, renders, Claude.
 :::
 
 :::{grid-item-card} {material-regular}`info;2em`
@@ -41,7 +40,7 @@ Practical step-by-step guides for the more experienced user.
 explanations
 ```
 +++
-Explanations of how it works and why it works that way.
+What mciwb is for, and how coordinates and the server work.
 :::
 
 :::{grid-item-card} {material-regular}`menu_book;2em`
@@ -50,7 +49,7 @@ Explanations of how it works and why it works that way.
 reference
 ```
 +++
-Technical reference material including APIs and release notes.
+The Python API, the `mciwb` command line and the release notes.
 :::
 
 ::::

@@ -1,9 +1,10 @@
 """
 Check that the code samples in the docs still match the API.
 
-The tutorials and how-tos quote imports, demo functions and IPython output
-that are easy to forget when the code changes, so check what can be checked
-without a Minecraft server.
+The docs quote imports, included files and IPython output that are easy to
+forget when the code changes, so check what can be checked without a
+Minecraft server. tests/test_system/test_tutorials.py runs the tutorials'
+scripts against a real one.
 """
 
 import ast
@@ -19,9 +20,11 @@ docs = Path(__file__).parents[2] / "docs"
 doc_files = sorted([*docs.glob("**/*.rst"), *docs.glob("**/*.md")])
 
 # e.g. "from mciwb.imports import Direction, Item" in a code block
-re_import = re.compile(r"^\s*from ((?:mciwb|buildings)[\w.]*) import ([\w, ]+)$", re.M)
-# e.g. ".. literalinclude :: ../../src/mciwb/demo/pagoda.py" and its options
-re_include = re.compile(r"^\.\. literalinclude ?:: (\S+)\n((?:[ \t]+:\w+:.*\n)*)", re.M)
+re_import = re.compile(r"^\s*from (mciwb[\w.]*) import ([\w, ]+)$", re.M)
+# e.g. ".. literalinclude:: scripts/house.py" and its options
+re_include = re.compile(
+    r"^\.\. literalinclude ?:: (\S+)\n((?:[ \t]+:[\w-]+:.*\n)*)", re.M
+)
 # e.g. "Out[5]: <Item.SAND: 'minecraft:sand'>" in sample IPython output
 re_item_repr = re.compile(r"<Item\.\w+: '[^']*'>")
 
@@ -54,9 +57,6 @@ def test_docs_found():
 def test_doc_imports(doc: Path, match: re.Match[str]):
     """imports in the docs name modules and objects that exist"""
     module_name, names = match.groups()
-    # the tutorials have the reader copy the demo modules into a package
-    # called buildings
-    module_name = re.sub(r"^buildings\b", "mciwb.demo", module_name)
     module = importlib.import_module(module_name)
     for name in names.split(","):
         assert hasattr(module, name.strip()), f"{module_name} has no {name}"

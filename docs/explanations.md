@@ -1,10 +1,12 @@
 # Explanations
 
-Explanations of how it works and why it works that way.
+What mciwb is for, and how the things it builds on work.
 
 ```{toctree}
 :maxdepth: 1
-:glob:
 
-explanations/*
+explanations/scope
+explanations/server-config
+explanations/coordinates
+explanations/decisions
 ```

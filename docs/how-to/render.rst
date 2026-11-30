@@ -27,7 +27,7 @@ Or give its centre and size::
     mciwb render --centre 632 73 -1658 --size 24 20 24
 
 Either way the image is written to ``render.png``. These options change what
-is drawn:
+is drawn (:doc:`/reference/cli` has them all):
 
 ``--view``
     The view to draw. Repeat it for several views side by side. The default
@@ -81,7 +81,7 @@ that a build contains what it should.
 For other servers, or to draw the same blocks several ways, use the functions
 `mciwb.render.scan` and `mciwb.render.render` directly::
 
-    from mciwb.render import render, scan
+    from mciwb.imports import render, scan
 
     vol = Volume.from_corners(start, end)
     grid = scan(vol, Path("~/mciwb-server/world").expanduser(), get_client())

@@ -172,7 +172,9 @@ returns the bounding `Volume` of what it placed (to grab, save or clear), and
 raises `BuildError` if the server rejects a command (unknown block, unloaded
 chunk). Footprints are two opposite corners; their y is the top of the walls
 for roofs (the roof starts at y + 1) and the top of the platform for a
-foundation. See docs/how-to/builders.rst. To check a build, render the
+foundation. See docs/tutorials/02-builders.rst for a worked house, and
+docs/reference/api/builders.rst and its sub-pages for every builder (the
+text is in the docstrings). To check a build, render the
 returned volume (`world.render(box.start, box.end, "out.png")`, see "Seeing
 what you built"); renders draw stairs and slabs as full blocks, so check
 their states with `Schematic.from_world(box)`.
@@ -225,7 +227,6 @@ the same shapes (`stair_shapes`), so grabbing back gives what was sent.
 
 ## Examples
 
-The demos in `src/mciwb/demo` are the idiomatic examples: `pagoda.py`
-(polygon and fill), `house.py` (Wall profiles and signs), `walls.py`,
-`gate.py` (load a saved structure, add a lever), `village.py` (all of them
-together), `follow.py` and `background.py` (Monitor threads).
+The idiomatic examples are the tutorial scripts in `docs/tutorials/scripts`
+(small and tested) and the large builds in `examples/`. The demos in
+`src/mciwb/demo` are frozen with the interactive classes: do not copy them.

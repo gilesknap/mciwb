@@ -1,10 +1,15 @@
 # How-to Guides
 
-Practical step-by-step guides for the more experienced user.
+Short guides to one task each.
 
 ```{toctree}
 :maxdepth: 1
-:glob:
 
-how-to/*
+how-to/run-server
+how-to/backup
+how-to/render
+how-to/claude-skill
+how-to/interactive-shell
+how-to/troubleshooting
+how-to/contribute
 ```
