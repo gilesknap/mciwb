@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Positions and boxes &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/geometry';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Items" href="item.html" />
+    <link rel="prev" title="Connect and world" href="world.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">Connect and world</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shapes.html">Shapes</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/blockstate.html">Block states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/schematic.html">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Positions and boxes</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-mciwb.geometry">
+<span id="positions-and-boxes"></span><h1>Positions and boxes<a class="headerlink" href="#module-mciwb.geometry" title="Link to this heading">#</a></h1>
+<p>Positions, directions and boxes: the types that everything else is built on.</p>
+<p><a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a> is a position or an offset,
+<a class="reference internal" href="#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> holds the six unit vectors, and
+<a class="reference internal" href="#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a> is a box of blocks.
+<a class="reference internal" href="#mciwb.geometry.Anchor3" title="mciwb.geometry.Anchor3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Anchor3</span></code></a> says which point of a box a position
+refers to.</p>
+<p>Scripts import these names from <a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Vec3</span></code></a></p></td>
+<td><p>A position in the world, or an offset between two positions.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Direction</span></code></a></p></td>
+<td><p>The six unit vectors, as <a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Volume</span></code></a></p></td>
+<td><p>A box of blocks in the world, with its sides along the axes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.geometry.Anchor3" title="mciwb.geometry.Anchor3"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Anchor3</span></code></a></p></td>
+<td><p>Which point of a box a position refers to: one of its eight corners, the middle of its top or bottom face, or its centre.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.geometry.Planes3d" title="mciwb.geometry.Planes3d"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Planes3d</span></code></a></p></td>
+<td><p>The three planes that <a class="reference internal" href="cuboids.html#mciwb.cuboids.Blocks.rotate" title="mciwb.cuboids.Blocks.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Blocks.rotate()</span></code></a> can turn blocks in.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="positions-and-directions">
+<h2>Positions and directions<a class="headerlink" href="#positions-and-directions" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Vec3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Vec3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Vec3" title="Link to this definition">#</a></dt>
+<dd><p>A position in the world, or an offset between two positions.</p>
+<p>It is a named tuple of <code class="docutils literal notranslate"><span class="pre">x</span></code>, <code class="docutils literal notranslate"><span class="pre">y</span></code> and <code class="docutils literal notranslate"><span class="pre">z</span></code>. Y is up. It supports
+<code class="docutils literal notranslate"><span class="pre">+</span></code>, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">*</span></code>, <code class="docutils literal notranslate"><span class="pre">/</span></code> and <code class="docutils literal notranslate"><span class="pre">//</span></code> with another Vec3 (each coordinate
+with its partner) or with a number (applied to every coordinate), and
+<code class="docutils literal notranslate"><span class="pre">abs()</span></code>, <code class="docutils literal notranslate"><span class="pre">round()</span></code>, <code class="docutils literal notranslate"><span class="pre">math.floor()</span></code> and <code class="docutils literal notranslate"><span class="pre">math.ceil()</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">pos</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span>
+<span class="n">above</span> <span class="o">=</span> <span class="n">pos</span> <span class="o">+</span> <span class="n">Direction</span><span class="o">.</span><span class="n">UP</span> <span class="o">*</span> <span class="mi">3</span>       <span class="c1"># Vec3(x=10, y=67, z=-3)</span>
+<span class="n">offset</span> <span class="o">=</span> <span class="n">above</span> <span class="o">-</span> <span class="n">pos</span>                 <span class="c1"># Vec3(x=0, y=3, z=0)</span>
+<span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="n">pos</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.x">
+<span class="sig-name descname"><span class="pre">x</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#mciwb.geometry.Vec3.x" title="Link to this definition">#</a></dt>
+<dd><p>Alias for field number 0</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.y">
+<span class="sig-name descname"><span class="pre">y</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#mciwb.geometry.Vec3.y" title="Link to this definition">#</a></dt>
+<dd><p>Alias for field number 1</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.z">
+<span class="sig-name descname"><span class="pre">z</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><span class="pre">float</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#mciwb.geometry.Vec3.z" title="Link to this definition">#</a></dt>
+<dd><p>Alias for field number 2</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.keys">
+<span class="sig-name descname"><span class="pre">keys</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Vec3.keys"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Vec3.keys" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The names of the coordinates, <code class="docutils literal notranslate"><span class="pre">(&quot;x&quot;,</span> <span class="pre">&quot;y&quot;,</span> <span class="pre">&quot;z&quot;)</span></code>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.with_ints">
+<span class="sig-name descname"><span class="pre">with_ints</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Vec3.with_ints"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Vec3.with_ints" title="Link to this definition">#</a></dt>
+<dd><p>Round every coordinate down to a whole number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The position of the block that contains this point.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.volume">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">volume</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.volume" title="Link to this definition">#</a></dt>
+<dd><p>The number of blocks in a box of this size (<code class="docutils literal notranslate"><span class="pre">dx</span> <span class="pre">*</span> <span class="pre">dy</span> <span class="pre">*</span> <span class="pre">dz</span></code>).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.is_direction">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">is_direction</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.is_direction" title="Link to this definition">#</a></dt>
+<dd><p>True if exactly one coordinate is not zero.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.dx">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dx</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.dx" title="Link to this definition">#</a></dt>
+<dd><p>The absolute value of x.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.dy">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dy</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.dy" title="Link to this definition">#</a></dt>
+<dd><p>The absolute value of y.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.dz">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">dz</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.dz" title="Link to this definition">#</a></dt>
+<dd><p>The absolute value of z.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.length">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">length</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.length" title="Link to this definition">#</a></dt>
+<dd><p>The length of the vector, in a straight line.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.west">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">west</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.west" title="Link to this definition">#</a></dt>
+<dd><p>True if the vector points west (x is negative).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.east">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">east</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.east" title="Link to this definition">#</a></dt>
+<dd><p>True if the vector points east (x is positive).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.north">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">north</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.north" title="Link to this definition">#</a></dt>
+<dd><p>True if the vector points north (z is negative).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.south">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">south</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.south" title="Link to this definition">#</a></dt>
+<dd><p>True if the vector points south (z is positive).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.down">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">down</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.down" title="Link to this definition">#</a></dt>
+<dd><p>True if the vector points down (y is negative).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.up">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">up</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.up" title="Link to this definition">#</a></dt>
+<dd><p>True if the vector points up (y is positive).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.f_tuple">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">f_tuple</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.f_tuple" title="Link to this definition">#</a></dt>
+<dd><p>The coordinates as a plain tuple of float.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.geometry.Vec3.i_tuple">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">i_tuple</span></span><a class="headerlink" href="#mciwb.geometry.Vec3.i_tuple" title="Link to this definition">#</a></dt>
+<dd><p>The coordinates as a plain tuple of int.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Direction</span></span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Direction"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Direction" title="Link to this definition">#</a></dt>
+<dd><p>The six unit vectors, as <a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>.</p>
+<p>Multiply one by a number for an offset: <code class="docutils literal notranslate"><span class="pre">pos</span> <span class="pre">+</span> <span class="pre">Direction.NORTH</span> <span class="pre">*</span> <span class="pre">5</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">Direction</span><span class="o">.</span><span class="n">cardinals</span><span class="p">()</span>               <span class="c1"># [SOUTH, WEST, NORTH, EAST]</span>
+<span class="n">Direction</span><span class="o">.</span><span class="n">name</span><span class="p">(</span><span class="n">Direction</span><span class="o">.</span><span class="n">EAST</span><span class="p">)</span>      <span class="c1"># "east"</span>
+<span class="n">Direction</span><span class="o">.</span><span class="n">facing</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">2</span><span class="p">))</span>    <span class="c1"># Direction.EAST</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.SOUTH">
+<span class="sig-name descname"><span class="pre">SOUTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">1)</span></span><a class="headerlink" href="#mciwb.geometry.Direction.SOUTH" title="Link to this definition">#</a></dt>
+<dd><p>Towards positive z.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.WEST">
+<span class="sig-name descname"><span class="pre">WEST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(-1,</span> <span class="pre">0,</span> <span class="pre">0)</span></span><a class="headerlink" href="#mciwb.geometry.Direction.WEST" title="Link to this definition">#</a></dt>
+<dd><p>Towards negative x.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.NORTH">
+<span class="sig-name descname"><span class="pre">NORTH</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0,</span> <span class="pre">0,</span> <span class="pre">-1)</span></span><a class="headerlink" href="#mciwb.geometry.Direction.NORTH" title="Link to this definition">#</a></dt>
+<dd><p>Towards negative z.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.EAST">
+<span class="sig-name descname"><span class="pre">EAST</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(1,</span> <span class="pre">0,</span> <span class="pre">0)</span></span><a class="headerlink" href="#mciwb.geometry.Direction.EAST" title="Link to this definition">#</a></dt>
+<dd><p>Towards positive x.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.UP">
+<span class="sig-name descname"><span class="pre">UP</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0,</span> <span class="pre">1,</span> <span class="pre">0)</span></span><a class="headerlink" href="#mciwb.geometry.Direction.UP" title="Link to this definition">#</a></dt>
+<dd><p>Towards positive y.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.DOWN">
+<span class="sig-name descname"><span class="pre">DOWN</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0,</span> <span class="pre">-1,</span> <span class="pre">0)</span></span><a class="headerlink" href="#mciwb.geometry.Direction.DOWN" title="Link to this definition">#</a></dt>
+<dd><p>Towards negative y.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.values">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">values</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Direction.values"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Direction.values" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The six directions, in the order south, west, north, east, up, down.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.all">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">all</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Direction.all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Direction.all" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The six directions, in the same order as <a class="reference internal" href="#mciwb.geometry.Direction.values" title="mciwb.geometry.Direction.values"><code class="xref py py-meth docutils literal notranslate"><span class="pre">values()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.cardinals">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">cardinals</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Direction.cardinals"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Direction.cardinals" title="Link to this definition">#</a></dt>
+<dd><dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The four compass directions, in the order south, west, north,
+east. Each is a quarter turn clockwise (seen from above) from the
+one before.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.name">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">direction</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Direction.name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Direction.name" title="Link to this definition">#</a></dt>
+<dd><p>Get the name of a direction, as Minecraft writes it in a block state
+such as <code class="docutils literal notranslate"><span class="pre">facing=north</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>direction</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- One of the six directions.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The name in lower case, for example <code class="docutils literal notranslate"><span class="pre">&quot;north&quot;</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>direction</em> is not one of the six directions.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Direction.facing">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">facing</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">p1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">p2</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Direction.facing"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Direction.facing" title="Link to this definition">#</a></dt>
+<dd><p>Get the compass direction that someone at one point faces to look at
+another.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>p1</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The point to look from.</p></li>
+<li><p><strong>p2</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The point to look at. The heights of the points are ignored.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The nearest of the four compass directions. It is east if the
+points are in the same column.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.geometry.Number">
+<span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Number</span></span><a class="headerlink" href="#mciwb.geometry.Number" title="Link to this definition">#</a></dt>
+<dd><p>The type of each coordinate of a <a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>.</p>
+</dd></dl>
+
+</section>
+<section id="boxes">
+<h2>Boxes<a class="headerlink" href="#boxes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Volume</span></span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume" title="Link to this definition">#</a></dt>
+<dd><p>A box of blocks in the world, with its sides along the axes.</p>
+<p>Make one with <a class="reference internal" href="#mciwb.geometry.Volume.from_corners" title="mciwb.geometry.Volume.from_corners"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_corners()</span></code></a> (two opposite corners) or
+<a class="reference internal" href="#mciwb.geometry.Volume.from_anchor" title="mciwb.geometry.Volume.from_anchor"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_anchor()</span></code></a> (one point, a size, and which point of the box that
+is). <code class="docutils literal notranslate"><span class="pre">Volume()</span></code> itself makes an empty box at the origin.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">get_client</span>
+
+<span class="n">box</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<span class="n">box</span><span class="o">.</span><span class="n">size</span>                            <span class="c1"># Vec3(x=10, y=5, z=10)</span>
+<span class="n">box</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">get_client</span><span class="p">(),</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE</span><span class="p">)</span>
+<span class="n">box</span><span class="o">.</span><span class="n">inside</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">65</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>          <span class="c1"># True</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.start">
+<span class="sig-name descname"><span class="pre">start</span></span><a class="headerlink" href="#mciwb.geometry.Volume.start" title="Link to this definition">#</a></dt>
+<dd><p>The corner with the lowest x, y and z.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.end">
+<span class="sig-name descname"><span class="pre">end</span></span><a class="headerlink" href="#mciwb.geometry.Volume.end" title="Link to this definition">#</a></dt>
+<dd><p>The corner with the highest x, y and z. It is inside the box.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.size">
+<span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#mciwb.geometry.Volume.size" title="Link to this definition">#</a></dt>
+<dd><p>The number of blocks along x, y and z.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.anchor">
+<span class="sig-name descname"><span class="pre">anchor</span></span><a class="headerlink" href="#mciwb.geometry.Volume.anchor" title="Link to this definition">#</a></dt>
+<dd><p>Which point of the box <a class="reference internal" href="#mciwb.geometry.Volume.position" title="mciwb.geometry.Volume.position"><code class="xref py py-attr docutils literal notranslate"><span class="pre">position</span></code></a> is.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.position">
+<span class="sig-name descname"><span class="pre">position</span></span><a class="headerlink" href="#mciwb.geometry.Volume.position" title="Link to this definition">#</a></dt>
+<dd><p>The position of the anchor point.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.from_anchor">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_anchor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">size</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume.from_anchor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume.from_anchor" title="Link to this definition">#</a></dt>
+<dd><p>Make a box from one point and a size.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The position of the anchor point.</p></li>
+<li><p><strong>size</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The number of blocks along x, y and z.</p></li>
+<li><p><strong>anchor</strong> (<a class="reference internal" href="#mciwb.geometry.Anchor3" title="mciwb.geometry.Anchor3"><em>Anchor3</em></a>) -- Which point of the box is at <em>position</em>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The box.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.from_corners">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_corners</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume.from_corners"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume.from_corners" title="Link to this definition">#</a></dt>
+<dd><p>Make a box from two opposite corners. Both are inside the box.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- One corner. It is rounded down to whole blocks.</p></li>
+<li><p><strong>end</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The opposite corner, rounded down in the same way.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The box. Its <code class="docutils literal notranslate"><span class="pre">position</span></code> and <code class="docutils literal notranslate"><span class="pre">start</span></code> are the corner with the
+lowest x, y and z, whichever corners were given.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.inside">
+<span class="sig-name descname"><span class="pre">inside</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">xtol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ytol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ztol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume.inside"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume.inside" title="Link to this definition">#</a></dt>
+<dd><p>Check whether a position is in the box.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The position to check.</p></li>
+<li><p><strong>xtol</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- How far outside the box, along x, still counts as inside.</p></li>
+<li><p><strong>ytol</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The same, along y.</p></li>
+<li><p><strong>ztol</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The same, along z.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the position is in the box, or within the tolerances
+of it.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.move">
+<span class="sig-name descname"><span class="pre">move</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">distance</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume.move"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume.move" title="Link to this definition">#</a></dt>
+<dd><p>Move the box. This changes the Volume, not the blocks in the world.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>distance</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- How far to move it along x, y and z.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.move_to">
+<span class="sig-name descname"><span class="pre">move_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume.move_to"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume.move_to" title="Link to this definition">#</a></dt>
+<dd><p>Move the box so that its anchor point is at a new position. This
+changes the Volume, not the blocks in the world.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>position</strong> (<a class="reference internal" href="#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The new position of the anchor point.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.fill">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Item.AIR</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume.fill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume.fill" title="Link to this definition">#</a></dt>
+<dd><p>Fill the box with one type of block, replacing every block in it.</p>
+<p>A box of any size can be filled: one that is too big for a single
+<code class="docutils literal notranslate"><span class="pre">/fill</span></code> command is split into boxes that are small enough.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.je.html#mcipc.rcon.je.client.Client" title="(in mcipc)"><em>Client</em></a>) -- The RCON client, from <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>.</p></li>
+<li><p><strong>block</strong> (<a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a>) -- The block to fill with. The default, air, clears the box.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.geometry.Volume.walls">
+<span class="sig-name descname"><span class="pre">walls</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">thickness</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">top</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">bottom</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">north</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">south</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">east</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">west</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Volume.walls"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Volume.walls" title="Link to this definition">#</a></dt>
+<dd><p>Build walls on the faces of the box, leaving the inside as it is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.je.html#mcipc.rcon.je.client.Client" title="(in mcipc)"><em>Client</em></a>) -- The RCON client, from <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>.</p></li>
+<li><p><strong>block</strong> (<a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a>) -- The block to build the walls from.</p></li>
+<li><p><strong>thickness</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The thickness of the walls, in blocks. The bottom is
+always 2 blocks thick.</p></li>
+<li><p><strong>top</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Build the top face.</p></li>
+<li><p><strong>bottom</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Build the bottom face.</p></li>
+<li><p><strong>north</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Build the north face.</p></li>
+<li><p><strong>south</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Build the south face.</p></li>
+<li><p><strong>east</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Build the east face.</p></li>
+<li><p><strong>west</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Build the west face.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.geometry.MAX_MINECRAFT_FILL_COMMAND">
+<span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">MAX_MINECRAFT_FILL_COMMAND</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32768</span></span><a class="headerlink" href="#mciwb.geometry.MAX_MINECRAFT_FILL_COMMAND" title="Link to this definition">#</a></dt>
+<dd><p>The most blocks that Minecraft fills with one <code class="docutils literal notranslate"><span class="pre">/fill</span></code> command.</p>
+</dd></dl>
+
+</section>
+<section id="anchors-and-planes">
+<h2>Anchors and planes<a class="headerlink" href="#anchors-and-planes" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Anchor3</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Anchor3"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Anchor3" title="Link to this definition">#</a></dt>
+<dd><p>Which point of a box a position refers to: one of its eight corners, the
+middle of its top or bottom face, or its centre.</p>
+<p>The corners are named for the compass: <code class="docutils literal notranslate"><span class="pre">BOTTOM_NW</span></code> is the corner with
+the lowest x, y and z. <code class="docutils literal notranslate"><span class="pre">CENTER</span></code> and <code class="docutils literal notranslate"><span class="pre">CENTRE</span></code> are other names for
+<code class="docutils literal notranslate"><span class="pre">MIDDLE</span></code>, here and in <code class="docutils literal notranslate"><span class="pre">BOTTOM_MIDDLE</span></code> and <code class="docutils literal notranslate"><span class="pre">TOP_MIDDLE</span></code>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor3</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+
+<span class="c1"># a 5 x 4 x 5 box that stands on the block at (0, 64, 0)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">5</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_MIDDLE</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.MIDDLE">
+<span class="sig-name descname"><span class="pre">MIDDLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.MIDDLE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.CENTER">
+<span class="sig-name descname"><span class="pre">CENTER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.CENTER" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.CENTRE">
+<span class="sig-name descname"><span class="pre">CENTRE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.CENTRE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.BOTTOM_MIDDLE">
+<span class="sig-name descname"><span class="pre">BOTTOM_MIDDLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom_middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.BOTTOM_MIDDLE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.BOTTOM_CENTER">
+<span class="sig-name descname"><span class="pre">BOTTOM_CENTER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom_middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.BOTTOM_CENTER" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.BOTTOM_CENTRE">
+<span class="sig-name descname"><span class="pre">BOTTOM_CENTRE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom_middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.BOTTOM_CENTRE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.TOP_MIDDLE">
+<span class="sig-name descname"><span class="pre">TOP_MIDDLE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'top_middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.TOP_MIDDLE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.TOP_CENTER">
+<span class="sig-name descname"><span class="pre">TOP_CENTER</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'top_middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.TOP_CENTER" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.TOP_CENTRE">
+<span class="sig-name descname"><span class="pre">TOP_CENTRE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'top_middle'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.TOP_CENTRE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.BOTTOM_SW">
+<span class="sig-name descname"><span class="pre">BOTTOM_SW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom_sw'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.BOTTOM_SW" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.BOTTOM_NW">
+<span class="sig-name descname"><span class="pre">BOTTOM_NW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom_nw'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.BOTTOM_NW" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.BOTTOM_NE">
+<span class="sig-name descname"><span class="pre">BOTTOM_NE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom_ne'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.BOTTOM_NE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.BOTTOM_SE">
+<span class="sig-name descname"><span class="pre">BOTTOM_SE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'bottom_se'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.BOTTOM_SE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.TOP_SW">
+<span class="sig-name descname"><span class="pre">TOP_SW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'top_sw'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.TOP_SW" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.TOP_NW">
+<span class="sig-name descname"><span class="pre">TOP_NW</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'top_nw'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.TOP_NW" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.TOP_NE">
+<span class="sig-name descname"><span class="pre">TOP_NE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'top_ne'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.TOP_NE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3.TOP_SE">
+<span class="sig-name descname"><span class="pre">TOP_SE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'top_se'</span></span><a class="headerlink" href="#mciwb.geometry.Anchor3.TOP_SE" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.geometry.Anchor3Face">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Anchor3Face</span></span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Anchor3Face"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Anchor3Face" title="Link to this definition">#</a></dt>
+<dd><p>Sets of <a class="reference internal" href="#mciwb.geometry.Anchor3" title="mciwb.geometry.Anchor3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Anchor3</span></code></a>, grouped by the face of the box that they are
+on. <a class="reference internal" href="#mciwb.geometry.Volume.from_anchor" title="mciwb.geometry.Volume.from_anchor"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Volume.from_anchor()</span></code></a> uses them.</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.geometry.Planes3d">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Planes3d</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/geometry.html#Planes3d"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.geometry.Planes3d" title="Link to this definition">#</a></dt>
+<dd><p>The three planes that <a class="reference internal" href="cuboids.html#mciwb.cuboids.Blocks.rotate" title="mciwb.cuboids.Blocks.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Blocks.rotate()</span></code></a>
+can turn blocks in.</p>
+<p>Each value is the pair of array axes that make the plane, where 0 is x,
+1 is y and 2 is z.</p>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Planes3d.XY">
+<span class="sig-name descname"><span class="pre">XY</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0,</span> <span class="pre">1)</span></span><a class="headerlink" href="#mciwb.geometry.Planes3d.XY" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Planes3d.XZ">
+<span class="sig-name descname"><span class="pre">XZ</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(0,</span> <span class="pre">2)</span></span><a class="headerlink" href="#mciwb.geometry.Planes3d.XZ" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.geometry.Planes3d.YZ">
+<span class="sig-name descname"><span class="pre">YZ</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">(1,</span> <span class="pre">2)</span></span><a class="headerlink" href="#mciwb.geometry.Planes3d.YZ" title="Link to this definition">#</a></dt>
+<dd></dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="arrays-of-items">
+<h2>Arrays of items<a class="headerlink" href="#arrays-of-items" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.geometry.Row">
+<span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Row</span></span><a class="headerlink" href="#mciwb.geometry.Row" title="Link to this definition">#</a></dt>
+<dd><p>a list, or a 1D
+<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The type of a row of <a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.geometry.Profile">
+<span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Profile</span></span><a class="headerlink" href="#mciwb.geometry.Profile" title="Link to this definition">#</a></dt>
+<dd><p>a list of rows, or
+a 2D <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>. <a class="reference internal" href="shapes.html#mciwb.shapes.poly_profile" title="mciwb.shapes.poly_profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">poly_profile()</span></code></a> makes
+one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The type of a 2D array of <a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.geometry.Cuboid">
+<span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Cuboid</span></span><a class="headerlink" href="#mciwb.geometry.Cuboid" title="Link to this definition">#</a></dt>
+<dd><p>The type of a 3D array of <a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, indexed
+<code class="docutils literal notranslate"><span class="pre">cuboid[x][y][z]</span></code>: nested lists, or a 3D <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>. It is
+what <a class="reference internal" href="cuboids.html#mciwb.cuboids.grab" title="mciwb.cuboids.grab"><code class="xref py py-func docutils literal notranslate"><span class="pre">grab()</span></code></a> returns and what
+<a class="reference internal" href="cuboids.html#mciwb.cuboids.Blocks" title="mciwb.cuboids.Blocks"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a> places.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.geometry.Items">
+<span class="sig-prename descclassname"><span class="pre">mciwb.geometry.</span></span><span class="sig-name descname"><span class="pre">Items</span></span><a class="headerlink" href="#mciwb.geometry.Items" title="Link to this definition">#</a></dt>
+<dd><p>A <a class="reference internal" href="#mciwb.geometry.Cuboid" title="mciwb.geometry.Cuboid"><code class="xref py py-data docutils literal notranslate"><span class="pre">Cuboid</span></code></a>, a <a class="reference internal" href="#mciwb.geometry.Profile" title="mciwb.geometry.Profile"><code class="xref py py-data docutils literal notranslate"><span class="pre">Profile</span></code></a> or a <a class="reference internal" href="#mciwb.geometry.Row" title="mciwb.geometry.Row"><code class="xref py py-data docutils literal notranslate"><span class="pre">Row</span></code></a>.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="world.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Connect and world</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="item.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Items</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#positions-and-directions">Positions and directions</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3"><code class="docutils literal notranslate"><span class="pre">Vec3</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.x"><code class="docutils literal notranslate"><span class="pre">Vec3.x</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.y"><code class="docutils literal notranslate"><span class="pre">Vec3.y</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.z"><code class="docutils literal notranslate"><span class="pre">Vec3.z</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.keys"><code class="docutils literal notranslate"><span class="pre">Vec3.keys()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.with_ints"><code class="docutils literal notranslate"><span class="pre">Vec3.with_ints()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.volume"><code class="docutils literal notranslate"><span class="pre">Vec3.volume</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.is_direction"><code class="docutils literal notranslate"><span class="pre">Vec3.is_direction</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.dx"><code class="docutils literal notranslate"><span class="pre">Vec3.dx</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.dy"><code class="docutils literal notranslate"><span class="pre">Vec3.dy</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.dz"><code class="docutils literal notranslate"><span class="pre">Vec3.dz</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.length"><code class="docutils literal notranslate"><span class="pre">Vec3.length</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.west"><code class="docutils literal notranslate"><span class="pre">Vec3.west</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.east"><code class="docutils literal notranslate"><span class="pre">Vec3.east</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.north"><code class="docutils literal notranslate"><span class="pre">Vec3.north</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.south"><code class="docutils literal notranslate"><span class="pre">Vec3.south</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.down"><code class="docutils literal notranslate"><span class="pre">Vec3.down</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.up"><code class="docutils literal notranslate"><span class="pre">Vec3.up</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.f_tuple"><code class="docutils literal notranslate"><span class="pre">Vec3.f_tuple</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Vec3.i_tuple"><code class="docutils literal notranslate"><span class="pre">Vec3.i_tuple</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction"><code class="docutils literal notranslate"><span class="pre">Direction</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.SOUTH"><code class="docutils literal notranslate"><span class="pre">Direction.SOUTH</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.WEST"><code class="docutils literal notranslate"><span class="pre">Direction.WEST</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.NORTH"><code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.EAST"><code class="docutils literal notranslate"><span class="pre">Direction.EAST</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.UP"><code class="docutils literal notranslate"><span class="pre">Direction.UP</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.DOWN"><code class="docutils literal notranslate"><span class="pre">Direction.DOWN</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.values"><code class="docutils literal notranslate"><span class="pre">Direction.values()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.all"><code class="docutils literal notranslate"><span class="pre">Direction.all()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.cardinals"><code class="docutils literal notranslate"><span class="pre">Direction.cardinals()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.name"><code class="docutils literal notranslate"><span class="pre">Direction.name()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Direction.facing"><code class="docutils literal notranslate"><span class="pre">Direction.facing()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Number"><code class="docutils literal notranslate"><span class="pre">Number</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boxes">Boxes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume"><code class="docutils literal notranslate"><span class="pre">Volume</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.start"><code class="docutils literal notranslate"><span class="pre">Volume.start</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.end"><code class="docutils literal notranslate"><span class="pre">Volume.end</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.size"><code class="docutils literal notranslate"><span class="pre">Volume.size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.anchor"><code class="docutils literal notranslate"><span class="pre">Volume.anchor</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.position"><code class="docutils literal notranslate"><span class="pre">Volume.position</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.from_anchor"><code class="docutils literal notranslate"><span class="pre">Volume.from_anchor()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.from_corners"><code class="docutils literal notranslate"><span class="pre">Volume.from_corners()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.inside"><code class="docutils literal notranslate"><span class="pre">Volume.inside()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.move"><code class="docutils literal notranslate"><span class="pre">Volume.move()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.move_to"><code class="docutils literal notranslate"><span class="pre">Volume.move_to()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.fill"><code class="docutils literal notranslate"><span class="pre">Volume.fill()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Volume.walls"><code class="docutils literal notranslate"><span class="pre">Volume.walls()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.MAX_MINECRAFT_FILL_COMMAND"><code class="docutils literal notranslate"><span class="pre">MAX_MINECRAFT_FILL_COMMAND</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#anchors-and-planes">Anchors and planes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3"><code class="docutils literal notranslate"><span class="pre">Anchor3</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.MIDDLE"><code class="docutils literal notranslate"><span class="pre">Anchor3.MIDDLE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.CENTER"><code class="docutils literal notranslate"><span class="pre">Anchor3.CENTER</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.CENTRE"><code class="docutils literal notranslate"><span class="pre">Anchor3.CENTRE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.BOTTOM_MIDDLE"><code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_MIDDLE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.BOTTOM_CENTER"><code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_CENTER</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.BOTTOM_CENTRE"><code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_CENTRE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.TOP_MIDDLE"><code class="docutils literal notranslate"><span class="pre">Anchor3.TOP_MIDDLE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.TOP_CENTER"><code class="docutils literal notranslate"><span class="pre">Anchor3.TOP_CENTER</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.TOP_CENTRE"><code class="docutils literal notranslate"><span class="pre">Anchor3.TOP_CENTRE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.BOTTOM_SW"><code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_SW</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.BOTTOM_NW"><code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_NW</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.BOTTOM_NE"><code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_NE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.BOTTOM_SE"><code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_SE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.TOP_SW"><code class="docutils literal notranslate"><span class="pre">Anchor3.TOP_SW</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.TOP_NW"><code class="docutils literal notranslate"><span class="pre">Anchor3.TOP_NW</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.TOP_NE"><code class="docutils literal notranslate"><span class="pre">Anchor3.TOP_NE</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3.TOP_SE"><code class="docutils literal notranslate"><span class="pre">Anchor3.TOP_SE</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Anchor3Face"><code class="docutils literal notranslate"><span class="pre">Anchor3Face</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Planes3d"><code class="docutils literal notranslate"><span class="pre">Planes3d</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Planes3d.XY"><code class="docutils literal notranslate"><span class="pre">Planes3d.XY</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Planes3d.XZ"><code class="docutils literal notranslate"><span class="pre">Planes3d.XZ</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Planes3d.YZ"><code class="docutils literal notranslate"><span class="pre">Planes3d.YZ</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-of-items">Arrays of items</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Row"><code class="docutils literal notranslate"><span class="pre">Row</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Profile"><code class="docutils literal notranslate"><span class="pre">Profile</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Cuboid"><code class="docutils literal notranslate"><span class="pre">Cuboid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.geometry.Items"><code class="docutils literal notranslate"><span class="pre">Items</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/geometry.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/api/geometry.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

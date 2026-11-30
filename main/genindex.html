@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Index &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="_static/documentation_options.js?v=37469d37"></script>
+    <script src="_static/documentation_options.js?v=6019b438"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -417,6 +417,9 @@
 <li class="toctree-l1 has-children"><a class="reference internal" href="reference/api/index.html">API</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/world.html">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/api/geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/api/item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/api/shapes.html">Shapes</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="reference/api/builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="reference/api/builders/placer.html">Placing blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="reference/api/builders/roofs.html">Roofs</a></li>
@@ -430,6 +433,7 @@
 <li class="toctree-l2"><a class="reference internal" href="reference/api/render.html">Scan and render</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/api/cuboids.html">Cuboids (frozen)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="reference/cli.html">Command line</a></li>
@@ -491,8 +495,12 @@
  | <a href="#R"><strong>R</strong></a>
  | <a href="#S"><strong>S</strong></a>
  | <a href="#T"><strong>T</strong></a>
+ | <a href="#U"><strong>U</strong></a>
  | <a href="#V"><strong>V</strong></a>
  | <a href="#W"><strong>W</strong></a>
+ | <a href="#X"><strong>X</strong></a>
+ | <a href="#Y"><strong>Y</strong></a>
+ | <a href="#Z"><strong>Z</strong></a>
  
 </div>
 <h2 id="_">_</h2>
@@ -512,8 +520,16 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.add_sign">add_sign() (mciwb.Signs method)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.all">all() (mciwb.geometry.Direction class method)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.anchor">anchor (mciwb.geometry.Volume attribute)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3">Anchor3 (class in mciwb.geometry)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3Face">Anchor3Face (class in mciwb.geometry)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.apply_volume">apply_volume() (mciwb.CopyPaste method)</a>
 </li>
       <li><a href="reference/api/builders/arches.html#mciwb.builders.arch">arch() (in module mciwb.builders)</a>
@@ -544,17 +560,33 @@
 </li>
       <li><a href="reference/api/render.html#mciwb.palette.BLOCK_COLOURS">BLOCK_COLOURS (in module mciwb.palette)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.block_entities">block_entities (mciwb.builders.Schematic attribute)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.blockgrid.block_name">block_name() (in module mciwb.blockgrid)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid">BlockGrid (class in mciwb)</a>
 </li>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks">Blocks (class in mciwb.cuboids)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.blocks">blocks (mciwb.builders.Schematic attribute)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState">BlockState (class in mciwb.builders)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_CENTER">BOTTOM_CENTER (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_CENTRE">BOTTOM_CENTRE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_MIDDLE">BOTTOM_MIDDLE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_NE">BOTTOM_NE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_NW">BOTTOM_NW (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_SE">BOTTOM_SE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_SW">BOTTOM_SW (mciwb.geometry.Anchor3 attribute)</a>
 </li>
       <li><a href="reference/api/builders/placer.html#mciwb.builders.BuildError">BuildError</a>
 </li>
@@ -570,6 +602,12 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/interactive.html#mciwb.Switch.callback">callback (mciwb.Switch attribute)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.cardinals">cardinals() (mciwb.geometry.Direction class method)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.CENTER">CENTER (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.CENTRE">CENTRE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.check_state">check_state() (mciwb.Switch method)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.anvil.RegionFile.chunk">chunk() (mciwb.anvil.RegionFile method)</a>
@@ -582,12 +620,12 @@
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb.cmd">cmd() (mciwb.Iwb method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.Palette.colour">colour() (mciwb.Palette method)</a>
 </li>
       <li><a href="reference/api/builders/arches.html#mciwb.builders.column">column() (in module mciwb.builders)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/world.html#mciwb.Iwb.connect">connect() (mciwb.Iwb method)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.container">container (mciwb.MinecraftServer attribute)</a>
@@ -604,7 +642,7 @@
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.create">create() (mciwb.MinecraftServer method)</a>
 </li>
-      <li><a href="reference/api/imports.html#mciwb.imports.Cuboid">Cuboid (in module mciwb.imports)</a>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Cuboid">Cuboid (in module mciwb.geometry)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -624,21 +662,35 @@
 </li>
       <li><a href="reference/api/server.html#mciwb.server.def_port">def_port (in module mciwb.server)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/server.html#mciwb.server.def_world_type">def_world_type (in module mciwb.server)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.palette.default_palette">default_palette (in module mciwb.palette)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.server.default_server_folder">default_server_folder (in module mciwb.server)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction">Direction (class in mciwb.geometry)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/paths.html#mciwb.builders.PathStep.direction">direction (mciwb.builders.PathStep attribute)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.do_action">do_action() (mciwb.Signs method)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Double">Double (class in mciwb.builders.nbtfile)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.DOWN">DOWN (mciwb.geometry.Direction attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.down">down (mciwb.geometry.Vec3 property)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Wall.draw">draw() (mciwb.Wall method)</a>
+</li>
+      <li><a href="reference/api/shapes.html#mciwb.shapes.draw_line_xz">draw_line_xz() (in module mciwb.shapes)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.dx">dx (mciwb.geometry.Vec3 property)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.dy">dy (mciwb.geometry.Vec3 property)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.dz">dz (mciwb.geometry.Vec3 property)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -646,9 +698,15 @@
 <h2 id="E">E</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.EAST">EAST (mciwb.geometry.Direction attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.east">east (mciwb.geometry.Vec3 property)</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.end">end (mciwb.BlockGrid property)</a>
 
       <ul>
+        <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.end">(mciwb.geometry.Volume attribute)</a>
+</li>
         <li><a href="reference/api/interactive.html#mciwb.WallMaker.end">(mciwb.WallMaker attribute)</a>
 </li>
       </ul></li>
@@ -664,7 +722,11 @@
 <h2 id="F">F</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.f_tuple">f_tuple (mciwb.geometry.Vec3 property)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Player.facing">facing (mciwb.Player property)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.facing">facing() (mciwb.geometry.Direction class method)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.facing_name">facing_name() (in module mciwb.builders)</a>
 </li>
@@ -672,6 +734,8 @@
 
       <ul>
         <li><a href="reference/api/interactive.html#mciwb.CopyPaste.fill">(mciwb.CopyPaste method)</a>
+</li>
+        <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.fill">(mciwb.geometry.Volume method)</a>
 </li>
       </ul></li>
       <li><a href="reference/api/server.html#mciwb.Backup.find">find() (mciwb.Backup method)</a>
@@ -684,9 +748,15 @@
 </li>
       <li><a href="reference/api/builders/terrain.html#mciwb.builders.foundation">foundation() (in module mciwb.builders)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.from_anchor">from_anchor() (mciwb.geometry.Volume class method)</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.from_blocks">from_blocks() (mciwb.BlockGrid class method)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.from_corners">from_corners() (mciwb.geometry.Volume class method)</a>
+</li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.from_cuboid">from_cuboid() (mciwb.builders.Schematic class method)</a>
+</li>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.from_volume">from_volume() (mciwb.cuboids.Blocks class method)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.from_world">from_world() (mciwb.builders.Schematic class method)</a>
 </li>
@@ -700,23 +770,27 @@
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/roofs.html#mciwb.builders.gable_roof">gable_roof() (in module mciwb.builders)</a>
 </li>
-      <li><a href="reference/api/world.html#mciwb.Iwb.get_block">get_block() (mciwb.Iwb method)</a>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.get_block">get_block() (in module mciwb.cuboids)</a>
+
+      <ul>
+        <li><a href="reference/api/world.html#mciwb.Iwb.get_block">(mciwb.Iwb method)</a>
 </li>
+      </ul></li>
       <li><a href="reference/api/world.html#mciwb.get_client">get_client() (in module mciwb)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.get_commands">get_commands() (mciwb.CopyPaste method)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb.get_player">get_player() (mciwb.Iwb method)</a>
 </li>
-      <li><a href="reference/api/world.html#mciwb.threads.get_thread_name">get_thread_name() (in module mciwb.threads)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/world.html#mciwb.threads.get_thread_name">get_thread_name() (in module mciwb.threads)</a>
+</li>
       <li><a href="reference/api/world.html#mciwb.get_world">get_world() (in module mciwb)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.give_signs">give_signs() (mciwb.Signs method)</a>
 </li>
-      <li><a href="reference/api/imports.html#mciwb.imports.grab">grab() (in module mciwb.imports)</a>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.grab">grab() (in module mciwb.cuboids)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.blockgrid.grab_blocks">grab_blocks() (in module mciwb.blockgrid)</a>
 </li>
@@ -746,6 +820,8 @@
 <h2 id="I">I</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.i_tuple">i_tuple (mciwb.geometry.Vec3 property)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.id">id (mciwb.Switch attribute)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.ids">ids (mciwb.BlockGrid attribute)</a>
@@ -754,19 +830,29 @@
 </li>
       <li><a href="reference/api/world.html#mciwb.logging.init_logging">init_logging() (in module mciwb.logging)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.inside">inside() (mciwb.geometry.Volume method)</a>
+</li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Int">Int (class in mciwb.builders.nbtfile)</a>
+</li>
+      <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.IntArray">IntArray (class in mciwb.builders.nbtfile)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.IntArray">IntArray (class in mciwb.builders.nbtfile)</a>
-</li>
       <li><a href="reference/api/interactive.html#mciwb.Player.inventory">inventory (mciwb.Player property)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.is_air">is_air (mciwb.builders.BlockState property)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.is_direction">is_direction (mciwb.geometry.Vec3 property)</a>
+</li>
+      <li><a href="reference/api/item.html#mciwb.item.Item">Item (class in mciwb.item)</a>
+</li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.item">item (mciwb.builders.BlockState property)</a>
 </li>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.ITEM_KEY">ITEM_KEY (in module mciwb.cuboids)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.switch.item_types">item_types (in module mciwb.switch)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Items">Items (in module mciwb.geometry)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb">Iwb (class in mciwb)</a>
 </li>
@@ -779,12 +865,18 @@
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.keep">keep (mciwb.MinecraftServer attribute)</a>
 </li>
   </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.keys">keys() (mciwb.geometry.Vec3 method)</a>
+</li>
+  </ul></td>
 </tr></table>
 
 <h2 id="L">L</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.layer">layer() (mciwb.builders.Placer method)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.length">length (mciwb.geometry.Vec3 property)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.load">load() (mciwb.builders.Schematic class method)</a>
 
@@ -794,7 +886,9 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/api/imports.html#mciwb.imports.load_items">load_items() (in module mciwb.imports)</a>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.load_blocks">load_blocks() (mciwb.cuboids.Blocks method)</a>
+</li>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.load_items">load_items() (in module mciwb.cuboids)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.load_nbt">load_nbt() (in module mciwb.builders.nbtfile)</a>
 </li>
@@ -808,6 +902,8 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.MAX_MINECRAFT_FILL_COMMAND">MAX_MINECRAFT_FILL_COMMAND (in module mciwb.geometry)</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.render.MAX_RCON_BLOCKS">MAX_RCON_BLOCKS (in module mciwb.render)</a>
 </li>
       <li>
@@ -902,10 +998,31 @@
 </li>
       </ul></li>
       <li>
+    mciwb.cuboids
+
+      <ul>
+        <li><a href="reference/api/cuboids.html#module-mciwb.cuboids">module</a>
+</li>
+      </ul></li>
+      <li>
+    mciwb.geometry
+
+      <ul>
+        <li><a href="reference/api/geometry.html#module-mciwb.geometry">module</a>
+</li>
+      </ul></li>
+      <li>
     mciwb.imports
 
       <ul>
         <li><a href="reference/api/imports.html#module-mciwb.imports">module</a>
+</li>
+      </ul></li>
+      <li>
+    mciwb.item
+
+      <ul>
+        <li><a href="reference/api/item.html#module-mciwb.item">module</a>
 </li>
       </ul></li>
       <li>
@@ -922,13 +1039,20 @@
         <li><a href="reference/api/render.html#module-mciwb.render">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     mciwb.server
 
       <ul>
         <li><a href="reference/api/server.html#module-mciwb.server">module</a>
+</li>
+      </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li>
+    mciwb.shapes
+
+      <ul>
+        <li><a href="reference/api/shapes.html#module-mciwb.shapes">module</a>
 </li>
       </ul></li>
       <li>
@@ -940,8 +1064,14 @@
       </ul></li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.metadata">metadata (mciwb.builders.Schematic attribute)</a>
 </li>
-      <li><a href="reference/api/server.html#mciwb.server.MINECRAFT_VERSION">MINECRAFT_VERSION (in module mciwb.server)</a>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.MIDDLE">MIDDLE (mciwb.geometry.Anchor3 attribute)</a>
 </li>
+      <li><a href="reference/api/item.html#mciwb.item.MINECRAFT_VERSION">MINECRAFT_VERSION (in module mciwb.item)</a>
+
+      <ul>
+        <li><a href="reference/api/server.html#mciwb.server.MINECRAFT_VERSION">(in module mciwb.server)</a>
+</li>
+      </ul></li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer">MinecraftServer (class in mciwb)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.mirror">mirror() (mciwb.builders.BlockState method)</a>
@@ -980,13 +1110,21 @@
 </li>
         <li><a href="reference/api/builders/terrain.html#module-mciwb.builders.terrain">mciwb.builders.terrain</a>
 </li>
+        <li><a href="reference/api/cuboids.html#module-mciwb.cuboids">mciwb.cuboids</a>
+</li>
+        <li><a href="reference/api/geometry.html#module-mciwb.geometry">mciwb.geometry</a>
+</li>
         <li><a href="reference/api/imports.html#module-mciwb.imports">mciwb.imports</a>
+</li>
+        <li><a href="reference/api/item.html#module-mciwb.item">mciwb.item</a>
 </li>
         <li><a href="reference/api/render.html#module-mciwb.palette">mciwb.palette</a>
 </li>
         <li><a href="reference/api/render.html#module-mciwb.render">mciwb.render</a>
 </li>
         <li><a href="reference/api/server.html#module-mciwb.server">mciwb.server</a>
+</li>
+        <li><a href="reference/api/shapes.html#module-mciwb.shapes">mciwb.shapes</a>
 </li>
         <li><a href="reference/api/world.html#module-mciwb.threads">mciwb.threads</a>
 </li>
@@ -1001,6 +1139,18 @@
 </li>
       <li><a href="reference/api/builders/terrain.html#mciwb.builders.Heightmap.MOTION_BLOCKING_NO_LEAVES">MOTION_BLOCKING_NO_LEAVES (mciwb.builders.Heightmap attribute)</a>
 </li>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.move">move() (mciwb.cuboids.Blocks method)</a>
+
+      <ul>
+        <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.move">(mciwb.geometry.Volume method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.move_to">move_to() (mciwb.cuboids.Blocks method)</a>
+
+      <ul>
+        <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.move_to">(mciwb.geometry.Volume method)</a>
+</li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -1019,6 +1169,8 @@
         <li><a href="reference/api/interactive.html#mciwb.Switch.name">(mciwb.Switch attribute)</a>
 </li>
       </ul></li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.name">name() (mciwb.geometry.Direction class method)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.names">names (mciwb.BlockGrid attribute)</a>
@@ -1026,6 +1178,12 @@
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.nbt">nbt (mciwb.builders.BlockState attribute)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.new_thread">new_thread() (in module mciwb)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.NORTH">NORTH (mciwb.geometry.Direction attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.north">north (mciwb.geometry.Vec3 property)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Number">Number (in module mciwb.geometry)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1083,6 +1241,8 @@
 </li>
       <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer">Placer (class in mciwb.builders)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Planes3d">Planes3d (class in mciwb.geometry)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Player">Player (class in mciwb)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb.player">player (mciwb.Iwb attribute)</a>
@@ -1095,14 +1255,14 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Monitor.player_missing_backoff">player_missing_backoff (mciwb.Monitor attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/interactive.html#mciwb.PlayerNotInWorldError">PlayerNotInWorldError</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb.players">players (mciwb.Iwb property)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Player.players_in">players_in() (mciwb.Player class method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/server.html#mciwb.server.podman_client">podman_client() (in module mciwb.server)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.server.PodmanNotAvailableError">PodmanNotAvailableError</a>
@@ -1114,6 +1274,14 @@
       <li><a href="reference/api/interactive.html#mciwb.Monitor.poll_thread">poll_thread (mciwb.Monitor attribute)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Monitor.pollers">pollers (mciwb.Monitor attribute)</a>
+</li>
+      <li><a href="reference/api/shapes.html#mciwb.shapes.poly_draw">poly_draw() (in module mciwb.shapes)</a>
+</li>
+      <li><a href="reference/api/shapes.html#mciwb.shapes.poly_points">poly_points() (in module mciwb.shapes)</a>
+</li>
+      <li><a href="reference/api/shapes.html#mciwb.shapes.poly_profile">poly_profile() (in module mciwb.shapes)</a>
+</li>
+      <li><a href="reference/api/shapes.html#mciwb.shapes.polygon">polygon() (in module mciwb.shapes)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.port">port (mciwb.MinecraftServer attribute)</a>
 </li>
@@ -1127,7 +1295,11 @@
       </ul></li>
       <li><a href="reference/api/interactive.html#mciwb.Player.pos_f">pos_f (mciwb.Player property)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.position">position (mciwb.geometry.Volume attribute)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.powered">powered (mciwb.Switch attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Profile">Profile (in module mciwb.geometry)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Wall.profile">profile (mciwb.Wall attribute)</a>
 </li>
@@ -1173,14 +1345,14 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.remove_sign">remove_sign() (mciwb.Signs method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.render.render">render() (in module mciwb.render)</a>
 
       <ul>
         <li><a href="reference/api/world.html#mciwb.Iwb.render">(mciwb.Iwb method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.render.render_view">render_view() (in module mciwb.render)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.threads.reply_matches">reply_matches() (in module mciwb.threads)</a>
@@ -1198,8 +1370,12 @@
       <ul>
         <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.rotate">(mciwb.builders.Schematic method)</a>
 </li>
+        <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.rotate">(mciwb.cuboids.Blocks method)</a>
+</li>
       </ul></li>
       <li><a href="reference/api/interactive.html#mciwb.Player.rotation">rotation (mciwb.Player property)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Row">Row (in module mciwb.geometry)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Client.run">run() (mciwb.Client method)</a>
 </li>
@@ -1217,7 +1393,9 @@
         <li><a href="reference/api/world.html#mciwb.Iwb.save">(mciwb.Iwb method)</a>
 </li>
       </ul></li>
-      <li><a href="reference/api/imports.html#mciwb.imports.save_items">save_items() (in module mciwb.imports)</a>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.save_blocks">save_blocks() (mciwb.cuboids.Blocks method)</a>
+</li>
+      <li><a href="reference/api/cuboids.html#mciwb.cuboids.save_items">save_items() (in module mciwb.cuboids)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.save_nbt">save_nbt() (in module mciwb.builders.nbtfile)</a>
 </li>
@@ -1259,8 +1437,6 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.sign_item">sign_item() (mciwb.Signs class method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/interactive.html#mciwb.Signs">Signs (class in mciwb)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb.signs">signs (mciwb.Iwb attribute)</a>
@@ -1269,6 +1445,8 @@
         <li><a href="reference/api/interactive.html#mciwb.Signs.signs">(mciwb.Signs attribute)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.size">size (mciwb.BlockGrid property)</a>
 
       <ul>
@@ -1276,15 +1454,25 @@
 </li>
         <li><a href="reference/api/interactive.html#mciwb.CopyPaste.size">(mciwb.CopyPaste attribute)</a>
 </li>
+        <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.size">(mciwb.geometry.Volume attribute)</a>
+</li>
       </ul></li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.slab_of">slab_of() (in module mciwb.builders)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.SOUTH">SOUTH (mciwb.geometry.Direction attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.south">south (mciwb.geometry.Vec3 property)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.stair_shapes">stair_shapes() (in module mciwb.builders)</a>
 </li>
       <li><a href="reference/api/builders/paths.html#mciwb.builders.stairway">stairway() (in module mciwb.builders)</a>
 </li>
-      <li><a href="reference/api/interactive.html#mciwb.WallMaker.start">start (mciwb.WallMaker attribute)</a>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.start">start (mciwb.geometry.Volume attribute)</a>
+
+      <ul>
+        <li><a href="reference/api/interactive.html#mciwb.WallMaker.start">(mciwb.WallMaker attribute)</a>
 </li>
+      </ul></li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.start">start() (mciwb.MinecraftServer method)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Monitor.start_poller">start_poller() (mciwb.Monitor method)</a>
@@ -1327,15 +1515,45 @@
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.test">test (mciwb.MinecraftServer attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.to_cuboid">to_cuboid() (mciwb.builders.Schematic method)</a>
+
+      <ul>
+        <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.to_cuboid">(mciwb.cuboids.Blocks method)</a>
 </li>
+      </ul></li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.to_names">to_names() (mciwb.BlockGrid method)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.to_volume">to_volume() (mciwb.CopyPaste method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_CENTER">TOP_CENTER (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_CENTRE">TOP_CENTRE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_MIDDLE">TOP_MIDDLE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_NE">TOP_NE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_NW">TOP_NW (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_SE">TOP_SE (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_SW">TOP_SW (mciwb.geometry.Anchor3 attribute)</a>
+</li>
       <li><a href="reference/api/builders/paths.html#mciwb.builders.trace_path">trace_path() (in module mciwb.builders)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="U">U</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.UP">UP (mciwb.geometry.Direction attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.up">up (mciwb.geometry.Vec3 property)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -1343,16 +1561,26 @@
 <h2 id="V">V</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/api/server.html#mciwb.MinecraftServer.version">version (mciwb.MinecraftServer attribute)</a>
+      <li><a href="reference/api/shapes.html#mciwb.shapes.validate">validate() (in module mciwb.shapes)</a>
 </li>
-      <li><a href="reference/api/render.html#mciwb.render.VIEWS">VIEWS (in module mciwb.render)</a>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.values">values() (mciwb.geometry.Direction class method)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3">Vec3 (class in mciwb.geometry)</a>
+</li>
+      <li><a href="reference/api/server.html#mciwb.MinecraftServer.version">version (mciwb.MinecraftServer attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/render.html#mciwb.render.VIEWS">VIEWS (in module mciwb.render)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume">Volume (class in mciwb.geometry)</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.volume">volume (mciwb.BlockGrid property)</a>
 
       <ul>
         <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.volume">(mciwb.builders.Placer property)</a>
+</li>
+        <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.volume">(mciwb.geometry.Vec3 property)</a>
 </li>
       </ul></li>
   </ul></td>
@@ -1369,12 +1597,20 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.WallMaker">WallMaker (class in mciwb)</a>
 </li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.walls">walls() (mciwb.geometry.Volume method)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.WEST">WEST (mciwb.geometry.Direction attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.west">west (mciwb.geometry.Vec3 property)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.with_ints">with_ints() (mciwb.geometry.Vec3 method)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.with_nbt">with_nbt() (mciwb.builders.BlockState method)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.with_props">with_props() (mciwb.builders.BlockState method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.world">world (mciwb.MinecraftServer attribute)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.Backup.world_folder">world_folder (mciwb.Backup attribute)</a>
@@ -1388,6 +1624,40 @@
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.world_type">world_type (mciwb.MinecraftServer attribute)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.write_nbt">write_nbt() (in module mciwb.builders.nbtfile)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="X">X</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.x">x (mciwb.geometry.Vec3 attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Planes3d.XY">XY (mciwb.geometry.Planes3d attribute)</a>
+</li>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Planes3d.XZ">XZ (mciwb.geometry.Planes3d attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Y">Y</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.y">y (mciwb.geometry.Vec3 attribute)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Planes3d.YZ">YZ (mciwb.geometry.Planes3d attribute)</a>
+</li>
+  </ul></td>
+</tr></table>
+
+<h2 id="Z">Z</h2>
+<table style="width: 100%" class="indextable genindextable"><tr>
+  <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.z">z (mciwb.geometry.Vec3 attribute)</a>
 </li>
   </ul></td>
 </tr></table>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -467,14 +467,15 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NoPlayerFound</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor3</span><span class="p">,</span> <span class="n">Blocks</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb.itemlists</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span><span class="p">,</span> <span class="n">load_items</span><span class="p">,</span> <span class="n">save_items</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rcon.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionTimeout</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.backup</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.blockgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockGrid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.schematic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.copier</span><span class="w"> </span><span class="kn">import</span> <span class="n">CopyPaste</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.cuboids</span><span class="w"> </span><span class="kn">import</span> <span class="n">Blocks</span><span class="p">,</span> <span class="n">grab</span><span class="p">,</span> <span class="n">load_items</span><span class="p">,</span> <span class="n">save_items</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor3</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging</span><span class="p">,</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.monitor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Monitor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.player</span><span class="w"> </span><span class="kn">import</span> <span class="n">Player</span>
@@ -843,7 +844,7 @@
 <span class="sd">            block: The type of block.</span>
 <span class="sd">            facing: The direction that the block should face, for blocks</span>
 <span class="sd">                that have a ``facing`` state such as stairs and doors: one</span>
-<span class="sd">                of the horizontal :class:`~mcwb.Direction` values, for</span>
+<span class="sd">                of the horizontal :class:`~mciwb.geometry.Direction` values, for</span>
 <span class="sd">                example ``Direction.NORTH``.</span>
 <span class="sd">            nbt: A list of block states to apply to the block, each as</span>
 <span class="sd">                ``"name=value"``. (Despite the name these are block states,</span>
@@ -871,9 +872,10 @@
 <span class="sd">                nbt=["half=upper", "hinge=left", "open=true"],</span>
 <span class="sd">            )</span>
 <span class="sd">        """</span>
-        <span class="c1"># TODO at present the nbt are free form strings. In the spirit of mcwb</span>
-        <span class="c1"># we should provide a set of types that represent the block states and</span>
-        <span class="c1"># provide a way to convert them to strings (but that is a large task)</span>
+        <span class="c1"># TODO at present the nbt are free form strings. In the spirit of</span>
+        <span class="c1"># mciwb.geometry we should provide a set of types that represent the</span>
+        <span class="c1"># block states and provide a way to convert them to strings (but that</span>
+        <span class="c1"># is a large task)</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
 
         <span class="n">pos</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">pos</span><span class="p">)</span>
@@ -1007,9 +1009,10 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Save the blocks of a region of the world to a file.</span>
 
-<span class="sd">        The file is saved in the mcwb format, which is a JSON file</span>
-<span class="sd">        containing a 3D array of :class:`~mcwb.Item` names. If the filename</span>
-<span class="sd">        ends in ``.schem`` it is saved as a Sponge schematic instead, with</span>
+<span class="sd">        The file is saved in the format of</span>
+<span class="sd">        :func:`~mciwb.cuboids.save_items`, which is a JSON file containing a</span>
+<span class="sd">        3D array of :class:`~mciwb.item.Item` names. If the filename ends in</span>
+<span class="sd">        ``.schem`` it is saved as a Sponge schematic instead, with</span>
 <span class="sd">        the block states of stairs, slabs and logs (see</span>
 <span class="sd">        :meth:`~mciwb.builders.Schematic.from_world`), which other Minecraft</span>
 <span class="sd">        tools such as WorldEdit can load.</span>
@@ -1057,10 +1060,11 @@
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Load a saved set of blocks into the world.</span>
 
-<span class="sd">        The blocks are loaded from a file in the mcwb format, which is a</span>
-<span class="sd">        JSON file containing a 3D array of :class:`~mcwb.Item` names, and</span>
-<span class="sd">        placed with :class:`~mcwb.Blocks`. If the filename ends in</span>
-<span class="sd">        ``.schem`` they are loaded from a Sponge schematic instead (see</span>
+<span class="sd">        The blocks are loaded from a file in the format of</span>
+<span class="sd">        :func:`~mciwb.cuboids.save_items`, which is a JSON file containing a</span>
+<span class="sd">        3D array of :class:`~mciwb.item.Item` names, and placed with</span>
+<span class="sd">        :class:`~mciwb.cuboids.Blocks`. If the filename ends in ``.schem``</span>
+<span class="sd">        they are loaded from a Sponge schematic instead (see</span>
 <span class="sd">        :class:`~mciwb.builders.Schematic`).</span>
 
 <span class="sd">        If a player has been added, the copy buffer is then set to the</span>

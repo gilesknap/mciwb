@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.blockstate &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.builders.blockstate &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -468,7 +468,7 @@
 <span class="sd">``minecraft:oak_sign[rotation=4]{front_text:{messages:["Hi","","",""]}}``.</span>
 
 <span class="sd">Every builder takes its blocks as a :data:`~mciwb.builders.Block`: an</span>
-<span class="sd">:class:`~mcwb.Item`, a string in this form (``minecraft:`` may be left</span>
+<span class="sd">:class:`~mciwb.item.Item`, a string in this form (``minecraft:`` may be left</span>
 <span class="sd">out), or a :class:`~mciwb.builders.BlockState`.</span>
 <span class="sd">:class:`~mciwb.builders.BlockState` parses and formats these strings,</span>
 <span class="sd">changes their properties, and rotates and mirrors them about the y axis,</span>
@@ -488,7 +488,8 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span><span class="p">,</span> <span class="n">field</span><span class="p">,</span> <span class="n">replace</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
     <span class="s2">"Block"</span><span class="p">,</span>
@@ -528,8 +529,8 @@
 <span class="sd">    This is the value that properties such as ``facing`` take.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        direction: One of the six values of :class:`~mcwb.Direction`, or a</span>
-<span class="sd">            :class:`~mcwb.Vec3` equal to one.</span>
+<span class="sd">        direction: One of the six values of :class:`~mciwb.geometry.Direction`, or a</span>
+<span class="sd">            :class:`~mciwb.geometry.Vec3` equal to one.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        ``"north"``, ``"east"``, ``"south"``, ``"west"``, ``"up"`` or</span>
@@ -673,7 +674,7 @@
 <span class="sd">        Make a block state from any kind of block.</span>
 
 <span class="sd">        Args:</span>
-<span class="sd">            block: An :class:`~mcwb.Item`, a block state string, or a</span>
+<span class="sd">            block: An :class:`~mciwb.item.Item`, a block state string, or a</span>
 <span class="sd">                :class:`~mciwb.builders.BlockState`, which is returned as it</span>
 <span class="sd">                is. A string may leave out ``minecraft:``, and may end with</span>
 <span class="sd">                block entity data in SNBT, as ``setblock`` takes it:</span>
@@ -739,7 +740,7 @@
 <span class="sd">                data is kept.</span>
 <span class="sd">            **props: The properties to set, replacing any that the block</span>
 <span class="sd">                already has. A value may be a string, a</span>
-<span class="sd">                :class:`~mcwb.Direction` (converted to its name, as by</span>
+<span class="sd">                :class:`~mciwb.geometry.Direction` (converted to its name, as by</span>
 <span class="sd">                :func:`~mciwb.builders.facing_name`), a bool (``true`` or</span>
 <span class="sd">                ``false``) or an int (its digits).</span>
 
@@ -748,7 +749,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If *block* is a string that is not a valid block</span>
-<span class="sd">                state, or a value is a :class:`~mcwb.Vec3` that is not a</span>
+<span class="sd">                state, or a value is a :class:`~mciwb.geometry.Vec3` that is not a</span>
 <span class="sd">                direction.</span>
 
 <span class="sd">        Example:</span>
@@ -768,7 +769,7 @@
 
 <span class="sd">        Args:</span>
 <span class="sd">            **props: The properties to set. A value may be a string, a</span>
-<span class="sd">                :class:`~mcwb.Direction` (converted to its name), a bool</span>
+<span class="sd">                :class:`~mciwb.geometry.Direction` (converted to its name), a bool</span>
 <span class="sd">                (``true`` or ``false``) or an int (its digits).</span>
 
 <span class="sd">        Returns:</span>
@@ -776,7 +777,7 @@
 <span class="sd">            data are kept.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            ValueError: If a value is a :class:`~mcwb.Vec3` that is not a</span>
+<span class="sd">            ValueError: If a value is a :class:`~mciwb.geometry.Vec3` that is not a</span>
 <span class="sd">                direction.</span>
 
 <span class="sd">        Example:</span>
@@ -821,10 +822,10 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">item</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        The :class:`~mcwb.Item` for this block, without its properties.</span>
+<span class="sd">        The :class:`~mciwb.item.Item` for this block, without its properties.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            ValueError: If the block is not in :class:`~mcwb.Item`, such as</span>
+<span class="sd">            ValueError: If the block is not in :class:`~mciwb.item.Item`, such as</span>
 <span class="sd">                a block from a mod or from a newer Minecraft release.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
@@ -1043,7 +1044,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If *stairs* is not a stairs block, or there is no</span>
-<span class="sd">            matching slab in :class:`~mcwb.Item`.</span>
+<span class="sd">            matching slab in :class:`~mciwb.item.Item`.</span>
 
 <span class="sd">    Example:</span>
 <span class="sd">        &gt;&gt;&gt; slab_of(Item.OAK_STAIRS)</span>
@@ -1065,7 +1066,7 @@
 
 <span class="sd">    The block is found by its name: for ``&lt;name&gt;_stairs`` it is the first</span>
 <span class="sd">    of ``&lt;name&gt;_planks``, ``&lt;name&gt;s``, ``&lt;name&gt;_block`` and ``&lt;name&gt;`` that</span>
-<span class="sd">    is in :class:`~mcwb.Item`.</span>
+<span class="sd">    is in :class:`~mciwb.item.Item`.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        stairs: A stairs block. Its properties are ignored.</span>

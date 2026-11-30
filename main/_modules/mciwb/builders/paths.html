@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.paths &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.builders.paths &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -470,7 +470,7 @@
 <span class="sd">:func:`~mciwb.builders.stairway` builds at the heights of its points,</span>
 <span class="sd">climbing between them. :func:`~mciwb.builders.road` ignores their heights</span>
 <span class="sd">and lays its blocks in the ground, following the terrain. Both return the</span>
-<span class="sd">bounding box of the blocks they placed, as a :class:`~mcwb.Volume`.</span>
+<span class="sd">bounding box of the blocks they placed, as a :class:`~mciwb.geometry.Volume`.</span>
 <span class="sd">:func:`~mciwb.builders.trace_path` gives the blocks along the middle of a</span>
 <span class="sd">path without building anything.</span>
 
@@ -486,7 +486,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FillMode</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.blockstate</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">Block</span><span class="p">,</span>
@@ -497,6 +496,8 @@
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.placer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Placer</span><span class="p">,</span> <span class="n">rectangles</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.terrain</span><span class="w"> </span><span class="kn">import</span> <span class="n">Heightmap</span><span class="p">,</span> <span class="n">ground_heights</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"PathStep"</span><span class="p">,</span> <span class="s2">"road"</span><span class="p">,</span> <span class="s2">"stairway"</span><span class="p">,</span> <span class="s2">"trace_path"</span><span class="p">]</span>
 
@@ -819,7 +820,7 @@
 
 <span class="sd">    Args:</span>
 <span class="sd">        points: The start, each corner and the end of the road, as</span>
-<span class="sd">            :class:`~mcwb.Vec3`. Their y is ignored. Each section runs</span>
+<span class="sd">            :class:`~mciwb.geometry.Vec3`. Their y is ignored. Each section runs</span>
 <span class="sd">            along x or along z, see :func:`~mciwb.builders.trace_path`.</span>
 <span class="sd">        block: The road surface.</span>
 <span class="sd">        width: The width of the road, in blocks. It is centred on the</span>

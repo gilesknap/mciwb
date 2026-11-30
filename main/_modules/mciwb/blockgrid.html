@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.blockgrid &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.blockgrid &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -475,9 +475,9 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">monotonic</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb.itemlists</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.cuboids</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 
@@ -491,7 +491,7 @@
 <span class="sd">    Normalise a block name to its namespaced id, without block states.</span>
 
 <span class="sd">    Args:</span>
-<span class="sd">        name: A block, as an :class:`~mcwb.Item` or as text. Any block</span>
+<span class="sd">        name: A block, as an :class:`~mciwb.item.Item` or as text. Any block</span>
 <span class="sd">            states (``[...]``) or NBT data (``{...}``) after the name are</span>
 <span class="sd">            dropped.</span>
 
@@ -550,8 +550,8 @@
     <span class="c1">#: to whole blocks.</span>
     <span class="n">origin</span><span class="p">:</span> <span class="n">Vec3</span>
     <span class="c1">#: An integer array of shape (size x, size y, size z), indexed</span>
-    <span class="c1">#: ``ids[x][y][z]`` like a ``Cuboid`` of mcwb. Each value is an index</span>
-    <span class="c1">#: into :attr:`~mciwb.BlockGrid.names`.</span>
+    <span class="c1">#: ``ids[x][y][z]`` like a :data:`~mciwb.geometry.Cuboid`. Each value</span>
+    <span class="c1">#: is an index into :attr:`~mciwb.BlockGrid.names`.</span>
     <span class="n">ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
     <span class="c1">#: The namespaced block id for each index in :attr:`~mciwb.BlockGrid.ids`, for</span>
     <span class="c1">#: example ``"minecraft:stone"``.</span>
@@ -571,8 +571,8 @@
 
 <span class="sd">        Args:</span>
 <span class="sd">            blocks: A nested list or numpy array, indexed ``[x][y][z]``, of</span>
-<span class="sd">                block names or :class:`~mcwb.Item`: for example the</span>
-<span class="sd">                ``Cuboid`` that ``grab`` of mcwb returns. Each entry is</span>
+<span class="sd">                block names or :class:`~mciwb.item.Item`: for example the</span>
+<span class="sd">                cuboid that :func:`~mciwb.cuboids.grab` returns. Each entry is</span>
 <span class="sd">                normalised with :func:`~mciwb.blockgrid.block_name`.</span>
 <span class="sd">            origin: The world position of ``blocks[0][0][0]``.</span>
 
@@ -613,7 +613,7 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The region as a :class:`~mcwb.Volume`."""</span>
+<span class="w">        </span><span class="sd">"""The region as a :class:`~mciwb.geometry.Volume`."""</span>
         <span class="k">return</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">origin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>

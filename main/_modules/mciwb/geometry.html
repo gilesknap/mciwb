@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mciwb.geometry &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/mciwb/geometry';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">mciwb.geometry</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for mciwb.geometry</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Positions, directions and boxes: the types that everything else is built on.</span>
+
+<span class="sd">:class:`~mciwb.geometry.Vec3` is a position or an offset,</span>
+<span class="sd">:class:`~mciwb.geometry.Direction` holds the six unit vectors, and</span>
+<span class="sd">:class:`~mciwb.geometry.Volume` is a box of blocks.</span>
+<span class="sd">:class:`~mciwb.geometry.Anchor3` says which point of a box a position</span>
+<span class="sd">refers to.</span>
+
+<span class="sd">Scripts import these names from :mod:`mciwb.imports`.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">enum</span><span class="w"> </span><span class="kn">import</span> <span class="n">Enum</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">atan2</span><span class="p">,</span> <span class="n">ceil</span><span class="p">,</span> <span class="n">floor</span><span class="p">,</span> <span class="n">pi</span><span class="p">,</span> <span class="n">sqrt</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">NamedTuple</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">FillMode</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.je</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"Anchor3"</span><span class="p">,</span>
+    <span class="s2">"Anchor3Face"</span><span class="p">,</span>
+    <span class="s2">"Cuboid"</span><span class="p">,</span>
+    <span class="s2">"Direction"</span><span class="p">,</span>
+    <span class="s2">"Items"</span><span class="p">,</span>
+    <span class="s2">"Planes3d"</span><span class="p">,</span>
+    <span class="s2">"Profile"</span><span class="p">,</span>
+    <span class="s2">"Row"</span><span class="p">,</span>
+    <span class="s2">"Vec3"</span><span class="p">,</span>
+    <span class="s2">"Volume"</span><span class="p">,</span>
+<span class="p">]</span>
+
+
+<span class="c1">#: The type of each coordinate of a :class:`Vec3`.</span>
+<span class="n">Number</span> <span class="o">=</span> <span class="nb">float</span> <span class="o">|</span> <span class="nb">int</span>
+
+
+<div class="viewcode-block" id="Anchor3">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Anchor3">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Anchor3</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Which point of a box a position refers to: one of its eight corners, the</span>
+<span class="sd">    middle of its top or bottom face, or its centre.</span>
+
+<span class="sd">    The corners are named for the compass: ``BOTTOM_NW`` is the corner with</span>
+<span class="sd">    the lowest x, y and z. ``CENTER`` and ``CENTRE`` are other names for</span>
+<span class="sd">    ``MIDDLE``, here and in ``BOTTOM_MIDDLE`` and ``TOP_MIDDLE``.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Anchor3, Vec3, Volume</span>
+
+<span class="sd">        # a 5 x 4 x 5 box that stands on the block at (0, 64, 0)</span>
+<span class="sd">        box = Volume.from_anchor(Vec3(0, 64, 0), Vec3(5, 4, 5), Anchor3.BOTTOM_MIDDLE)</span>
+<span class="sd">    """</span>
+
+    <span class="n">MIDDLE</span> <span class="o">=</span> <span class="n">CENTER</span> <span class="o">=</span> <span class="n">CENTRE</span> <span class="o">=</span> <span class="s2">"middle"</span>
+    <span class="n">BOTTOM_MIDDLE</span> <span class="o">=</span> <span class="n">BOTTOM_CENTER</span> <span class="o">=</span> <span class="n">BOTTOM_CENTRE</span> <span class="o">=</span> <span class="s2">"bottom_middle"</span>
+    <span class="n">TOP_MIDDLE</span> <span class="o">=</span> <span class="n">TOP_CENTER</span> <span class="o">=</span> <span class="n">TOP_CENTRE</span> <span class="o">=</span> <span class="s2">"top_middle"</span>
+
+    <span class="n">BOTTOM_SW</span> <span class="o">=</span> <span class="s2">"bottom_sw"</span>
+    <span class="n">BOTTOM_NW</span> <span class="o">=</span> <span class="s2">"bottom_nw"</span>
+    <span class="n">BOTTOM_NE</span> <span class="o">=</span> <span class="s2">"bottom_ne"</span>
+    <span class="n">BOTTOM_SE</span> <span class="o">=</span> <span class="s2">"bottom_se"</span>
+
+    <span class="n">TOP_SW</span> <span class="o">=</span> <span class="s2">"top_sw"</span>
+    <span class="n">TOP_NW</span> <span class="o">=</span> <span class="s2">"top_nw"</span>
+    <span class="n">TOP_NE</span> <span class="o">=</span> <span class="s2">"top_ne"</span>
+    <span class="n">TOP_SE</span> <span class="o">=</span> <span class="s2">"top_se"</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+
+<div class="viewcode-block" id="Anchor3Face">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Anchor3Face">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Anchor3Face</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Sets of :class:`Anchor3`, grouped by the face of the box that they are</span>
+<span class="sd">    on. :meth:`Volume.from_anchor` uses them.</span>
+<span class="sd">    """</span>
+
+    <span class="n">TOP</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_SW</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_NW</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_NE</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_SE</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_MIDDLE</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">BOTTOM</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_SW</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NW</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NE</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_SE</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="c1"># middle of top or bottom face</span>
+    <span class="n">MIDDLE_FACE</span> <span class="o">=</span> <span class="n">CENTER_FACE</span> <span class="o">=</span> <span class="n">CENTRE_FACE</span> <span class="o">=</span> <span class="p">{</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_MIDDLE</span><span class="p">,</span>
+        <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_MIDDLE</span><span class="p">,</span>
+    <span class="p">}</span>
+    <span class="n">NORTH</span> <span class="o">=</span> <span class="p">{</span><span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_NW</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_NE</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NW</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NE</span><span class="p">}</span>
+    <span class="n">SOUTH</span> <span class="o">=</span> <span class="p">{</span><span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_SW</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_SE</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_SW</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_SE</span><span class="p">}</span>
+    <span class="n">EAST</span> <span class="o">=</span> <span class="p">{</span><span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_NE</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_SE</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NE</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_SE</span><span class="p">}</span>
+    <span class="n">WEST</span> <span class="o">=</span> <span class="p">{</span><span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_SW</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">TOP_NW</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_SW</span><span class="p">,</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NW</span><span class="p">}</span></div>
+
+
+
+<div class="viewcode-block" id="Vec3">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Vec3">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Vec3</span><span class="p">(</span><span class="n">NamedTuple</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A position in the world, or an offset between two positions.</span>
+
+<span class="sd">    It is a named tuple of ``x``, ``y`` and ``z``. Y is up. It supports</span>
+<span class="sd">    ``+``, ``-``, ``*``, ``/`` and ``//`` with another Vec3 (each coordinate</span>
+<span class="sd">    with its partner) or with a number (applied to every coordinate), and</span>
+<span class="sd">    ``abs()``, ``round()``, ``math.floor()`` and ``math.ceil()``.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Direction, Vec3</span>
+
+<span class="sd">        pos = Vec3(10, 64, -3)</span>
+<span class="sd">        above = pos + Direction.UP * 3       # Vec3(x=10, y=67, z=-3)</span>
+<span class="sd">        offset = above - pos                 # Vec3(x=0, y=3, z=0)</span>
+<span class="sd">        x, y, z = pos</span>
+<span class="sd">    """</span>
+
+    <span class="n">x</span><span class="p">:</span> <span class="n">Number</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">y</span><span class="p">:</span> <span class="n">Number</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="n">z</span><span class="p">:</span> <span class="n">Number</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__abs__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__add__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">other</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">other</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__ceil__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="n">ceil</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="n">ceil</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">ceil</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">__floor__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="n">floor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="n">floor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">floor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">))</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__floordiv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">//</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">//</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">//</span> <span class="n">other</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">//</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">//</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">//</span> <span class="n">other</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index_or_key</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="nb">str</span><span class="p">):</span>  <span class="c1"># type: ignore</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get a coordinate by its index (0, 1 or 2) or its name</span>
+<span class="sd">        (``"x"``, ``"y"`` or ``"z"``).</span>
+<span class="sd">        """</span>
+        <span class="c1"># a coordinate's name gives its attribute, so that dict(vec) and</span>
+        <span class="c1"># **vec work; everything else is an ordinary tuple lookup</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">index_or_key</span><span class="p">,</span> <span class="nb">str</span><span class="p">)</span> <span class="ow">and</span> <span class="n">index_or_key</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">keys</span><span class="p">():</span>
+            <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index_or_key</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">tuple</span><span class="o">.</span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">index_or_key</span><span class="p">)</span>  <span class="c1"># type: ignore</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__mul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">):</span>
+            <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="fm">__matmul__</span><span class="p">(</span><span class="n">other</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">*</span> <span class="n">other</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__matmul__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">*</span> <span class="n">other</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__neg__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="o">-</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__pos__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span>  <span class="c1"># No operation necessary.</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__round__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ndigits</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">):</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span>
+            <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">ndigits</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">ndigits</span><span class="p">),</span> <span class="nb">round</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">ndigits</span><span class="p">)</span>
+        <span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__sub__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">-</span> <span class="n">other</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">-</span> <span class="n">other</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__truediv__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">other</span><span class="p">):</span>
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">other</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">):</span>
+            <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">/</span> <span class="n">other</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">/</span> <span class="n">other</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">/</span> <span class="n">other</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">/</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">/</span> <span class="n">other</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">/</span> <span class="n">other</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Vec3.keys">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Vec3.keys">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">keys</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The names of the coordinates, ``("x", "y", "z")``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_fields</span></div>
+
+
+<div class="viewcode-block" id="Vec3.with_ints">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Vec3.with_ints">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">with_ints</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Round every coordinate down to a whole number.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The position of the block that contains this point.</span>
+<span class="sd">        """</span>
+        <span class="c1"># floor is consistent with minecraft's handling of negative coords</span>
+        <span class="k">return</span> <span class="nb">type</span><span class="p">(</span><span class="bp">self</span><span class="p">)(</span><span class="n">floor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="n">floor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="n">floor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">))</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The number of blocks in a box of this size (``dx * dy * dz``)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">dx</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dy</span> <span class="o">*</span> <span class="bp">self</span><span class="o">.</span><span class="n">dz</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">is_direction</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True if exactly one coordinate is not zero."""</span>
+        <span class="c1"># != and not truthiness: NaN counts as not zero</span>
+        <span class="k">return</span> <span class="nb">sum</span><span class="p">(</span><span class="n">coord</span> <span class="o">!=</span> <span class="mi">0</span> <span class="k">for</span> <span class="n">coord</span> <span class="ow">in</span> <span class="bp">self</span><span class="p">)</span> <span class="o">==</span> <span class="mi">1</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dx</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># pylint: disable=C0103</span>
+<span class="w">        </span><span class="sd">"""The absolute value of x."""</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dy</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># pylint: disable=C0103</span>
+<span class="w">        </span><span class="sd">"""The absolute value of y."""</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">dz</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># pylint: disable=C0103</span>
+<span class="w">        </span><span class="sd">"""The absolute value of z."""</span>
+        <span class="k">return</span> <span class="nb">abs</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">length</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The length of the vector, in a straight line."""</span>
+        <span class="c1"># ** and not hypot(): the rounding and the overflow errors differ</span>
+        <span class="k">return</span> <span class="n">sqrt</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">dx</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dy</span><span class="o">**</span><span class="mi">2</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">dz</span><span class="o">**</span><span class="mi">2</span><span class="p">)</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">west</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True if the vector points west (x is negative)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">east</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True if the vector points east (x is positive)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">north</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True if the vector points north (z is negative)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">&lt;</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">south</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True if the vector points south (z is positive)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">z</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">down</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""True if the vector points down (y is negative)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">up</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>  <span class="c1"># pylint: disable=C0103</span>
+<span class="w">        </span><span class="sd">"""True if the vector points up (y is positive)."""</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">y</span> <span class="o">&gt;</span> <span class="mi">0</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">f_tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The coordinates as a plain tuple of float."""</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="nb">float</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">))</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">i_tuple</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""The coordinates as a plain tuple of int."""</span>
+        <span class="k">return</span> <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">z</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="Direction">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Direction">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Direction</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The six unit vectors, as :class:`~mciwb.geometry.Vec3`.</span>
+
+<span class="sd">    Multiply one by a number for an offset: ``pos + Direction.NORTH * 5``.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Direction, Vec3</span>
+
+<span class="sd">        Direction.cardinals()               # [SOUTH, WEST, NORTH, EAST]</span>
+<span class="sd">        Direction.name(Direction.EAST)      # "east"</span>
+<span class="sd">        Direction.facing(Vec3(0, 64, 0), Vec3(9, 64, 2))    # Direction.EAST</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># the cardinals match the order of entity data 'Rotation'</span>
+    <span class="c1">#: Towards positive z.</span>
+    <span class="n">SOUTH</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">+</span><span class="mi">1</span><span class="p">)</span>
+    <span class="c1">#: Towards negative x.</span>
+    <span class="n">WEST</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="c1">#: Towards negative z.</span>
+    <span class="n">NORTH</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span>
+    <span class="c1">#: Towards positive x.</span>
+    <span class="n">EAST</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="c1">#: Towards positive y.</span>
+    <span class="n">UP</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">+</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+    <span class="c1">#: Towards negative y.</span>
+    <span class="n">DOWN</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+
+    <span class="c1"># Direction.name() gets an NBT 'facing' field value from a Direction vector</span>
+    <span class="n">_names</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"south"</span><span class="p">,</span> <span class="s2">"west"</span><span class="p">,</span> <span class="s2">"north"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">,</span> <span class="s2">"up"</span><span class="p">,</span> <span class="s2">"down"</span><span class="p">]</span>
+
+    <span class="c1"># An indexed lookup like an Enum, useful for quadrant math</span>
+<div class="viewcode-block" id="Direction.values">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Direction.values">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">values</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Vec3</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The six directions, in the order south, west, north, east, up, down.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">[</span><span class="bp">cls</span><span class="o">.</span><span class="n">SOUTH</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">WEST</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">NORTH</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">EAST</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">UP</span><span class="p">,</span> <span class="bp">cls</span><span class="o">.</span><span class="n">DOWN</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Direction.all">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Direction.all">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">all</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Vec3</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The six directions, in the same order as :meth:`values`.</span>
+<span class="sd">        """</span>
+        <span class="c1"># only this class's own attributes, in the order they are defined</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">value</span> <span class="k">for</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">vars</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span><span class="o">.</span><span class="n">values</span><span class="p">()</span> <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">value</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">)]</span></div>
+
+
+<div class="viewcode-block" id="Direction.cardinals">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Direction.cardinals">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cardinals</span><span class="p">(</span><span class="bp">cls</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Vec3</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The four compass directions, in the order south, west, north,</span>
+<span class="sd">            east. Each is a quarter turn clockwise (seen from above) from the</span>
+<span class="sd">            one before.</span>
+<span class="sd">        """</span>
+        <span class="c1"># up and down are defined last</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all</span><span class="p">()[:</span><span class="o">-</span><span class="mi">2</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Direction.name">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Direction.name">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">name</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the name of a direction, as Minecraft writes it in a block state</span>
+<span class="sd">        such as ``facing=north``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            direction: One of the six directions.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The name in lower case, for example ``"north"``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *direction* is not one of the six directions.</span>
+<span class="sd">        """</span>
+        <span class="n">idx</span> <span class="o">=</span> <span class="bp">cls</span><span class="o">.</span><span class="n">all</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_names</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span></div>
+
+
+<div class="viewcode-block" id="Direction.facing">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Direction.facing">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">facing</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">p1</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">p2</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the compass direction that someone at one point faces to look at</span>
+<span class="sd">        another.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            p1: The point to look from.</span>
+<span class="sd">            p2: The point to look at. The heights of the points are ignored.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The nearest of the four compass directions. It is east if the</span>
+<span class="sd">            points are in the same column.</span>
+<span class="sd">        """</span>
+        <span class="n">angle</span> <span class="o">=</span> <span class="n">atan2</span><span class="p">(</span><span class="n">p2</span><span class="o">.</span><span class="n">z</span> <span class="o">-</span> <span class="n">p1</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">p2</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">p1</span><span class="o">.</span><span class="n">x</span><span class="p">)</span>
+        <span class="n">angle</span> <span class="o">+=</span> <span class="n">pi</span> <span class="o">*</span> <span class="mi">5</span> <span class="o">/</span> <span class="mi">4</span>
+        <span class="n">angle</span> <span class="o">/=</span> <span class="n">pi</span> <span class="o">/</span> <span class="mi">2</span>
+        <span class="n">quarter</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="n">angle</span><span class="p">)</span>
+        <span class="n">quarter</span> <span class="o">=</span> <span class="p">(</span><span class="n">quarter</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">values</span><span class="p">()[</span><span class="n">quarter</span><span class="p">]</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="Planes3d">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Planes3d">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Planes3d</span><span class="p">(</span><span class="n">Enum</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The three planes that :meth:`Blocks.rotate() &lt;mciwb.cuboids.Blocks.rotate&gt;`</span>
+<span class="sd">    can turn blocks in.</span>
+
+<span class="sd">    Each value is the pair of array axes that make the plane, where 0 is x,</span>
+<span class="sd">    1 is y and 2 is z.</span>
+<span class="sd">    """</span>
+
+    <span class="n">XY</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">XZ</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="n">YZ</span> <span class="o">=</span> <span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">)</span></div>
+
+
+
+<span class="c1">#: The type of a row of :class:`~mciwb.item.Item`: a list, or a 1D</span>
+<span class="c1">#: :class:`numpy.ndarray`.</span>
+<span class="n">Row</span> <span class="o">=</span> <span class="nb">list</span><span class="p">[</span><span class="n">Item</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="c1">#: The type of a 2D array of :class:`~mciwb.item.Item`: a list of rows, or</span>
+<span class="c1">#: a 2D :class:`numpy.ndarray`. :func:`~mciwb.shapes.poly_profile` makes</span>
+<span class="c1">#: one.</span>
+<span class="n">Profile</span> <span class="o">=</span> <span class="nb">list</span><span class="p">[</span><span class="n">Row</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+<span class="c1">#: The type of a 3D array of :class:`~mciwb.item.Item`, indexed</span>
+<span class="c1">#: ``cuboid[x][y][z]``: nested lists, or a 3D :class:`numpy.ndarray`. It is</span>
+<span class="c1">#: what :func:`~mciwb.cuboids.grab` returns and what</span>
+<span class="c1">#: :class:`~mciwb.cuboids.Blocks` places.</span>
+<span class="n">Cuboid</span> <span class="o">=</span> <span class="nb">list</span><span class="p">[</span><span class="n">Profile</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+
+<span class="c1">#: A :data:`Cuboid`, a :data:`Profile` or a :data:`Row`.</span>
+<span class="n">Items</span> <span class="o">=</span> <span class="n">Cuboid</span> <span class="o">|</span> <span class="n">Profile</span> <span class="o">|</span> <span class="n">Row</span>
+
+<span class="c1">#: The most blocks that Minecraft fills with one ``/fill`` command.</span>
+<span class="n">MAX_MINECRAFT_FILL_COMMAND</span> <span class="o">=</span> <span class="mi">32768</span>
+
+
+<div class="viewcode-block" id="Volume">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Volume</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A box of blocks in the world, with its sides along the axes.</span>
+
+<span class="sd">    Make one with :meth:`from_corners` (two opposite corners) or</span>
+<span class="sd">    :meth:`from_anchor` (one point, a size, and which point of the box that</span>
+<span class="sd">    is). ``Volume()`` itself makes an empty box at the origin.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Vec3, Volume, get_client</span>
+
+<span class="sd">        box = Volume.from_corners(Vec3(0, 64, 0), Vec3(9, 68, 9))</span>
+<span class="sd">        box.size                            # Vec3(x=10, y=5, z=10)</span>
+<span class="sd">        box.fill(get_client(), Item.STONE)</span>
+<span class="sd">        box.inside(Vec3(3, 65, 3))          # True</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1">#: The corner with the lowest x, y and z.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># lowest coordinate in the volume</span>
+        <span class="c1">#: The corner with the highest x, y and z. It is inside the box.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># highest coordinate in the volume</span>
+        <span class="c1">#: The number of blocks along x, y and z.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># the dimensions of the volume</span>
+
+        <span class="c1"># NOTE: position == start when self.anchor == Anchor3.BOTTOM_NW</span>
+        <span class="c1">#: Which point of the box :attr:`position` is.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">anchor</span> <span class="o">=</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NW</span>  <span class="c1"># the anchor point for position</span>
+        <span class="c1">#: The position of the anchor point.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>  <span class="c1"># the positon of the anchor point</span>
+
+<div class="viewcode-block" id="Volume.from_anchor">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume.from_anchor">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_anchor</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">size</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Make a box from one point and a size.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            position: The position of the anchor point.</span>
+<span class="sd">            size: The number of blocks along x, y and z.</span>
+<span class="sd">            anchor: Which point of the box is at *position*.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The box.</span>
+<span class="sd">        """</span>
+        <span class="n">volume</span> <span class="o">=</span> <span class="n">Volume</span><span class="p">()</span>
+        <span class="n">volume</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">)</span>
+        <span class="n">volume</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">size</span><span class="p">)</span>
+        <span class="n">volume</span><span class="o">.</span><span class="n">anchor</span> <span class="o">=</span> <span class="n">anchor</span>
+
+        <span class="n">offset</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">in</span> <span class="n">Anchor3Face</span><span class="o">.</span><span class="n">TOP</span><span class="p">:</span>
+            <span class="n">offset</span> <span class="o">+=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">size</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">in</span> <span class="n">Anchor3Face</span><span class="o">.</span><span class="n">SOUTH</span><span class="p">:</span>
+            <span class="n">offset</span> <span class="o">+=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span> <span class="o">-</span> <span class="n">size</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">in</span> <span class="n">Anchor3Face</span><span class="o">.</span><span class="n">EAST</span><span class="p">:</span>
+            <span class="n">offset</span> <span class="o">+=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">1</span> <span class="o">-</span> <span class="n">size</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">anchor</span> <span class="ow">in</span> <span class="n">Anchor3Face</span><span class="o">.</span><span class="n">MIDDLE_FACE</span><span class="p">:</span>  <span class="c1"># middle of top or bottom</span>
+            <span class="n">offset</span> <span class="o">-=</span> <span class="n">Vec3</span><span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">size</span><span class="o">.</span><span class="n">x</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="mi">0</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="n">size</span><span class="o">.</span><span class="n">z</span> <span class="o">/</span> <span class="mi">2</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">anchor</span> <span class="ow">is</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">MIDDLE</span><span class="p">:</span>
+            <span class="n">offset</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">,</span> <span class="o">-</span><span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="n">size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
+
+        <span class="n">volume</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">position</span> <span class="o">+</span> <span class="n">offset</span>
+        <span class="n">volume</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">volume</span><span class="o">.</span><span class="n">start</span> <span class="o">+</span> <span class="p">(</span><span class="n">volume</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="k">return</span> <span class="n">volume</span></div>
+
+
+<div class="viewcode-block" id="Volume.from_corners">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume.from_corners">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_corners</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Make a box from two opposite corners. Both are inside the box.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            start: One corner. It is rounded down to whole blocks.</span>
+<span class="sd">            end: The opposite corner, rounded down in the same way.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The box. Its ``position`` and ``start`` are the corner with the</span>
+<span class="sd">            lowest x, y and z, whichever corners were given.</span>
+<span class="sd">        """</span>
+        <span class="n">volume</span> <span class="o">=</span> <span class="n">Volume</span><span class="p">()</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
+        <span class="n">end</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
+
+        <span class="c1"># normalize start and end so all start coords are minima</span>
+        <span class="n">volume</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">volume</span><span class="o">.</span><span class="n">start</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span>
+            <span class="nb">min</span><span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">end</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">end</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">end</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+        <span class="p">)</span>
+        <span class="n">volume</span><span class="o">.</span><span class="n">end</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">end</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">end</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="nb">max</span><span class="p">(</span><span class="n">start</span><span class="o">.</span><span class="n">z</span><span class="p">,</span> <span class="n">end</span><span class="o">.</span><span class="n">z</span><span class="p">))</span>
+        <span class="n">volume</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="p">(</span><span class="n">volume</span><span class="o">.</span><span class="n">end</span> <span class="o">-</span> <span class="n">volume</span><span class="o">.</span><span class="n">start</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span>
+
+        <span class="k">return</span> <span class="n">volume</span></div>
+
+
+<div class="viewcode-block" id="Volume.inside">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume.inside">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">inside</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">xtol</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ytol</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">,</span> <span class="n">ztol</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Check whether a position is in the box.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            position: The position to check.</span>
+<span class="sd">            xtol: How far outside the box, along x, still counts as inside.</span>
+<span class="sd">            ytol: The same, along y.</span>
+<span class="sd">            ztol: The same, along z.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            True if the position is in the box, or within the tolerances</span>
+<span class="sd">            of it.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">xtol</span> <span class="o">&lt;=</span> <span class="n">position</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">xtol</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">ytol</span> <span class="o">&lt;=</span> <span class="n">position</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="n">ytol</span>
+            <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">z</span> <span class="o">-</span> <span class="n">ztol</span> <span class="o">&lt;=</span> <span class="n">position</span><span class="o">.</span><span class="n">z</span> <span class="o">&lt;=</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">ztol</span>
+        <span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Volume.move">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume.move">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">distance</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Move the box. This changes the Volume, not the blocks in the world.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            distance: How far to move it along x, y and z.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">+=</span> <span class="n">distance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">+=</span> <span class="n">distance</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">+=</span> <span class="n">distance</span></div>
+
+
+<div class="viewcode-block" id="Volume.move_to">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume.move_to">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">move_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Move the box so that its anchor point is at a new position. This</span>
+<span class="sd">        changes the Volume, not the blocks in the world.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            position: The new position of the anchor point.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">+=</span> <span class="n">position</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">end</span> <span class="o">+=</span> <span class="n">position</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">position</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">position</span></div>
+
+
+<div class="viewcode-block" id="Volume.fill">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume.fill">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="n">Item</span> <span class="o">=</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">):</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Fill the box with one type of block, replacing every block in it.</span>
+
+<span class="sd">        A box of any size can be filled: one that is too big for a single</span>
+<span class="sd">        ``/fill`` command is split into boxes that are small enough.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            client: The RCON client, from :func:`~mciwb.get_client`.</span>
+<span class="sd">            block: The block to fill with. The default, air, clears the box.</span>
+<span class="sd">        """</span>
+        <span class="n">limit</span> <span class="o">=</span> <span class="n">MAX_MINECRAFT_FILL_COMMAND</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="o">=</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">y</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+        <span class="c1"># box dimensions: whole layers of the volume where they fit, else rows</span>
+        <span class="n">sx</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+        <span class="n">sz</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">z</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">limit</span> <span class="o">//</span> <span class="n">sx</span><span class="p">))</span>
+        <span class="n">sy</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">limit</span> <span class="o">//</span> <span class="p">(</span><span class="n">sx</span> <span class="o">*</span> <span class="n">sz</span><span class="p">)))</span>
+        <span class="k">for</span> <span class="n">oy</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">sy</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">oz</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="p">,</span> <span class="n">sz</span><span class="p">):</span>
+                <span class="k">for</span> <span class="n">ox</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">x</span><span class="p">,</span> <span class="n">sx</span><span class="p">):</span>
+                    <span class="n">start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">ox</span><span class="p">,</span> <span class="n">oy</span><span class="p">,</span> <span class="n">oz</span><span class="p">)</span>
+                    <span class="n">end</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span>
+                        <span class="nb">min</span><span class="p">(</span><span class="n">ox</span> <span class="o">+</span> <span class="n">sx</span><span class="p">,</span> <span class="n">x</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">oy</span> <span class="o">+</span> <span class="n">sy</span><span class="p">,</span> <span class="n">y</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="nb">min</span><span class="p">(</span><span class="n">oz</span> <span class="o">+</span> <span class="n">sz</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span>
+                    <span class="p">)</span>
+                    <span class="n">client</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">block</span><span class="o">.</span><span class="n">value</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">FillMode</span><span class="o">.</span><span class="n">REPLACE</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Volume.walls">
+<a class="viewcode-back" href="../../reference/api/geometry.html#mciwb.geometry.Volume.walls">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">walls</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span>
+        <span class="n">block</span><span class="p">:</span> <span class="n">Item</span><span class="p">,</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">thickness</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span>
+        <span class="n">top</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">bottom</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">north</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">south</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">east</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+        <span class="n">west</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Build walls on the faces of the box, leaving the inside as it is.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            client: The RCON client, from :func:`~mciwb.get_client`.</span>
+<span class="sd">            block: The block to build the walls from.</span>
+<span class="sd">            thickness: The thickness of the walls, in blocks. The bottom is</span>
+<span class="sd">                always 2 blocks thick.</span>
+<span class="sd">            top: Build the top face.</span>
+<span class="sd">            bottom: Build the bottom face.</span>
+<span class="sd">            north: Build the north face.</span>
+<span class="sd">            south: Build the south face.</span>
+<span class="sd">            east: Build the east face.</span>
+<span class="sd">            west: Build the west face.</span>
+<span class="sd">        """</span>
+        <span class="n">t</span> <span class="o">=</span> <span class="n">thickness</span> <span class="o">-</span> <span class="mi">1</span>
+        <span class="n">b</span> <span class="o">=</span> <span class="n">block</span><span class="o">.</span><span class="n">value</span>
+        <span class="k">if</span> <span class="n">north</span><span class="p">:</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">z</span> <span class="o">+</span> <span class="n">t</span><span class="p">),</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">south</span><span class="p">:</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">z</span> <span class="o">-</span> <span class="n">t</span><span class="p">),</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">west</span><span class="p">:</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">x</span> <span class="o">+</span> <span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">z</span><span class="p">),</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">east</span><span class="p">:</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">x</span> <span class="o">-</span> <span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">z</span><span class="p">),</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">top</span><span class="p">:</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">y</span> <span class="o">-</span> <span class="n">t</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">z</span><span class="p">),</span> <span class="n">b</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">bottom</span><span class="p">:</span>
+            <span class="n">client</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">y</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">z</span><span class="p">),</span> <span class="n">b</span><span class="p">)</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.schematic &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.builders.schematic &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -463,10 +463,10 @@
 
 <span class="sd">A :class:`~mciwb.builders.Schematic` holds a box of block states in memory,</span>
 <span class="sd">indexed ``blocks[x][y][z]`` from its bottom north west corner, like the</span>
-<span class="sd">cuboids of :class:`~mcwb.Item` that ``grab`` returns and</span>
-<span class="sd">:class:`~mcwb.Blocks` renders. It can be read from the world, pasted into</span>
+<span class="sd">cuboids of :class:`~mciwb.item.Item` that ``grab`` returns and</span>
+<span class="sd">:class:`~mciwb.cuboids.Blocks` renders. It can be read from the world, pasted into</span>
 <span class="sd">it, converted to and from those cuboids, rotated and mirrored, and loaded</span>
-<span class="sd">from and saved to files. Unlike a cuboid of :class:`~mcwb.Item`, it keeps</span>
+<span class="sd">from and saved to files. Unlike a cuboid of :class:`~mciwb.item.Item`, it keeps</span>
 <span class="sd">block states, so stairs, slabs and logs still face the right way after a</span>
 <span class="sd">copy or a turn.</span>
 
@@ -485,8 +485,6 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_block</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.blockstate</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockState</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.nbtfile</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
@@ -499,6 +497,8 @@
     <span class="n">save_nbt</span><span class="p">,</span>
 <span class="p">)</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.placer</span><span class="w"> </span><span class="kn">import</span> <span class="n">Placer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.cuboids</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_block</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_client</span>
 
@@ -692,7 +692,7 @@
 <span class="sd">        Args:</span>
 <span class="sd">            cuboid: The blocks, indexed ``[x][y][z]``: a ``Cuboid`` from</span>
 <span class="sd">                ``grab`` or ``load_items``, or any 3D list or numpy array</span>
-<span class="sd">                of :class:`~mcwb.Item`, block state strings or</span>
+<span class="sd">                of :class:`~mciwb.item.Item`, block state strings or</span>
 <span class="sd">                :class:`~mciwb.builders.BlockState`.</span>
 
 <span class="sd">        Returns:</span>
@@ -726,12 +726,12 @@
 <span class="sd">        Convert the blocks to a 3D list of items, losing their block states.</span>
 
 <span class="sd">        Returns:</span>
-<span class="sd">            The blocks as a 3D list of :class:`~mcwb.Item` indexed</span>
-<span class="sd">            ``[x][y][z]``, for use with :class:`~mcwb.Blocks` or</span>
+<span class="sd">            The blocks as a 3D list of :class:`~mciwb.item.Item` indexed</span>
+<span class="sd">            ``[x][y][z]``, for use with :class:`~mciwb.cuboids.Blocks` or</span>
 <span class="sd">            ``save_items``.</span>
 
 <span class="sd">        Raises:</span>
-<span class="sd">            ValueError: If a block is not in :class:`~mcwb.Item`, such as a</span>
+<span class="sd">            ValueError: If a block is not in :class:`~mciwb.item.Item`, such as a</span>
 <span class="sd">                block from a mod or from a newer Minecraft release.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">vectorize</span><span class="p">(</span><span class="k">lambda</span> <span class="n">state</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">item</span><span class="p">,</span> <span class="n">otypes</span><span class="o">=</span><span class="p">[</span><span class="nb">object</span><span class="p">])(</span>
@@ -770,7 +770,7 @@
 
 <span class="sd">        Raises:</span>
 <span class="sd">            ValueError: If a position is not in a loaded chunk, or holds a</span>
-<span class="sd">                block that is not in :class:`~mcwb.Item`.</span>
+<span class="sd">                block that is not in :class:`~mciwb.item.Item`.</span>
 
 <span class="sd">        Example::</span>
 

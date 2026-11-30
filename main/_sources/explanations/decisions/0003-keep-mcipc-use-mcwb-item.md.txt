@@ -4,7 +4,8 @@ Date: 2026-10-12
 
 ## Status
 
-Accepted
+Accepted. The parts about mcwb are superseded by
+[4. Absorb mcwb into mciwb](0004-absorb-mcwb-into-mciwb.md).
 
 ## Context
 

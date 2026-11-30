@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.wall &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.wall &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -466,9 +466,9 @@
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetblockMode</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb.types</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.iwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_world</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_client</span>
@@ -486,7 +486,7 @@
 
 <span class="sd">    - the profile is a list of columns</span>
 <span class="sd">    - each column is a list of blocks, from the top of the column down</span>
-<span class="sd">    - each block is an :class:`~mcwb.Item` (or a block string), or a list of</span>
+<span class="sd">    - each block is an :class:`~mciwb.item.Item` (or a block string), or a list of</span>
 <span class="sd">      them to make the wall more than one block thick (extending to the</span>
 <span class="sd">      right of the direction of drawing)</span>
 
@@ -667,12 +667,12 @@
                 <span class="n">c</span><span class="o">.</span><span class="n">setblock</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">level_profile</span><span class="p">[</span><span class="n">i</span><span class="p">],</span> <span class="n">mode</span><span class="o">=</span><span class="n">SetblockMode</span><span class="o">.</span><span class="n">REPLACE</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_rot_left</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
-        <span class="c1"># TODO this function should be a member of Direction in mcwb</span>
+        <span class="c1"># TODO this function should be a member of Direction</span>
         <span class="n">index</span> <span class="o">=</span> <span class="n">Direction</span><span class="o">.</span><span class="n">cardinals</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Direction</span><span class="o">.</span><span class="n">cardinals</span><span class="p">()[(</span><span class="n">index</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_rot_right</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">direction</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
-        <span class="c1"># TODO this function should be a member of Direction in mcwb</span>
+        <span class="c1"># TODO this function should be a member of Direction</span>
         <span class="n">index</span> <span class="o">=</span> <span class="n">Direction</span><span class="o">.</span><span class="n">cardinals</span><span class="p">()</span><span class="o">.</span><span class="n">index</span><span class="p">(</span><span class="n">direction</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Direction</span><span class="o">.</span><span class="n">cardinals</span><span class="p">()[(</span><span class="n">index</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">%</span> <span class="mi">4</span><span class="p">]</span></div>
 

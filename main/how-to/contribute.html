@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Contribute to the project &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Contribute to the project &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../_static/documentation_options.js?v=6019b438"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -558,8 +558,9 @@ test world with a Minecraft client on port 20402.</p>
 <h2>Upgrading Minecraft<a class="headerlink" href="#upgrading-minecraft" title="Link to this heading">#</a></h2>
 <p>The Minecraft release is set in three places that must agree:</p>
 <ol class="arabic simple">
-<li><p><code class="docutils literal notranslate"><span class="pre">mcwb.MINECRAFT_VERSION</span></code>: the release that <code class="docutils literal notranslate"><span class="pre">mcwb.Item</span></code> was generated
-from (in the mcwb library).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">MINECRAFT_VERSION</span></code> in <code class="docutils literal notranslate"><span class="pre">src/mciwb/item.py</span></code>: the release that <code class="docutils literal notranslate"><span class="pre">Item</span></code>
+was generated from. Regenerate the file for a new release with
+<code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">run</span> <span class="pre">python</span> <span class="pre">scripts/generate_items.py</span></code>.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">MINECRAFT_VERSION</span></code> in <code class="docutils literal notranslate"><span class="pre">src/mciwb/server.py</span></code>: the release that
 <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> and the system tests run.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">SERVER_IMAGE</span></code> in <code class="docutils literal notranslate"><span class="pre">src/mciwb/server.py</span></code>: an itzg/minecraft-server image
@@ -570,23 +571,15 @@ After upgrading, run the system tests, and check the server responses that
 <code class="docutils literal notranslate"><span class="pre">tests/mockclient.py</span></code> mimics (sign and entity data formats change between
 releases).</p>
 </section>
-<section id="the-mcwb-dependency">
-<h2>The mcwb dependency<a class="headerlink" href="#the-mcwb-dependency" title="Link to this heading">#</a></h2>
-<p>mciwb builds on <a class="reference external" href="https://github.com/gilesknap/mcwb">mcwb</a>. Until an mcwb
-release contains <code class="docutils literal notranslate"><span class="pre">mcwb.Item</span></code> and the <code class="docutils literal notranslate"><span class="pre">get_block</span></code> fix for blocks without a loot
-table, <code class="docutils literal notranslate"><span class="pre">pyproject.toml</span></code> pins mcwb as a git dependency on a commit SHA (see
-<a class="reference external" href="https://github.com/gilesknap/mciwb/blob/main/docs/explanations/decisions/0003-keep-mcipc-use-mcwb-item.md">ADR 0003</a>).
-PyPI rejects direct URL dependencies, so before the next mciwb release:</p>
-<ol class="arabic simple">
-<li><p>Release mcwb (from mcipc-tools/mcwb, which publishes to PyPI).</p></li>
-<li><p>Replace the git dependency with <code class="docutils literal notranslate"><span class="pre">mcwb&gt;=&lt;new</span> <span class="pre">version&gt;</span></code> and run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">lock</span></code>.</p></li>
-<li><p>Set the repository variable <code class="docutils literal notranslate"><span class="pre">PUBLISH_PYPI</span></code> to <code class="docutils literal notranslate"><span class="pre">true</span></code> (Settings &gt; Secrets
-and variables &gt; Actions &gt; Variables). Until then the <code class="docutils literal notranslate"><span class="pre">pypi</span></code> job in
-<code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code> is skipped on tags: a tag whose CI passes still
-makes a GitHub release and container image, but publishes nothing to PyPI.</p></li>
-</ol>
-<p>To try local mcwb changes, run <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">pip</span> <span class="pre">install</span> <span class="pre">-e</span> <span class="pre">../mcwb</span></code> in the mciwb venv
-(and <code class="docutils literal notranslate"><span class="pre">uv</span> <span class="pre">sync</span></code> afterwards to return to the pinned commit).</p>
+<section id="publishing-to-pypi">
+<h2>Publishing to PyPI<a class="headerlink" href="#publishing-to-pypi" title="Link to this heading">#</a></h2>
+<p>The <code class="docutils literal notranslate"><span class="pre">pypi</span></code> job in <code class="docutils literal notranslate"><span class="pre">.github/workflows/ci.yml</span></code> runs on tags only when the
+repository variable <code class="docutils literal notranslate"><span class="pre">PUBLISH_PYPI</span></code> is <code class="docutils literal notranslate"><span class="pre">true</span></code> (Settings &gt; Secrets and
+variables &gt; Actions &gt; Variables). Until then a tag whose CI passes still
+makes a GitHub release and container image, but publishes nothing to PyPI.</p>
+<p>Publishing was turned off while mciwb depended on mcwb from git, which PyPI
+rejects. mcwb’s code is now part of mciwb (<code class="docutils literal notranslate"><span class="pre">mciwb.geometry</span></code>, <code class="docutils literal notranslate"><span class="pre">mciwb.item</span></code>,
+<code class="docutils literal notranslate"><span class="pre">mciwb.shapes</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb.cuboids</span></code>), so that no longer stands in the way.</p>
 </section>
 </section>
 
@@ -642,7 +635,7 @@ makes a GitHub release and container image, but publishes nothing to PyPI.</p></
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#developer-information">Developer Information</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-the-tests">Running the tests</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#upgrading-minecraft">Upgrading Minecraft</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-mcwb-dependency">The mcwb dependency</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#publishing-to-pypi">Publishing to PyPI</a></li>
 </ul>
   </nav></div>
 

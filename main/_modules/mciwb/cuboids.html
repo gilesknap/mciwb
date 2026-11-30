@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mciwb.cuboids &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/mciwb/cuboids';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">mciwb.cuboids</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for mciwb.cuboids</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Cuboids: 3D arrays of :class:`~mciwb.item.Item`, read from the world and</span>
+<span class="sd">placed in it one block at a time.</span>
+
+<span class="sd">.. note::</span>
+
+<span class="sd">    This module is **frozen**. It works and it is tested, but it is no</span>
+<span class="sd">    longer being developed. A cuboid holds block types only, not block</span>
+<span class="sd">    states, so stairs lose their facing. For new work use</span>
+<span class="sd">    :class:`~mciwb.builders.Schematic`, which keeps block states and reads</span>
+<span class="sd">    and writes ``.schem`` files, and :func:`mciwb.render.scan` to read a</span>
+<span class="sd">    region quickly.</span>
+
+<span class="sd">A cuboid (:data:`~mciwb.geometry.Cuboid`) is indexed ``cuboid[x][y][z]``.</span>
+<span class="sd">:func:`~mciwb.cuboids.grab` reads one from the world,</span>
+<span class="sd">:class:`~mciwb.cuboids.Blocks` places one, and</span>
+<span class="sd">:func:`~mciwb.cuboids.save_items` and :func:`~mciwb.cuboids.load_items`</span>
+<span class="sd">keep one in a JSON file.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">typing</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.je</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor3</span><span class="p">,</span> <span class="n">Cuboid</span><span class="p">,</span> <span class="n">Items</span><span class="p">,</span> <span class="n">Planes3d</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">MINECRAFT_VERSION</span><span class="p">,</span> <span class="n">Item</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.shapes</span><span class="w"> </span><span class="kn">import</span> <span class="n">validate</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Blocks"</span><span class="p">,</span> <span class="s2">"get_block"</span><span class="p">,</span> <span class="s2">"grab"</span><span class="p">,</span> <span class="s2">"load_items"</span><span class="p">,</span> <span class="s2">"save_items"</span><span class="p">]</span>
+
+<span class="c1"># loot spawn drops its items here: far enough below the bottom of any vanilla</span>
+<span class="c1"># dimension (the overworld starts at y=-64) that the server discards them on</span>
+<span class="c1"># the next tick instead of letting them pile up on the bedrock floor</span>
+<span class="n">_dump_y</span> <span class="o">=</span> <span class="o">-</span><span class="mi">1000</span>
+<span class="n">_extract_item</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">".*minecraft\:(?:blocks\/)?(.+)$"</span><span class="p">)</span>
+<span class="c1"># blocks with no loot table (air, water, bedrock, ...) make loot fail with this</span>
+<span class="c1"># message, which contains the English display name of the block</span>
+<span class="n">_no_loot_table</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^Block (.+) has no loot table$"</span><span class="p">)</span>
+<span class="c1"># display names that do not convert to the block id by the default rule</span>
+<span class="n">_display_name_ids</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"jigsaw_block"</span><span class="p">:</span> <span class="s2">"jigsaw"</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_block_id_from_display_name</span><span class="p">(</span><span class="n">display_name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+    <span class="n">block_id</span> <span class="o">=</span> <span class="n">display_name</span><span class="o">.</span><span class="n">lower</span><span class="p">()</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">" "</span><span class="p">,</span> <span class="s2">"_"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">_display_name_ids</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">block_id</span><span class="p">,</span> <span class="n">block_id</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="get_block">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.get_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">get_block</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the type of the block at a position, over RCON.</span>
+
+<span class="sd">    This sends ``loot spawn &lt;dump&gt; mine &lt;pos&gt;``, which reports the loot</span>
+<span class="sd">    table of the block: ``minecraft:blocks/&lt;id&gt;``. A block without a loot</span>
+<span class="sd">    table, such as air, water or bedrock, is identified from the error</span>
+<span class="sd">    message instead.</span>
+
+<span class="sd">    Some blocks share the loot table of a related block: a wall torch reads</span>
+<span class="sd">    back as a torch, and a wall sign as a sign.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        client: The RCON client, from :func:`~mciwb.get_client`.</span>
+<span class="sd">        pos: The position of the block.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The type of the block.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the position is not loaded, or the server reports a</span>
+<span class="sd">            block that is not in :class:`~mciwb.item.Item`: one added after</span>
+<span class="sd">            :data:`~mciwb.item.MINECRAFT_VERSION`.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># loot.spawn creates an item entity - drop it into the void below pos so</span>
+    <span class="c1"># that it is discarded and does not need a separate loaded chunk</span>
+    <span class="n">dump</span> <span class="o">=</span> <span class="p">(</span><span class="n">pos</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">_dump_y</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">z</span><span class="p">)</span>
+
+    <span class="n">output</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">loot</span><span class="o">.</span><span class="n">spawn</span><span class="p">(</span><span class="n">dump</span><span class="p">)</span><span class="o">.</span><span class="n">mine</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>  <span class="c1"># type: ignore</span>
+    <span class="k">if</span> <span class="n">match</span> <span class="o">:=</span> <span class="n">_no_loot_table</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">output</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">_block_id_from_display_name</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
+    <span class="k">elif</span> <span class="n">match</span> <span class="o">:=</span> <span class="n">_extract_item</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">output</span><span class="p">):</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unexpected response from loot spawn: </span><span class="si">{</span><span class="n">output</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">name</span> <span class="o">==</span> <span class="s2">"empty"</span><span class="p">:</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="s2">"air"</span>
+
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">except</span> <span class="ne">ValueError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"unknown block '</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">': Item is generated from Minecraft "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">MINECRAFT_VERSION</span><span class="si">}</span><span class="s2">, regenerate it with scripts/generate_items.py"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span></div>
+
+
+
+<span class="c1">#: The key that marks an :class:`~mciwb.item.Item` in a saved JSON file.</span>
+<span class="n">ITEM_KEY</span> <span class="o">=</span> <span class="s2">"__Item__"</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_to_json</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Recursively wrap each Item in a ``{"__Item__": id}`` object.</span>
+
+<span class="sd">    This is done explicitly because ``Item`` is a ``str`` subclass, so the</span>
+<span class="sd">    json module would otherwise write it as a bare string and never call a</span>
+<span class="sd">    ``default`` hook.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_to_json</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">ITEM_KEY</span><span class="p">:</span> <span class="n">Item</span><span class="p">(</span><span class="n">items</span><span class="p">)</span><span class="o">.</span><span class="n">value</span><span class="p">}</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_from_json</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Recursively convert loaded JSON back into Items.</span>
+
+<span class="sd">    Accepts both ``{"__Item__": id}`` objects and bare identifier strings.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
+        <span class="k">return</span> <span class="p">[</span><span class="n">_from_json</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="n">ITEM_KEY</span><span class="p">])</span>
+    <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="save_items">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.save_items">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">save_items</span><span class="p">(</span><span class="n">items</span><span class="p">:</span> <span class="n">Items</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Save a cuboid, a profile (a 2D list) or a row (a list) of</span>
+<span class="sd">    :class:`~mciwb.item.Item` to a JSON file.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        items: The items to save.</span>
+<span class="sd">        filename: The file to write.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *items* is not a regular 1D, 2D or 3D array of</span>
+<span class="sd">            items.</span>
+<span class="sd">    """</span>
+
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+        <span class="n">items</span> <span class="o">=</span> <span class="n">items</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>  <span class="c1"># type: ignore</span>
+
+    <span class="k">if</span> <span class="n">validate</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"items is not a valid Row, Profile or Cuboid"</span><span class="p">)</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">_to_json</span><span class="p">(</span><span class="n">items</span><span class="p">),</span> <span class="n">file</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="load_items">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.load_items">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_items</span><span class="p">(</span><span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">,</span> <span class="n">dimensions</span><span class="p">:</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Items</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Load the items that :func:`~mciwb.cuboids.save_items` saved.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        filename: The file to read.</span>
+<span class="sd">        dimensions: If given, the number of dimensions (1, 2 or 3) that the</span>
+<span class="sd">            file must hold.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The row, profile or cuboid of :class:`~mciwb.item.Item`.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the file does not hold items, or holds a different</span>
+<span class="sd">            number of dimensions from *dimensions*.</span>
+<span class="sd">    """</span>
+
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="n">_from_json</span><span class="p">(</span><span class="n">json</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">file</span><span class="p">))</span>
+    <span class="n">valid_dims</span> <span class="o">=</span> <span class="n">validate</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">valid_dims</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"file </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2"> contains invalid JSON"</span><span class="p">)</span>
+
+    <span class="k">if</span> <span class="n">dimensions</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">valid_dims</span> <span class="o">!=</span> <span class="n">dimensions</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"file </span><span class="si">{</span><span class="n">filename</span><span class="si">}</span><span class="s2"> contains </span><span class="si">{</span><span class="n">valid_dims</span><span class="si">}</span><span class="s2"> dimension Items "</span>
+            <span class="sa">f</span><span class="s2">"but </span><span class="si">{</span><span class="n">dimensions</span><span class="si">}</span><span class="s2"> dimensions was requested"</span>
+        <span class="p">)</span>
+
+    <span class="k">return</span> <span class="n">result</span></div>
+
+
+
+<div class="viewcode-block" id="grab">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.grab">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">grab</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Cuboid</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read the blocks of a region of the world, one block at a time.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        client: The RCON client, from :func:`~mciwb.get_client`.</span>
+<span class="sd">        vol: The region to read.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A cuboid of :class:`~mciwb.item.Item`, as nested lists. Block</span>
+<span class="sd">        states such as the facing of stairs are not read: for those use</span>
+<span class="sd">        :meth:`Schematic.from_world() &lt;mciwb.builders.Schematic.from_world&gt;`.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If a block can not be read (see :func:`get_block`).</span>
+<span class="sd">    """</span>
+    <span class="n">cube</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">(</span><span class="n">vol</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">i_tuple</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Item</span><span class="p">)</span>
+
+    <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">_</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ndenumerate</span><span class="p">(</span><span class="n">cube</span><span class="p">):</span>
+        <span class="n">cube</span><span class="p">[</span><span class="n">idx</span><span class="p">]</span> <span class="o">=</span> <span class="n">get_block</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">vol</span><span class="o">.</span><span class="n">start</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">idx</span><span class="p">))</span>
+
+    <span class="n">result</span> <span class="o">=</span> <span class="n">cube</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>
+    <span class="k">return</span> <span class="n">result</span>  <span class="c1"># type: ignore</span></div>
+
+
+
+<span class="c1"># Vec3 components are typed as Number (float | int) so numpy's slice index</span>
+<span class="c1"># typing rejects them; they are always ints in practice.</span>
+<span class="nd">@typing</span><span class="o">.</span><span class="n">no_type_check</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">shift</span><span class="p">(</span><span class="n">arr</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span> <span class="n">vec</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">fill</span><span class="p">:</span> <span class="n">Item</span> <span class="o">=</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Shift a 3D array of Item by *vec*. The cells that are shifted out are</span>
+<span class="sd">    dropped, and the new space is filled with *fill*.</span>
+<span class="sd">    """</span>
+
+    <span class="c1"># this is the fastest approach in python, see 1d Benchmark at</span>
+    <span class="c1"># https://stackoverflow.com/questions/30399534/shift-elements-in-a-numpy-array</span>
+    <span class="n">result</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">fill</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Item</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="p">:</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="p">:,</span> <span class="p">:]</span>
+    <span class="k">if</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[:</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
+    <span class="k">elif</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
+        <span class="n">result</span><span class="p">[:</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:]</span>
+    <span class="k">if</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">z</span><span class="p">]</span>
+    <span class="k">elif</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
+        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="p">:,</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span>
+
+    <span class="k">return</span> <span class="n">result</span>
+
+
+<div class="viewcode-block" id="Blocks">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Blocks</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A cuboid of blocks placed in the world, which can then be moved and</span>
+<span class="sd">    rotated.</span>
+
+<span class="sd">    Air in the cuboid is not placed: the blocks already in the world show</span>
+<span class="sd">    through it. Each other block is placed with one ``setblock`` command.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        client: The RCON client, from :func:`~mciwb.get_client`.</span>
+<span class="sd">        position: Where to put the blocks.</span>
+<span class="sd">        cube: The blocks: a 3D array of :class:`~mciwb.item.Item`, indexed</span>
+<span class="sd">            ``cube[x][y][z]``.</span>
+<span class="sd">        anchor: Which point of the cuboid goes at *position*.</span>
+<span class="sd">        render: False to make the object without placing its blocks.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *cube* is not a regular 3D array.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Blocks, Item, Planes3d, Vec3, get_client</span>
+
+<span class="sd">        S, G = Item.STONE, Item.GLASS</span>
+<span class="sd">        cube = [[[S, G], [S, G]], [[S, S], [S, S]]]</span>
+<span class="sd">        blocks = Blocks(get_client(), Vec3(0, 64, 0), cube)</span>
+<span class="sd">        blocks.move(Vec3(5, 0, 0))</span>
+<span class="sd">        blocks.rotate(Planes3d.XZ)</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span>
+        <span class="n">position</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
+        <span class="n">cube</span><span class="p">:</span> <span class="n">Items</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">,</span>
+        <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor3</span> <span class="o">=</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NW</span><span class="p">,</span>
+        <span class="n">render</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_client</span> <span class="o">=</span> <span class="n">client</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">anchor</span> <span class="o">=</span> <span class="n">anchor</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="n">position</span>
+
+        <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
+            <span class="c1"># the caller's own array: changes to it show in this object</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">=</span> <span class="n">cube</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Item</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_create</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">render</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_create</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"invalid cube specification"</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">anchor</span>
+        <span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_solid</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">!=</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span>
+
+<div class="viewcode-block" id="Blocks.from_volume">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.from_volume">[docs]</a>
+    <span class="nd">@classmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">from_volume</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">volume</span><span class="p">:</span> <span class="n">Volume</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="s2">"Blocks"</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Make a Blocks object from the blocks that are in a region of the</span>
+<span class="sd">        world.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            client: The RCON client, from :func:`~mciwb.get_client`.</span>
+<span class="sd">            volume: The region to read.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The Blocks object. Its anchor is the bottom north west corner,</span>
+<span class="sd">            at the ``position`` of *volume*.</span>
+<span class="sd">        """</span>
+        <span class="n">cuboid</span> <span class="o">=</span> <span class="n">grab</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">volume</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">cls</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">volume</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">cuboid</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_render</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Place the blocks in the world."""</span>
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ndenumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="p">):</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_solid</span><span class="p">[</span><span class="n">idx</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">setblock</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">start</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">idx</span><span class="p">),</span> <span class="n">block</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_unrender</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vector</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">old_start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Clear the blocks that the previous move left uncovered."""</span>
+        <span class="n">moved</span> <span class="o">=</span> <span class="n">shift</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="p">,</span> <span class="n">vector</span> <span class="o">*</span> <span class="mi">1</span><span class="p">)</span>
+
+        <span class="n">mask</span><span class="p">:</span> <span class="n">Any</span> <span class="o">=</span> <span class="p">(</span><span class="n">moved</span> <span class="o">==</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">)</span> <span class="o">&amp;</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">!=</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">)</span>
+
+        <span class="k">for</span> <span class="n">idx</span><span class="p">,</span> <span class="n">_block</span> <span class="ow">in</span> <span class="n">np</span><span class="o">.</span><span class="n">ndenumerate</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="p">):</span>
+            <span class="k">if</span> <span class="n">mask</span><span class="p">[</span><span class="n">idx</span><span class="p">]:</span>
+                <span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="o">.</span><span class="n">setblock</span><span class="p">(</span><span class="n">old_start</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">idx</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Blocks.rotate">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.rotate">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">plane</span><span class="p">:</span> <span class="n">Planes3d</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">clear</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Turn the blocks by quarter turns, and place them again.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            plane: The plane to turn them in.</span>
+<span class="sd">            steps: The number of quarter turns.</span>
+<span class="sd">            clear: Fill the region that the blocks were in with air first.</span>
+<span class="sd">        """</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">rot90</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="p">,</span> <span class="n">k</span><span class="o">=</span><span class="n">steps</span><span class="p">,</span> <span class="n">axes</span><span class="o">=</span><span class="n">plane</span><span class="o">.</span><span class="n">value</span><span class="p">)</span>
+
+        <span class="k">if</span> <span class="n">clear</span><span class="p">:</span>  <span class="c1"># TODO implement unrender for rotated blocks (challenging?)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_solid</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">!=</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">position</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">anchor</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span></div>
+
+
+<div class="viewcode-block" id="Blocks.move">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.move">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">move</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vector</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">clear</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Move the blocks, and place them again.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            vector: How far to move them along x, y and z.</span>
+<span class="sd">            clear: Set the blocks that are left behind to air.</span>
+<span class="sd">        """</span>
+        <span class="n">old_start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">start</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">position</span> <span class="o">+</span> <span class="n">vector</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">anchor</span>
+        <span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">clear</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_unrender</span><span class="p">(</span><span class="n">vector</span><span class="p">,</span> <span class="n">old_start</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Blocks.move_to">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.move_to">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">move_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">clear</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Move the blocks to a new position, and place them again.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            position: The new position of the anchor point.</span>
+<span class="sd">            clear: Afterwards, fill the region that the blocks were in</span>
+<span class="sd">                with air. That also removes the blocks just placed</span>
+<span class="sd">                wherever the new region overlaps the old one.</span>
+<span class="sd">        """</span>
+        <span class="n">old_volume</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">volume</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">anchor</span><span class="p">)</span>
+
+        <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">clear</span><span class="p">:</span>
+            <span class="n">old_volume</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Blocks.to_cuboid">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.to_cuboid">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">to_cuboid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Cuboid</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The blocks, as nested lists indexed ``[x][y][z]``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="o">.</span><span class="n">tolist</span><span class="p">()</span>  <span class="c1"># type: ignore</span></div>
+
+
+<div class="viewcode-block" id="Blocks.save_blocks">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.save_blocks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">save_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Save the blocks to a JSON file, with :func:`save_items`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            file: The file to write.</span>
+<span class="sd">        """</span>
+        <span class="n">save_items</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="p">,</span> <span class="n">file</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Blocks.load_blocks">
+<a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.load_blocks">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">load_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Replace the blocks with those in a JSON file, and place them at the</span>
+<span class="sd">        same position. The blocks that were there before are not cleared.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            file: The file to read, as saved by :func:`save_items`.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the file does not hold a cuboid.</span>
+<span class="sd">        """</span>
+        <span class="n">cube</span> <span class="o">=</span> <span class="n">load_items</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Item</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_create</span><span class="p">()</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span></div>
+</div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

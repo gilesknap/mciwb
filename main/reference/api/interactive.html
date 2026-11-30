@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Interactive (frozen) &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Interactive (frozen) &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
     <link rel="icon" href="../../_static/logo.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Command line" href="../cli.html" />
+    <link rel="next" title="Cuboids (frozen)" href="cuboids.html" />
     <link rel="prev" title="Server and backups" href="server.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -424,6 +424,9 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="world.html">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shapes.html">Shapes</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
@@ -437,6 +440,7 @@
 <li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
 <li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
@@ -607,7 +611,7 @@ the string is the server’s error message:
 
 <dl class="py property">
 <dt class="sig sig-object py" id="mciwb.Player.pos_f">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pos_f</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.pos_f" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pos_f</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.pos_f" title="Link to this definition">#</a></dt>
 <dd><p>The player’s exact position, with fractional coordinates.</p>
 <p>This is the position of the player’s feet.</p>
 <dl class="field-list simple">
@@ -620,7 +624,7 @@ the string is the server’s error message:
 
 <dl class="py property">
 <dt class="sig sig-object py" id="mciwb.Player.pos">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.pos" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.pos" title="Link to this definition">#</a></dt>
 <dd><p>The position of the block that the player’s feet are in.</p>
 <p>This is <a class="reference internal" href="#mciwb.Player.pos_f" title="mciwb.Player.pos_f"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pos_f</span></code></a> with each coordinate rounded down to a whole
 number.</p>
@@ -634,11 +638,11 @@ number.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="mciwb.Player.facing">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">facing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.facing" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">facing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.facing" title="Link to this definition">#</a></dt>
 <dd><p>The compass direction that the player is facing, as a unit vector.</p>
 <p>The player’s yaw is rounded to the nearest of the four compass
 points, and whether they look up or down is ignored. The result is
-one of the <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> constants:</p>
+one of the <a class="reference internal" href="geometry.html#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> constants:</p>
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code>, which is <code class="docutils literal notranslate"><span class="pre">Vec3(0,</span> <span class="pre">0,</span> <span class="pre">-1)</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Direction.SOUTH</span></code>, which is <code class="docutils literal notranslate"><span class="pre">Vec3(0,</span> <span class="pre">0,</span> <span class="pre">1)</span></code></p></li>
@@ -678,7 +682,7 @@ is from -90, looking straight up, to 90, looking straight down.</p>
 <dd><p>Check whether the player is inside a volume.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>volume</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The volume of blocks to check.</p>
+<dd class="field-odd"><p><strong>volume</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a>) -- The volume of blocks to check.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>True if the block that the player’s feet are in
@@ -707,7 +711,7 @@ they respawn) is left out, so this does not raise
 blocks at each end of its x axis for this test (and not in y or z).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>volume</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The volume of blocks to check.</p>
+<dd class="field-odd"><p><strong>volume</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a>) -- The volume of blocks to check.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The names of the online players whose block position is in the
@@ -948,8 +952,8 @@ of the block below it, facing north.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>position</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Where to place the switch.</p></li>
-<li><p><strong>item</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The kind of switch. Its name must contain one of the keys of
+<li><p><strong>position</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- Where to place the switch.</p></li>
+<li><p><strong>item</strong> (<a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a>) -- The kind of switch. Its name must contain one of the keys of
 <a class="reference internal" href="#mciwb.switch.item_types" title="mciwb.switch.item_types"><code class="xref py py-data docutils literal notranslate"><span class="pre">item_types</span></code></a>, so <code class="docutils literal notranslate"><span class="pre">Item.LEVER</span></code>,
 <code class="docutils literal notranslate"><span class="pre">Item.STONE_BUTTON</span></code> and <code class="docutils literal notranslate"><span class="pre">Item.OAK_PRESSURE_PLATE</span></code> are all
 accepted.</p></li>
@@ -1154,7 +1158,7 @@ Monitor that polls it and gives the player the signs.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="mciwb.Signs.signs">
-<span class="sig-name descname"><span class="pre">signs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.Signs.signs" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">signs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.Signs.signs" title="Link to this definition">#</a></dt>
 <dd><p>The known command signs. Each sign’s text is mapped to the
 function that is called, with the position the sign points at,
 when the player places it.</p>
@@ -1190,9 +1194,9 @@ is left alone and nothing is called.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>command</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The text of the first line of the sign.</p></li>
-<li><p><strong>target</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the block that the sign points at,
+<li><p><strong>target</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The position of the block that the sign points at,
 which is passed to the function.</p></li>
-<li><p><strong>block_pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the sign itself.</p></li>
+<li><p><strong>block_pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The position of the sign itself.</p></li>
 </ul>
 </dd>
 </dl>
@@ -1209,9 +1213,9 @@ gets the new sign at the next call of
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The text of the sign.</p></li>
-<li><p><strong>function</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em>]</em><em>, </em><em>None</em><em>]</em>) -- The function to call when the player places the
+<li><p><strong>function</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a><em>]</em><em>, </em><em>None</em><em>]</em>) -- The function to call when the player places the
 sign. It is called, in the thread that polls, with one
-argument: the position (a <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>) of the block
+argument: the position (a <a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>) of the block
 that the sign points at.</p></li>
 </ul>
 </dd>
@@ -1334,7 +1338,7 @@ copy after that.</p>
 </div>
 <dl class="py attribute">
 <dt class="sig sig-object py" id="mciwb.CopyPaste.start_pos">
-<span class="sig-name descname"><span class="pre">start_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.start_pos" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">start_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.start_pos" title="Link to this definition">#</a></dt>
 <dd><p>The corner of the selection that was selected last, or None
 before the first select. Pasting puts the copy of this corner at
 the paste point.</p>
@@ -1342,7 +1346,7 @@ the paste point.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="mciwb.CopyPaste.stop_pos">
-<span class="sig-name descname"><span class="pre">stop_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.stop_pos" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">stop_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.stop_pos" title="Link to this definition">#</a></dt>
 <dd><p>The opposite corner of the selection. It is the point selected
 before <a class="reference internal" href="#mciwb.CopyPaste.start_pos" title="mciwb.CopyPaste.start_pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">start_pos</span></code></a>, or None before the
 first select.</p>
@@ -1350,7 +1354,7 @@ first select.</p>
 
 <dl class="py attribute">
 <dt class="sig sig-object py" id="mciwb.CopyPaste.paste_pos">
-<span class="sig-name descname"><span class="pre">paste_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.paste_pos" title="Link to this definition">#</a></dt>
+<span class="sig-name descname"><span class="pre">paste_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.paste_pos" title="Link to this definition">#</a></dt>
 <dd><p>The paste point. It is where the last paste put the copy of the
 start corner, or the start corner itself since the last select.
 None before the first select.</p>
@@ -1370,11 +1374,11 @@ that axis, and is negative where the stop corner is the lower.</p>
 <dd><p>Get the selection as a volume.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Returns<span class="colon">:</span></dt>
-<dd class="field-odd"><p>The <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a> with the selection’s two corners as
+<dd class="field-odd"><p>The <a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a> with the selection’s two corners as
 its opposite corners.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
 </dd>
 </dl>
 </dd></dl>
@@ -1388,7 +1392,7 @@ the start of the volume (its lowest corner), and the stop corner to
 its end.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>vol</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The volume to select.</p>
+<dd class="field-odd"><p><strong>vol</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a>) -- The volume to select.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1420,7 +1424,7 @@ the last two points selected. After the first call it is the single
 block at <em>pos</em>. The paste point moves to <em>pos</em> as well.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The new start corner. Its coordinates are rounded down to
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The new start corner. Its coordinates are rounded down to
 whole numbers for the start corner. On the first call the
 stop corner is <em>pos</em> as it was given, not rounded, so pass
 whole numbers to select exactly one block.</p>
@@ -1440,7 +1444,7 @@ point. The server’s reply is logged.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Where to put the copy of the start corner.</p></li>
+<li><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- Where to put the copy of the start corner.</p></li>
 <li><p><strong>force</strong> -- If True (the default), the copy may overlap the
 selection. If False, the server refuses to make a copy
 that would overlap.</p></li>
@@ -1458,7 +1462,7 @@ the server refuses to make a copy that overlaps the selection. The
 paste point still moves to <em>pos</em>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Where to put the copy of the start corner.</p>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- Where to put the copy of the start corner.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1474,9 +1478,9 @@ server’s reply is logged.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- An offset to move the filled box by, from the paste
+<li><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- An offset to move the filled box by, from the paste
 point. The default is no offset.</p></li>
-<li><p><strong>item</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The block to fill with. The default is air, which
+<li><p><strong>item</strong> (<a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a>) -- The block to fill with. The default is air, which
 clears the box.</p></li>
 </ul>
 </dd>
@@ -1492,7 +1496,7 @@ paste it removes the copy just made, not the selection. After a
 select (with no paste since) it empties the selection itself.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>_</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Ignored. It is there so that this method can be the
+<dd class="field-odd"><p><strong>_</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- Ignored. It is there so that this method can be the
 callback of the <code class="docutils literal notranslate"><span class="pre">clear</span></code> command sign, which is called
 with a position.</p>
 </dd>
@@ -1508,7 +1512,7 @@ of the selection moves outwards to <em>pos</em>. The selection never
 shrinks. The paste point moves back to the start corner.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The point to include in the selection.</p>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The point to include in the selection.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1556,7 +1560,7 @@ length of the wall:</p>
 <ul class="simple">
 <li><p>the profile is a list of columns</p></li>
 <li><p>each column is a list of blocks, from the top of the column down</p></li>
-<li><p>each block is an <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> (or a block string), or a list of
+<li><p>each block is an <a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> (or a block string), or a list of
 them to make the wall more than one block thick (extending to the
 right of the direction of drawing)</p></li>
 </ul>
@@ -1571,7 +1575,7 @@ the client of the calling thread, replacing what is there.</p>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) -- The height of the wall in blocks. Defaults to the length
 of each column of the profile.</p></li>
-<li><p><strong>item</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block to build a plain wall from. Only used when no
+<li><p><strong>item</strong> (<a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block to build a plain wall from. Only used when no
 profile is given.</p></li>
 <li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>] </em><em>| </em><em>None</em>) -- The profile of the wall: a list of columns, as described
 above.</p></li>
@@ -1627,7 +1631,7 @@ round the corners of a connected series of walls.</p>
 <p>The wall is built on top of the block at <em>pos</em>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The block that the wall starts on.</p>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The block that the wall starts on.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1640,7 +1644,7 @@ round the corners of a connected series of walls.</p>
 the wall to this point.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The block that the wall ends on.</p>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The block that the wall ends on.</p>
 </dd>
 </dl>
 </dd></dl>
@@ -1655,7 +1659,7 @@ all of it stands at the height of the end point, whatever the
 height of the start point was.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em> | </em><em>None</em>) -- The block that the wall ends on. If None, the end point
+<dd class="field-odd"><p><strong>end</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a><em> | </em><em>None</em>) -- The block that the wall ends on. If None, the end point
 set with <a class="reference internal" href="#mciwb.Wall.set_end" title="mciwb.Wall.set_end"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_end()</span></code></a> is used.</p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
@@ -1799,11 +1803,11 @@ None: no exception is raised.</p>
       </div>
     </a>
     <a class="right-next"
-       href="../cli.html"
+       href="cuboids.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Command line</p>
+        <p class="prev-next-title">Cuboids (frozen)</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Troubleshooting &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Troubleshooting &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../_static/documentation_options.js?v=6019b438"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -527,7 +527,7 @@ and those that are forced to stay loaded. Elsewhere the server replies
 <code class="docutils literal notranslate"><span class="pre">That</span> <span class="pre">position</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">loaded</span></code>. The builders raise
 <a class="reference internal" href="../reference/api/builders/placer.html#mciwb.builders.BuildError" title="mciwb.builders.BuildError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BuildError</span></code></a> with that reply, and
 <a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.set_block" title="mciwb.Iwb.set_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.set_block</span></code></a> logs it and returns
-<code class="docutils literal notranslate"><span class="pre">False</span></code>. The functions that come from mcwb (<code class="docutils literal notranslate"><span class="pre">polygon</span></code>, <code class="docutils literal notranslate"><span class="pre">Volume.fill</span></code>)
+<code class="docutils literal notranslate"><span class="pre">False</span></code>. The older functions (<code class="docutils literal notranslate"><span class="pre">polygon</span></code>, <code class="docutils literal notranslate"><span class="pre">Volume.fill</span></code>)
 carry on without an error, but each command that failed logs a warning:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">WARNING</span><span class="p">:</span> <span class="n">RCON</span> <span class="n">reply</span> <span class="n">to</span> <span class="s1">'fill ...'</span> <span class="n">looks</span> <span class="n">lost</span> <span class="ow">or</span> <span class="n">garbled</span> <span class="n">by</span> <span class="n">another</span> <span class="n">client</span><span class="p">,</span> <span class="n">retrying</span><span class="p">:</span> <span class="s1">'That position is not loaded'</span>
 </pre></div>

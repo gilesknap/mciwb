@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.threads &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.threads &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -632,7 +632,7 @@
 
 
 <span class="c1"># checks for the replies of the commands that the client retries itself:</span>
-<span class="c1"># commands that mciwb and mcwb use a lot, that do the same thing when sent</span>
+<span class="c1"># commands that mciwb uses a lot, that do the same thing when sent</span>
 <span class="c1"># twice, and always reply with a message that says they ran. The patterns are</span>
 <span class="c1"># the Minecraft 26.3 messages (commands.&lt;name&gt;.* in its en_us.json). Each ends</span>
 <span class="c1"># in a lookahead, so that output another client appends can not merge into</span>
@@ -646,7 +646,7 @@
         <span class="sa">r</span><span class="s2">"Changed the block at -?\d+, -?\d+, -?\d+(?!\d)|Could not set the block"</span>
     <span class="p">),</span>
     <span class="s2">"fill"</span><span class="p">:</span> <span class="n">reply_matches</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Successfully filled \d+ block\(s\)|No blocks were filled"</span><span class="p">),</span>
-    <span class="c1"># mcwb.get_block reads blocks with 'loot spawn &lt;dump&gt; mine &lt;pos&gt;', which</span>
+    <span class="c1"># get_block reads blocks with 'loot spawn &lt;dump&gt; mine &lt;pos&gt;', which</span>
     <span class="c1"># drops the block's loot into the void</span>
     <span class="s2">"loot"</span><span class="p">:</span> <span class="n">reply_matches</span><span class="p">(</span>
         <span class="sa">r</span><span class="s2">"Dropped [^\n]*? from loot table minecraft:[\w/.-]+(?=\n|$)"</span>
@@ -706,8 +706,8 @@
 <span class="sd">    empty our reply or add theirs to it (about 1 in 10000 commands while</span>
 <span class="sd">    another client polls the server). So the replies of ``setblock`` and</span>
 <span class="sd">    ``fill`` (except in ``destroy`` mode) and ``loot`` (as used by</span>
-<span class="sd">    ``mcwb.get_block``) are checked, the command is sent again if the reply</span>
-<span class="sd">    is lost, and only the command's own output is returned. Other commands,</span>
+<span class="sd">    :func:`~mciwb.cuboids.get_block`) are checked, the command is sent again</span>
+<span class="sd">    if the reply is lost, and only the command's own output is returned. Other commands,</span>
 <span class="sd">    including ``clone``, are sent once: use</span>
 <span class="sd">    :func:`~mciwb.threads.retry_command`, or the *expect* argument of</span>
 <span class="sd">    :meth:`~mciwb.Iwb.cmd`, for those that are safe to send again.</span>

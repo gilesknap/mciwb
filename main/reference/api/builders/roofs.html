@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Roofs &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Roofs &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -424,6 +424,9 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../world.html">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../shapes.html">Shapes</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../builders.html">Builders</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="placer.html">Placing blocks</a></li>
 <li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Roofs</a></li>
@@ -437,6 +440,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../render.html">Scan and render</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cuboids.html">Cuboids (frozen)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command line</a></li>
@@ -527,7 +531,7 @@ block wide at the top, the <em>ridge</em> block closes it: by default the slab t
 matches the stairs. <a class="reference internal" href="#mciwb.builders.flat_roof" title="mciwb.builders.flat_roof"><code class="xref py py-func docutils literal notranslate"><span class="pre">flat_roof()</span></code></a> is one layer of
 blocks, with an optional parapet.</p>
 <p>Each function returns the bounding box of the blocks it placed, as a
-<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a>.</p>
+<a class="reference internal" href="../geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a>.</p>
 <dl class="py function">
 <dt class="sig sig-object py" id="mciwb.builders.gable_roof">
 <span class="sig-prename descclassname"><span class="pre">mciwb.builders.</span></span><span class="sig-name descname"><span class="pre">gable_roof</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stairs</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Item.OAK_STAIRS</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">ridge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">gable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">axis</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">overhang</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/roofs.html#gable_roof"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.gable_roof" title="Link to this definition">#</a></dt>
@@ -546,16 +550,16 @@ blocks: the two slopes meet at the top.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- A corner of the footprint, usually the top of a corner of
+<li><p><strong>start</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- A corner of the footprint, usually the top of a corner of
 the walls. The roof starts at <code class="docutils literal notranslate"><span class="pre">start.y</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The opposite corner of the footprint. Only x and z are used.</p></li>
-<li><p><strong>stairs</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The stairs to build the slopes from.</p></li>
-<li><p><strong>ridge</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- The block along the ridge when the footprint is an odd
+<li><p><strong>end</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The opposite corner of the footprint. Only x and z are used.</p></li>
+<li><p><strong>stairs</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The stairs to build the slopes from.</p></li>
+<li><p><strong>ridge</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- The block along the ridge when the footprint is an odd
 number of blocks across. Defaults to the slab matching
 <em>stairs</em>, placed as a bottom slab. The gap under it, between
 the stairs of the course below, is filled with the same block
 as a double slab (or with <em>ridge</em> itself if it is not a slab).</p></li>
-<li><p><strong>gable</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, fill the triangular gable ends under the roof
+<li><p><strong>gable</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, fill the triangular gable ends under the roof
 with this block, above the footprint’s end walls. By default
 the ends are left open.</p></li>
 <li><p><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- <code class="docutils literal notranslate"><span class="pre">&quot;x&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code>, the direction that the ridge runs.
@@ -581,7 +585,7 @@ end walls.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="../geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -617,11 +621,11 @@ blocks: the slopes meet at the top. A square footprint gives a pyramid.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- A corner of the footprint, usually the top of a corner of
+<li><p><strong>start</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- A corner of the footprint, usually the top of a corner of
 the walls. The roof starts at <code class="docutils literal notranslate"><span class="pre">start.y</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The opposite corner of the footprint. Only x and z are used.</p></li>
-<li><p><strong>stairs</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The stairs to build the slopes from.</p></li>
-<li><p><strong>ridge</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- The block for a ridge one block wide. Defaults to the slab
+<li><p><strong>end</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The opposite corner of the footprint. Only x and z are used.</p></li>
+<li><p><strong>stairs</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The stairs to build the slopes from.</p></li>
+<li><p><strong>ridge</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- The block for a ridge one block wide. Defaults to the slab
 matching <em>stairs</em>, placed as a bottom slab. The middle of the
 course below it is filled with the same block as a double slab
 (or with <em>ridge</em> itself if it is not a slab).</p></li>
@@ -643,7 +647,7 @@ course stays at <code class="docutils literal notranslate"><span class="pre">sta
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="../geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -662,11 +666,11 @@ course stays at <code class="docutils literal notranslate"><span class="pre">sta
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- A corner of the footprint, usually the top of a corner of
+<li><p><strong>start</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- A corner of the footprint, usually the top of a corner of
 the walls. The roof is at <code class="docutils literal notranslate"><span class="pre">start.y</span> <span class="pre">+</span> <span class="pre">1</span></code>.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The opposite corner of the footprint. Only x and z are used.</p></li>
-<li><p><strong>block</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The roof block: a full block, or a slab for a thinner roof.</p></li>
-<li><p><strong>parapet</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, build a low wall of this block around the edge
+<li><p><strong>end</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The opposite corner of the footprint. Only x and z are used.</p></li>
+<li><p><strong>block</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The roof block: a full block, or a slab for a thinner roof.</p></li>
+<li><p><strong>parapet</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, build a low wall of this block around the edge
 of the roof, on top of it. Walls, fences and panes join up
 automatically.</p></li>
 <li><p><strong>parapet_height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The height of the parapet, in blocks. 0 or less
@@ -686,7 +690,7 @@ the footprint on every side.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="../geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
 </dd>
 </dl>
 <p>Example:</p>

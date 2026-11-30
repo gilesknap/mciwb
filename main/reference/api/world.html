@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Connect and world &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Connect and world &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
     <link rel="icon" href="../../_static/logo.png"/>
     <link rel="index" title="Index" href="../../genindex.html" />
     <link rel="search" title="Search" href="../../search.html" />
-    <link rel="next" title="Builders" href="builders.html" />
+    <link rel="next" title="Positions and boxes" href="geometry.html" />
     <link rel="prev" title="mciwb.imports" href="imports.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -424,6 +424,9 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
 <li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shapes.html">Shapes</a></li>
 <li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
@@ -437,6 +440,7 @@
 <li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
 <li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
@@ -763,12 +767,12 @@ script that is run with plain <code class="docutils literal notranslate"><span c
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position to place the block at. It is rounded down to
+<li><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The position to place the block at. It is rounded down to
 whole blocks.</p></li>
-<li><p><strong>block</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The type of block.</p></li>
-<li><p><strong>facing</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em> | </em><em>None</em>) -- The direction that the block should face, for blocks
+<li><p><strong>block</strong> (<a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a>) -- The type of block.</p></li>
+<li><p><strong>facing</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a><em> | </em><em>None</em>) -- The direction that the block should face, for blocks
 that have a <code class="docutils literal notranslate"><span class="pre">facing</span></code> state such as stairs and doors: one
-of the horizontal <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> values, for
+of the horizontal <a class="reference internal" href="geometry.html#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> values, for
 example <code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code>.</p></li>
 <li><p><strong>nbt</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) -- A list of block states to apply to the block, each as
 <code class="docutils literal notranslate"><span class="pre">&quot;name=value&quot;</span></code>. (Despite the name these are block states,
@@ -812,10 +816,10 @@ whatever was there (including another door).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the bottom half of the door.</p></li>
-<li><p><strong>door_type</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The type of door to place, for example
+<li><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The position of the bottom half of the door.</p></li>
+<li><p><strong>door_type</strong> (<a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a>) -- The type of door to place, for example
 <code class="docutils literal notranslate"><span class="pre">Item.OAK_DOOR</span></code>.</p></li>
-<li><p><strong>facing</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The direction that the door should face. Defaults to
+<li><p><strong>facing</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The direction that the door should face. Defaults to
 <code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code>.</p></li>
 <li><p><strong>open</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- True for an open door, False for a closed one.</p></li>
 <li><p><strong>right_hinge</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- True for a hinge on the right, False for the left.</p></li>
@@ -842,14 +846,14 @@ whatever was there (including another door).</p>
 region, use <a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the block. It is rounded down to whole
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The position of the block. It is rounded down to whole
 blocks.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The type of the block.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a></p>
+<dd class="field-odd"><p><a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a></p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -863,9 +867,10 @@ blocks.</p>
 <dt class="sig sig-object py" id="mciwb.Iwb.save">
 <span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.save" title="Link to this definition">#</a></dt>
 <dd><p>Save the blocks of a region of the world to a file.</p>
-<p>The file is saved in the mcwb format, which is a JSON file
-containing a 3D array of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> names. If the filename
-ends in <code class="docutils literal notranslate"><span class="pre">.schem</span></code> it is saved as a Sponge schematic instead, with
+<p>The file is saved in the format of
+<a class="reference internal" href="cuboids.html#mciwb.cuboids.save_items" title="mciwb.cuboids.save_items"><code class="xref py py-func docutils literal notranslate"><span class="pre">save_items()</span></code></a>, which is a JSON file containing a
+3D array of <a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> names. If the filename ends in
+<code class="docutils literal notranslate"><span class="pre">.schem</span></code> it is saved as a Sponge schematic instead, with
 the block states of stairs, slabs and logs (see
 <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_world()</span></code></a>), which other Minecraft
 tools such as WorldEdit can load.</p>
@@ -874,7 +879,7 @@ tools such as WorldEdit can load.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The name of the file to save to.</p></li>
-<li><p><strong>vol</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a><em> | </em><em>None</em>) -- The region to save. Defaults to the copy buffer that the
+<li><p><strong>vol</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a><em> | </em><em>None</em>) -- The region to save. Defaults to the copy buffer that the
 default player has selected (a frozen interactive feature).</p></li>
 </ul>
 </dd>
@@ -895,10 +900,11 @@ default player has selected (a frozen interactive feature).</p></li>
 <dt class="sig sig-object py" id="mciwb.Iwb.load">
 <span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Anchor3.BOTTOM_SW</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.load" title="Link to this definition">#</a></dt>
 <dd><p>Load a saved set of blocks into the world.</p>
-<p>The blocks are loaded from a file in the mcwb format, which is a
-JSON file containing a 3D array of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> names, and
-placed with <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Blocks" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a>. If the filename ends in
-<code class="docutils literal notranslate"><span class="pre">.schem</span></code> they are loaded from a Sponge schematic instead (see
+<p>The blocks are loaded from a file in the format of
+<a class="reference internal" href="cuboids.html#mciwb.cuboids.save_items" title="mciwb.cuboids.save_items"><code class="xref py py-func docutils literal notranslate"><span class="pre">save_items()</span></code></a>, which is a JSON file containing a
+3D array of <a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> names, and placed with
+<a class="reference internal" href="cuboids.html#mciwb.cuboids.Blocks" title="mciwb.cuboids.Blocks"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a>. If the filename ends in <code class="docutils literal notranslate"><span class="pre">.schem</span></code>
+they are loaded from a Sponge schematic instead (see
 <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a>).</p>
 <p>If a player has been added, the copy buffer is then set to the
 region that was loaded.</p>
@@ -906,10 +912,10 @@ region that was loaded.</p>
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
 <li><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The name of the file to load from.</p></li>
-<li><p><strong>position</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em> | </em><em>None</em>) -- Where to put the blocks. Defaults to the start of the
+<li><p><strong>position</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a><em> | </em><em>None</em>) -- Where to put the blocks. Defaults to the start of the
 copy buffer that the default player has selected (a frozen
 interactive feature).</p></li>
-<li><p><strong>anchor</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Anchor3" title="(in mcwb main)"><em>Anchor3</em></a>) -- Which point of the loaded blocks goes at <em>position</em>.
+<li><p><strong>anchor</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Anchor3" title="mciwb.geometry.Anchor3"><em>Anchor3</em></a>) -- Which point of the loaded blocks goes at <em>position</em>.
 Defaults to the bottom south west corner.</p></li>
 </ul>
 </dd>
@@ -936,8 +942,8 @@ RCON one block at a time. See <a class="reference internal" href="render.html#mc
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- A corner of the region.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The opposite corner of the region.</p></li>
+<li><p><strong>start</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- A corner of the region.</p></li>
+<li><p><strong>end</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The opposite corner of the region.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -968,8 +974,8 @@ region is read with <a class="reference internal" href="#mciwb.Iwb.scan" title="
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- A corner of the region.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The opposite corner of the region.</p></li>
+<li><p><strong>start</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- A corner of the region.</p></li>
+<li><p><strong>end</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The opposite corner of the region.</p></li>
 <li><p><strong>file</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The image file to write. The format follows the file
 extension: use <code class="docutils literal notranslate"><span class="pre">.png</span></code>.</p></li>
 <li><p><strong>views</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- The views to draw, side by side: a list of names from
@@ -1124,8 +1130,8 @@ command only.</p>
 empty our reply or add theirs to it (about 1 in 10000 commands while
 another client polls the server). So the replies of <code class="docutils literal notranslate"><span class="pre">setblock</span></code> and
 <code class="docutils literal notranslate"><span class="pre">fill</span></code> (except in <code class="docutils literal notranslate"><span class="pre">destroy</span></code> mode) and <code class="docutils literal notranslate"><span class="pre">loot</span></code> (as used by
-<code class="docutils literal notranslate"><span class="pre">mcwb.get_block</span></code>) are checked, the command is sent again if the reply
-is lost, and only the command’s own output is returned. Other commands,
+<a class="reference internal" href="cuboids.html#mciwb.cuboids.get_block" title="mciwb.cuboids.get_block"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_block()</span></code></a>) are checked, the command is sent again
+if the reply is lost, and only the command’s own output is returned. Other commands,
 including <code class="docutils literal notranslate"><span class="pre">clone</span></code>, are sent once: use
 <a class="reference internal" href="#mciwb.threads.retry_command" title="mciwb.threads.retry_command"><code class="xref py py-func docutils literal notranslate"><span class="pre">retry_command()</span></code></a>, or the <em>expect</em> argument of
 <a class="reference internal" href="#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a>, for those that are safe to send again.</p>
@@ -1457,11 +1463,11 @@ the file, line number and function that logged it.</p>
       </div>
     </a>
     <a class="right-next"
-       href="builders.html"
+       href="geometry.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Builders</p>
+        <p class="prev-next-title">Positions and boxes</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

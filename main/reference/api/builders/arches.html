@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Arches and columns &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Arches and columns &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -424,6 +424,9 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../world.html">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../shapes.html">Shapes</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../builders.html">Builders</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="placer.html">Placing blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="roofs.html">Roofs</a></li>
@@ -437,6 +440,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../render.html">Scan and render</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cuboids.html">Cuboids (frozen)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command line</a></li>
@@ -515,7 +519,7 @@
 blocks at its feet, and can cut its opening through a wall that is already
 there. <a class="reference internal" href="#mciwb.builders.column" title="mciwb.builders.column"><code class="xref py py-func docutils literal notranslate"><span class="pre">column()</span></code></a> builds a square column, with an
 optional plinth and capital. Both return the bounding box of the blocks
-they placed, as a <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a>.</p>
+they placed, as a <a class="reference internal" href="../geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a>.</p>
 <p>An arch has short legs, so a tall archway is an arch on top of walls or
 columns: start the arch at the height where the curve should begin (the
 springing line). <a class="reference internal" href="#mciwb.builders.arch_profile" title="mciwb.builders.arch_profile"><code class="xref py py-func docutils literal notranslate"><span class="pre">arch_profile()</span></code></a> works out the shape of
@@ -541,9 +545,9 @@ building it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The block at one foot of the arch.</p></li>
-<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The block at the other foot, in line with <em>start</em> along x or z.</p></li>
-<li><p><strong>block</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The block to build the arch from.</p></li>
+<li><p><strong>start</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The block at one foot of the arch.</p></li>
+<li><p><strong>end</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The block at the other foot, in line with <em>start</em> along x or z.</p></li>
+<li><p><strong>block</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The block to build the arch from.</p></li>
 <li><p><strong>style</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- <code class="docutils literal notranslate"><span class="pre">&quot;round&quot;</span></code> (semicircular) or <code class="docutils literal notranslate"><span class="pre">&quot;pointed&quot;</span></code> (gothic).</p></li>
 <li><p><strong>thickness</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The thickness of the ring of the arch, in blocks.</p></li>
 <li><p><strong>depth</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- How many blocks thick the arch is through the wall. The
@@ -567,7 +571,7 @@ cut an arched doorway through an existing wall.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="../geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -629,16 +633,16 @@ the cells of the opening under it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>base</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The bottom block in the middle of the column.</p></li>
+<li><p><strong>base</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The bottom block in the middle of the column.</p></li>
 <li><p><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The total height of the column in blocks, including any
 plinth and capital.</p></li>
-<li><p><strong>block</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The block for the shaft.</p></li>
+<li><p><strong>block</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The block for the shaft.</p></li>
 <li><p><strong>width</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The width of the shaft, in blocks. An odd width is centred
 on <em>base</em>, an even width has its extra block to the east and
 south.</p></li>
-<li><p><strong>plinth</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, the bottom layer is this block, one block wider
+<li><p><strong>plinth</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, the bottom layer is this block, one block wider
 than the shaft on every side.</p></li>
-<li><p><strong>capital</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, the top layer is this block, one block wider
+<li><p><strong>capital</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a><em> | </em><em>None</em>) -- If given, the top layer is this block, one block wider
 than the shaft on every side.</p></li>
 </ul>
 </dd>
@@ -655,7 +659,7 @@ than the shaft on every side.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="../geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
 </dd>
 </dl>
 <p>Example:</p>

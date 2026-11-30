@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.server &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.server &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -475,11 +475,11 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">monotonic</span><span class="p">,</span> <span class="n">sleep</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">podman</span><span class="w"> </span><span class="kn">import</span> <span class="n">PodmanClient</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">podman.domain.containers</span><span class="w"> </span><span class="kn">import</span> <span class="n">Container</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rcon.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">WrongPassword</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 
@@ -496,8 +496,8 @@
 <span class="n">default_server_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="n">server_name</span>
 
 <span class="c1">#: The Minecraft Java Edition release that mciwb servers run. Keep this in</span>
-<span class="c1">#: step with ``mcwb.MINECRAFT_VERSION``, the release that ``mcwb.Item`` is</span>
-<span class="c1">#: generated from.</span>
+<span class="c1">#: step with :data:`mciwb.item.MINECRAFT_VERSION`, the release that</span>
+<span class="c1">#: :class:`~mciwb.item.Item` is generated from.</span>
 <span class="n">MINECRAFT_VERSION</span> <span class="o">=</span> <span class="s2">"26.3"</span>
 <span class="c1">#: The itzg/minecraft-server image, pinned for reproducibility. Minecraft 26.x</span>
 <span class="c1">#: needs Java 25, hence the java25 variant.</span>
@@ -951,7 +951,7 @@
             <span class="s2">"SPAWN_PROTECTION"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
             <span class="c1"># keep ticking with no players online so that scripted builds</span>
             <span class="c1"># behave (e.g. falling blocks, flowing water) and the items</span>
-            <span class="c1"># dropped by mcwb.get_block fall out of the world</span>
+            <span class="c1"># dropped by get_block fall out of the world</span>
             <span class="s2">"PAUSE_WHEN_EMPTY_SECONDS"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span>
         <span class="p">}</span>
 

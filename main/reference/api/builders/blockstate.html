@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Block states &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>Block states &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -424,6 +424,9 @@
 <li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l2"><a class="reference internal" href="../imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
 <li class="toctree-l2"><a class="reference internal" href="../world.html">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../shapes.html">Shapes</a></li>
 <li class="toctree-l2 current active has-children"><a class="reference internal" href="../builders.html">Builders</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
 <li class="toctree-l3"><a class="reference internal" href="placer.html">Placing blocks</a></li>
 <li class="toctree-l3"><a class="reference internal" href="roofs.html">Roofs</a></li>
@@ -437,6 +440,7 @@
 <li class="toctree-l2"><a class="reference internal" href="../render.html">Scan and render</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="../interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../cuboids.html">Cuboids (frozen)</a></li>
 </ul>
 </details></li>
 <li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command line</a></li>
@@ -517,7 +521,7 @@ data in braces. For example
 <code class="docutils literal notranslate"><span class="pre">minecraft:oak_stairs[facing=east,half=bottom,shape=straight]</span></code>, or
 <code class="docutils literal notranslate"><span class="pre">minecraft:oak_sign[rotation=4]{front_text:{messages:[&quot;Hi&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]}}</span></code>.</p>
 <p>Every builder takes its blocks as a <a class="reference internal" href="#mciwb.builders.Block" title="mciwb.builders.Block"><code class="xref py py-data docutils literal notranslate"><span class="pre">Block</span></code></a>: an
-<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, a string in this form (<code class="docutils literal notranslate"><span class="pre">minecraft:</span></code> may be left
+<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, a string in this form (<code class="docutils literal notranslate"><span class="pre">minecraft:</span></code> may be left
 out), or a <a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockState</span></code></a>.
 <a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockState</span></code></a> parses and formats these strings,
 changes their properties, and rotates and mirrors them about the y axis,
@@ -592,7 +596,7 @@ order of their NBT are not equal.</p>
 <dd><p>Make a block state from any kind of block.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>block</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- An <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, a block state string, or a
+<dd class="field-odd"><p><strong>block</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- An <a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, a block state string, or a
 <a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockState</span></code></a>, which is returned as it
 is. A string may leave out <code class="docutils literal notranslate"><span class="pre">minecraft:</span></code>, and may end with
 block entity data in SNBT, as <code class="docutils literal notranslate"><span class="pre">setblock</span></code> takes it:
@@ -625,12 +629,12 @@ not checked: the server does that when the block is placed.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
-<li><p><strong>block</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The block, as for
+<li><p><strong>block</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- The block, as for
 <a class="reference internal" href="#mciwb.builders.BlockState.parse" title="mciwb.builders.BlockState.parse"><code class="xref py py-meth docutils literal notranslate"><span class="pre">parse()</span></code></a>. Its block entity
 data is kept.</p></li>
-<li><p><strong>**props</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The properties to set, replacing any that the block
+<li><p><strong>**props</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The properties to set, replacing any that the block
 already has. A value may be a string, a
-<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> (converted to its name, as by
+<a class="reference internal" href="../geometry.html#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> (converted to its name, as by
 <a class="reference internal" href="#mciwb.builders.facing_name" title="mciwb.builders.facing_name"><code class="xref py py-func docutils literal notranslate"><span class="pre">facing_name()</span></code></a>), a bool (<code class="docutils literal notranslate"><span class="pre">true</span></code> or
 <code class="docutils literal notranslate"><span class="pre">false</span></code>) or an int (its digits).</p></li>
 </ul>
@@ -640,7 +644,7 @@ already has. A value may be a string, a
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>block</em> is a string that is not a valid block
-    state, or a value is a <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a> that is not a
+    state, or a value is a <a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a> that is not a
     direction.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -662,8 +666,8 @@ already has. A value may be a string, a
 <dd><p>Make a copy of this state with some properties added or replaced.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>**props</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The properties to set. A value may be a string, a
-<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> (converted to its name), a bool
+<dd class="field-odd"><p><strong>**props</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The properties to set. A value may be a string, a
+<a class="reference internal" href="../geometry.html#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> (converted to its name), a bool
 (<code class="docutils literal notranslate"><span class="pre">true</span></code> or <code class="docutils literal notranslate"><span class="pre">false</span></code>) or an int (its digits).</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
@@ -671,7 +675,7 @@ already has. A value may be a string, a
 data are kept.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If a value is a <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a> that is not a
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If a value is a <a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a> that is not a
     direction.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
@@ -716,11 +720,11 @@ data are kept.</p>
 
 <dl class="py property">
 <dt class="sig sig-object py" id="mciwb.builders.BlockState.item">
-<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">item</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><span class="pre">Item</span></a></span><a class="headerlink" href="#mciwb.builders.BlockState.item" title="Link to this definition">#</a></dt>
-<dd><p>The <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> for this block, without its properties.</p>
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">item</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><span class="pre">Item</span></a></span><a class="headerlink" href="#mciwb.builders.BlockState.item" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> for this block, without its properties.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the block is not in <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, such as
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the block is not in <a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, such as
     a block from a mod or from a newer Minecraft release.</p>
 </dd>
 </dl>
@@ -796,8 +800,8 @@ double chest. Block entity data is kept unchanged.</p>
 
 <dl class="py data">
 <dt class="sig sig-object py" id="mciwb.builders.Block">
-<span class="sig-prename descclassname"><span class="pre">mciwb.builders.</span></span><span class="sig-name descname"><span class="pre">Block</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><span class="pre">Item</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><span class="pre">BlockState</span></a></span><a class="headerlink" href="#mciwb.builders.Block" title="Link to this definition">#</a></dt>
-<dd><p>The type of an argument that takes a block: an <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, a
+<span class="sig-prename descclassname"><span class="pre">mciwb.builders.</span></span><span class="sig-name descname"><span class="pre">Block</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><span class="pre">Item</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><span class="pre">BlockState</span></a></span><a class="headerlink" href="#mciwb.builders.Block" title="Link to this definition">#</a></dt>
+<dd><p>The type of an argument that takes a block: an <a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, a
 block state string such as <code class="docutils literal notranslate"><span class="pre">&quot;minecraft:stone&quot;</span></code> or
 <code class="docutils literal notranslate"><span class="pre">&quot;oak_stairs[facing=east]&quot;</span></code>, or a <a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockState</span></code></a>.</p>
 </dd></dl>
@@ -809,8 +813,8 @@ block state string such as <code class="docutils literal notranslate"><span clas
 <p>This is the value that properties such as <code class="docutils literal notranslate"><span class="pre">facing</span></code> take.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>direction</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- One of the six values of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a>, or a
-<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a> equal to one.</p>
+<dd class="field-odd"><p><strong>direction</strong> (<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- One of the six values of <a class="reference internal" href="../geometry.html#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a>, or a
+<a class="reference internal" href="../geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a> equal to one.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">&quot;north&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;east&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;south&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;west&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;up&quot;</span></code> or
@@ -870,17 +874,17 @@ a hip roof:</p>
 <dd><p>Find the slab made of the same material as a stairs block.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>stairs</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- A stairs block. Its properties are ignored.</p>
+<dd class="field-odd"><p><strong>stairs</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- A stairs block. Its properties are ignored.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The slab, for example <code class="docutils literal notranslate"><span class="pre">Item.OAK_SLAB</span></code> for <code class="docutils literal notranslate"><span class="pre">Item.OAK_STAIRS</span></code>.</p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>stairs</em> is not a stairs block, or there is no
-    matching slab in <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>.</p>
+    matching slab in <a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a></p>
 </dd>
 </dl>
 <p class="rubric">Example</p>
@@ -896,10 +900,10 @@ a hip roof:</p>
 <dd><p>Find the full block made of the same material as a stairs block.</p>
 <p>The block is found by its name: for <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_stairs</span></code> it is the first
 of <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_planks</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;s</span></code>, <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;_block</span></code> and <code class="docutils literal notranslate"><span class="pre">&lt;name&gt;</span></code> that
-is in <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>.</p>
+is in <a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>stairs</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- A stairs block. Its properties are ignored.</p>
+<dd class="field-odd"><p><strong>stairs</strong> (<a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference internal" href="#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><em>BlockState</em></a>) -- A stairs block. Its properties are ignored.</p>
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The full block, for example <code class="docutils literal notranslate"><span class="pre">Item.OAK_PLANKS</span></code> for
@@ -909,7 +913,7 @@ is in <a class="reference external" href="https://gilesknap.github.io/mcwb/main/
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>stairs</em> is not a stairs block, or no block matches.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a></p>
+<dd class="field-even"><p><a class="reference internal" href="../item.html#mciwb.item.Item" title="mciwb.item.Item"><em>Item</em></a></p>
 </dd>
 </dl>
 <p class="rubric">Example</p>

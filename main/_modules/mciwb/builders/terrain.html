@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.terrain &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
+    <title>mciwb.builders.terrain &#8212; mciwb 0.9.2.dev179+geb270d4c8 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=37469d37"></script>
+    <script src="../../../_static/documentation_options.js?v=6019b438"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -484,10 +484,10 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">math</span><span class="w"> </span><span class="kn">import</span> <span class="n">floor</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">uuid</span><span class="w"> </span><span class="kn">import</span> <span class="n">uuid4</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
-
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.blockstate</span><span class="w"> </span><span class="kn">import</span> <span class="n">Block</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.placer</span><span class="w"> </span><span class="kn">import</span> <span class="n">BuildError</span><span class="p">,</span> <span class="n">Placer</span><span class="p">,</span> <span class="n">rectangles</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">ReplyCheck</span><span class="p">,</span> <span class="n">get_client</span><span class="p">,</span> <span class="n">reply_matches</span><span class="p">,</span> <span class="n">retry_command</span>
 
 <span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span><span class="s2">"Heightmap"</span><span class="p">,</span> <span class="s2">"foundation"</span><span class="p">,</span> <span class="s2">"ground_height"</span><span class="p">,</span> <span class="s2">"ground_heights"</span><span class="p">]</span>
@@ -495,7 +495,7 @@
 
 <div class="viewcode-block" id="Heightmap">
 <a class="viewcode-back" href="../../../reference/api/builders/terrain.html#mciwb.builders.Heightmap">[docs]</a>
-<span class="k">class</span><span class="w"> </span><span class="nc">Heightmap</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>  <span class="c1"># noqa: UP042 - str, like mcwb.Item</span>
+<span class="k">class</span><span class="w"> </span><span class="nc">Heightmap</span><span class="p">(</span><span class="nb">str</span><span class="p">,</span> <span class="n">Enum</span><span class="p">):</span>  <span class="c1"># noqa: UP042 - str, like Item</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The Minecraft heightmaps: what counts as the ground.</span>
 
