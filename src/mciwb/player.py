@@ -215,7 +215,7 @@ class Player:
         :exc:`~mciwb.PlayerNotInWorldError`.
 
         Unlike :meth:`~mciwb.Player.player_in`, the volume is widened by 2
-        blocks at each end of its x axis for this test (and not in y or z).
+        blocks on every side for this test.
 
         Args:
             volume: The volume of blocks to check.
@@ -232,7 +232,7 @@ class Player:
         for name in names:
             try:
                 pos = Player(name).pos
-                if volume.inside(pos, 2):
+                if volume.inside(pos, 2, 2, 2):
                     players.append(name)
             except PlayerNotInWorldError:
                 pass  # players are sometimes missing temporarily

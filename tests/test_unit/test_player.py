@@ -26,3 +26,11 @@ def test_player_in(mock_client, minecraft_player: Player):
 
     v = Volume.from_corners(Vec3(3, 3, 3), Vec3(10, -60, 10))
     assert not minecraft_player.player_in(v)
+
+
+def test_players_in_widens_every_axis(mock_client):
+    """the tolerance of 2 blocks applies to x, y and z (the player is at 0, -60, 0)"""
+    for corner in (Vec3(2, -60, 0), Vec3(0, -58, 0), Vec3(0, -62, 0), Vec3(0, -60, -2)):
+        assert Player.players_in(Volume.from_corners(corner, corner)) == [ENTITY_NAME]
+    for corner in (Vec3(3, -60, 0), Vec3(0, -57, 0), Vec3(0, -60, 3)):
+        assert Player.players_in(Volume.from_corners(corner, corner)) == []
