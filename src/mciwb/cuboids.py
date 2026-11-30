@@ -122,7 +122,7 @@ def _from_json(items: Any) -> Any:
     if isinstance(items, list):
         return [_from_json(item) for item in items]
     if isinstance(items, dict):
-        return Item(items[ITEM_KEY])
+        return Item(items.get(ITEM_KEY))
     return Item(items)
 
 

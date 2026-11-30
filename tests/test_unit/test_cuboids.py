@@ -238,3 +238,11 @@ def test_save_items_keeps_the_file_when_an_item_is_bad(tmp_path):
         save_items([Item.STONE, "not_a_block"], path)  # type: ignore
 
     assert load_items(path) == ROW
+
+
+def test_load_items_rejects_an_object_that_is_not_an_item(tmp_path):
+    path = tmp_path / "row.json"
+    path.write_text("[{}]")
+
+    with pytest.raises(ValueError, match="not a valid Item"):
+        load_items(path)
