@@ -122,8 +122,14 @@ intersphinx_mapping = {
     "PIL": ("https://pillow.readthedocs.io/en/stable/", None),
 }
 
-# Ignore localhost links for periodic check that links in docs are valid
-linkcheck_ignore = [r"http://localhost:\d+/"]
+# Links the periodic linkcheck skips: localhost, and sites that refuse
+# requests from CI runners (403/419) although they work in a browser
+linkcheck_ignore = [
+    r"http://localhost:\d+/",
+    r"https://minecraft\.wiki/",
+    r"https://news\.ycombinator\.com/",
+    r"https://(educommunity|edusupport)\.minecraft\.net/",
+]
 
 # Set copy-button to ignore python and bash prompts
 # https://sphinx-copybutton.readthedocs.io/en/latest/use.html#using-regexp-prompt-identifiers
