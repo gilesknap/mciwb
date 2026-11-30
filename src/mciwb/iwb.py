@@ -149,9 +149,7 @@ class Iwb:
 
         self.connect()
 
-        #: The default :class:`~mciwb.Player` (frozen interactive feature).
-        #: None until :meth:`~mciwb.Iwb.add_player` is called.
-        self.player: Player = None  # type: ignore
+        self._player: Player | None = None
         #: The :class:`~mciwb.CopyPaste` of the default player (frozen
         #: interactive feature). None until a player is added. When there is
         #: one, :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default
@@ -268,6 +266,29 @@ class Iwb:
         return self._players[name]
 
     @property
+    def player(self) -> Player:
+        """
+        The default :class:`~mciwb.Player` (frozen interactive feature).
+
+        There is none until :meth:`~mciwb.Iwb.add_player` is called, which
+        ``mciwb run`` and ``mciwb shell`` do when given ``--player``. Check
+        :attr:`~mciwb.Iwb.players` to see whether any player has been added.
+
+        Raises:
+            AttributeError: If no player has been added.
+        """
+        if self._player is None:
+            raise AttributeError(
+                "no player is connected: call world.add_player(name) first, "
+                "or give --player NAME to mciwb shell or mciwb run"
+            )
+        return self._player
+
+    @player.setter
+    def player(self, player: Player) -> None:
+        self._player = player
+
+    @property
     def players(self) -> list[str]:
         """
         The names of the players added with :meth:`~mciwb.Iwb.add_player`.
@@ -310,7 +331,7 @@ class Iwb:
         Monitor(signs.poll, name=name)
         self._copiers[name] = signs.copy
 
-        if me or self.player is None:
+        if me or self._player is None:
             self.player = player
             self.copier = signs.copy
             self.signs = signs

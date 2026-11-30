@@ -164,6 +164,16 @@ def test_cmd_expect(world: Iwb, mock_client: MockClient):
     assert mock_client.commands.count("gamerule advance_time") == 3
 
 
+def test_no_player(world: Iwb):
+    """
+    gilesknap/mciwb#108: using world.player before add_player says what to
+    do, rather than "'NoneType' object has no attribute 'pos'"
+    """
+    with pytest.raises(AttributeError, match=r"no player is connected.*add_player"):
+        _ = world.player.pos
+    assert world.players == []
+
+
 def test_add_player(world: Iwb, mock_client: MockClient):
     world.add_player(ENTITY_NAME)
 

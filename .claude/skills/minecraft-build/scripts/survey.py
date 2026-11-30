@@ -173,7 +173,7 @@ def site(world: Iwb) -> Volume:
         x, z = int(args[0]), int(args[1])
         radius = int(args[2]) if len(args) > 2 else DEFAULT_RADIUS
         y_low, y_high = (int(args[3]), int(args[4])) if len(args) == 5 else (0, 0)
-    elif not args and world.player:
+    elif not args and world.players:
         pos = world.player.pos
         x, z, radius, y_low, y_high = int(pos.x), int(pos.z), DEFAULT_RADIUS, 0, 0
     else:
