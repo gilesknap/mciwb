@@ -149,8 +149,6 @@ From `mciwb.imports` (all re-exported from mcwb or mciwb):
 - `polygon(client, center, height, diameter, sides=4, direction=UP, item=...,
   mode=FillMode.KEEP)`: a hollow prism. Also good for floors and clearing
   areas (`item=Item.AIR, mode=FillMode.REPLACE`).
-- `make_tunnel(client, profile, start, direction=..., length=...)`: extrude a
-  2D profile (list of rows of Items).
 - `Blocks(client, position, cuboid, anchor=Anchor3.BOTTOM_NW)`: render a 3D
   array of Items, indexed `cuboid[x][y][z]`. `Volume`, `Anchor3` position it.
 - `Volume.from_corners(a, b).fill(client, item)`: fill a box of any size,

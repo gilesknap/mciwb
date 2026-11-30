@@ -98,9 +98,6 @@ From mcwb (geometry) and mciwb:
   (default up): towers, round rooms (`sides=16` looks round). Its default mode is `FillMode.KEEP`, which leaves existing
   blocks alone: pass `mode=FillMode.REPLACE` to build through terrain, and
   `item=Item.AIR, mode=FillMode.REPLACE` to clear a disc.
-- `make_tunnel(client, profile, start, direction=..., length=...)`: extrude
-  a 2D profile (rows of Items) along a direction: tunnels, roads, roof
-  ridges.
 - `Blocks(client, position, cuboid)`: place a 3D array of Items indexed
   `[x][y][z]` (lists or a numpy array), with its north west bottom corner at
   `position`. Good for small detailed pieces drawn in code.
