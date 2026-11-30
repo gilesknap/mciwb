@@ -49,7 +49,8 @@ and the rest) to the server's remote console, RCON. So:
   to 15 seconds to build on the server's own machine.
 - It can do what commands can do, and no more. It cannot react to events in
   the game except by asking the server again and again. For game logic,
-  have the script write a datapack, as The Drowned Station does.
+  have the script write a datapack with :mod:`mciwb.datapack`, as The
+  Drowned Station does.
 
 What it is not
 --------------
