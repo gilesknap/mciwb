@@ -182,3 +182,21 @@ def test_blocks_keeps_a_numpy_cube_and_converts_lists(mock_client: MockClient):
 
     with pytest.raises(ValueError, match="invalid cube specification"):
         Blocks(client, Vec3(0, 0, 0), PROFILE, render=False)
+
+
+def stone_at(client: MockClient, start: Vec3, size: Vec3) -> set[tuple[int, ...]]:
+    """the offsets from start, within size, of the blocks that are stone"""
+    return {
+        idx
+        for idx in np.ndindex(*size.i_tuple)
+        if client.getblock(start + Vec3(*idx)) == Item.STONE
+    }
+
+
+def test_move_to_keeps_the_blocks_where_old_and_new_overlap(mock_client: MockClient):
+    row: Cuboid = [[[Item.STONE]], [[Item.STONE]]]
+    blocks = Blocks(cast(Client, mock_client), Vec3(0, 0, 0), row)
+
+    blocks.move_to(Vec3(1, 0, 0))
+
+    assert stone_at(mock_client, Vec3(0, 0, 0), Vec3(4, 1, 1)) == {(1, 0, 0), (2, 0, 0)}

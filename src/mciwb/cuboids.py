@@ -382,17 +382,15 @@ class Blocks:
 
         Args:
             position: The new position of the anchor point.
-            clear: Afterwards, fill the region that the blocks were in
-                with air. That also removes the blocks just placed
-                wherever the new region overlaps the old one.
+            clear: Fill the region that the blocks were in with air
+                first.
         """
-        old_volume = self.volume
+        if clear:
+            self.volume.fill(self._client)
+
         self.volume = Volume.from_anchor(position, Vec3(*self.ncube.shape), self.anchor)
 
         self._render()
-
-        if clear:
-            old_volume.fill(self._client)
 
     def to_cuboid(self) -> Cuboid:
         """
