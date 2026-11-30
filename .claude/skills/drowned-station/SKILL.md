@@ -88,6 +88,18 @@ unit tests (`tests/test_unit/test_datapack.py`, `test_fake.py`), and keep
 the generated pack and the offline build byte for byte the same unless the
 change is meant to alter them.
 
+The same goes for the commands and the check harness: `mciwb.commands` and
+`mciwb.checks`. `build_station.Context`'s methods (`ctx.cmd`, `ctx.fill`,
+`ctx.fill_boxes`, `ctx.is_block`, `ctx.score`, `ctx.advance` ...) call
+`mciwb.commands` with the context's `pause` and the station's objective;
+`domes.runs`/`boxes` and `shore.loaded` are `commands.runs`/`boxes` and
+`commands.forceloaded_while`. `verify_station.py` runs its `OFFLINE` and
+`LIVE` dicts with `checks.run_checks` and prints with `checks.report`, and
+`game_checks.expect` is `checks.expect`. A module still takes `ctx` and
+calls its methods: only change `src/mciwb/commands.py` or `checks.py` for
+something every build would want, and it has unit tests there
+(`tests/test_unit/test_commands.py`, `test_checks.py`).
+
 Stage names come from `build_station.py` (`dome_<n>_inside`,
 `start_dome_inside` for the Pump House, `tunnel_<n>`, `seabed`, ...). A
 change to functions only needs the `datapack` stage; a change to blocks
