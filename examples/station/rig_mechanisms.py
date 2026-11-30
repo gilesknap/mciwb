@@ -41,6 +41,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import datapack as dp  # noqa: E402
 
+from mciwb import commands  # noqa: E402
+
 NS = "station_rig"
 OBJ = "rig"
 STORE = f"{NS}:rig"
@@ -55,24 +57,6 @@ TUBE_LEN, SECTION = 24, 4
 STATES = TUBE_LEN // SECTION  # sections drained: 0 (flooded) .. 6 (dry)
 
 Cell = tuple[int, int, int]
-
-
-def runs(cells: set[Cell]) -> list[tuple[Cell, Cell]]:
-    """the cells as rows along x: (first, last) of each unbroken row"""
-    out = []
-    rows: dict[tuple[int, int], list[int]] = {}
-    for x, y, z in cells:
-        rows.setdefault((y, z), []).append(x)
-    for (y, z), xs in sorted(rows.items()):
-        xs.sort()
-        start = prev = xs[0]
-        for x in xs[1:]:
-            if x != prev + 1:
-                out.append(((start, y, z), (prev, y, z)))
-                start = x
-            prev = x
-        out.append(((start, y, z), (prev, y, z)))
-    return out
 
 
 def box_cells(a: Cell, b: Cell) -> set[Cell]:
@@ -140,9 +124,8 @@ class Rig:
         """run a command; with ``expect`` (a pattern the reply must contain)
         it is sent again if another client garbled the reply, so only for
         commands that are safe to send twice"""
-        if expect is None:
-            return self.world.cmd(command)
-        return self.world.cmd(command, f"(?s).*(?:{expect}).*")
+        # raw: the rig asks the server what it refuses, and reads the reply
+        return commands.cmd(command, expect, raw=True)
 
     def check(self, name: str, ok: bool, detail: object = "") -> bool:
         self.results.append((name, bool(ok)))
@@ -198,7 +181,7 @@ class Rig:
         return self.cmd(dp.fill(a, b, block, how), "fill|Fill|No blocks|not loaded")
 
     def fill_cells(self, cells: set[Cell], block: str) -> None:
-        for a, b in runs(cells):
+        for a, b in commands.runs(cells):
             self.fill(a, b, block)
 
     # -- copying the site aside and putting it back -------------------------
@@ -666,7 +649,7 @@ class Rig:
         # the obvious way: clear the inside row by row. The game ticks
         # between the commands, the water left runs into the rows already
         # cleared, and where two sources meet it makes new sources
-        rows = runs(self.interior)
+        rows = commands.runs(self.interior)
         for n, (a, b) in enumerate(rows):
             self.fill(a, b, AIR)
             if n == len(rows) // 2:
@@ -682,7 +665,9 @@ class Rig:
         t = time.time()
         self.fill_cells(self.shell | self.interior, GLASS)
         self.fill_cells(self.interior, AIR)
-        n = len(runs(self.shell | self.interior)) + len(runs(self.interior))
+        n = len(commands.runs(self.shell | self.interior)) + len(
+            commands.runs(self.interior)
+        )
         self.note(
             f"made solid then hollowed: {n} fill commands in {time.time() - t:.1f} s"
         )
