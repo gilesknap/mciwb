@@ -20,15 +20,15 @@ matches the stairs. :func:`~mciwb.builders.flat_roof` is one layer of
 blocks, with an optional parapet.
 
 Each function returns the bounding box of the blocks it placed, as a
-:class:`~mcwb.Volume`.
+:class:`~mciwb.geometry.Volume`.
 """
 
 from __future__ import annotations
 
-from mcwb import Item, Vec3, Volume
-
 from mciwb.builders.blockstate import Block, BlockState, slab_of, stair_shapes
 from mciwb.builders.placer import Placer
+from mciwb.geometry import Vec3, Volume
+from mciwb.item import Item
 
 __all__ = ["flat_roof", "gable_roof", "hip_roof"]
 

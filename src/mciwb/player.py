@@ -8,9 +8,8 @@ from re import Match, Pattern
 from time import sleep
 
 from mcipc.rcon.types import Rotation
-from mcwb.types import Direction, Vec3
-from mcwb.volume import Volume
 
+from mciwb.geometry import Direction, Vec3, Volume
 from mciwb.logging import log
 from mciwb.threads import get_client
 
@@ -148,7 +147,7 @@ class Player:
 
         The player's yaw is rounded to the nearest of the four compass
         points, and whether they look up or down is ignored. The result is
-        one of the :class:`~mcwb.Direction` constants:
+        one of the :class:`~mciwb.geometry.Direction` constants:
 
         - ``Direction.NORTH``, which is ``Vec3(0, 0, -1)``
         - ``Direction.SOUTH``, which is ``Vec3(0, 0, 1)``

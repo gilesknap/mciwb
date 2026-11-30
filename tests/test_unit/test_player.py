@@ -1,6 +1,4 @@
-from mcwb.types import Vec3
-from mcwb.volume import Volume
-
+from mciwb.imports import Vec3, Volume
 from mciwb.player import Player
 from tests.conftest import ENTITY_NAME
 

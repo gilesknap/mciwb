@@ -2,10 +2,12 @@
 Minecraft Interactive World Builder: build in a Minecraft world from Python.
 
 The main entry point is :class:`~mciwb.Iwb`, which connects to a Minecraft
-server. The building blocks (:class:`~mcwb.Vec3`, :class:`~mcwb.Item`,
-:class:`~mcwb.Direction`, :class:`~mcwb.Volume`, :func:`~mcwb.polygon` and
-so on) come from the mcwb library. :mod:`mciwb.builders` has higher level
-building blocks: roofs, arches, stairways, foundations and schematic files.
+server. The building blocks are :class:`~mciwb.geometry.Vec3`,
+:class:`~mciwb.geometry.Direction` and :class:`~mciwb.geometry.Volume` in
+:mod:`mciwb.geometry`, :class:`~mciwb.item.Item` in :mod:`mciwb.item`, and
+:func:`~mciwb.shapes.polygon` in :mod:`mciwb.shapes`.
+:mod:`mciwb.builders` has higher level building blocks: roofs, arches,
+stairways, foundations and schematic files.
 
 Scripts import all of these, and most of the names below, from
 :mod:`mciwb.imports`. Six of the names below are not in ``mciwb.imports``

@@ -77,8 +77,9 @@ test world with a Minecraft client on port 20402.
 
 The Minecraft release is set in three places that must agree:
 
-1. `mcwb.MINECRAFT_VERSION`: the release that `mcwb.Item` was generated
-   from (in the mcwb library).
+1. `MINECRAFT_VERSION` in `src/mciwb/item.py`: the release that `Item`
+   was generated from. Regenerate the file for a new release with
+   `uv run python scripts/generate_items.py`.
 2. `MINECRAFT_VERSION` in `src/mciwb/server.py`: the release that
    `mciwb start` and the system tests run.
 3. `SERVER_IMAGE` in `src/mciwb/server.py`: an itzg/minecraft-server image
@@ -89,20 +90,13 @@ After upgrading, run the system tests, and check the server responses that
 `tests/mockclient.py` mimics (sign and entity data formats change between
 releases).
 
-## The mcwb dependency
+## Publishing to PyPI
 
-mciwb builds on [mcwb](https://github.com/gilesknap/mcwb). Until an mcwb
-release contains `mcwb.Item` and the `get_block` fix for blocks without a loot
-table, `pyproject.toml` pins mcwb as a git dependency on a commit SHA (see
-[ADR 0003](https://github.com/gilesknap/mciwb/blob/main/docs/explanations/decisions/0003-keep-mcipc-use-mcwb-item.md)).
-PyPI rejects direct URL dependencies, so before the next mciwb release:
+The `pypi` job in `.github/workflows/ci.yml` runs on tags only when the
+repository variable `PUBLISH_PYPI` is `true` (Settings > Secrets and
+variables > Actions > Variables). Until then a tag whose CI passes still
+makes a GitHub release and container image, but publishes nothing to PyPI.
 
-1. Release mcwb (from mcipc-tools/mcwb, which publishes to PyPI).
-2. Replace the git dependency with `mcwb>=<new version>` and run `uv lock`.
-3. Set the repository variable `PUBLISH_PYPI` to `true` (Settings > Secrets
-   and variables > Actions > Variables). Until then the `pypi` job in
-   `.github/workflows/ci.yml` is skipped on tags: a tag whose CI passes still
-   makes a GitHub release and container image, but publishes nothing to PyPI.
-
-To try local mcwb changes, run `uv pip install -e ../mcwb` in the mciwb venv
-(and `uv sync` afterwards to return to the pinned commit).
+Publishing was turned off while mciwb depended on mcwb from git, which PyPI
+rejects. mcwb's code is now part of mciwb (`mciwb.geometry`, `mciwb.item`,
+`mciwb.shapes` and `mciwb.cuboids`), so that no longer stands in the way.

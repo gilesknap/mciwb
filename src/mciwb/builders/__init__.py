@@ -25,13 +25,13 @@ They share these conventions:
 - They send their commands with the RCON client of the current thread
   (:func:`~mciwb.get_client`), so they work as soon as an
   :class:`~mciwb.Iwb` has connected.
-- Positions are :class:`~mcwb.Vec3`. Coordinates follow Minecraft: y is up,
+- Positions are :class:`~mciwb.geometry.Vec3`. Coordinates follow Minecraft: y is up,
   north is -z and east is +x.
-- Blocks are :data:`~mciwb.builders.Block`: an :class:`~mcwb.Item`, a block
+- Blocks are :data:`~mciwb.builders.Block`: an :class:`~mciwb.item.Item`, a block
   state string such as ``"oak_stairs[facing=east]"``, or a
   :class:`~mciwb.builders.BlockState`.
 - Every function that places blocks returns the bounding box of those
-  blocks as a :class:`~mcwb.Volume`, ready to ``grab``, render or clear.
+  blocks as a :class:`~mciwb.geometry.Volume`, ready to ``grab``, render or clear.
   (:meth:`Schematic.paste <mciwb.builders.Schematic.paste>` returns the box
   that the schematic covers.)
 - A command that the server rejects, for example for an unknown block or a
@@ -40,7 +40,7 @@ They share these conventions:
   :exc:`ValueError`.
 
 The other names work something out and place nothing, so they return their
-answer and not a :class:`~mcwb.Volume`:
+answer and not a :class:`~mciwb.geometry.Volume`:
 :func:`~mciwb.builders.ground_height` and
 :func:`~mciwb.builders.ground_heights` (which ask the server),
 :func:`~mciwb.builders.trace_path`, :func:`~mciwb.builders.arch_profile`,

@@ -2,9 +2,7 @@
 System tests for the Iwb world object
 """
 
-from mcwb import Vec3, Volume
-
-from mciwb.imports import Direction, Item, Iwb, Player, get_client
+from mciwb.imports import Direction, Item, Iwb, Player, Vec3, Volume, get_client
 from mciwb.signs import Signs
 from tests.conftest import ENTITY_NAME
 from tests.test_system.helpers import is_block, wait_until

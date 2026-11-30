@@ -166,7 +166,7 @@ def retry_command(
 
 
 # checks for the replies of the commands that the client retries itself:
-# commands that mciwb and mcwb use a lot, that do the same thing when sent
+# commands that mciwb uses a lot, that do the same thing when sent
 # twice, and always reply with a message that says they ran. The patterns are
 # the Minecraft 26.3 messages (commands.<name>.* in its en_us.json). Each ends
 # in a lookahead, so that output another client appends can not merge into
@@ -180,7 +180,7 @@ _REPLIES: dict[str, ReplyCheck] = {
         r"Changed the block at -?\d+, -?\d+, -?\d+(?!\d)|Could not set the block"
     ),
     "fill": reply_matches(r"Successfully filled \d+ block\(s\)|No blocks were filled"),
-    # mcwb.get_block reads blocks with 'loot spawn <dump> mine <pos>', which
+    # get_block reads blocks with 'loot spawn <dump> mine <pos>', which
     # drops the block's loot into the void
     "loot": reply_matches(
         r"Dropped [^\n]*? from loot table minecraft:[\w/.-]+(?=\n|$)"
@@ -238,8 +238,8 @@ class Client(_McipcClient):
     empty our reply or add theirs to it (about 1 in 10000 commands while
     another client polls the server). So the replies of ``setblock`` and
     ``fill`` (except in ``destroy`` mode) and ``loot`` (as used by
-    ``mcwb.get_block``) are checked, the command is sent again if the reply
-    is lost, and only the command's own output is returned. Other commands,
+    :func:`~mciwb.cuboids.get_block`) are checked, the command is sent again
+    if the reply is lost, and only the command's own output is returned. Other commands,
     including ``clone``, are sent once: use
     :func:`~mciwb.threads.retry_command`, or the *expect* argument of
     :meth:`~mciwb.Iwb.cmd`, for those that are safe to send again.

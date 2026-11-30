@@ -67,7 +67,8 @@ from castle_layout import (  # noqa: E402
     W,
     site_box,
 )
-from mcwb import Vec3
+
+from mciwb.imports import Vec3
 
 MAX_DROP = 3  # the furthest a visitor drops without getting hurt
 

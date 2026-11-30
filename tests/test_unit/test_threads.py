@@ -9,10 +9,10 @@ import pytest
 from mcipc.rcon.enumerations import CloneMode, FillMode, MaskMode, SetblockMode
 from mcipc.rcon.exceptions import InvalidArgument
 from mcipc.rcon.je.client import Client as McipcClient
-from mcwb import Item, Vec3
-from mcwb.api import get_block
 from rcon.source import Client as SourceClient
 
+from mciwb.cuboids import get_block
+from mciwb.imports import Item, Vec3
 from mciwb.threads import RCON_ATTEMPTS, Client
 
 
@@ -118,7 +118,7 @@ def test_other_clients_setblock_reply_is_retried(
 
 
 def test_block_reads_are_retried(monkeypatch: pytest.MonkeyPatch, client: Client):
-    """mcwb.get_block reads blocks with loot spawn, through this client"""
+    """get_block reads blocks with loot spawn, through this client"""
     FakeServer(
         monkeypatch,
         "",

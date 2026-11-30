@@ -15,7 +15,8 @@ import re
 
 import numpy as np
 from mcipc.rcon.enumerations import FillMode
-from mcwb import Vec3
+
+from mciwb.imports import Vec3
 
 
 def ground(x: int, z: int) -> int:

@@ -3,10 +3,10 @@ Schematics: boxes of blocks to copy, turn, paste, save and load.
 
 A :class:`~mciwb.builders.Schematic` holds a box of block states in memory,
 indexed ``blocks[x][y][z]`` from its bottom north west corner, like the
-cuboids of :class:`~mcwb.Item` that ``grab`` returns and
-:class:`~mcwb.Blocks` renders. It can be read from the world, pasted into
+cuboids of :class:`~mciwb.item.Item` that ``grab`` returns and
+:class:`~mciwb.cuboids.Blocks` renders. It can be read from the world, pasted into
 it, converted to and from those cuboids, rotated and mirrored, and loaded
-from and saved to files. Unlike a cuboid of :class:`~mcwb.Item`, it keeps
+from and saved to files. Unlike a cuboid of :class:`~mciwb.item.Item`, it keeps
 block states, so stairs, slabs and logs still face the right way after a
 copy or a turn.
 
@@ -25,8 +25,6 @@ from pathlib import Path
 from typing import Any
 
 import numpy as np
-from mcwb import Vec3, Volume
-from mcwb.api import get_block
 
 from mciwb.builders.blockstate import BlockState
 from mciwb.builders.nbtfile import (
@@ -39,6 +37,8 @@ from mciwb.builders.nbtfile import (
     save_nbt,
 )
 from mciwb.builders.placer import Placer
+from mciwb.cuboids import get_block
+from mciwb.geometry import Vec3, Volume
 from mciwb.logging import log
 from mciwb.threads import get_client
 
@@ -228,7 +228,7 @@ class Schematic:
         Args:
             cuboid: The blocks, indexed ``[x][y][z]``: a ``Cuboid`` from
                 ``grab`` or ``load_items``, or any 3D list or numpy array
-                of :class:`~mcwb.Item`, block state strings or
+                of :class:`~mciwb.item.Item`, block state strings or
                 :class:`~mciwb.builders.BlockState`.
 
         Returns:
@@ -259,12 +259,12 @@ class Schematic:
         Convert the blocks to a 3D list of items, losing their block states.
 
         Returns:
-            The blocks as a 3D list of :class:`~mcwb.Item` indexed
-            ``[x][y][z]``, for use with :class:`~mcwb.Blocks` or
+            The blocks as a 3D list of :class:`~mciwb.item.Item` indexed
+            ``[x][y][z]``, for use with :class:`~mciwb.cuboids.Blocks` or
             ``save_items``.
 
         Raises:
-            ValueError: If a block is not in :class:`~mcwb.Item`, such as a
+            ValueError: If a block is not in :class:`~mciwb.item.Item`, such as a
                 block from a mod or from a newer Minecraft release.
         """
         return np.vectorize(lambda state: state.item, otypes=[object])(
@@ -300,7 +300,7 @@ class Schematic:
 
         Raises:
             ValueError: If a position is not in a loaded chunk, or holds a
-                block that is not in :class:`~mcwb.Item`.
+                block that is not in :class:`~mciwb.item.Item`.
 
         Example::
 

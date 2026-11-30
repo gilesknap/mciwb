@@ -6,9 +6,9 @@ that call a Python function when they are used.
 from collections.abc import Callable
 
 from mcipc.rcon.enumerations import SetblockMode
-from mcwb import Item
-from mcwb.types import Vec3
 
+from mciwb.geometry import Vec3
+from mciwb.item import Item
 from mciwb.logging import log
 from mciwb.monitor import Monitor
 from mciwb.threads import get_client

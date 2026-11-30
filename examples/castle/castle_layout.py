@@ -33,7 +33,7 @@ from __future__ import annotations
 
 import os
 
-from mcwb import Vec3
+from mciwb.imports import Vec3
 
 
 def _vec(name: str, default: Vec3) -> Vec3:

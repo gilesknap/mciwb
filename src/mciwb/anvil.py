@@ -24,9 +24,9 @@ from time import monotonic
 from typing import Any
 
 import numpy as np
-from mcwb import Volume
 
 from mciwb.blockgrid import AIR, BlockGrid, block_name
+from mciwb.geometry import Volume
 from mciwb.logging import log
 
 # the folders that hold each dimension's region files, newest layout first

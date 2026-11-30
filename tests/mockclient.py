@@ -11,8 +11,8 @@ from typing import Any
 import numpy as np
 from mcipc.rcon.enumerations import CloneMode, FillMode, MaskMode
 from mcipc.rcon.errors import check_result
-from mcwb.types import Items
 
+from mciwb.geometry import Items
 from mciwb.imports import Item, Player, Vec3, Volume
 
 

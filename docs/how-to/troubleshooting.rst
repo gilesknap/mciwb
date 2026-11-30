@@ -45,7 +45,7 @@ and those that are forced to stay loaded. Elsewhere the server replies
 ``That position is not loaded``. The builders raise
 :py:exc:`~mciwb.builders.BuildError` with that reply, and
 :py:meth:`world.set_block <mciwb.Iwb.set_block>` logs it and returns
-``False``. The functions that come from mcwb (``polygon``, ``Volume.fill``)
+``False``. The older functions (``polygon``, ``Volume.fill``)
 carry on without an error, but each command that failed logs a warning::
 
     WARNING: RCON reply to 'fill ...' looks lost or garbled by another client, retrying: 'That position is not loaded'

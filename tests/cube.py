@@ -1,7 +1,4 @@
-from mcwb import Blocks, Item, Volume
-from mcwb.itemlists import grab
-from mcwb.types import Anchor3, Cuboid, Vec3
-
+from mciwb.imports import Anchor3, Blocks, Cuboid, Item, Vec3, Volume, grab
 from mciwb.threads import get_client
 
 

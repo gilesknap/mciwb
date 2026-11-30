@@ -53,7 +53,8 @@ from castle_layout import (  # noqa: E402
     built_box,
     centre,
 )
-from mcwb import Vec3
+
+from mciwb.imports import Vec3
 
 E, S, Wd = Vec3(1, 0, 0), Vec3(0, 0, 1), Vec3(-1, 0, 0)
 

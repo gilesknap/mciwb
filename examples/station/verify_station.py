@@ -30,7 +30,7 @@ runs):
   was before;
 - names: every block and item the pack's functions and the build's
   commands name (in setblock, fill, ``if block`` and give) is one that
-  mcwb's ``Item`` knows, for the Minecraft release Item was made from.
+  mciwb's ``Item`` knows, for the Minecraft release Item was made from.
 
 Live checks work each mechanism in place over RCON, with the station's box
 forceloaded (and left so: the game keeps it loaded). A check of a part
@@ -64,10 +64,11 @@ import automatons  # noqa: E402
 import build_station as B  # noqa: E402
 import domes  # noqa: E402
 import game_checks  # noqa: E402
-import mcwb  # noqa: E402
 import seabed  # noqa: E402
 import tunnels  # noqa: E402
 from fake_client import Recorder  # noqa: E402
+
+from mciwb.item import MINECRAFT_VERSION, Item  # noqa: E402
 
 NAMESPACE = "station"
 
@@ -194,16 +195,16 @@ def names_in(command: str) -> set[str]:
 
 
 def name_problems(commands: dict[str, list[str]]) -> list[str]:
-    """the names that mcwb's Item does not know; ``commands`` is source ->
+    """the names that mciwb's Item does not know; ``commands`` is source ->
     its commands"""
-    known = {str(item.value) for item in mcwb.Item}
+    known = {str(item.value) for item in Item}
     unknown: dict[str, str] = {}
     for source, lines in commands.items():
         for line in lines:
             for name in names_in(line) - known:
                 unknown.setdefault(name, source)
     return [
-        f"{name} (in {source}) is not in Minecraft {mcwb.MINECRAFT_VERSION}"
+        f"{name} (in {source}) is not in Minecraft {MINECRAFT_VERSION}"
         for name, source in sorted(unknown.items())
     ]
 

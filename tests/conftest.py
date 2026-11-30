@@ -5,8 +5,8 @@ from tempfile import gettempdir
 from time import sleep
 
 import pytest
-from mcwb.types import Vec3
 
+from mciwb.imports import Vec3
 from mciwb.iwb import Iwb
 from mciwb.monitor import Monitor
 from mciwb.player import Player, PlayerNotInWorldError

@@ -10,11 +10,11 @@ from typing import Annotated
 
 import typer
 from IPython.terminal.embed import InteractiveShellEmbed
-from mcwb import Vec3, Volume
 from rcon.exceptions import WrongPassword
 
 from mciwb import __version__, imports
 from mciwb.backup import Backup
+from mciwb.geometry import Vec3, Volume
 
 # these are imported only for use in iPython without needing a manual import
 # so I allow import * here to avoid repetition of imports.py

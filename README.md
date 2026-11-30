@@ -94,7 +94,9 @@ building API.
 ## Credits
 
 mciwb is built on [mcipc](https://github.com/conqp/mcipc/), the client
-library for Minecraft RCON, and [mcwb](https://github.com/gilesknap/mcwb).
+library for Minecraft RCON. Its geometry, items and shapes began as the
+[mcwb](https://github.com/gilesknap/mcwb) library, which is now part of
+mciwb.
 
 <!-- README only content. Anything below this line won't be included in index.md -->
 

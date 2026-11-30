@@ -36,10 +36,10 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 
 from mcipc.rcon.enumerations import FillMode
-from mcwb import Item, Vec3, Volume
 
 from mciwb.builders import BlockState, gable_roof, hip_roof
 from mciwb.builders.placer import Placer
+from mciwb.imports import Item, Vec3, Volume
 from mciwb.threads import get_client, set_client
 
 AIR = "minecraft:air"

@@ -14,9 +14,9 @@ Block states
 .. py:currentmodule:: mciwb.builders
 
 .. py:data:: Block
-    :type: ~mcwb.Item | str | BlockState
+    :type: ~mciwb.item.Item | str | BlockState
 
-    The type of an argument that takes a block: an :class:`~mcwb.Item`, a
+    The type of an argument that takes a block: an :class:`~mciwb.item.Item`, a
     block state string such as ``"minecraft:stone"`` or
     ``"oak_stairs[facing=east]"``, or a :class:`~mciwb.builders.BlockState`.
 

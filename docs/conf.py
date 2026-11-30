@@ -83,7 +83,7 @@ autodoc_typehints = "description"
 autodoc_typehints_description_target = "documented_params"
 autodoc_preserve_defaults = True
 
-# Show Vec3, not mcwb.types.Vec3, for the types in signatures and fields
+# Show Vec3, not mciwb.geometry.Vec3, for the types in signatures and fields
 python_use_unqualified_type_names = True
 
 # Google style docstrings: the return type comes from the annotation
@@ -112,8 +112,6 @@ pygments_style = "sphinx"
 # docs in the python documentation.
 intersphinx_mapping = {
     "python": ("https://docs.python.org/3/", None),
-    # Vec3, Item, Direction, Volume, polygon ... are documented by mcwb
-    "mcwb": ("https://gilesknap.github.io/mcwb/main/", None),
     # the RCON client, FillMode and SetblockMode
     "mcipc": ("https://mcipc.readthedocs.io/en/latest/", None),
     # the types of mciwb.server
