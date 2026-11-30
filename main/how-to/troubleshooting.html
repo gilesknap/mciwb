@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Troubleshooting &#8212; mciwb 0.9.2.dev156+g43a8d3860 documentation</title>
+    <title>Troubleshooting &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=adb57979"></script>
+    <script src="../_static/documentation_options.js?v=37469d37"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,8 +57,8 @@
     <link rel="icon" href="../_static/logo.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Windows Subsystem for Linux" href="wsl2.html" />
-    <link rel="prev" title="Setup for each Tutorial" href="startup.html" />
+    <link rel="next" title="Contribute to the project" href="contribute.html" />
+    <link rel="prev" title="The interactive shell" href="interactive-shell.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -421,18 +421,13 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="backup.html">Backup and Restore</a></li>
-<li class="toctree-l1"><a class="reference internal" href="builders.html">Build with Roofs, Arches, Stairways and Schematics</a></li>
-<li class="toctree-l1"><a class="reference internal" href="claude-skill.html">Build with Claude Code</a></li>
-<li class="toctree-l1"><a class="reference internal" href="completion.html">Command Completion</a></li>
-<li class="toctree-l1"><a class="reference internal" href="contribute.html">Contribute to the project</a></li>
-<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Discovering the Coordinates of a Block</a></li>
-<li class="toctree-l1"><a class="reference internal" href="extensions.html">VSCode Extensions</a></li>
+<li class="toctree-l1"><a class="reference internal" href="run-server.html">Run a server</a></li>
+<li class="toctree-l1"><a class="reference internal" href="backup.html">Back up and restore</a></li>
 <li class="toctree-l1"><a class="reference internal" href="render.html">Render a Build to an Image</a></li>
-<li class="toctree-l1"><a class="reference internal" href="run-container.html">Run in a container</a></li>
-<li class="toctree-l1"><a class="reference internal" href="startup.html">Setup for each Tutorial</a></li>
+<li class="toctree-l1"><a class="reference internal" href="claude-skill.html">Build with Claude Code</a></li>
+<li class="toctree-l1"><a class="reference internal" href="interactive-shell.html">The interactive shell</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Troubleshooting</a></li>
-<li class="toctree-l1"><a class="reference internal" href="wsl2.html">Windows Subsystem for Linux</a></li>
+<li class="toctree-l1"><a class="reference internal" href="contribute.html">Contribute to the project</a></li>
 </ul>
 </div>
 </nav></div>
@@ -495,45 +490,94 @@
                   
   <section id="troubleshooting">
 <span id="id1"></span><h1>Troubleshooting<a class="headerlink" href="#troubleshooting" title="Link to this heading">#</a></h1>
-<section id="minecraft-server-wont-start">
-<h2>Minecraft Server wont start<a class="headerlink" href="#minecraft-server-wont-start" title="Link to this heading">#</a></h2>
-<p>If you see this error:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ERROR</span><span class="p">:</span>  <span class="n">No</span> <span class="n">Podman</span> <span class="n">socket</span> <span class="n">found</span> <span class="p">(</span><span class="n">looked</span> <span class="k">for</span> <span class="n">CONTAINER_HOST</span><span class="p">,</span> <span class="n">then</span> <span class="o">/</span><span class="n">run</span><span class="o">/</span><span class="n">user</span><span class="o">/</span><span class="mi">1000</span><span class="o">/</span><span class="n">podman</span><span class="o">/</span><span class="n">podman</span><span class="o">.</span><span class="n">sock</span><span class="p">,</span> <span class="o">/</span><span class="n">run</span><span class="o">/</span><span class="n">podman</span><span class="o">/</span><span class="n">podman</span><span class="o">.</span><span class="n">sock</span><span class="p">)</span><span class="o">.</span>
-<span class="n">Start</span> <span class="n">the</span> <span class="n">Podman</span> <span class="n">service</span> <span class="k">with</span><span class="p">:</span>
-    <span class="n">systemctl</span> <span class="o">--</span><span class="n">user</span> <span class="n">enable</span> <span class="o">--</span><span class="n">now</span> <span class="n">podman</span><span class="o">.</span><span class="n">socket</span>
-</pre></div>
-</div>
-<p>or this one:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">ERROR</span><span class="p">:</span>  <span class="n">Podman</span> <span class="n">service</span> <span class="n">at</span> <span class="n">unix</span><span class="p">:</span><span class="o">///</span><span class="n">run</span><span class="o">/</span><span class="n">user</span><span class="o">/</span><span class="mi">1000</span><span class="o">/</span><span class="n">podman</span><span class="o">/</span><span class="n">podman</span><span class="o">.</span><span class="n">sock</span> <span class="ow">is</span> <span class="ow">not</span> <span class="n">responding</span>
-</pre></div>
-</div>
-<p>This implies that the Podman service is not running. On Linux and Windows
-(WSL2), start it with the command in the message and retry. On MacOS, start
-the Podman machine from Podman Desktop (or with <code class="docutils literal notranslate"><span class="pre">podman</span> <span class="pre">machine</span> <span class="pre">start</span></code>) and
-check that <code class="docutils literal notranslate"><span class="pre">CONTAINER_HOST</span></code> is set as described in <a class="reference internal" href="../tutorials/01-setup.html#podman"><span class="std std-ref">Podman</span></a>.</p>
+<section id="the-server-will-not-start">
+<h2>The server will not start<a class="headerlink" href="#the-server-will-not-start" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">No</span> <span class="pre">Podman</span> <span class="pre">socket</span> <span class="pre">found</span></code> or <code class="docutils literal notranslate"><span class="pre">Podman</span> <span class="pre">service</span> <span class="pre">at</span> <span class="pre">...</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">responding</span></code></dt><dd><p>The Podman service is not running. On Linux and WSL2 start it with
+<code class="docutils literal notranslate"><span class="pre">systemctl</span> <span class="pre">--user</span> <span class="pre">enable</span> <span class="pre">--now</span> <span class="pre">podman.socket</span></code>. On macOS start the
+Podman machine and check that <code class="docutils literal notranslate"><span class="pre">CONTAINER_HOST</span></code> is set. See <a class="reference internal" href="run-server.html#id1"><span class="std std-ref">Set up Podman</span></a>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Timeout</span> <span class="pre">starting</span> <span class="pre">minecraft</span> <span class="pre">server</span></code> or <code class="docutils literal notranslate"><span class="pre">failed</span> <span class="pre">to</span> <span class="pre">start</span></code></dt><dd><p>The message ends with the last lines of the server’s log. <code class="docutils literal notranslate"><span class="pre">podman</span> <span class="pre">logs</span>
+<span class="pre">mciwb-server</span></code> shows all of it.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Minecraft</span> <span class="pre">Server</span> <span class="pre">'mciwb-server'</span> <span class="pre">already</span> <span class="pre">exists,</span> <span class="pre">so</span> <span class="pre">its</span> <span class="pre">settings</span> <span class="pre">are</span> <span class="pre">reused</span></code></dt><dd><p>The options that you gave differ from those of the existing container,
+and were ignored. Run <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">stop</span></code>, then <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> with the new
+options.</p>
+</dd>
+</dl>
 </section>
-<section id="problems-with-player-connection">
-<h2>Problems with Player Connection<a class="headerlink" href="#problems-with-player-connection" title="Link to this heading">#</a></h2>
-<p>If you see messages like these:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">WARNING</span><span class="p">:</span> <span class="n">could</span> <span class="ow">not</span> <span class="nb">set</span> <span class="n">up</span> <span class="ow">or</span> <span class="n">give</span> <span class="n">signs</span> <span class="n">to</span> <span class="o">&lt;</span><span class="n">player</span><span class="o">&gt;</span><span class="p">,</span> <span class="n">player</span> <span class="ow">not</span> <span class="n">found</span> <span class="ow">in</span> <span class="n">the</span> <span class="n">world</span>
-<span class="n">WARNING</span><span class="p">:</span> <span class="n">player</span> <span class="o">&lt;</span><span class="n">player</span><span class="o">&gt;</span> <span class="n">left</span><span class="p">,</span> <span class="o">&lt;</span><span class="n">player</span><span class="o">&gt;</span> <span class="n">will</span> <span class="n">retry</span>
-</pre></div>
-</div>
-<p>This means MCIWB could not find your player in the world. It is worth
-checking that you have your player name correct. MCIWB keeps looking for the
-player, so if they join later, give them the action signs with:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">signs</span><span class="o">.</span><span class="n">give_signs</span><span class="p">()</span>
-</pre></div>
-</div>
-<p>TODO good way to look for your name.</p>
+<section id="mciwb-cannot-connect">
+<h2>mciwb cannot connect<a class="headerlink" href="#mciwb-cannot-connect" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">Could</span> <span class="pre">not</span> <span class="pre">connect</span> <span class="pre">to</span> <span class="pre">server</span> <span class="pre">localhost:20100</span></code></dt><dd><p>No server is listening there. Run <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code>, or give the
+<code class="docutils literal notranslate"><span class="pre">--port</span></code> that you gave to <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code>.</p>
+</dd>
+<dt><code class="docutils literal notranslate"><span class="pre">Wrong</span> <span class="pre">RCON</span> <span class="pre">password</span></code></dt><dd><p>Give the password that the server was started with, see
+<a class="reference internal" href="../explanations/server-config.html#rcon-password"><span class="std std-ref">The RCON password</span></a>.</p>
+</dd>
+<dt>The Minecraft client says that the server or the client is outdated</dt><dd><p>The client must run the same release as the server, see
+<a class="reference internal" href="../explanations/server-config.html#minecraft-version"><span class="std std-ref">Minecraft version</span></a>.</p>
+</dd>
+</dl>
 </section>
-<section id="minecraft-server-logs">
-<h2>Minecraft Server Logs<a class="headerlink" href="#minecraft-server-logs" title="Link to this heading">#</a></h2>
-<p>You can also get the logs from the attempted start of the server with this
-command on the Terminal:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">podman</span> <span class="n">logs</span> <span class="n">mciwb</span><span class="o">-</span><span class="n">server</span>
+<section id="blocks-do-not-appear">
+<span id="unloaded-chunks"></span><h2>Blocks do not appear<a class="headerlink" href="#blocks-do-not-appear" title="Link to this heading">#</a></h2>
+<p>Minecraft only runs commands in chunks that are loaded: those near a player,
+and those that are forced to stay loaded. Elsewhere the server replies
+<code class="docutils literal notranslate"><span class="pre">That</span> <span class="pre">position</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">loaded</span></code>. The builders raise
+<a class="reference internal" href="../reference/api/builders/placer.html#mciwb.builders.BuildError" title="mciwb.builders.BuildError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BuildError</span></code></a> with that reply, and
+<a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.set_block" title="mciwb.Iwb.set_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.set_block</span></code></a> logs it and returns
+<code class="docutils literal notranslate"><span class="pre">False</span></code>. The functions that come from mcwb (<code class="docutils literal notranslate"><span class="pre">polygon</span></code>, <code class="docutils literal notranslate"><span class="pre">Volume.fill</span></code>)
+carry on without an error, but each command that failed logs a warning:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">WARNING</span><span class="p">:</span> <span class="n">RCON</span> <span class="n">reply</span> <span class="n">to</span> <span class="s1">'fill ...'</span> <span class="n">looks</span> <span class="n">lost</span> <span class="ow">or</span> <span class="n">garbled</span> <span class="n">by</span> <span class="n">another</span> <span class="n">client</span><span class="p">,</span> <span class="n">retrying</span><span class="p">:</span> <span class="s1">'That position is not loaded'</span>
 </pre></div>
 </div>
+<p>Either join the game and stand near the build, or load the chunks in the
+script before building. Give two opposite corners, as x and z:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"forceload add 632 -1658 660 -1630"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The chunks load in the background, so the first commands after this may
+still fail: wait a few seconds before building. <code class="docutils literal notranslate"><span class="pre">forceload</span> <span class="pre">remove</span></code> with
+the same corners lets them unload again.</p>
+</section>
+<section id="replies-get-mixed-up">
+<h2>Replies get mixed up<a class="headerlink" href="#replies-get-mixed-up" title="Link to this heading">#</a></h2>
+<p>The server has one output buffer for all of its RCON connections. If another
+program uses RCON at the same moment as mciwb (a server dashboard that polls
+<code class="docutils literal notranslate"><span class="pre">list</span></code>, say), a reply can come back empty or with the other program’s
+output in it. This is rare: about one command in 10000.</p>
+<p>mciwb checks the replies to <code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and <code class="docutils literal notranslate"><span class="pre">loot</span></code>, and sends
+the command again if the reply is wrong, with a warning in the log. Other
+commands are sent once, because some are not safe to send twice. For a
+command of your own that is safe to repeat, give
+<a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.cmd</span></code></a> the reply that you expect:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"gamerule advance_time"</span><span class="p">,</span> <span class="n">expect</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Game rule \S+ is currently set to \S+"</span><span class="p">)</span>
+</pre></div>
+</div>
+</section>
+<section id="a-command-is-rejected">
+<h2>A command is rejected<a class="headerlink" href="#a-command-is-rejected" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.cmd</span></code></a> returns the server’s reply as text,
+error messages included, so print it. Commands change between Minecraft
+releases: in 26.x, game rules have snake case names (<code class="docutils literal notranslate"><span class="pre">advance_time</span></code>, not
+<code class="docutils literal notranslate"><span class="pre">doDaylightCycle</span></code>).</p>
+</section>
+<section id="mciwb-cannot-find-a-player">
+<h2>mciwb cannot find a player<a class="headerlink" href="#mciwb-cannot-find-a-player" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt><code class="docutils literal notranslate"><span class="pre">could</span> <span class="pre">not</span> <span class="pre">set</span> <span class="pre">up</span> <span class="pre">or</span> <span class="pre">give</span> <span class="pre">signs</span> <span class="pre">to</span> <span class="pre">NAME,</span> <span class="pre">player</span> <span class="pre">not</span> <span class="pre">found</span> <span class="pre">in</span> <span class="pre">the</span> <span class="pre">world</span></code></dt><dd><p><code class="docutils literal notranslate"><span class="pre">--player</span></code> names a player who is not in the game. Check the spelling
+and that they have joined. mciwb keeps looking: once they are in, give
+them the action signs with <code class="docutils literal notranslate"><span class="pre">world.signs.give_signs()</span></code> (see
+<a class="reference internal" href="interactive-shell.html#interactive-shell"><span class="std std-ref">The interactive shell</span></a>).</p>
+</dd>
+</dl>
+</section>
+<section id="something-else">
+<h2>Something else<a class="headerlink" href="#something-else" title="Link to this heading">#</a></h2>
+<p>Add <code class="docutils literal notranslate"><span class="pre">--debug</span></code> to any mciwb command for more detailed logging. If that
+does not explain it, please open an issue at
+<a class="github reference external" href="https://github.com/gilesknap/mciwb/issues">gilesknap/mciwb#issues</a>.</p>
 </section>
 </section>
 
@@ -548,20 +592,20 @@ command on the Terminal:</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="startup.html"
+       href="interactive-shell.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Setup for each Tutorial</p>
+        <p class="prev-next-title">The interactive shell</p>
       </div>
     </a>
     <a class="right-next"
-       href="wsl2.html"
+       href="contribute.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Windows Subsystem for Linux</p>
+        <p class="prev-next-title">Contribute to the project</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -584,9 +628,13 @@ command on the Terminal:</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minecraft-server-wont-start">Minecraft Server wont start</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#problems-with-player-connection">Problems with Player Connection</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minecraft-server-logs">Minecraft Server Logs</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-server-will-not-start">The server will not start</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-cannot-connect">mciwb cannot connect</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#blocks-do-not-appear">Blocks do not appear</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#replies-get-mixed-up">Replies get mixed up</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-command-is-rejected">A command is rejected</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-cannot-find-a-player">mciwb cannot find a player</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#something-else">Something else</a></li>
 </ul>
   </nav></div>
 

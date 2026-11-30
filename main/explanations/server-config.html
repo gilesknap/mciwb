@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Minecraft Server Config &#8212; mciwb 0.9.2.dev156+g43a8d3860 documentation</title>
+    <title>The server and its settings &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=adb57979"></script>
+    <script src="../_static/documentation_options.js?v=37469d37"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,8 +57,8 @@
     <link rel="icon" href="../_static/logo.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Reference" href="../reference.html" />
-    <link rel="prev" title="Variable Scope" href="scope.html" />
+    <link rel="next" title="Coordinates" href="coordinates.html" />
+    <link rel="prev" title="What mciwb is for" href="scope.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -421,18 +421,15 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Minecraft’s Coordinate System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope.html">What mciwb is for</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">The server and its settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Coordinates</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="decisions.html">Architectural Decision Records</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0001-record-architecture-decisions.html">1. Record architecture decisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0002-switched-to-python-copier-template.html">2. Adopt python-copier-template for project structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0003-keep-mcipc-use-mcwb-item.html">3. Keep mcipc for RCON, take block identifiers from mcwb</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="docs-structure.html">About the documentation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mcee.html">Comparison with Minecraft Education Edition</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mcipc.html">MCIPC Client object</a></li>
-<li class="toctree-l1"><a class="reference internal" href="scope.html">Variable Scope</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Minecraft Server Config</a></li>
 </ul>
 </div>
 </nav></div>
@@ -476,7 +473,7 @@
     
     <li class="breadcrumb-item"><a href="../explanations.html" class="nav-link">Explanations</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Minecraft Server Config</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">The server and its settings</span></li>
   </ul>
 </nav>
 </div>
@@ -493,30 +490,34 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="minecraft-server-config">
-<h1>Minecraft Server Config<a class="headerlink" href="#minecraft-server-config" title="Link to this heading">#</a></h1>
-<p>If you have experience of Minecraft Servers and want to make changes to
-the defaults used by MCIWB then read on.</p>
-<section id="configuration-of-the-default-server">
-<h2>Configuration of the default server<a class="headerlink" href="#configuration-of-the-default-server" title="Link to this heading">#</a></h2>
-<p>Your server installation is created in <code class="docutils literal notranslate"><span class="pre">$HOME/mciwb-server</span></code> if you want to
-change the world settings then you can go into that folder and alter the
-<code class="docutils literal notranslate"><span class="pre">server.properties</span></code>.</p>
-<p>Perform the following to pick up the changes:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mciwb</span> <span class="n">stop</span>
-<span class="n">mciwb</span> <span class="n">start</span>
-</pre></div>
-</div>
-<p>The options of <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> (<code class="docutils literal notranslate"><span class="pre">--port</span></code>, <code class="docutils literal notranslate"><span class="pre">--password</span></code>, <code class="docutils literal notranslate"><span class="pre">--folder</span></code> and
-<code class="docutils literal notranslate"><span class="pre">--minecraft-version</span></code>) only take effect when it creates the server
+  <section id="the-server-and-its-settings">
+<h1>The server and its settings<a class="headerlink" href="#the-server-and-its-settings" title="Link to this heading">#</a></h1>
+<section id="what-mciwb-start-makes">
+<h2>What <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> makes<a class="headerlink" href="#what-mciwb-start-makes" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> runs the <a class="reference external" href="https://github.com/itzg/docker-minecraft-server">itzg/minecraft-server</a> container image with
+Podman. The server’s files, the world among them, are in <code class="docutils literal notranslate"><span class="pre">~/mciwb-server</span></code>
+on your machine, so they outlive the container. The server is set up for
+building:</p>
+<ul class="simple">
+<li><p>a normal world with the seed 0, so every new world is the same, with its
+spawn point moved to a flat place at x 632, y 73, z -1658;</p></li>
+<li><p>creative mode, with no protected area around the spawn point;</p></li>
+<li><p>RCON on port 20100 and the game on port 20101;</p></li>
+<li><p>it keeps running when nobody is in the game, so that water flows, sand
+falls and redstone works while a script builds.</p></li>
+</ul>
+<p>To change anything else, edit <code class="docutils literal notranslate"><span class="pre">~/mciwb-server/server.properties</span></code> and
+restart the server with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">stop</span></code> then <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code>.</p>
+<p>The options of <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> (<code class="docutils literal notranslate"><span class="pre">--port</span></code>, the password, <code class="docutils literal notranslate"><span class="pre">--folder</span></code> and
+<code class="docutils literal notranslate"><span class="pre">--minecraft-version</span></code>) only take effect when it makes the server’s
 container. <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">stop</span></code> removes the container, so while it exists
-<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> starts it with the settings it was created with, and warns
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> starts it with the settings that it was made with, and warns
 about any options that differ. Run <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">stop</span></code> first to change them.</p>
 </section>
 <section id="the-rcon-password">
 <span id="rcon-password"></span><h2>The RCON password<a class="headerlink" href="#the-rcon-password" title="Link to this heading">#</a></h2>
 <p>mciwb talks to the server over RCON, which needs a password. <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code>
-sets the server’s password, and the other commands (<code class="docutils literal notranslate"><span class="pre">shell</span></code>, <code class="docutils literal notranslate"><span class="pre">run</span></code>,
+sets the server’s password, and the other commands (<code class="docutils literal notranslate"><span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">shell</span></code>,
 <code class="docutils literal notranslate"><span class="pre">backup</span></code>, <code class="docutils literal notranslate"><span class="pre">restore</span></code> and <code class="docutils literal notranslate"><span class="pre">render</span></code>) must use the same one. Every one of
 these commands takes the password from the first of these that is given:</p>
 <ol class="arabic simple">
@@ -544,35 +545,47 @@ own password, put it in a file that only you can read, or set
 line, for example with <code class="docutils literal notranslate"><span class="pre">ps</span></code>. It still works, for compatibility.</p>
 </div>
 <p>mciwb never prints or logs the password, even with <code class="docutils literal notranslate"><span class="pre">--debug</span></code>.</p>
+<p>A script that makes its own connection, rather than using the <code class="docutils literal notranslate"><span class="pre">world</span></code> of
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code>, passes the password itself:
+<code class="docutils literal notranslate"><span class="pre">Iwb(passwd=os.environ[&quot;MCIWB_PASSWORD&quot;])</span></code>.</p>
 </section>
 <section id="minecraft-version">
 <span id="id1"></span><h2>Minecraft version<a class="headerlink" href="#minecraft-version" title="Link to this heading">#</a></h2>
 <p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> runs the Minecraft Java Edition release that this version of
-MCIWB was tested with, currently <strong>26.3</strong>. This is the release that the
-<code class="docutils literal notranslate"><span class="pre">Item</span></code> enum of block and item names comes from (<code class="docutils literal notranslate"><span class="pre">mcwb.MINECRAFT_VERSION</span></code>).
-The server runs in the <code class="docutils literal notranslate"><span class="pre">itzg/minecraft-server</span></code> container image, see
-<code class="docutils literal notranslate"><span class="pre">MINECRAFT_VERSION</span></code> and <code class="docutils literal notranslate"><span class="pre">SERVER_IMAGE</span></code> in <code class="docutils literal notranslate"><span class="pre">mciwb/server.py</span></code>.</p>
+mciwb was tested with, currently <strong>26.3</strong>. This is the release that the
+<code class="docutils literal notranslate"><span class="pre">Item</span></code> list of block names comes from.</p>
 <p>Your Minecraft client must run the same release as the server. If the
 Minecraft Launcher’s “Latest release” is newer, add an installation for
 release 26.3 in the Launcher’s “Installations” tab and play with that.</p>
-<p>To run a different release, pass it to <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code>. <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">stop</span></code>
-removes the server container, so the new release is used the next time the
-server starts:</p>
+<p>To run a different release, pass it to <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> after a <code class="docutils literal notranslate"><span class="pre">mciwb</span>
+<span class="pre">stop</span></code>, which removes the server’s container:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">mciwb</span> <span class="n">stop</span>
 <span class="n">mciwb</span> <span class="n">start</span> <span class="o">--</span><span class="n">minecraft</span><span class="o">-</span><span class="n">version</span> <span class="mf">26.3</span>
 </pre></div>
 </div>
-<p>Your world is kept in <code class="docutils literal notranslate"><span class="pre">$HOME/mciwb-server</span></code> and is upgraded when a newer
-release opens it. Worlds cannot be downgraded, so take a backup first
-(see <a class="reference internal" href="../how-to/backup.html#backups"><span class="std std-ref">Backups of mciwb-server</span></a>).</p>
+<p>The world is upgraded when a newer release opens it. Worlds cannot be
+downgraded, so take a backup first (see <a class="reference internal" href="../how-to/backup.html#backups"><span class="std std-ref">Back up and restore</span></a>).</p>
 </section>
-<section id="running-your-own-server">
-<h2>Running your own Server<a class="headerlink" href="#running-your-own-server" title="Link to this heading">#</a></h2>
-<p>TODO</p>
-</section>
-<section id="backups-of-your-own-custom-server">
-<span id="my-server-backups"></span><h2>Backups of your own custom server<a class="headerlink" href="#backups-of-your-own-custom-server" title="Link to this heading">#</a></h2>
-<p>TODO</p>
+<section id="a-server-that-mciwb-did-not-start">
+<h2>A server that mciwb did not start<a class="headerlink" href="#a-server-that-mciwb-did-not-start" title="Link to this heading">#</a></h2>
+<p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> only need RCON, so they work with any
+Java Edition server: give them <code class="docutils literal notranslate"><span class="pre">--server</span></code>, <code class="docutils literal notranslate"><span class="pre">--port</span></code> and the password
+(see <a class="reference internal" href="../how-to/run-server.html#run-server"><span class="std std-ref">Run a server</span></a>). What differs is everything that uses the server’s files:</p>
+<ul>
+<li><p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code>, <code class="docutils literal notranslate"><span class="pre">stop</span></code> and <code class="docutils literal notranslate"><span class="pre">restore</span></code> manage a Podman container on
+this machine, and nothing else.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">backup</span></code> zips the world folder of a server on this machine: give
+it <code class="docutils literal notranslate"><span class="pre">--folder</span></code> and the server’s RCON <code class="docutils literal notranslate"><span class="pre">--port</span></code>.</p></li>
+<li><p>Renders read blocks from the world’s files when they can, which is fast,
+and over RCON otherwise, which is limited to 32768 blocks at a time. In a
+script, point mciwb at the files if they are on this machine:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="n">world</span><span class="o">.</span><span class="n">world_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="s2">"/my/server/world"</span><span class="p">)</span>
+</pre></div>
+</div>
+</li>
+</ul>
 </section>
 </section>
 
@@ -592,15 +605,15 @@ release opens it. Worlds cannot be downgraded, so take a backup first
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Variable Scope</p>
+        <p class="prev-next-title">What mciwb is for</p>
       </div>
     </a>
     <a class="right-next"
-       href="../reference.html"
+       href="coordinates.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Reference</p>
+        <p class="prev-next-title">Coordinates</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -623,11 +636,10 @@ release opens it. Worlds cannot be downgraded, so take a backup first
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#configuration-of-the-default-server">Configuration of the default server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-mciwb-start-makes">What <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> makes</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-rcon-password">The RCON password</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#minecraft-version">Minecraft version</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#running-your-own-server">Running your own Server</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#backups-of-your-own-custom-server">Backups of your own custom server</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#a-server-that-mciwb-did-not-start">A server that mciwb did not start</a></li>
 </ul>
   </nav></div>
 

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Minecraft’s Coordinate System &#8212; mciwb 0.9.2.dev156+g43a8d3860 documentation</title>
+    <title>Coordinates &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=adb57979"></script>
+    <script src="../_static/documentation_options.js?v=37469d37"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -58,7 +58,7 @@
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
     <link rel="next" title="Architectural Decision Records" href="decisions.html" />
-    <link rel="prev" title="Explanations" href="../explanations.html" />
+    <link rel="prev" title="The server and its settings" href="server-config.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -421,18 +421,15 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Minecraft’s Coordinate System</a></li>
+<li class="toctree-l1"><a class="reference internal" href="scope.html">What mciwb is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="server-config.html">The server and its settings</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Coordinates</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="decisions.html">Architectural Decision Records</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0001-record-architecture-decisions.html">1. Record architecture decisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0002-switched-to-python-copier-template.html">2. Adopt python-copier-template for project structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0003-keep-mcipc-use-mcwb-item.html">3. Keep mcipc for RCON, take block identifiers from mcwb</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="docs-structure.html">About the documentation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mcee.html">Comparison with Minecraft Education Edition</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mcipc.html">MCIPC Client object</a></li>
-<li class="toctree-l1"><a class="reference internal" href="scope.html">Variable Scope</a></li>
-<li class="toctree-l1"><a class="reference internal" href="server-config.html">Minecraft Server Config</a></li>
 </ul>
 </div>
 </nav></div>
@@ -476,7 +473,7 @@
     
     <li class="breadcrumb-item"><a href="../explanations.html" class="nav-link">Explanations</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Minecraft’s Coordinate System</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Coordinates</span></li>
   </ul>
 </nav>
 </div>
@@ -493,124 +490,80 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="minecraft-s-coordinate-system">
-<span id="coordinates"></span><h1>Minecraft’s Coordinate System<a class="headerlink" href="#minecraft-s-coordinate-system" title="Link to this heading">#</a></h1>
-<p>To get into programming blocks in the Minecraft world you will need to
-understand how to refer to a particular block in the world.</p>
-<p>For help in understanding this lets turn on some diagnostic information in
-the Minecraft client by hitting the F3 key. You will see panels of text on
-the left and right. Use F3 again to hide the diagnostic information.</p>
-<p>In the picture below we have picked out the information regarding player’s
-position and which direction they are facing, plus the target block position.</p>
-<a class="reference internal image-reference" href="../_images/coords.excalidraw.png"><img alt="Coordinate System Diagnostics" class="align-center" src="../_images/coords.excalidraw.png" style="width: 700px;" />
-</a>
-<section id="cardinals">
-<h2>Cardinals<a class="headerlink" href="#cardinals" title="Link to this heading">#</a></h2>
-<p>The cardinal directions are North East South and West. They are used on maps
-in the real world where North is the direction that a magnetic compass points.</p>
-<p>Minecraft uses the same cardinal directions, you can see in the picture above
-that the player is facing North. In the MCIWB world North is facing along the
-shore with the sea to your right. Its useful to keep in mind the arrangement
-of the cardinals which is as follows:</p>
-<a class="reference internal image-reference" href="../_images/compass.png"><img alt="Compass" class="align-center" src="../_images/compass.png" style="width: 250px;" />
-</a>
-<p>From the above you can see that facing North means that:</p>
+  <section id="coordinates">
+<span id="id1"></span><h1>Coordinates<a class="headerlink" href="#coordinates" title="Link to this heading">#</a></h1>
+<p>Every block in a Minecraft world has a position: three whole numbers x, y
+and z.</p>
 <ul class="simple">
-<li><p>moving to the right is traveling East</p></li>
-<li><p>moving to the left is traveling West</p></li>
-<li><p>moving forward is traveling North</p></li>
-<li><p>moving backward is traveling South</p></li>
+<li><p><strong>x</strong> grows to the <strong>east</strong></p></li>
+<li><p><strong>y</strong> grows <strong>upwards</strong></p></li>
+<li><p><strong>z</strong> grows to the <strong>south</strong>, so north is towards negative z</p></li>
 </ul>
-<p>Generally, when describing things we will usually face North because it is
-easy to relate the directions back to the above picture.</p>
+<a class="reference internal image-reference" href="../_images/compass.png"><img alt="a compass: north at the top, east on the right" class="align-center" src="../_images/compass.png" style="width: 250px;" />
+</a>
+<p>In a normal world y runs from -64 to 319, and sea level is y = 63. In a
+flat world the top of the ground is at y = -61. The <a class="reference external" href="https://minecraft.wiki/w/Coordinates">Minecraft wiki</a> has more.</p>
+<section id="finding-a-position-in-the-game">
+<h2>Finding a position in the game<a class="headerlink" href="#finding-a-position-in-the-game" title="Link to this heading">#</a></h2>
+<p>Press F3 in the Minecraft client. The debug screen shows the position of
+your player’s feet, the direction you face, and the position of the block
+that you are looking at, as “Targeted Block”:</p>
+<a class="reference internal image-reference" href="../_images/coords.excalidraw.png"><img alt="the F3 debug screen, with the player's position and facing on the left and the targeted block on the right" class="align-center" src="../_images/coords.excalidraw.png" style="width: 700px;" />
+</a>
+<p>Here the player stands at x 653, y 72, z -1640 facing north, and looks at
+the block at 653, 74, -1643: 2 blocks up and 3 to the north.</p>
 </section>
-<section id="id1">
-<h2>Coordinates<a class="headerlink" href="#id1" title="Link to this heading">#</a></h2>
-<p>A <strong>coordinate</strong> is a set of 3 numbers named X, Y, Z that represent a
-position in the world. In Minecraft they represent the position of a block
-(even if that block contains air!).</p>
-<p>The previous screenshot shows the player’s position As
-653 72 -1640. This is shorthand for X=653, Y=72, Z=-1640. Strictly speaking
-it is the position of the player’s feet as a player is 2 blocks tall.</p>
-<p>There is a direct relationship between the Cardinals and the coordinate system
-as follows:</p>
-<blockquote>
-<div><ul class="simple">
-<li><p>Moving East increases your X coordinate, so West decreases X</p></li>
-<li><p>Moving Up increases your Y coordinate, so Down decreases Y</p></li>
-<li><p>Moving South increases your Z coordinate, so North decreases Z</p></li>
-</ul>
-</div></blockquote>
-<p>The minecraft Wiki has a useful diagram of the coordinate system, see
-<a class="reference external" href="https://minecraft.wiki/w/Coordinates">https://minecraft.wiki/w/Coordinates</a>.</p>
-<p>If you consider the coordinate X=0, Y=0, Z=0 to be the centre of the world
-then our player’s position is 653 blocks to the East of the centre, 72 blocks
-above the centre and 1640 blocks North the centre. Note that the Z
-coordinate is negative because it is North of the centre and moving North
-decreases the Z coordinate.</p>
+<section id="vec3-and-direction">
+<h2>Vec3 and Direction<a class="headerlink" href="#vec3-and-direction" title="Link to this heading">#</a></h2>
+<p>In mciwb a position is a <code class="docutils literal notranslate"><span class="pre">Vec3(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code>. A <code class="docutils literal notranslate"><span class="pre">Vec3</span></code> is also used for the
+difference between two positions, and they add, subtract and multiply by a
+number:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">feet</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">653</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="o">-</span><span class="mi">1640</span><span class="p">)</span>
+<span class="n">target</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">653</span><span class="p">,</span> <span class="mi">74</span><span class="p">,</span> <span class="o">-</span><span class="mi">1643</span><span class="p">)</span>
+<span class="n">target</span> <span class="o">-</span> <span class="n">feet</span>                   <span class="c1"># Vec3(x=0, y=2, z=-3)</span>
+<span class="n">feet</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="o">-</span><span class="mi">3</span><span class="p">)</span>           <span class="c1"># the target again</span>
+</pre></div>
+</div>
+<p><code class="docutils literal notranslate"><span class="pre">Direction</span></code> names the six unit vectors: <code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code> is <code class="docutils literal notranslate"><span class="pre">Vec3(0,</span>
+<span class="pre">0,</span> <span class="pre">-1)</span></code>, <code class="docutils literal notranslate"><span class="pre">SOUTH</span></code> (0, 0, 1), <code class="docutils literal notranslate"><span class="pre">EAST</span></code> (1, 0, 0), <code class="docutils literal notranslate"><span class="pre">WEST</span></code> (-1, 0, 0),
+<code class="docutils literal notranslate"><span class="pre">UP</span></code> (0, 1, 0) and <code class="docutils literal notranslate"><span class="pre">DOWN</span></code> (0, -1, 0). They make positions easy to read:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">feet</span> <span class="o">+</span> <span class="n">Direction</span><span class="o">.</span><span class="n">DOWN</span>               <span class="c1"># the block that the player stands on</span>
+<span class="n">feet</span> <span class="o">+</span> <span class="n">Direction</span><span class="o">.</span><span class="n">NORTH</span> <span class="o">*</span> <span class="mi">5</span>          <span class="c1"># 5 blocks to the north</span>
+<span class="n">feet</span> <span class="o">+</span> <span class="n">Direction</span><span class="o">.</span><span class="n">EAST</span> <span class="o">*</span> <span class="mi">3</span> <span class="o">+</span> <span class="n">Direction</span><span class="o">.</span><span class="n">UP</span> <span class="o">*</span> <span class="mi">2</span>
+</pre></div>
+</div>
+<p>Build scripts usually name one position, the origin of the build, and work
+out every other position from it, so that changing one line moves the
+whole build.</p>
 </section>
-<section id="vector-math">
-<h2>Vector Math<a class="headerlink" href="#vector-math" title="Link to this heading">#</a></h2>
-<p>It is more useful to think of a coordinate as a vector. A 3D vector is a
-set of 3 numbers that represents a direction and distance in 3d space.
-The coordinates we discussed above can be thought of as a vector from the
-0, 0, 0 centre point of the world.</p>
-<p>The reason vectors are useful is that you can use addition and subtraction
-(and other operations) to do useful things with them, we will show one
-example here.</p>
-<p>Note the coordinates of the target block in the screenshot above are
-653 74 -1643. The target
-block is the block that the player is looking at and is highlighted with
-a black outline (it is the block you will hit if you click left button).</p>
-<p>You can subtraction of coordinates to work out distances between them.
-If we subtract the player’s position from the target block’s position we get:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">X</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">Y</span><span class="o">=</span><span class="mi">2</span><span class="p">,</span> <span class="n">Z</span><span class="o">=-</span><span class="mf">3.</span>
+<section id="boxes">
+<h2>Boxes<a class="headerlink" href="#boxes" title="Link to this heading">#</a></h2>
+<p>A <code class="docutils literal notranslate"><span class="pre">Volume</span></code> is a box of blocks, given by two opposite corners. Both corners
+are part of the box, so a box from x = 0 to x = 10 is 11 blocks wide:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+
+<span class="n">box</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">5</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">box</span><span class="o">.</span><span class="n">start</span>                       <span class="c1"># Vec3(x=0, y=64, z=0): the lowest corner</span>
+<span class="n">box</span><span class="o">.</span><span class="n">end</span>                         <span class="c1"># Vec3(x=10, y=70, z=5): the highest</span>
+<span class="n">box</span><span class="o">.</span><span class="n">size</span>                        <span class="c1"># Vec3(x=11, y=7, z=6)</span>
 </pre></div>
 </div>
-<p>So this is the difference between the player’s position and
-the target block’s position. The difference between to positions is how frameborder
-apart they are so this tells us that the target block is 2 blocks above the
-player and 3 blocks to the North of the player. <strong>Don’t worry!</strong>, we won’t have
-to do any math like that because Python will do it all for us.</p>
+<p>The corners can be given in either order. <code class="docutils literal notranslate"><span class="pre">start</span></code> is always the bottom
+north west corner and <code class="docutils literal notranslate"><span class="pre">end</span></code> the top south east one. The builders return
+the box that they built in as a <code class="docutils literal notranslate"><span class="pre">Volume</span></code>.</p>
+<p>The builders that cover a rectangle of ground (roofs and foundations) also
+take two opposite corners, and use the y of the first one only.</p>
 </section>
-<section id="using-coordinates-vectors-in-python">
-<h2>Using Coordinates (Vectors) in Python<a class="headerlink" href="#using-coordinates-vectors-in-python" title="Link to this heading">#</a></h2>
-<p>In MCIWB Python we have a class called Vec3 to represent a set of Coordinates.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>A class is just a type of thing that Python can understand. We will
-go into detail on the meaning of class in an advanced tutorial.</p>
-</div>
-<p>You can create a Vec3 by typing at the Python prompt for example this is
-the Vec3 representing my Player’s position in the screenshot above:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">Vec3</span><span class="p">(</span><span class="mi">653</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="o">-</span><span class="mi">1640</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>Note that like the shortcuts before, we did not specify X, Y, Z but you can
-see if you type the above that it is creating a Vec3 and puts the values
-in to X , Y, Z in that order:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">653</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="o">-</span><span class="mi">1640</span><span class="p">)</span>
-<span class="n">Out</span><span class="p">[</span><span class="mi">2</span><span class="p">]:</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">653</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mi">1640</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>You can use a Vec3 to ask for information about a block in the world e.g.:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="n">world</span><span class="o">.</span><span class="n">get_block</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">646</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mi">1638</span><span class="p">))</span>
-<span class="n">Out</span><span class="p">[</span><span class="mi">3</span><span class="p">]:</span> <span class="o">&lt;</span><span class="n">Item</span><span class="o">.</span><span class="n">CACTUS</span><span class="p">:</span> <span class="s1">'minecraft:cactus'</span><span class="o">&gt;</span>
-</pre></div>
-</div>
-<p>Also you can get the location of things, like the player:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">world</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span>
-<span class="n">Out</span><span class="p">[</span><span class="mi">1</span><span class="p">]:</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="o">=</span><span class="mi">646</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">72</span><span class="p">,</span> <span class="n">z</span><span class="o">=-</span><span class="mi">1640</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>You can combine the above two commands and find out what type of block the
-player is standing on:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">In</span> <span class="p">[</span><span class="mi">5</span><span class="p">]:</span> <span class="n">world</span><span class="o">.</span><span class="n">get_block</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span> <span class="o">+</span> <span class="n">Direction</span><span class="o">.</span><span class="n">DOWN</span><span class="p">)</span>
-<span class="n">Out</span><span class="p">[</span><span class="mi">5</span><span class="p">]:</span> <span class="o">&lt;</span><span class="n">Item</span><span class="o">.</span><span class="n">SAND</span><span class="p">:</span> <span class="s1">'minecraft:sand'</span><span class="o">&gt;</span>
-</pre></div>
-</div>
-<p>Note the use of addition of the Direction.DOWN to get the block below the
-player’s feet.</p>
+<section id="arrays-of-blocks">
+<h2>Arrays of blocks<a class="headerlink" href="#arrays-of-blocks" title="Link to this heading">#</a></h2>
+<p>Functions that read or write many blocks at once use 3D arrays, indexed
+<code class="docutils literal notranslate"><span class="pre">[x][y][z]</span></code> from the bottom north west corner: the cuboids that <code class="docutils literal notranslate"><span class="pre">grab</span></code>
+returns and <code class="docutils literal notranslate"><span class="pre">Blocks</span></code> places, and the <code class="docutils literal notranslate"><span class="pre">blocks</span></code> of a
+<a class="reference internal" href="../reference/api/builders/schematic.html#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a>. A <a class="reference internal" href="../reference/api/render.html#mciwb.BlockGrid" title="mciwb.BlockGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockGrid</span></code></a>, which
+<a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.scan</span></code></a> and <a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.render" title="mciwb.Iwb.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.render</span></code></a> return, is indexed with a world position instead:
+<code class="docutils literal notranslate"><span class="pre">grid[Vec3(653,</span> <span class="pre">74,</span> <span class="pre">-1643)]</span></code> is the name of the block there.</p>
 </section>
 </section>
 
@@ -625,12 +578,12 @@ player’s feet.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="../explanations.html"
+       href="server-config.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">Explanations</p>
+        <p class="prev-next-title">The server and its settings</p>
       </div>
     </a>
     <a class="right-next"
@@ -661,10 +614,10 @@ player’s feet.</p>
   </div>
   <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
     <ul class="pst-show_toc_level nav section-nav flex-column">
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#cardinals">Cardinals</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#id1">Coordinates</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vector-math">Vector Math</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#using-coordinates-vectors-in-python">Using Coordinates (Vectors) in Python</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#finding-a-position-in-the-game">Finding a position in the game</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#vec3-and-direction">Vec3 and Direction</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#boxes">Boxes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#arrays-of-blocks">Arrays of blocks</a></li>
 </ul>
   </nav></div>
 

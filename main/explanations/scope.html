@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Variable Scope &#8212; mciwb 0.9.2.dev156+g43a8d3860 documentation</title>
+    <title>What mciwb is for &#8212; mciwb 0.9.2.dev169+ge13ce322d documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=adb57979"></script>
+    <script src="../_static/documentation_options.js?v=37469d37"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,8 +57,8 @@
     <link rel="icon" href="../_static/logo.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Minecraft Server Config" href="server-config.html" />
-    <link rel="prev" title="MCIPC Client object" href="mcipc.html" />
+    <link rel="next" title="The server and its settings" href="server-config.html" />
+    <link rel="prev" title="Explanations" href="../explanations.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
   <meta name="docsearch:language" content="en"/>
@@ -421,18 +421,15 @@
      aria-label="Section Navigation">
   <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
-<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Minecraft’s Coordinate System</a></li>
+<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">What mciwb is for</a></li>
+<li class="toctree-l1"><a class="reference internal" href="server-config.html">The server and its settings</a></li>
+<li class="toctree-l1"><a class="reference internal" href="coordinates.html">Coordinates</a></li>
 <li class="toctree-l1 has-children"><a class="reference internal" href="decisions.html">Architectural Decision Records</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0001-record-architecture-decisions.html">1. Record architecture decisions</a></li>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0002-switched-to-python-copier-template.html">2. Adopt python-copier-template for project structure</a></li>
 <li class="toctree-l2"><a class="reference internal" href="decisions/0003-keep-mcipc-use-mcwb-item.html">3. Keep mcipc for RCON, take block identifiers from mcwb</a></li>
 </ul>
 </details></li>
-<li class="toctree-l1"><a class="reference internal" href="docs-structure.html">About the documentation</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mcee.html">Comparison with Minecraft Education Edition</a></li>
-<li class="toctree-l1"><a class="reference internal" href="mcipc.html">MCIPC Client object</a></li>
-<li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Variable Scope</a></li>
-<li class="toctree-l1"><a class="reference internal" href="server-config.html">Minecraft Server Config</a></li>
 </ul>
 </div>
 </nav></div>
@@ -476,7 +473,7 @@
     
     <li class="breadcrumb-item"><a href="../explanations.html" class="nav-link">Explanations</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Variable Scope</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">What mciwb is for</span></li>
   </ul>
 </nav>
 </div>
@@ -493,31 +490,65 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="variable-scope">
-<h1>Variable Scope<a class="headerlink" href="#variable-scope" title="Link to this heading">#</a></h1>
-<p>A variable is usually only available in the scope in which it is defined.</p>
-<p>For example, consider the following code:</p>
-<div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="linenos">1</span><span class="k">def</span><span class="w"> </span><span class="nf">scope_test</span><span class="p">():</span>
-<span class="linenos">2</span>    <span class="c1"># this variable has is in the scope of function scope_test()</span>
-<span class="linenos">3</span>    <span class="n">my_value</span> <span class="o">=</span> <span class="mi">10</span>
-<span class="linenos">4</span>    <span class="nb">print</span><span class="p">(</span><span class="n">my_value</span><span class="p">)</span>
-<span class="linenos">5</span>
-<span class="linenos">6</span><span class="n">my_value</span> <span class="o">=</span> <span class="mi">5</span>
-<span class="linenos">7</span><span class="n">scope_test</span><span class="p">()</span>
-<span class="linenos">8</span><span class="nb">print</span><span class="p">(</span><span class="n">my_value</span><span class="p">)</span>
-</pre></div>
-</div>
-<p>This code will print 10 (from inside scope_test) and then 5
-(from outside scope_test). This demonstrates that there are two
-instances of <code class="docutils literal notranslate"><span class="pre">my_value</span></code>. One is scoped inside scope_test and the other is
-scoped outside scope_test (the global scope).</p>
-<p>Scoping is very useful because it means we do not need to always choose
-unique names for variables. I can use the variable name <code class="docutils literal notranslate"><span class="pre">my_value</span></code> in
-multiple functions and they will not interfere with each other.</p>
-<p>See here for a more detailed explanation:</p>
-<blockquote>
-<div><p><a class="reference external" href="https://www.w3schools.com/python/python_scope.asp">https://www.w3schools.com/python/python_scope.asp</a></p>
-</div></blockquote>
+  <section id="what-mciwb-is-for">
+<span id="scope"></span><h1>What mciwb is for<a class="headerlink" href="#what-mciwb-is-for" title="Link to this heading">#</a></h1>
+<p>mciwb is a toolkit for building in a Minecraft Java Edition world from
+Python scripts.</p>
+<p>It began as a project for teaching Python: an interactive prompt, a player
+in the world, and signs and levers that ran your code. What has worked best
+since is something else: large worlds built by scripts, many of them written
+by an AI agent. The castles and The Drowned Station in <a class="reference external" href="https://github.com/gilesknap/mciwb/tree/main/examples">examples</a> were built that
+way. mciwb and these documents now follow that use.</p>
+<section id="what-it-does">
+<h2>What it does<a class="headerlink" href="#what-it-does" title="Link to this heading">#</a></h2>
+<dl class="simple">
+<dt>Runs a server</dt><dd><p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> runs a Minecraft server in a Podman container, with no
+server to install or configure, and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">backup</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">restore</span></code>
+make experiments safe.</p>
+</dd>
+<dt>Builds from scripts</dt><dd><p>A script places blocks, boxes and shapes, or whole parts of a building
+with the builders: roofs, arches, columns, stairways, roads, and
+foundations that follow the ground. It can copy a piece of the world,
+turn it, and paste it elsewhere or save it as a schematic file.</p>
+</dd>
+<dt>Shows the result without the game</dt><dd><p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">render</span></code> draws a region to an image with world coordinates along
+its edges, and a script can read blocks back and check them. That is
+what lets an agent, which cannot see the game, build something, look at
+it, and put right what is wrong.</p>
+</dd>
+</dl>
+</section>
+<section id="how-it-works-and-what-follows">
+<h2>How it works, and what follows<a class="headerlink" href="#how-it-works-and-what-follows" title="Link to this heading">#</a></h2>
+<p>mciwb sends ordinary Minecraft commands (<code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code>, <code class="docutils literal notranslate"><span class="pre">clone</span></code>
+and the rest) to the server’s remote console, RCON. So:</p>
+<ul class="simple">
+<li><p>It needs no mods or plugins. It works with an unmodified server, and with
+any Java Edition server that has RCON switched on.</p></li>
+<li><p>It follows the current Minecraft release. Each mciwb release is tested
+with one Minecraft release, and its <code class="docutils literal notranslate"><span class="pre">Item</span></code> list has that release’s
+blocks.</p></li>
+<li><p>It is fast enough for big builds: one <code class="docutils literal notranslate"><span class="pre">fill</span></code> command places up to 32768
+blocks, and the castle in the examples, about 30,000 commands, takes 10
+to 15 seconds to build on the server’s own machine.</p></li>
+<li><p>It can do what commands can do, and no more. It cannot react to events in
+the game except by asking the server again and again. For game logic,
+have the script write a datapack, as The Drowned Station does.</p></li>
+</ul>
+</section>
+<section id="what-it-is-not">
+<h2>What it is not<a class="headerlink" href="#what-it-is-not" title="Link to this heading">#</a></h2>
+<ul class="simple">
+<li><p>Not for Bedrock Edition, or Minecraft Education Edition.</p></li>
+<li><p>Not a mod, and not a map editor that changes world files: the server does
+all the building. mciwb reads the world’s files to draw renders, and
+zips them for backups.</p></li>
+<li><p>Not a renderer of pretty pictures. Its images are for checking a build:
+each block is one flat colour, with no textures or lighting.</p></li>
+<li><p>No longer a Python course. The interactive classes still work, but they
+are frozen (see <a class="reference internal" href="../how-to/interactive-shell.html#interactive-shell"><span class="std std-ref">The interactive shell</span></a>).</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -531,12 +562,12 @@ multiple functions and they will not interfere with each other.</p>
                   
 <div class="prev-next-area">
     <a class="left-prev"
-       href="mcipc.html"
+       href="../explanations.html"
        title="previous page">
       <i class="fa-solid fa-angle-left"></i>
       <div class="prev-next-info">
         <p class="prev-next-subtitle">previous</p>
-        <p class="prev-next-title">MCIPC Client object</p>
+        <p class="prev-next-title">Explanations</p>
       </div>
     </a>
     <a class="right-next"
@@ -544,7 +575,7 @@ multiple functions and they will not interfere with each other.</p>
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Minecraft Server Config</p>
+        <p class="prev-next-title">The server and its settings</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>
@@ -558,6 +589,20 @@ multiple functions and they will not interfere with each other.</p>
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-does">What it does</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#how-it-works-and-what-follows">How it works, and what follows</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#what-it-is-not">What it is not</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 
