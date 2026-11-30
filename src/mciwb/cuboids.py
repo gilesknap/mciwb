@@ -405,8 +405,9 @@ class Blocks:
 
     def load_blocks(self, file: Path) -> None:
         """
-        Replace the blocks with those in a JSON file, and place them at the
-        same position. The blocks that were there before are not cleared.
+        Replace the blocks with those in a JSON file, and place them where
+        the blocks are now. The blocks that were there before are not
+        cleared.
 
         Args:
             file: The file to read, as saved by :func:`save_items`.
@@ -416,5 +417,8 @@ class Blocks:
         """
         cube = load_items(file)
         self.ncube = np.array(cube, dtype=Item)
+        # where the blocks are now, which is not where they were made if
+        # they have been moved
+        self.position = self.volume.position
         self._create()
         self._render()

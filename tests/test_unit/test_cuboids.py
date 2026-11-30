@@ -214,3 +214,17 @@ def test_move_along_two_axes_clears_all_that_is_left_behind(mock_client: MockCli
         (1, 2, 0),
         (2, 2, 0),
     }
+
+
+def test_load_blocks_places_them_where_the_blocks_have_moved_to(
+    mock_client: MockClient, tmp_path
+):
+    path = tmp_path / "cube.json"
+    save_items([[[Item.STONE]]], path)
+    blocks = Blocks(cast(Client, mock_client), Vec3(0, 0, 0), [[[Item.GLASS]]])
+    blocks.move(Vec3(3, 0, 0))
+
+    blocks.load_blocks(path)
+
+    assert stone_at(mock_client, Vec3(0, 0, 0), Vec3(5, 1, 1)) == {(3, 0, 0)}
+    assert blocks.volume.start == Vec3(3, 0, 0)
