@@ -6,9 +6,8 @@
 
 The tables below list every name in ``mciwb.imports``. Each name links to
 where it is documented: in this reference, or in the documentation of
-`mcwb <https://gilesknap.github.io/mcwb/main/>`_ or
-`mcipc <https://mcipc.readthedocs.io/en/latest/>`_ for the names that come
-from those libraries.
+`mcipc <https://mcipc.readthedocs.io/en/latest/>`_ for the two names that
+come from that library.
 
 World
 -----
@@ -26,22 +25,17 @@ See :doc:`world`.
 Positions, blocks and shapes
 ----------------------------
 
-These come from mcwb, and their documentation is on its site.
-
 .. autosummary::
     :nosignatures:
 
-    ~mcwb.Vec3
-    ~mcwb.Direction
-    ~mcwb.Item
-    ~mcwb.Volume
-    ~mcwb.Anchor3
-    ~mcwb.Planes3d
-    ~mcwb.Blocks
-    ~mcwb.polygon
-    ~mcwb.make_tunnel
+    ~mciwb.geometry.Vec3
+    ~mciwb.geometry.Direction
+    ~mciwb.item.Item
+    ~mciwb.geometry.Volume
+    ~mciwb.geometry.Anchor3
+    ~mciwb.shapes.polygon
 
-mcwb's documentation is brief, so in short:
+See :doc:`geometry`, :doc:`item` and :doc:`shapes`. In short:
 
 - ``Vec3(x, y, z)`` is a position or an offset. Y is up. It supports ``+``,
   ``-`` and ``* number``.
@@ -53,59 +47,32 @@ mcwb's documentation is brief, so in short:
 - ``Volume.from_corners(a, b)`` is a box of blocks, and its ``fill(client,
   item)`` fills it. ``Anchor3`` says which corner or face of a box a
   position refers to, for example ``Anchor3.BOTTOM_NW``.
-- ``Blocks(client, position, cuboid)`` places a 3D array of items in the
-  world.
 - ``polygon(client, center, height, diameter, sides=4, direction=UP,
-  item=..., mode=FillMode.KEEP)`` builds a hollow prism, and
-  ``make_tunnel(client, profile, start, direction=..., length=...)``
-  extrudes a 2D profile.
+  item=..., mode=FillMode.KEEP)`` builds a hollow prism.
 
-Four more names from mcwb have no entry in its documentation:
+Cuboids (frozen)
+----------------
 
-.. py:currentmodule:: mciwb.imports
+.. autosummary::
+    :nosignatures:
 
-.. py:data:: Cuboid
+    ~mciwb.cuboids.Blocks
+    ~mciwb.cuboids.grab
+    ~mciwb.cuboids.save_items
+    ~mciwb.cuboids.load_items
+    ~mciwb.geometry.Planes3d
 
-    The type of a 3D array of :class:`~mcwb.Item`, indexed
-    ``cuboid[x][y][z]``: nested lists, or a :class:`numpy.ndarray`. It is
-    what :func:`grab` returns and what :class:`~mcwb.Blocks` places.
+and :data:`~mciwb.geometry.Cuboid`, the type of a 3D array of
+:class:`~mciwb.item.Item`. ``Blocks(client, position, cuboid)`` places one
+in the world, and ``grab(client, vol)`` reads one.
 
-.. py:function:: grab(client, vol)
-
-    Read the blocks of a region of the world, one block at a time.
-
-    :param client: The RCON client, from :func:`~mciwb.get_client`.
-    :param vol: The :class:`~mcwb.Volume` to read.
-    :returns: A :data:`Cuboid` of :class:`~mcwb.Item`. Block states such
-        as the facing of stairs are not read: for those use
-        :meth:`Schematic.from_world() <mciwb.builders.Schematic.from_world>`.
-
-.. py:function:: save_items(items, filename)
-
-    Save a cuboid, a profile (a 2D list) or a row (a list) of
-    :class:`~mcwb.Item` to a JSON file.
-
-    :param items: The items to save.
-    :param filename: The file to write.
-    :raises ValueError: If *items* is not a regular 1D, 2D or 3D array of
-        items.
-
-.. py:function:: load_items(filename, dimensions=None)
-
-    Load the items that :func:`save_items` saved.
-
-    :param filename: The file to read.
-    :param dimensions: If given, the number of dimensions (1, 2 or 3) that
-        the file must hold.
-    :returns: The row, profile or cuboid of :class:`~mcwb.Item`.
-    :raises ValueError: If the file does not hold items, or holds a
-        different number of dimensions from *dimensions*.
+See :doc:`cuboids`. :class:`~mciwb.builders.Schematic` is their successor.
 
 Command modes
 -------------
 
 These come from mcipc. :class:`~mcipc.rcon.enumerations.FillMode` is the
-*mode* of :func:`~mcwb.polygon` and of
+*mode* of :func:`~mciwb.shapes.polygon` and of
 :meth:`Placer.fill() <mciwb.builders.Placer.fill>`.
 
 .. autosummary::

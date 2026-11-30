@@ -293,7 +293,7 @@ MODULE = game.Module(
 | `datapack` | the datapack's own checks of every function line and name |
 | `functions` | `pack.mcmeta` and the tags read as JSON; every function a tag or a line names exists |
 | `build` | the whole build runs against the fake client, the datapack is installed and seen to load, no command is too long for RCON or outside the loaded box, and the station's box is left forceloaded |
-| `names` | every block and item named by the pack's functions and the build's commands is one that mcwb's `Item` knows, for the Minecraft release `Item` was made from |
+| `names` | every block and item named by the pack's functions and the build's commands is one that mciwb's `Item` knows, for the Minecraft release `Item` was made from |
 
 **Live checks** work each mechanism in place over RCON. They refuse to
 run with a player online or with a run in progress (`FORCE=1` overrides),

@@ -2,8 +2,9 @@
 
 mciwb (Minecraft Interactive World Builder) builds things in a Minecraft Java
 Edition world from Python, over RCON. It is built on
-[mcwb](https://github.com/gilesknap/mcwb) (geometry, blocks, bulk building) and
 [mcipc](https://github.com/conqp/mcipc) (the RCON client and command wrappers).
+The geometry, items and shapes that used to be the mcwb library are now part
+of mciwb: `mciwb.geometry`, `mciwb.item`, `mciwb.shapes` and `mciwb.cuboids`.
 
 ## Development
 
@@ -27,8 +28,10 @@ uv run tox -e docs               # docs build, warnings are errors
   paths on its host, so from the devcontainer only folders mounted at the
   same path work: the system tests use `/tmp/test-mc-servers`.
 - The Minecraft release (`MINECRAFT_VERSION`, `SERVER_IMAGE` in
-  `src/mciwb/server.py`) must match `mcwb.MINECRAFT_VERSION`, the release that
-  `mcwb.Item` was generated from. A unit test checks this.
+  `src/mciwb/server.py`) must match `mciwb.item.MINECRAFT_VERSION`, the
+  release that `Item` was generated from. A unit test checks this. To
+  regenerate `src/mciwb/item.py` for a new release, run
+  `uv run python scripts/generate_items.py`.
 - Commit in small logical steps; never commit to main.
 
 ## Building something
@@ -131,9 +134,9 @@ assert grid[a + Vec3(2, 1, 2)] == "minecraft:gold_block"
   `Direction.cardinals()` lists the four compass directions.
 - The default flat test world's ground is y = -61; in the default normal
   world (seed 0) the spawn point is (632, 73, -1658).
-- Blocks are `mcwb.Item` members (`Item.STONE`, `Item.CHERRY_PLANKS` ...), or
+- Blocks are `Item` members (`Item.STONE`, `Item.CHERRY_PLANKS` ...), or
   `"minecraft:..."` strings. `Item` covers every block in
-  `mcwb.MINECRAFT_VERSION`. Block states go in `set_block(..., nbt=[...])`,
+  `mciwb.item.MINECRAFT_VERSION`. Block states go in `set_block(..., nbt=[...])`,
   e.g. `nbt=["half=top"]`, and `facing=` takes a Direction.
 - `world.set_block` returns False (and logs the server error) when the server
   rejects a placement. Commands only work in loaded chunks: near a player, or
@@ -144,7 +147,7 @@ assert grid[a + Vec3(2, 1, 2)] == "minecraft:gold_block"
 
 ## Building blocks
 
-From `mciwb.imports` (all re-exported from mcwb or mciwb):
+From `mciwb.imports`:
 
 - `polygon(client, center, height, diameter, sides=4, direction=UP, item=...,
   mode=FillMode.KEEP)`: a hollow prism. Also good for floors and clearing
