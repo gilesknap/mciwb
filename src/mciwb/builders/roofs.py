@@ -25,6 +25,8 @@ Each function returns the bounding box of the blocks it placed, as a
 
 from __future__ import annotations
 
+from math import floor
+
 from mciwb.builders.blockstate import Block, BlockState, slab_of, stair_shapes
 from mciwb.builders.placer import Placer
 from mciwb.geometry import Vec3, Volume
@@ -35,8 +37,8 @@ __all__ = ["flat_roof", "gable_roof", "hip_roof"]
 
 def _footprint(start: Vec3, end: Vec3, overhang: int) -> tuple[int, int, int, int]:
     """(x1, z1, x2, z2) with x1 <= x2 and z1 <= z2, expanded by overhang"""
-    x1, x2 = sorted((int(start.x), int(end.x)))
-    z1, z2 = sorted((int(start.z), int(end.z)))
+    x1, x2 = sorted((floor(start.x), floor(end.x)))
+    z1, z2 = sorted((floor(start.z), floor(end.z)))
     if overhang < 0:
         raise ValueError("overhang must not be negative")
     return x1 - overhang, z1 - overhang, x2 + overhang, z2 + overhang
@@ -147,7 +149,7 @@ def gable_roof(
             return c, a
 
     placer = Placer()
-    base_y = int(start.y) + 1
+    base_y = floor(start.y) + 1
     slope = BlockState.of(stairs, half="bottom", shape="straight")
     ridge_state = _ridge_state(stairs, ridge)
     core_state = _ridge_core(ridge_state)
@@ -242,7 +244,7 @@ def hip_roof(
     """
     x1, z1, x2, z2 = _footprint(start, end, overhang)
     placer = Placer()
-    base_y = int(start.y) + 1
+    base_y = floor(start.y) + 1
     slope = BlockState.of(stairs, half="bottom")
     ridge_state = _ridge_state(stairs, ridge)
     core_state = _ridge_core(ridge_state)
@@ -326,7 +328,7 @@ def flat_roof(
     """
     x1, z1, x2, z2 = _footprint(start, end, overhang)
     placer = Placer()
-    y = int(start.y) + 1
+    y = floor(start.y) + 1
     placer.fill(Vec3(x1, y, z1), Vec3(x2, y, z2), block)
 
     if parapet is not None and parapet_height > 0:

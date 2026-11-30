@@ -970,3 +970,25 @@ def test_imports_reexports_all_builders():
     assert set(builders.__all__) <= set(imports.__all__)
     for name in builders.__all__:
         assert getattr(imports, name) is getattr(builders, name)
+
+
+def test_roofs_and_foundation_round_fractions_down(mock_client: MockClient):
+    """like the other builders: -2.5 is in block -3, where int() gives -2"""
+    start, end = Vec3(-2.5, -0.5, -3.5), Vec3(1.5, -0.5, 0.5)
+    box = (Vec3(-3, 0, -4), Vec3(1, 0, 0))
+
+    volume = flat_roof(start, end)
+    assert (volume.start, volume.end) == box
+
+    volume = gable_roof(start, end)
+    assert (volume.start.x, volume.start.y, volume.start.z) == (-3, 0, -4)
+    assert (volume.end.x, volume.end.z) == (1, 0)
+
+    volume = hip_roof(start, end)
+    assert (volume.start.x, volume.start.y, volume.start.z) == (-3, 0, -4)
+    assert (volume.end.x, volume.end.z) == (1, 0)
+
+    # the ground is at the top of the foundation, so it is one layer
+    mock_client.fill(Vec3(-10, -10, -10), Vec3(9, -1, 9), Item.DIRT)
+    volume = foundation(start, end)
+    assert (volume.start, volume.end) == (Vec3(-3, -1, -4), Vec3(1, -1, 0))
