@@ -33,7 +33,8 @@ makes the player an operator in creative mode.
 
 A script that is not run by `mciwb run` connects itself:
 `world = Iwb()` (`Iwb(server, port, passwd)` for another server), and calls
-`world.stop()` at the end.
+`world.stop()` at the end. `Iwb()` takes the password from `$MCIWB_PASSWORD`,
+else `default_pass`, like `mciwb run`.
 
 ## Placing blocks
 

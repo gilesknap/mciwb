@@ -47,6 +47,10 @@ Defaults
 
 .. autodata:: mciwb.server.def_pass
 
+.. autodata:: mciwb.server.PASSWORD_ENV
+
+.. autofunction:: mciwb.server.default_password
+
 .. autodata:: mciwb.server.def_world_type
 
 .. autodata:: mciwb.server.server_name

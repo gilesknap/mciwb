@@ -23,8 +23,8 @@ from mciwb.render import render, scan
 from mciwb.server import (
     HOST,
     backup_folder_default,
-    def_pass,
     def_port,
+    default_password,
     default_server_folder,
 )
 from mciwb.signs import Signs
@@ -117,7 +117,10 @@ class Iwb:
             the server that ``mciwb start`` runs on this machine.
         port: The RCON port of the server (not the game port that players
             use, which is one higher for a ``mciwb start`` server).
-        passwd: The RCON password of the server.
+        passwd: The RCON password of the server. Defaults to the
+            ``MCIWB_PASSWORD`` environment variable, or to ``default_pass``
+            if that is not set, as the ``mciwb`` commands do. It is never
+            logged.
 
     Raises:
         ConnectionRefusedError: If nothing is listening on that port, for
@@ -128,7 +131,7 @@ class Iwb:
 
         from mciwb.imports import Item, Iwb, Vec3
 
-        world = Iwb("localhost", 20100, "default_pass")
+        world = Iwb()  # or Iwb("localhost", 20100, "my_password")
         world.set_block(Vec3(0, 70, 0), Item.GOLD_BLOCK)
         world.stop()
     """
@@ -136,13 +139,13 @@ class Iwb:
     the_world: "Iwb" = None  # type: ignore
 
     def __init__(
-        self, server: str = HOST, port: int = def_port, passwd: str = def_pass
+        self, server: str = HOST, port: int = def_port, passwd: str | None = None
     ) -> None:
         Iwb.the_world = self
 
         self._server: str = server
         self._port: int = port
-        self._passwd: str = passwd
+        self._passwd: str = default_password() if passwd is None else passwd
 
         self.connect()
 

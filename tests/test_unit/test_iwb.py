@@ -20,6 +20,7 @@ from mciwb.imports import (
     get_world,
 )
 from mciwb.monitor import Monitor
+from mciwb.server import PASSWORD_ENV, def_pass
 from tests.anvil_writer import write_world
 from tests.conftest import ENTITY_NAME
 from tests.mockclient import MockClient
@@ -38,6 +39,53 @@ def test_connect(world: Iwb, mock_client: MockClient):
     assert get_world() is world
     assert mock_client.gamerules["send_command_feedback"] is False
     assert "no players" in repr(world)
+
+
+@pytest.mark.parametrize(
+    "env, given, expected",
+    [
+        (None, None, def_pass),
+        ("", None, def_pass),
+        ("s3cret-Pa55", None, "s3cret-Pa55"),
+        ("s3cret-Pa55", "given", "given"),
+        # an empty password is still one that was given
+        ("s3cret-Pa55", "", ""),
+    ],
+)
+def test_password_default(
+    env: str | None,
+    given: str | None,
+    expected: str,
+    mock_client: MockClient,
+    monkeypatch: pytest.MonkeyPatch,
+    caplog: pytest.LogCaptureFixture,
+):
+    """
+    gilesknap/mciwb#172: with no passwd, Iwb uses MCIWB_PASSWORD and then the
+    default, like the CLI, and does not log it
+    """
+    seen = []
+
+    class RecordingClient(MockClient):
+        def __init__(self, host, port, passwd=None, timeout=None):
+            seen.append(passwd)
+            super().__init__(host, port, passwd, timeout)
+
+    monkeypatch.setattr(mciwb.iwb, "Client", RecordingClient)
+    if env is None:
+        monkeypatch.delenv(PASSWORD_ENV, raising=False)
+    else:
+        monkeypatch.setenv(PASSWORD_ENV, env)
+
+    with caplog.at_level("DEBUG"):
+        if given is None:
+            world = Iwb(mock_client.host, mock_client.port)
+        else:
+            world = Iwb(mock_client.host, mock_client.port, given)
+    world.stop()
+
+    assert seen == [expected]
+    assert "s3cret-Pa55" not in caplog.text
 
 
 def test_set_get_block(world: Iwb, mock_client: MockClient):

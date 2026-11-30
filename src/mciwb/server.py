@@ -54,6 +54,8 @@ STARTING_STATES = ("configured", "created", "initialized", "running", "restartin
 #: The default RCON password. Anyone who can reach the RCON port can run
 #: commands with it, so choose another for a server that others can reach.
 def_pass = "default_pass"
+#: The environment variable that holds the RCON password.
+PASSWORD_ENV = "MCIWB_PASSWORD"
 #: The default RCON port. The game port, which players connect to, is one
 #: higher: 20101.
 def_port = 20100
@@ -61,6 +63,17 @@ def_port = 20100
 def_world_type = "normal"
 # seconds to wait for a server to save and shut down before it is killed
 stop_timeout = 60
+
+
+def default_password() -> str:
+    """
+    The RCON password to use when none is given.
+
+    Returns:
+        The value of the ``MCIWB_PASSWORD`` environment variable, or
+        :data:`~mciwb.server.def_pass` if that is unset or empty.
+    """
+    return os.environ.get(PASSWORD_ENV) or def_pass
 
 
 class PodmanNotAvailableError(RuntimeError):

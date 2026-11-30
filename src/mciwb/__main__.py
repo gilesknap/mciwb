@@ -2,7 +2,6 @@
 The mciwb command line interface
 """
 
-import os
 import runpy
 import sys
 from pathlib import Path
@@ -25,21 +24,20 @@ from mciwb.render import VIEWS, render, scan
 from mciwb.server import (
     HOST,
     MINECRAFT_VERSION,
+    PASSWORD_ENV,
     MinecraftServer,
     PodmanNotAvailableError,
     backup_folder_default,
     def_pass,
     def_port,
     def_world_type,
+    default_password,
     default_server_folder,
     server_name,
 )
 from mciwb.threads import Client, set_client
 
 cli = typer.Typer(add_completion=False)
-
-#: the environment variable that holds the RCON password
-PASSWORD_ENV = "MCIWB_PASSWORD"
 
 PasswordOption = Annotated[
     str | None,
@@ -94,7 +92,7 @@ def _password(password: str | None, password_file: Path | None) -> str:
             log.error(f"the password file {password_file} has no password")
             raise typer.Exit(1)
         return lines[0]
-    return os.environ.get(PASSWORD_ENV) or def_pass
+    return default_password()
 
 
 def version_callback(value: bool):
