@@ -129,8 +129,8 @@ Scan and render
 
 See :doc:`render`.
 
-Interactive (frozen)
---------------------
+Interactive
+-----------
 
 .. autosummary::
     :nosignatures:
@@ -144,7 +144,8 @@ Interactive (frozen)
     ~mciwb.WallMaker
     ~mciwb.parse_nbt
 
-See :doc:`interactive`.
+See :doc:`interactive`. ``Signs``, ``CopyPaste`` and ``WallMaker``, for
+building by hand, are frozen.
 
 Not in ``mciwb.imports``
 ------------------------
