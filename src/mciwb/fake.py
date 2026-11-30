@@ -47,8 +47,11 @@ Import the names from this module, as none of them is in
 - Terrain. A cell that nothing has set reads as air: there is no ground,
   sea or sea bed, so this checks the logic of a build and not how it sits
   in a world.
-- Reading blocks back. :meth:`~mciwb.Iwb.get_block`,
-  :func:`~mciwb.render.scan` and ``clone`` get an empty reply: read the
+- Reading blocks back. The fake client has only the ``setblock`` and
+  ``fill`` command methods, so :meth:`~mciwb.Iwb.get_block` and
+  :func:`~mciwb.render.scan` over RCON, which read blocks with the
+  client's ``loot`` method, raise :exc:`AttributeError`. ``clone`` sent
+  as text is recorded, gets an empty reply and copies nothing. Read the
   blocks from the :class:`~mciwb.fake.FakeWorld`.
 - Entities, players' positions, scoreboards, bossbars, and ``data`` on
   anything but the one storage form above.
