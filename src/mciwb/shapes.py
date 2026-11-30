@@ -117,7 +117,9 @@ def poly_profile(
     vertices = list(zip(x_points, z_points, strict=True))
 
     profile = np.full(shape=(x_size, z_size), fill_value=Item.AIR, dtype=Item)
-    center = math.floor(x_size / 2), math.floor(z_size / 2)
+    # the cell of (0, 0), which is not the middle if the corners are not
+    # symmetrical about it: a triangle's are not
+    center = -min(x_points), -min(z_points)
 
     return poly_draw(profile, vertices, center, item, fill_item=fill_item)
 
