@@ -58,8 +58,9 @@ Linux
     ``systemctl --user enable podman-restart.service``.
 
 Windows
-    Use WSL2 with Ubuntu: ``wsl --install`` in PowerShell, which installs
-    the current Ubuntu (``wsl --list --online`` shows the others on offer).
+    Use WSL2 with Ubuntu: ``wsl --install -d Ubuntu`` in PowerShell, which
+    installs the current Ubuntu (``wsl --list --online`` shows the others on
+    offer).
     Then follow the Linux steps in the Ubuntu terminal, and install and run
     mciwb there too. If ``systemctl`` says that systemd is not running, add
     these lines to ``/etc/wsl.conf`` in Ubuntu, then run ``wsl --shutdown``
