@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.blockstate &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.builders.blockstate &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,15 +459,28 @@
                   
   <h1>Source code for mciwb.builders.blockstate</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Block states: a block id plus properties, e.g.</span>
-<span class="sd">``minecraft:oak_stairs[facing=east,half=bottom,shape=straight]``, and</span>
-<span class="sd">optionally block entity data, e.g.</span>
+<span class="sd">Block states: a block id with its properties and block entity data.</span>
+
+<span class="sd">A block state is written as Minecraft's ``setblock`` command takes it: the</span>
+<span class="sd">block id, then any properties in square brackets, then any block entity</span>
+<span class="sd">data in braces. For example</span>
+<span class="sd">``minecraft:oak_stairs[facing=east,half=bottom,shape=straight]``, or</span>
 <span class="sd">``minecraft:oak_sign[rotation=4]{front_text:{messages:["Hi","","",""]}}``.</span>
 
-<span class="sd">`BlockState` parses and formats these strings, and rotates and mirrors them</span>
-<span class="sd">about the Y axis (used to rotate schematics). `stair_shapes` works out the</span>
-<span class="sd">``shape`` that Minecraft gives a layer of stairs, so that the builders can</span>
-<span class="sd">emit the states that the server would settle on anyway.</span>
+<span class="sd">Every builder takes its blocks as a :data:`~mciwb.builders.Block`: an</span>
+<span class="sd">:class:`~mcwb.Item`, a string in this form (``minecraft:`` may be left</span>
+<span class="sd">out), or a :class:`~mciwb.builders.BlockState`.</span>
+<span class="sd">:class:`~mciwb.builders.BlockState` parses and formats these strings,</span>
+<span class="sd">changes their properties, and rotates and mirrors them about the y axis,</span>
+<span class="sd">which is how a :class:`~mciwb.builders.Schematic` is turned.</span>
+
+<span class="sd">The functions here help with stairs. :func:`~mciwb.builders.facing_name`</span>
+<span class="sd">gives the property value for a direction,</span>
+<span class="sd">:func:`~mciwb.builders.slab_of` and :func:`~mciwb.builders.full_block_of`</span>
+<span class="sd">find the slab and the full block of the same material, and</span>
+<span class="sd">:func:`~mciwb.builders.stair_shapes` works out the ``shape`` that Minecraft</span>
+<span class="sd">gives each block in a layer of stairs, so that a builder can send the</span>
+<span class="sd">states that the server would settle on anyway.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -508,13 +520,27 @@
 
 
 <div class="viewcode-block" id="facing_name">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.facing_name">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.facing_name">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">facing_name</span><span class="p">(</span><span class="n">direction</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The block state name of a ``Direction``, e.g. ``"east"`` for</span>
-<span class="sd">    ``Direction.EAST``</span>
+<span class="sd">    Give the block state name of a direction.</span>
 
-<span class="sd">    :raises ValueError: if *direction* is not one of the six Directions</span>
+<span class="sd">    This is the value that properties such as ``facing`` take.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        direction: One of the six values of :class:`~mcwb.Direction`, or a</span>
+<span class="sd">            :class:`~mcwb.Vec3` equal to one.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        ``"north"``, ``"east"``, ``"south"``, ``"west"``, ``"up"`` or</span>
+<span class="sd">        ``"down"``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *direction* is not one of the six directions.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; facing_name(Direction.EAST)</span>
+<span class="sd">        'east'</span>
 <span class="sd">    """</span>
     <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">vector</span> <span class="ow">in</span> <span class="n">_VECTORS</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
         <span class="k">if</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">vector</span><span class="p">)</span> <span class="o">==</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">direction</span><span class="p">):</span>
@@ -552,8 +578,9 @@
 <span class="sd">    *text[start]*. Skips quoted strings (``"..."`` or ``'...'``, with</span>
 <span class="sd">    backslash escapes), so brackets and braces inside them do not count.</span>
 
-<span class="sd">    :raises ValueError: if the compound is not closed, or its brackets do</span>
-<span class="sd">        not match</span>
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the compound is not closed, or its brackets do not</span>
+<span class="sd">            match.</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">text</span><span class="p">[</span><span class="n">start</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">1</span><span class="p">]</span> <span class="o">!=</span> <span class="s2">"{"</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"block entity data must start with '{'"</span><span class="p">)</span>
@@ -589,15 +616,28 @@
 
 
 <div class="viewcode-block" id="BlockState">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BlockState">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.BlockState">[docs]</a>
 <span class="nd">@dataclass</span><span class="p">(</span><span class="n">frozen</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">BlockState</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    A block id, its block state properties and optionally its block entity</span>
-<span class="sd">    data (the contents of a chest, the text of a sign ...).</span>
+<span class="sd">    A block id, its block state properties and its block entity data.</span>
+
+<span class="sd">    Make one with :meth:`~mciwb.builders.BlockState.parse` or</span>
+<span class="sd">    :meth:`~mciwb.builders.BlockState.of`, which add ``minecraft:`` to a</span>
+<span class="sd">    bare block id and check the block entity data. The constructor itself</span>
+<span class="sd">    stores what it is given, unchecked. A state cannot be changed:</span>
+<span class="sd">    :meth:`~mciwb.builders.BlockState.with_props`,</span>
+<span class="sd">    :meth:`~mciwb.builders.BlockState.with_nbt`,</span>
+<span class="sd">    :meth:`~mciwb.builders.BlockState.rotate` and</span>
+<span class="sd">    :meth:`~mciwb.builders.BlockState.mirror` return a new one.</span>
+
+<span class="sd">    States are equal when their id, properties and block entity data are</span>
+<span class="sd">    equal, whatever the order of the properties, and they can be used as</span>
+<span class="sd">    dictionary keys.</span>
 
 <span class="sd">    ``str(state)`` gives the form that ``setblock`` and ``fill`` accept, and</span>
-<span class="sd">    that Sponge schematic palettes use::</span>
+<span class="sd">    that Sponge schematic palettes use, with the properties in alphabetical</span>
+<span class="sd">    order::</span>
 
 <span class="sd">        &gt;&gt;&gt; state = BlockState.of(Item.OAK_STAIRS, facing="east", half="bottom")</span>
 <span class="sd">        &gt;&gt;&gt; str(state)</span>
@@ -609,31 +649,48 @@
 <span class="sd">        &gt;&gt;&gt; sign = BlockState.parse("oak_sign[rotation=4]{front_text:{}}")</span>
 <span class="sd">        &gt;&gt;&gt; sign.nbt</span>
 <span class="sd">        '{front_text:{}}'</span>
-
-<span class="sd">    :ivar name: the namespaced block id, e.g. ``minecraft:oak_stairs``</span>
-<span class="sd">    :ivar props: the block state properties, e.g. ``{"facing": "east"}``.</span>
-<span class="sd">        Properties that are not given take the block's default value.</span>
-<span class="sd">    :ivar nbt: the block entity data as SNBT text, including its braces,</span>
-<span class="sd">        e.g. ``{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}``, or ``""``</span>
-<span class="sd">        for none. ``setblock`` and ``fill`` give it to every block they</span>
-<span class="sd">        place. It is compared as text, so states that differ only in the</span>
-<span class="sd">        spacing or order of their NBT are not equal.</span>
 <span class="sd">    """</span>
 
+    <span class="c1">#: The namespaced block id, for example ``"minecraft:oak_stairs"``.</span>
     <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
+    <span class="c1">#: The block state properties, for example ``{"facing": "east"}``.</span>
+    <span class="c1">#: Properties that are not given take the block's default value when</span>
+    <span class="c1">#: the block is placed.</span>
     <span class="n">props</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="n">field</span><span class="p">(</span><span class="n">default_factory</span><span class="o">=</span><span class="nb">dict</span><span class="p">)</span>
+    <span class="c1">#: The block entity data (the contents of a chest, the text of a sign)</span>
+    <span class="c1">#: as SNBT text, including its braces, for example</span>
+    <span class="c1">#: ``'{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}'``, or ``""`` for</span>
+    <span class="c1">#: none. ``setblock`` and ``fill`` give it to every block they place.</span>
+    <span class="c1">#: It is compared as text, so states that differ only in the spacing or</span>
+    <span class="c1">#: order of their NBT are not equal.</span>
     <span class="n">nbt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span>
 
 <div class="viewcode-block" id="BlockState.parse">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BlockState.parse">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.BlockState.parse">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">parse</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockState</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Make a BlockState from an ``Item``, a block state string or a BlockState.</span>
-<span class="sd">        A string may end with block entity data in SNBT, as ``setblock``</span>
-<span class="sd">        takes it, e.g. ``chest[facing=west]{Items:[...]}``.</span>
+<span class="sd">        Make a block state from any kind of block.</span>
 
-<span class="sd">        :raises ValueError: if the string is not a valid block state</span>
+<span class="sd">        Args:</span>
+<span class="sd">            block: An :class:`~mcwb.Item`, a block state string, or a</span>
+<span class="sd">                :class:`~mciwb.builders.BlockState`, which is returned as it</span>
+<span class="sd">                is. A string may leave out ``minecraft:``, and may end with</span>
+<span class="sd">                block entity data in SNBT, as ``setblock`` takes it:</span>
+<span class="sd">                ``"chest[facing=west]{Items:[...]}"``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The block state. Whether the block and its properties exist is</span>
+<span class="sd">            not checked: the server does that when the block is placed.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If a string is not in the form of a block state: no</span>
+<span class="sd">                block id, a property without ``=``, brackets or braces that</span>
+<span class="sd">                do not match, or text after the block entity data.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; BlockState.parse("oak_stairs[facing=east]").props</span>
+<span class="sd">            {'facing': 'east'}</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">block</span><span class="p">,</span> <span class="n">BlockState</span><span class="p">):</span>
             <span class="k">return</span> <span class="n">block</span>
@@ -670,26 +727,62 @@
 
 
 <div class="viewcode-block" id="BlockState.of">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BlockState.of">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.BlockState.of">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">of</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">,</span> <span class="o">**</span><span class="n">props</span><span class="p">:</span> <span class="n">PropValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockState</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Make a BlockState from a block and extra properties, e.g.</span>
-<span class="sd">        ``BlockState.of(Item.OAK_STAIRS, facing=Direction.EAST)``. A Direction</span>
-<span class="sd">        is converted to its name, a bool to ``true``/``false`` and an int to</span>
-<span class="sd">        its digits, e.g. ``BlockState.of(Item.SNOW, layers=3)``. The new</span>
-<span class="sd">        properties replace any that the block already has, and any block</span>
-<span class="sd">        entity data is kept.</span>
+<span class="sd">        Make a block state from a block and extra properties.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            block: The block, as for</span>
+<span class="sd">                :meth:`~mciwb.builders.BlockState.parse`. Its block entity</span>
+<span class="sd">                data is kept.</span>
+<span class="sd">            **props: The properties to set, replacing any that the block</span>
+<span class="sd">                already has. A value may be a string, a</span>
+<span class="sd">                :class:`~mcwb.Direction` (converted to its name, as by</span>
+<span class="sd">                :func:`~mciwb.builders.facing_name`), a bool (``true`` or</span>
+<span class="sd">                ``false``) or an int (its digits).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The block state.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *block* is a string that is not a valid block</span>
+<span class="sd">                state, or a value is a :class:`~mcwb.Vec3` that is not a</span>
+<span class="sd">                direction.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; str(BlockState.of(Item.OAK_STAIRS, facing=Direction.EAST))</span>
+<span class="sd">            'minecraft:oak_stairs[facing=east]'</span>
+<span class="sd">            &gt;&gt;&gt; str(BlockState.of(Item.SNOW, layers=3))</span>
+<span class="sd">            'minecraft:snow[layers=3]'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">block</span><span class="p">)</span><span class="o">.</span><span class="n">with_props</span><span class="p">(</span><span class="o">**</span><span class="n">props</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="BlockState.with_props">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BlockState.with_props">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.BlockState.with_props">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">with_props</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="o">**</span><span class="n">props</span><span class="p">:</span> <span class="n">PropValue</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockState</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        A copy of this state with some properties added or replaced, e.g.</span>
-<span class="sd">        ``.with_props(half="top", waterlogged=True, rotation=4)``</span>
+<span class="sd">        Make a copy of this state with some properties added or replaced.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            **props: The properties to set. A value may be a string, a</span>
+<span class="sd">                :class:`~mcwb.Direction` (converted to its name), a bool</span>
+<span class="sd">                (``true`` or ``false``) or an int (its digits).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The new block state. The other properties and the block entity</span>
+<span class="sd">            data are kept.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If a value is a :class:`~mcwb.Vec3` that is not a</span>
+<span class="sd">                direction.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; slab = BlockState.parse("oak_slab[type=bottom]")</span>
+<span class="sd">            &gt;&gt;&gt; str(slab.with_props(type="top", waterlogged=True))</span>
+<span class="sd">            'minecraft:oak_slab[type=top,waterlogged=true]'</span>
 <span class="sd">        """</span>
         <span class="n">new</span> <span class="o">=</span> <span class="nb">dict</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">props</span><span class="p">)</span>
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="n">props</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -698,14 +791,26 @@
 
 
 <div class="viewcode-block" id="BlockState.with_nbt">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BlockState.with_nbt">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.BlockState.with_nbt">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">with_nbt</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nbt</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockState</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        A copy of this state with its block entity data replaced, e.g.</span>
-<span class="sd">        ``.with_nbt('{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}')``.</span>
-<span class="sd">        ``None`` or ``""`` removes it.</span>
+<span class="sd">        Make a copy of this state with its block entity data replaced.</span>
 
-<span class="sd">        :raises ValueError: if *nbt* is not one SNBT compound ``{...}``</span>
+<span class="sd">        Args:</span>
+<span class="sd">            nbt: The block entity data as SNBT text, one compound in braces.</span>
+<span class="sd">                ``None`` or ``""`` removes the data.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The new block state.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *nbt* is not one SNBT compound ``{...}``.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; apple = '{Items:[{Slot:0b,id:"minecraft:apple",count:3}]}'</span>
+<span class="sd">            &gt;&gt;&gt; chest = BlockState.parse("chest[facing=west]").with_nbt(apple)</span>
+<span class="sd">            &gt;&gt;&gt; str(chest.with_nbt(None))</span>
+<span class="sd">            'minecraft:chest[facing=west]'</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">nbt</span><span class="o">=</span><span class="n">_check_nbt</span><span class="p">(</span><span class="n">nbt</span> <span class="ow">or</span> <span class="s2">""</span><span class="p">))</span></div>
 
@@ -716,14 +821,17 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">item</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        The ``Item`` for this block, without its properties</span>
+<span class="sd">        The :class:`~mcwb.Item` for this block, without its properties.</span>
 
-<span class="sd">        :raises ValueError: if the block is not in ``Item`` e.g. a modded block</span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the block is not in :class:`~mcwb.Item`, such as</span>
+<span class="sd">                a block from a mod or from a newer Minecraft release.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">is_air</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""Whether this is ``air``, ``cave_air`` or ``void_air``."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="p">(</span>
             <span class="s2">"minecraft:air"</span><span class="p">,</span>
             <span class="s2">"minecraft:cave_air"</span><span class="p">,</span>
@@ -766,14 +874,28 @@
         <span class="k">return</span> <span class="n">replace</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">props</span><span class="o">=</span><span class="n">props</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BlockState.rotate">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BlockState.rotate">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.BlockState.rotate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockState</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Rotate the block about the Y axis by *steps* quarter turns clockwise,</span>
-<span class="sd">        viewed from above (north becomes east). Updates ``facing``, ``axis``,</span>
-<span class="sd">        ``rotation`` (signs, banners, heads), direction named connections</span>
-<span class="sd">        (fences, walls, panes, redstone) and rail ``shape``. Block entity</span>
-<span class="sd">        data is kept unchanged.</span>
+<span class="sd">        Make a copy of this state turned about the y axis.</span>
+
+<span class="sd">        Updates ``facing``, ``axis``, ``rotation`` (signs, banners, heads),</span>
+<span class="sd">        the connections named after directions (fences, walls, panes,</span>
+<span class="sd">        redstone) and the ``shape`` of rails. Block entity data is kept</span>
+<span class="sd">        unchanged.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            steps: The number of quarter turns clockwise, viewed from above,</span>
+<span class="sd">                so that north becomes east. Negative numbers turn</span>
+<span class="sd">                anticlockwise.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The turned block state: this one itself after a whole number of</span>
+<span class="sd">            full turns.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; str(BlockState.parse("oak_fence[east=true]").rotate(1))</span>
+<span class="sd">            'minecraft:oak_fence[south=true]'</span>
 <span class="sd">        """</span>
         <span class="n">steps</span> <span class="o">%=</span> <span class="mi">4</span>
         <span class="k">if</span> <span class="n">steps</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
@@ -789,12 +911,30 @@
 
 
 <div class="viewcode-block" id="BlockState.mirror">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BlockState.mirror">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.BlockState.mirror">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">mirror</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockState</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Mirror the block along the ``"x"`` axis (east and west swap) or the</span>
-<span class="sd">        ``"z"`` axis (north and south swap). Also swaps left and right, e.g.</span>
-<span class="sd">        the stairs shape ``outer_left`` becomes ``outer_right``.</span>
+<span class="sd">        Make a mirror image copy of this state.</span>
+
+<span class="sd">        Updates the same properties as</span>
+<span class="sd">        :meth:`~mciwb.builders.BlockState.rotate`, and also swaps left and</span>
+<span class="sd">        right: the corner ``shape`` of stairs (``outer_left`` becomes</span>
+<span class="sd">        ``outer_right``), the ``hinge`` of a door and the ``type`` of a</span>
+<span class="sd">        double chest. Block entity data is kept unchanged.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            axis: The axis to mirror along: ``"x"`` swaps east and west,</span>
+<span class="sd">                ``"z"`` swaps north and south.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The mirrored block state.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *axis* is not ``"x"`` or ``"z"``.</span>
+
+<span class="sd">        Example:</span>
+<span class="sd">            &gt;&gt;&gt; str(BlockState.parse("oak_door[facing=east,hinge=left]").mirror("x"))</span>
+<span class="sd">            'minecraft:oak_door[facing=west,hinge=right]'</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">axis</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">_MIRRORS</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"axis must be 'x' or 'z'"</span><span class="p">)</span>
@@ -819,21 +959,36 @@
 
 
 <div class="viewcode-block" id="stair_shapes">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.stair_shapes">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.stair_shapes">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">stair_shapes</span><span class="p">(</span><span class="n">stairs</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">str</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Work out the ``shape`` of each stairs block in one horizontal layer of</span>
-<span class="sd">    stairs of the same ``half``, as Minecraft does when the blocks are placed.</span>
+<span class="sd">    Work out the ``shape`` that Minecraft gives each block in a layer of stairs.</span>
 
-<span class="sd">    :param stairs: the ``facing`` of each stairs block, keyed by ``(x, z)``</span>
-<span class="sd">    :returns: the ``shape`` of each stairs block, keyed by ``(x, z)``</span>
+<span class="sd">    The layer is one horizontal layer of stairs that all have the same</span>
+<span class="sd">    ``half``. Nothing is sent to the server.</span>
 
 <span class="sd">    A stairs block's ``facing`` is the side of its full height step, so</span>
 <span class="sd">    people walking up it travel in that direction. A corner forms when the</span>
 <span class="sd">    stairs in front of (or behind) it face across it: ``outer_left`` has its</span>
-<span class="sd">    high corner on the ``facing`` side and the side counterclockwise from</span>
-<span class="sd">    it, ``outer_right`` on the clockwise side. This follows</span>
+<span class="sd">    high corner on the ``facing`` side and the side anticlockwise from it,</span>
+<span class="sd">    ``outer_right`` on the clockwise side. This follows</span>
 <span class="sd">    ``StairBlock.getStairsShape`` in Minecraft.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        stairs: The ``facing`` of each stairs block (``"north"``,</span>
+<span class="sd">            ``"east"``, ``"south"`` or ``"west"``), keyed by ``(x, z)``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The ``shape`` of each stairs block, keyed by ``(x, z)``:</span>
+<span class="sd">        ``"straight"``, ``"inner_left"``, ``"inner_right"``,</span>
+<span class="sd">        ``"outer_left"`` or ``"outer_right"``.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        The north west corner of a ring of stairs that face inwards, as in</span>
+<span class="sd">        a hip roof:</span>
+
+<span class="sd">        &gt;&gt;&gt; stair_shapes({(0, 0): "south", (1, 0): "south", (0, 1): "east"})</span>
+<span class="sd">        {(0, 0): 'outer_left', (1, 0): 'straight', (0, 1): 'straight'}</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">neighbour</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
@@ -875,13 +1030,24 @@
 
 
 <div class="viewcode-block" id="slab_of">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.slab_of">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.slab_of">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">slab_of</span><span class="p">(</span><span class="n">stairs</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The slab made of the same material as a stairs block, e.g.</span>
-<span class="sd">    ``Item.OAK_SLAB`` for ``Item.OAK_STAIRS``</span>
+<span class="sd">    Find the slab made of the same material as a stairs block.</span>
 
-<span class="sd">    :raises ValueError: if there is no matching slab</span>
+<span class="sd">    Args:</span>
+<span class="sd">        stairs: A stairs block. Its properties are ignored.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The slab, for example ``Item.OAK_SLAB`` for ``Item.OAK_STAIRS``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *stairs* is not a stairs block, or there is no</span>
+<span class="sd">            matching slab in :class:`~mcwb.Item`.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; slab_of(Item.OAK_STAIRS)</span>
+<span class="sd">        &lt;Item.OAK_SLAB: 'minecraft:oak_slab'&gt;</span>
 <span class="sd">    """</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">_stairs_base</span><span class="p">(</span><span class="n">stairs</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
@@ -892,14 +1058,30 @@
 
 
 <div class="viewcode-block" id="full_block_of">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.full_block_of">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/blockstate.html#mciwb.builders.full_block_of">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">full_block_of</span><span class="p">(</span><span class="n">stairs</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The full block made of the same material as a stairs block, e.g.</span>
-<span class="sd">    ``Item.OAK_PLANKS`` for ``Item.OAK_STAIRS``, ``Item.STONE_BRICKS`` for</span>
-<span class="sd">    ``Item.STONE_BRICK_STAIRS``</span>
+<span class="sd">    Find the full block made of the same material as a stairs block.</span>
 
-<span class="sd">    :raises ValueError: if there is no matching block</span>
+<span class="sd">    The block is found by its name: for ``&lt;name&gt;_stairs`` it is the first</span>
+<span class="sd">    of ``&lt;name&gt;_planks``, ``&lt;name&gt;s``, ``&lt;name&gt;_block`` and ``&lt;name&gt;`` that</span>
+<span class="sd">    is in :class:`~mcwb.Item`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        stairs: A stairs block. Its properties are ignored.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The full block, for example ``Item.OAK_PLANKS`` for</span>
+<span class="sd">        ``Item.OAK_STAIRS``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *stairs* is not a stairs block, or no block matches.</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; full_block_of(Item.OAK_STAIRS)</span>
+<span class="sd">        &lt;Item.OAK_PLANKS: 'minecraft:oak_planks'&gt;</span>
+<span class="sd">        &gt;&gt;&gt; full_block_of("stone_brick_stairs")</span>
+<span class="sd">        &lt;Item.STONE_BRICKS: 'minecraft:stone_bricks'&gt;</span>
 <span class="sd">    """</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">_stairs_base</span><span class="p">(</span><span class="n">stairs</span><span class="p">)</span>
     <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">_planks"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">s"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">_block"</span><span class="p">,</span> <span class="n">base</span><span class="p">):</span>

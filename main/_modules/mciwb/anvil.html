@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mciwb.anvil &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/mciwb/anvil';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">mciwb.anvil</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for mciwb.anvil</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Read blocks straight from the region (.mca) files of a Minecraft world.</span>
+
+<span class="sd">This is much faster than asking the server for one block at a time over RCON</span>
+<span class="sd">(see :func:`~mciwb.blockgrid.grab_blocks`): it needs the world folder to be</span>
+<span class="sd">on this machine, as it is for the server that ``mciwb start`` runs. A running</span>
+<span class="sd">server keeps recent changes in memory, so ask it to write them out first with</span>
+<span class="sd">``save-all flush`` (:func:`mciwb.render.scan` does this for you).</span>
+
+<span class="sd">The readers here are small, read-only and use numpy for the bulky parts. They</span>
+<span class="sd">support the chunk format of Minecraft 1.18 and later, including the</span>
+<span class="sd">``dimensions/&lt;namespace&gt;/&lt;name&gt;`` world layout of Minecraft 26.1 and later.</span>
+<span class="sd">See https://minecraft.wiki/w/Region_file_format and</span>
+<span class="sd">https://minecraft.wiki/w/Chunk_format.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">gzip</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">struct</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">zlib</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">monotonic</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Volume</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.blockgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">AIR</span><span class="p">,</span> <span class="n">BlockGrid</span><span class="p">,</span> <span class="n">block_name</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
+
+<span class="c1"># the folders that hold each dimension's region files, newest layout first</span>
+<span class="n">_DIMENSION_FOLDERS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"overworld"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"dimensions/minecraft/overworld"</span><span class="p">,</span> <span class="s2">"."</span><span class="p">),</span>
+    <span class="s2">"the_nether"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"dimensions/minecraft/the_nether"</span><span class="p">,</span> <span class="s2">"DIM-1"</span><span class="p">),</span>
+    <span class="s2">"the_end"</span><span class="p">:</span> <span class="p">(</span><span class="s2">"dimensions/minecraft/the_end"</span><span class="p">,</span> <span class="s2">"DIM1"</span><span class="p">),</span>
+<span class="p">}</span>
+
+<span class="n">SECTOR</span> <span class="o">=</span> <span class="mi">4096</span>
+<span class="n">SECTION_BLOCKS</span> <span class="o">=</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">*</span> <span class="mi">16</span>
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># NBT: https://minecraft.wiki/w/NBT_format</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">_NbtReader</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""Decode one uncompressed binary NBT document"""</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">data</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_unpack</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">fmt</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="n">value</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="n">fmt</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">+=</span> <span class="n">struct</span><span class="o">.</span><span class="n">calcsize</span><span class="p">(</span><span class="n">fmt</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">value</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_string</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+        <span class="n">length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;H"</span><span class="p">)</span>
+        <span class="n">raw</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">+</span> <span class="n">length</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">+=</span> <span class="n">length</span>
+        <span class="c1"># NBT strings are Java's modified UTF-8: plain UTF-8 for block names</span>
+        <span class="k">return</span> <span class="n">raw</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_array</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">dtype</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+        <span class="n">count</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;i"</span><span class="p">)</span>
+        <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">frombuffer</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">dtype</span><span class="p">,</span> <span class="n">count</span><span class="o">=</span><span class="n">count</span><span class="p">,</span> <span class="n">offset</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">pos</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">+=</span> <span class="n">array</span><span class="o">.</span><span class="n">nbytes</span>
+        <span class="k">return</span> <span class="n">array</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_payload</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">tag</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Any</span><span class="p">:</span>
+        <span class="k">match</span> <span class="n">tag</span><span class="p">:</span>
+            <span class="k">case</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;b"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">2</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;h"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">3</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;i"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">4</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;q"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">5</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;f"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">6</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;d"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">7</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_array</span><span class="p">(</span><span class="s2">"&gt;i1"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">8</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_string</span><span class="p">()</span>
+            <span class="k">case</span> <span class="mi">9</span><span class="p">:</span>
+                <span class="n">item_tag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;b"</span><span class="p">)</span>
+                <span class="n">length</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;i"</span><span class="p">)</span>
+                <span class="k">return</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">_payload</span><span class="p">(</span><span class="n">item_tag</span><span class="p">)</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">length</span><span class="p">)]</span>
+            <span class="k">case</span> <span class="mi">10</span><span class="p">:</span>
+                <span class="n">compound</span> <span class="o">=</span> <span class="p">{}</span>
+                <span class="k">while</span> <span class="p">(</span><span class="n">item_tag</span> <span class="o">:=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;b"</span><span class="p">))</span> <span class="o">!=</span> <span class="mi">0</span><span class="p">:</span>
+                    <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_string</span><span class="p">()</span>
+                    <span class="n">compound</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_payload</span><span class="p">(</span><span class="n">item_tag</span><span class="p">)</span>
+                <span class="k">return</span> <span class="n">compound</span>
+            <span class="k">case</span> <span class="mi">11</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_array</span><span class="p">(</span><span class="s2">"&gt;i4"</span><span class="p">)</span>
+            <span class="k">case</span> <span class="mi">12</span><span class="p">:</span>
+                <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_array</span><span class="p">(</span><span class="s2">"&gt;i8"</span><span class="p">)</span>
+            <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unknown NBT tag </span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2"> at byte </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">pos</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">read</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+        <span class="n">tag</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_unpack</span><span class="p">(</span><span class="s2">"&gt;b"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tag</span> <span class="o">!=</span> <span class="mi">10</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"NBT document must be a compound, not tag </span><span class="si">{</span><span class="n">tag</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_string</span><span class="p">()</span>  <span class="c1"># the root's name, usually empty</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_payload</span><span class="p">(</span><span class="n">tag</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="read_nbt">
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.anvil.read_nbt">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_nbt</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Decode uncompressed binary NBT into Python objects.</span>
+
+<span class="sd">    Compounds become dicts, lists become lists, byte, int and long arrays</span>
+<span class="sd">    become numpy arrays, and numbers and strings become ``int``, ``float``</span>
+<span class="sd">    and ``str``.</span>
+
+<span class="sd">    This is the small reader that chunks are read with. It differs from</span>
+<span class="sd">    :func:`mciwb.builders.nbtfile.read_nbt`, which also reads gzip compressed</span>
+<span class="sd">    data, keeps the NBT type of each value so that the data can be written</span>
+<span class="sd">    back, and returns ``(name, value)``: this one drops the name of the root</span>
+<span class="sd">    tag and returns the value alone.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        data: The NBT document, not compressed. Its root must be a compound.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The value of the root compound.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the root is not a compound, or the data has an</span>
+<span class="sd">            unknown tag type.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">_NbtReader</span><span class="p">(</span><span class="n">data</span><span class="p">)</span><span class="o">.</span><span class="n">read</span><span class="p">()</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------------------</span>
+<span class="c1"># region files</span>
+
+
+<div class="viewcode-block" id="RegionFile">
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.anvil.RegionFile">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">RegionFile</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    One region (.mca) file: the chunks of a 32 x 32 chunk area.</span>
+
+<span class="sd">    The whole file is read into memory when the object is made. A file that</span>
+<span class="sd">    does not exist is treated as a region with no chunks.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        path: The path of the file, ``r.&lt;region x&gt;.&lt;region z&gt;.mca``, where</span>
+<span class="sd">            the region coordinates are the chunk coordinates divided by 32,</span>
+<span class="sd">            rounded down.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from pathlib import Path</span>
+
+<span class="sd">        from mciwb.anvil import RegionFile, region_folder</span>
+
+<span class="sd">        folder = region_folder(Path.home() / "mciwb-server" / "world")</span>
+<span class="sd">        # the chunk that holds the block at x=40, z=-20</span>
+<span class="sd">        chunk = RegionFile(folder / "r.0.-1.mca").chunk(40 // 16, -20 // 16)</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">):</span>
+        <span class="c1">#: The path of the region file.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">path</span> <span class="o">=</span> <span class="n">path</span>
+        <span class="c1">#: The bytes of the file, empty if the file does not exist.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">data</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span> <span class="k">if</span> <span class="n">path</span><span class="o">.</span><span class="n">exists</span><span class="p">()</span> <span class="k">else</span> <span class="sa">b</span><span class="s2">""</span>
+
+<div class="viewcode-block" id="RegionFile.chunk">
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.anvil.RegionFile.chunk">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">chunk</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cx</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cz</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Read the NBT data of one chunk.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            cx: The chunk's x coordinate in the world (block x // 16). It</span>
+<span class="sd">                must be a chunk of this region: only its position within</span>
+<span class="sd">                the region is used.</span>
+<span class="sd">            cz: The chunk's z coordinate in the world (block z // 16).</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The chunk's NBT as decoded by :func:`~mciwb.anvil.read_nbt`, or</span>
+<span class="sd">            None if the chunk has not been generated.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the chunk is compressed with LZ4 (the</span>
+<span class="sd">                ``region-file-compression=lz4`` server property), which is</span>
+<span class="sd">                not supported.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">)</span> <span class="o">&lt;</span> <span class="mi">2</span> <span class="o">*</span> <span class="n">SECTOR</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="mi">4</span> <span class="o">*</span> <span class="p">((</span><span class="n">cx</span> <span class="o">&amp;</span> <span class="mi">31</span><span class="p">)</span> <span class="o">+</span> <span class="p">(</span><span class="n">cz</span> <span class="o">&amp;</span> <span class="mi">31</span><span class="p">)</span> <span class="o">*</span> <span class="mi">32</span><span class="p">)</span>
+        <span class="n">location</span> <span class="o">=</span> <span class="nb">int</span><span class="o">.</span><span class="n">from_bytes</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">entry</span> <span class="p">:</span> <span class="n">entry</span> <span class="o">+</span> <span class="mi">3</span><span class="p">],</span> <span class="s2">"big"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">location</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="k">return</span> <span class="kc">None</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">location</span> <span class="o">*</span> <span class="n">SECTOR</span>
+        <span class="n">length</span><span class="p">,</span> <span class="n">compression</span> <span class="o">=</span> <span class="n">struct</span><span class="o">.</span><span class="n">unpack_from</span><span class="p">(</span><span class="s2">"&gt;iB"</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">,</span> <span class="n">start</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">compression</span> <span class="o">&amp;</span> <span class="mh">0x80</span><span class="p">:</span>
+            <span class="c1"># chunks larger than 1MiB are stored in a file of their own</span>
+            <span class="n">payload</span> <span class="o">=</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"c.</span><span class="si">{</span><span class="n">cx</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">cz</span><span class="si">}</span><span class="s2">.mcc"</span><span class="p">)</span><span class="o">.</span><span class="n">read_bytes</span><span class="p">()</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">payload</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">data</span><span class="p">[</span><span class="n">start</span> <span class="o">+</span> <span class="mi">5</span> <span class="p">:</span> <span class="n">start</span> <span class="o">+</span> <span class="mi">4</span> <span class="o">+</span> <span class="n">length</span><span class="p">]</span>
+        <span class="k">return</span> <span class="n">read_nbt</span><span class="p">(</span><span class="n">_decompress</span><span class="p">(</span><span class="n">payload</span><span class="p">,</span> <span class="n">compression</span> <span class="o">&amp;</span> <span class="mh">0x7F</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">path</span><span class="p">))</span></div>
+</div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_decompress</span><span class="p">(</span><span class="n">payload</span><span class="p">:</span> <span class="nb">bytes</span><span class="p">,</span> <span class="n">compression</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bytes</span><span class="p">:</span>
+    <span class="k">match</span> <span class="n">compression</span><span class="p">:</span>
+        <span class="k">case</span> <span class="mi">1</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">gzip</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+        <span class="k">case</span> <span class="mi">2</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">zlib</span><span class="o">.</span><span class="n">decompress</span><span class="p">(</span><span class="n">payload</span><span class="p">)</span>
+        <span class="k">case</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="k">return</span> <span class="n">payload</span>
+        <span class="k">case</span><span class="w"> </span><span class="k">_</span><span class="p">:</span>
+            <span class="c1"># 4 is LZ4, chosen with region-file-compression=lz4 in</span>
+            <span class="c1"># server.properties. Its Java stream format has no pure Python</span>
+            <span class="c1"># reader, so ask for the default instead</span>
+            <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2"> uses chunk compression type </span><span class="si">{</span><span class="n">compression</span><span class="si">}</span><span class="s2">: set "</span>
+                <span class="s2">"region-file-compression=deflate in server.properties"</span>
+            <span class="p">)</span>
+
+
+<div class="viewcode-block" id="region_folder">
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.anvil.region_folder">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">region_folder</span><span class="p">(</span><span class="n">world_folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">dimension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"overworld"</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Find the folder of a dimension's region files in a world folder.</span>
+
+<span class="sd">    The layout of Minecraft 26.1 and later</span>
+<span class="sd">    (``dimensions/minecraft/&lt;dimension&gt;/region``) is tried first, then the</span>
+<span class="sd">    older one (``region``, ``DIM-1/region`` and ``DIM1/region``).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        world_folder: The world folder (containing ``level.dat``).</span>
+<span class="sd">        dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The folder that holds the dimension's ``.mca`` files.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *dimension* is not one of those three, or the world</span>
+<span class="sd">            folder has no region folder for it.</span>
+<span class="sd">    """</span>
+    <span class="n">world_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">world_folder</span><span class="p">)</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="n">candidates</span> <span class="o">=</span> <span class="n">_DIMENSION_FOLDERS</span><span class="p">[</span><span class="n">dimension</span><span class="p">]</span>
+    <span class="k">except</span> <span class="ne">KeyError</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"unknown dimension </span><span class="si">{</span><span class="n">dimension</span><span class="si">}</span><span class="s2">, use one of </span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">_DIMENSION_FOLDERS</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
+    <span class="k">for</span> <span class="n">candidate</span> <span class="ow">in</span> <span class="n">candidates</span><span class="p">:</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="n">world_folder</span> <span class="o">/</span> <span class="n">candidate</span> <span class="o">/</span> <span class="s2">"region"</span>
+        <span class="k">if</span> <span class="n">folder</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+            <span class="k">return</span> <span class="n">folder</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no </span><span class="si">{</span><span class="n">dimension</span><span class="si">}</span><span class="s2"> region files in </span><span class="si">{</span><span class="n">world_folder</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_unpack_indices</span><span class="p">(</span><span class="n">data</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">|</span> <span class="kc">None</span><span class="p">,</span> <span class="n">palette_size</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Unpack the palette indices of a chunk section's 4096 blocks, ordered</span>
+<span class="sd">    y, z, x. Each 64 bit long holds as many whole indices as fit, lowest bits</span>
+<span class="sd">    first, and the indices use at least 4 bits.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">data</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">palette_size</span> <span class="o">==</span> <span class="mi">1</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">SECTION_BLOCKS</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+    <span class="n">bits</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="p">(</span><span class="n">palette_size</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">bit_length</span><span class="p">())</span>
+    <span class="n">per_long</span> <span class="o">=</span> <span class="mi">64</span> <span class="o">//</span> <span class="n">bits</span>
+    <span class="n">longs</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="s2">"&gt;i8"</span><span class="p">)</span><span class="o">.</span><span class="n">view</span><span class="p">(</span><span class="s2">"&gt;u8"</span><span class="p">)</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)</span>
+    <span class="n">shifts</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">arange</span><span class="p">(</span><span class="n">per_long</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">)</span> <span class="o">*</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">(</span><span class="n">bits</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="p">(</span><span class="n">longs</span><span class="p">[:,</span> <span class="n">np</span><span class="o">.</span><span class="n">newaxis</span><span class="p">]</span> <span class="o">&gt;&gt;</span> <span class="n">shifts</span><span class="p">)</span> <span class="o">&amp;</span> <span class="n">np</span><span class="o">.</span><span class="n">uint64</span><span class="p">((</span><span class="mi">1</span> <span class="o">&lt;&lt;</span> <span class="n">bits</span><span class="p">)</span> <span class="o">-</span> <span class="mi">1</span><span class="p">)</span>
+    <span class="n">values</span> <span class="o">=</span> <span class="n">values</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">values</span><span class="o">.</span><span class="n">size</span> <span class="o">&lt;</span> <span class="n">SECTION_BLOCKS</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"chunk section has </span><span class="si">{</span><span class="n">values</span><span class="o">.</span><span class="n">size</span><span class="si">}</span><span class="s2"> blocks, not 4096"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">values</span><span class="p">[:</span><span class="n">SECTION_BLOCKS</span><span class="p">]</span><span class="o">.</span><span class="n">astype</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">int64</span><span class="p">)</span>
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_palette_name</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The block name of a block state palette entry. Minecraft 26.3 and later</span>
+<span class="sd">    write a compound with an ``id`` (and ``properties`` unless it is the</span>
+<span class="sd">    default state), a compound with only an empty key and the block id, or,</span>
+<span class="sd">    when every block in the section is in its default state, a block state</span>
+<span class="sd">    string. Earlier releases write a compound with a ``Name`` (and</span>
+<span class="sd">    ``Properties``). Strings may carry a state, e.g.</span>
+<span class="sd">    ``minecraft:oak_stairs[facing=east]``</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">block_name</span><span class="p">(</span><span class="n">entry</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"Name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">):</span>
+            <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">),</span> <span class="nb">str</span><span class="p">):</span>
+                <span class="k">return</span> <span class="n">block_name</span><span class="p">(</span><span class="n">entry</span><span class="p">[</span><span class="n">key</span><span class="p">])</span>
+    <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unexpected block palette entry </span><span class="si">{</span><span class="n">entry</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="read_world_blocks">
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.anvil.read_world_blocks">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">read_world_blocks</span><span class="p">(</span>
+    <span class="n">world_folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">dimension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"overworld"</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockGrid</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read a region of a world from its region files.</span>
+
+<span class="sd">    Chunks that have not been generated read as air, with a warning in the</span>
+<span class="sd">    log. Block states (such as which way stairs face) are not read, just the</span>
+<span class="sd">    block names.</span>
+
+<span class="sd">    The files hold what the server last saved: for a running server, use</span>
+<span class="sd">    :func:`mciwb.render.scan`, which asks it to save first.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        world_folder: The world folder (containing ``level.dat``).</span>
+<span class="sd">        vol: The region to read.</span>
+<span class="sd">        dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The blocks of the region, with *vol*'s start as the origin.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the world folder has no region files for</span>
+<span class="sd">            *dimension*, or they are in a format that this reader does not</span>
+<span class="sd">            support: chunks from before Minecraft 1.18, or LZ4 compression.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from pathlib import Path</span>
+
+<span class="sd">        from mciwb.anvil import read_world_blocks</span>
+<span class="sd">        from mciwb.imports import Vec3, Volume</span>
+
+<span class="sd">        vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(31, 90, 31))</span>
+<span class="sd">        grid = read_world_blocks(Path.home() / "mciwb-server" / "world", vol)</span>
+<span class="sd">    """</span>
+    <span class="n">begin</span> <span class="o">=</span> <span class="n">monotonic</span><span class="p">()</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">region_folder</span><span class="p">(</span><span class="n">world_folder</span><span class="p">,</span> <span class="n">dimension</span><span class="p">)</span>
+    <span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">,</span> <span class="n">lz</span> <span class="o">=</span> <span class="n">vol</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">i_tuple</span>
+    <span class="n">hx</span><span class="p">,</span> <span class="n">hy</span><span class="p">,</span> <span class="n">hz</span> <span class="o">=</span> <span class="n">vol</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">i_tuple</span>
+
+    <span class="n">index</span> <span class="o">=</span> <span class="p">{</span><span class="n">AIR</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
+    <span class="c1"># 2 bytes per block: there are far fewer than 65536 kinds of block</span>
+    <span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">vol</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">i_tuple</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
+    <span class="n">regions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">RegionFile</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="n">missing</span> <span class="o">=</span> <span class="mi">0</span>
+
+    <span class="k">for</span> <span class="n">cx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lx</span> <span class="o">&gt;&gt;</span> <span class="mi">4</span><span class="p">,</span> <span class="p">(</span><span class="n">hx</span> <span class="o">&gt;&gt;</span> <span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">cz</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">lz</span> <span class="o">&gt;&gt;</span> <span class="mi">4</span><span class="p">,</span> <span class="p">(</span><span class="n">hz</span> <span class="o">&gt;&gt;</span> <span class="mi">4</span><span class="p">)</span> <span class="o">+</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="p">(</span><span class="n">cx</span> <span class="o">&gt;&gt;</span> <span class="mi">5</span><span class="p">,</span> <span class="n">cz</span> <span class="o">&gt;&gt;</span> <span class="mi">5</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">key</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">regions</span><span class="p">:</span>
+                <span class="n">regions</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="n">RegionFile</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="sa">f</span><span class="s2">"r.</span><span class="si">{</span><span class="n">key</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">.</span><span class="si">{</span><span class="n">key</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">.mca"</span><span class="p">)</span>
+            <span class="n">chunk</span> <span class="o">=</span> <span class="n">regions</span><span class="p">[</span><span class="n">key</span><span class="p">]</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="n">cx</span><span class="p">,</span> <span class="n">cz</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">chunk</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                <span class="n">missing</span> <span class="o">+=</span> <span class="mi">1</span>
+                <span class="k">continue</span>
+            <span class="k">if</span> <span class="s2">"sections"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">chunk</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+                    <span class="sa">f</span><span class="s2">"chunk </span><span class="si">{</span><span class="n">cx</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">cz</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2"> is from before Minecraft "</span>
+                    <span class="s2">"1.18: open the world with a newer server to upgrade it"</span>
+                <span class="p">)</span>
+            <span class="c1"># the part of the region that this chunk covers, in world coords</span>
+            <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">lx</span><span class="p">,</span> <span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">hx</span><span class="p">,</span> <span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
+            <span class="n">z0</span><span class="p">,</span> <span class="n">z1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">lz</span><span class="p">,</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">hz</span><span class="p">,</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
+            <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">chunk</span><span class="p">[</span><span class="s2">"sections"</span><span class="p">]:</span>
+                <span class="n">states</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"block_states"</span><span class="p">)</span>
+                <span class="n">sy</span> <span class="o">=</span> <span class="n">section</span><span class="p">[</span><span class="s2">"Y"</span><span class="p">]</span>
+                <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">ly</span><span class="p">,</span> <span class="n">sy</span> <span class="o">*</span> <span class="mi">16</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">hy</span><span class="p">,</span> <span class="n">sy</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
+                <span class="k">if</span> <span class="n">states</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">y0</span> <span class="o">&gt;</span> <span class="n">y1</span><span class="p">:</span>
+                    <span class="k">continue</span>
+                <span class="n">palette</span> <span class="o">=</span> <span class="p">[</span>
+                    <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">_palette_name</span><span class="p">(</span><span class="n">entry</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
+                    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">states</span><span class="p">[</span><span class="s2">"palette"</span><span class="p">]</span>
+                <span class="p">]</span>
+                <span class="n">local</span> <span class="o">=</span> <span class="n">_unpack_indices</span><span class="p">(</span><span class="n">states</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">palette</span><span class="p">))</span>
+                <span class="c1"># [y][z][x] -&gt; [x][y][z]</span>
+                <span class="n">blocks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">palette</span><span class="p">)[</span><span class="n">local</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
+                <span class="n">blocks</span> <span class="o">=</span> <span class="n">blocks</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>
+                <span class="n">ids</span><span class="p">[</span>
+                    <span class="n">x0</span> <span class="o">-</span> <span class="n">lx</span> <span class="p">:</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">lx</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">y0</span> <span class="o">-</span> <span class="n">ly</span> <span class="p">:</span> <span class="n">y1</span> <span class="o">-</span> <span class="n">ly</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">z0</span> <span class="o">-</span> <span class="n">lz</span> <span class="p">:</span> <span class="n">z1</span> <span class="o">-</span> <span class="n">lz</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="p">]</span> <span class="o">=</span> <span class="n">blocks</span><span class="p">[</span>
+                    <span class="n">x0</span> <span class="o">-</span> <span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span> <span class="p">:</span> <span class="n">x1</span> <span class="o">-</span> <span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">y0</span> <span class="o">-</span> <span class="n">sy</span> <span class="o">*</span> <span class="mi">16</span> <span class="p">:</span> <span class="n">y1</span> <span class="o">-</span> <span class="n">sy</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                    <span class="n">z0</span> <span class="o">-</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span> <span class="p">:</span> <span class="n">z1</span> <span class="o">-</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span>
+                <span class="p">]</span>
+
+    <span class="k">if</span> <span class="n">missing</span><span class="p">:</span>
+        <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">missing</span><span class="si">}</span><span class="s2"> chunks in </span><span class="si">{</span><span class="n">vol</span><span class="o">.</span><span class="n">start</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">vol</span><span class="o">.</span><span class="n">end</span><span class="si">}</span><span class="s2"> not generated"</span><span class="p">)</span>
+    <span class="n">elapsed</span> <span class="o">=</span> <span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">begin</span>
+    <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"read </span><span class="si">{</span><span class="n">vol</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2"> blocks from </span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2"> in </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">BlockGrid</span><span class="p">(</span><span class="n">vol</span><span class="o">.</span><span class="n">start</span><span class="p">,</span> <span class="n">ids</span><span class="p">,</span> <span class="nb">list</span><span class="p">(</span><span class="n">index</span><span class="p">))</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

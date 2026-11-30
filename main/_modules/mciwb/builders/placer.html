@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.placer &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.builders.placer &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,8 +459,19 @@
                   
   <h1>Source code for mciwb.builders.placer</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">`Placer` sends ``setblock`` and ``fill`` commands for the builders, checks</span>
-<span class="sd">the server's responses and records the bounding box of what it changed.</span>
+<span class="sd">The block placer that every builder is made with.</span>
+
+<span class="sd">:class:`~mciwb.builders.Placer` sends ``setblock`` and ``fill`` commands,</span>
+<span class="sd">checks the server's reply to each one and records the bounding box of the</span>
+<span class="sd">blocks it was asked to place. Each builder makes a</span>
+<span class="sd">:class:`~mciwb.builders.Placer`, places its blocks through it and returns</span>
+<span class="sd">its :attr:`~mciwb.builders.Placer.volume`. A builder of your own can do the</span>
+<span class="sd">same.</span>
+
+<span class="sd">A reply that does not report success raises</span>
+<span class="sd">:exc:`~mciwb.builders.BuildError`. A command that had nothing to change,</span>
+<span class="sd">because the blocks were already there, counts as success, so building the</span>
+<span class="sd">same thing twice is not an error.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -491,10 +501,21 @@
 
 
 <div class="viewcode-block" id="BuildError">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.BuildError">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/placer.html#mciwb.builders.BuildError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">BuildError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""The server rejected a building command, e.g. an unknown block or</span>
-<span class="sd">    a position that is not loaded"""</span></div>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The server rejected a building command.</span>
+
+<span class="sd">    Raised by :class:`~mciwb.builders.Placer`, and so by every builder, when</span>
+<span class="sd">    the reply to a ``setblock`` or ``fill`` command is not one that reports</span>
+<span class="sd">    success. The usual causes are an unknown block or block state property,</span>
+<span class="sd">    and a position in a chunk that is not loaded or outside the world. The</span>
+<span class="sd">    message holds the command and the server's reply.</span>
+<span class="sd">    :func:`~mciwb.builders.ground_heights` raises it too, when it cannot</span>
+<span class="sd">    read the ground in a column.</span>
+
+<span class="sd">    Blocks placed before the command that failed stay in the world.</span>
+<span class="sd">    """</span></div>
 
 
 
@@ -503,16 +524,34 @@
 
 
 <div class="viewcode-block" id="Placer">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Placer">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/placer.html#mciwb.builders.Placer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Placer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Place blocks with the RCON client of the current thread, recording the</span>
-<span class="sd">    bounding box of every block placed.</span>
+<span class="sd">    Place blocks, recording the bounding box of every block placed.</span>
 
-<span class="sd">    :param client: the client to use, defaults to ``get_client``</span>
+<span class="sd">    Positions are rounded down to whole blocks. Blocks are given as any</span>
+<span class="sd">    :data:`~mciwb.builders.Block`, and are sent to the server as the text</span>
+<span class="sd">    of a :class:`~mciwb.builders.BlockState`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        client: The RCON client to send the commands with. Defaults to the</span>
+<span class="sd">            client of the current thread, from :func:`~mciwb.get_client`.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Placer, Vec3, Volume</span>
+
+<span class="sd">        def table(pos: Vec3) -&gt; Volume:</span>
+<span class="sd">            placer = Placer()</span>
+<span class="sd">            placer.setblock(pos, Item.OAK_FENCE)</span>
+<span class="sd">            placer.fill(</span>
+<span class="sd">                pos + Vec3(-1, 1, -1), pos + Vec3(1, 1, 1), "oak_slab[type=top]"</span>
+<span class="sd">            )</span>
+<span class="sd">            return placer.volume</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">Client</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1">#: The RCON client that the commands are sent with.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span> <span class="ow">or</span> <span class="n">get_client</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_lo</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_hi</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
@@ -520,18 +559,49 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        The bounding box of every block placed so far</span>
+<span class="sd">        The bounding box of everything placed so far.</span>
 
-<span class="sd">        :raises ValueError: if nothing has been placed</span>
+<span class="sd">        This covers every position given to</span>
+<span class="sd">        :meth:`~mciwb.builders.Placer.setblock`,</span>
+<span class="sd">        :meth:`~mciwb.builders.Placer.fill`,</span>
+<span class="sd">        :meth:`~mciwb.builders.Placer.layer` and</span>
+<span class="sd">        :meth:`~mciwb.builders.Placer.include`, including blocks that a</span>
+<span class="sd">        command left as they were.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If nothing has been placed.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_lo</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hi</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"nothing has been placed"</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_lo</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">_hi</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Placer.include">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Placer.include">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/placer.html#mciwb.builders.Placer.include">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">include</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""Extend the bounding box to include a block, or a box of blocks"""</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Extend the bounding box to include a block, or a box of blocks.</span>
+
+<span class="sd">        Use this for blocks placed by other means, such as</span>
+<span class="sd">        :meth:`~mciwb.Iwb.place_door` or a command sent with the client, so</span>
+<span class="sd">        that :attr:`~mciwb.builders.Placer.volume` covers them too. Nothing</span>
+<span class="sd">        is sent to the server.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            start: The block to include, or one corner of a box. Give whole</span>
+<span class="sd">                numbers: unlike the other methods, this one does not round.</span>
+<span class="sd">            end: The opposite corner of the box. Defaults to *start*, for a</span>
+<span class="sd">                single block.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Direction, Item, Placer, Vec3, get_world</span>
+
+<span class="sd">            placer = Placer()</span>
+<span class="sd">            pos = Vec3(0, 70, 0)</span>
+<span class="sd">            # a door is two blocks high</span>
+<span class="sd">            get_world().place_door(pos, Item.OAK_DOOR, Direction.SOUTH)</span>
+<span class="sd">            placer.include(pos, pos + Direction.UP)</span>
+<span class="sd">        """</span>
         <span class="n">end</span> <span class="o">=</span> <span class="n">start</span> <span class="k">if</span> <span class="n">end</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">end</span>
         <span class="n">lo</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
         <span class="n">hi</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span> <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)))</span>
@@ -549,14 +619,29 @@
         <span class="k">return</span> <span class="n">result</span>
 
 <div class="viewcode-block" id="Placer.setblock">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Placer.setblock">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/placer.html#mciwb.builders.Placer.setblock">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setblock</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="n">Block</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Set one block, e.g. ``placer.setblock(pos, "oak_stairs[half=top]")``.</span>
-<span class="sd">        The block may carry block entity data, e.g. a sign's text::</span>
+<span class="sd">        Set one block.</span>
 
+<span class="sd">        Args:</span>
+<span class="sd">            pos: The position of the block.</span>
+<span class="sd">            block: The block to place. It may carry block state properties</span>
+<span class="sd">                and block entity data, such as the text of a sign.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The server's reply.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *block* is a string that is not a valid block</span>
+<span class="sd">                state.</span>
+<span class="sd">            ~mciwb.builders.BuildError: If the server rejects the command.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            placer.setblock(pos, "oak_stairs[half=top]")</span>
 <span class="sd">            text = '{front_text:{messages:["Hi","","",""]}}'</span>
-<span class="sd">            placer.setblock(pos, "oak_sign[rotation=4]" + text)</span>
+<span class="sd">            placer.setblock(pos + Vec3(0, 1, 0), "oak_sign[rotation=4]" + text)</span>
 <span class="sd">        """</span>
         <span class="n">pos</span> <span class="o">=</span> <span class="n">_ints</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
         <span class="n">state</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">BlockState</span><span class="o">.</span><span class="n">parse</span><span class="p">(</span><span class="n">block</span><span class="p">))</span>
@@ -565,7 +650,7 @@
 
 
 <div class="viewcode-block" id="Placer.fill">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Placer.fill">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/placer.html#mciwb.builders.Placer.fill">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
@@ -575,13 +660,47 @@
         <span class="nb">filter</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Fill the box between two opposite corners, inclusive. Block entity</span>
-<span class="sd">        data in *block* (``chest{Items:[...]}``) is given to every block.</span>
+<span class="sd">        Fill the box between two opposite corners, inclusive.</span>
 
-<span class="sd">        :param mode: e.g. ``FillMode.KEEP`` to only replace air</span>
-<span class="sd">        :param filter: only replace these blocks, e.g. ``"minecraft:stone"``</span>
-<span class="sd">            or a tag like ``"#minecraft:logs"``. Implies ``FillMode.REPLACE``</span>
-<span class="sd">        :raises ValueError: if a filter is given with a mode other than REPLACE</span>
+<span class="sd">        The server changes at most 32768 blocks in one ``fill`` command, so</span>
+<span class="sd">        a bigger box is split in two across its longest side, again and</span>
+<span class="sd">        again until every part is small enough, and sent as several</span>
+<span class="sd">        commands.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            start: One corner of the box.</span>
+<span class="sd">            end: The opposite corner of the box.</span>
+<span class="sd">            block: The block to fill with. Block entity data in it, as in</span>
+<span class="sd">                ``"chest{Items:[...]}"``, is given to every block.</span>
+<span class="sd">            mode: How to treat the blocks already in the box, a</span>
+<span class="sd">                :class:`~mcipc.rcon.enumerations.FillMode`: for example</span>
+<span class="sd">                ``FillMode.KEEP`` to replace only air, or</span>
+<span class="sd">                ``FillMode.HOLLOW`` to fill only the outside of the box and</span>
+<span class="sd">                set the inside to air. By default every block is replaced.</span>
+<span class="sd">            filter: Only replace these blocks: a block such as</span>
+<span class="sd">                ``"minecraft:stone"``, or a tag such as</span>
+<span class="sd">                ``"#minecraft:logs"``. Implies ``FillMode.REPLACE``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The server's reply. For a box that was split, this is the reply</span>
+<span class="sd">            for the last part only.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *filter* is given with a *mode* other than</span>
+<span class="sd">                ``FillMode.REPLACE``, or *block* is a string that is not a</span>
+<span class="sd">                valid block state.</span>
+<span class="sd">            ~mciwb.builders.BuildError: If the server rejects a command.</span>
+<span class="sd">                Parts of a split box that were already filled stay filled.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import FillMode, Item, Placer, Vec3</span>
+
+<span class="sd">            placer = Placer()</span>
+<span class="sd">            start, end = Vec3(0, 70, 0), Vec3(6, 74, 6)</span>
+<span class="sd">            placer.fill(start, end, Item.STONE_BRICKS, FillMode.HOLLOW)</span>
+<span class="sd">            placer.fill(start, end, Item.MOSSY_STONE_BRICKS,</span>
+<span class="sd">                        filter="minecraft:stone_bricks")</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">filter</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">mode</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">FillMode</span><span class="o">.</span><span class="n">REPLACE</span><span class="p">):</span>
@@ -609,12 +728,37 @@
 
 
 <div class="viewcode-block" id="Placer.layer">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Placer.layer">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/placer.html#mciwb.builders.Placer.layer">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">layer</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">y</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">cells</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="n">Block</span><span class="p">]):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Place one horizontal layer of blocks at height *y*, given as a mapping</span>
-<span class="sd">        of ``(x, z)`` to block. Uses one ``fill`` for each rectangle of the</span>
-<span class="sd">        same block.</span>
+<span class="sd">        Place one horizontal layer of blocks, given cell by cell.</span>
+
+<span class="sd">        The cells of each block are grouped into rectangles, to send as few</span>
+<span class="sd">        commands as possible: one ``fill`` for each rectangle, or one</span>
+<span class="sd">        ``setblock`` for a rectangle that is a single cell. An empty mapping</span>
+<span class="sd">        places nothing.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            y: The height of the layer.</span>
+<span class="sd">            cells: The block for each cell of the layer, keyed by</span>
+<span class="sd">                ``(x, z)``. Cells that are not in the mapping are left as</span>
+<span class="sd">                they are.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If a block is a string that is not a valid block</span>
+<span class="sd">                state.</span>
+<span class="sd">            ~mciwb.builders.BuildError: If the server rejects a command.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Item, Placer</span>
+
+<span class="sd">            placer = Placer()</span>
+<span class="sd">            # a 5 by 5 chequerboard at y = 70</span>
+<span class="sd">            placer.layer(70, {</span>
+<span class="sd">                (x, z): Item.QUARTZ_BLOCK if (x + z) % 2 else Item.COAL_BLOCK</span>
+<span class="sd">                for x in range(5) for z in range(5)</span>
+<span class="sd">            })</span>
 <span class="sd">        """</span>
         <span class="n">by_state</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="k">for</span> <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="n">block</span> <span class="ow">in</span> <span class="n">cells</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>

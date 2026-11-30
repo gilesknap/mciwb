@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.backup &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.backup &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,7 +459,7 @@
                   
   <h1>Source code for mciwb.backup</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Backup and restore the world folder of a Minecraft server as zip files</span>
+<span class="sd">Backup and restore the world folder of a Minecraft server as zip files.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -476,13 +475,32 @@
 
 
 <div class="viewcode-block" id="Backup">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Backup">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.Backup">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Backup</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Backup and restore a Minecraft world folder.</span>
+<span class="sd">    Backup and restore a Minecraft world folder, as zip files.</span>
 
-<span class="sd">    :param world_folder: the world folder of the server (containing level.dat)</span>
-<span class="sd">    :param backup_folder: the folder to save backup zip files in</span>
+<span class="sd">    The world folder must be on this machine. Making a ``Backup`` creates</span>
+<span class="sd">    the backup folder if it does not exist.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        world_folder: The world folder of the server (the folder that</span>
+<span class="sd">            contains ``level.dat``). Defaults to ``~/mciwb-server/world``,</span>
+<span class="sd">            the world of the server that ``mciwb start`` runs.</span>
+<span class="sd">        backup_folder: The folder to save backup zip files in. Defaults to</span>
+<span class="sd">            ``~/mciwb-backups``.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import Backup</span>
+
+<span class="sd">        backup = Backup()</span>
+<span class="sd">        # with the server running, and connected to it (for example in a</span>
+<span class="sd">        # script run by mciwb run)</span>
+<span class="sd">        file = backup.backup("before-the-castle")</span>
+
+<span class="sd">        # later, with the server stopped</span>
+<span class="sd">        backup.restore("before-the-castle")</span>
 <span class="sd">    """</span>
 
     <span class="n">re_valid_filename</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[^-a-zA-Z0-9_.]+"</span><span class="p">)</span>
@@ -492,25 +510,38 @@
         <span class="n">world_folder</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">default_server_folder</span> <span class="o">/</span> <span class="s2">"world"</span><span class="p">,</span>
         <span class="n">backup_folder</span><span class="p">:</span> <span class="n">Path</span> <span class="o">=</span> <span class="n">backup_folder_default</span><span class="p">,</span>
     <span class="p">):</span>
+        <span class="c1">#: The world folder that is backed up and restored.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">world_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">world_folder</span><span class="p">)</span>
+        <span class="c1">#: The folder that holds the backup zip files.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">backup_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">backup_folder</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">backup_folder</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Backup.backup">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Backup.backup">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.Backup.backup">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">backup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">running</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Backup the world folder to a zip file in the backup folder.</span>
 
-<span class="sd">        :param name: the name of the backup file, defaults to the current</span>
-<span class="sd">            date and time</span>
-<span class="sd">        :param running: True if the server is running. The server is then</span>
-<span class="sd">            told to save everything to disk and pause saving during the backup.</span>
-<span class="sd">            This needs an RCON client for the current thread (see `get_client`)</span>
+<span class="sd">        A backup with the same name is replaced. The world's ``.lock`` files</span>
+<span class="sd">        are left out.</span>
 
-<span class="sd">        :returns: the path of the backup file</span>
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the backup file. ``.zip`` is added if it is</span>
+<span class="sd">                missing, and any character other than a letter, a digit,</span>
+<span class="sd">                ``-``, ``_`` or ``.`` becomes ``_``. Defaults to the current</span>
+<span class="sd">                date and time, as ``yy-mm-dd.HH.MM.SS.zip``.</span>
+<span class="sd">            running: True if the server is running. The server is then told</span>
+<span class="sd">                to save everything to disk and to pause saving during the</span>
+<span class="sd">                backup, and the players are told about it in chat. This</span>
+<span class="sd">                needs an RCON client for the current thread (see</span>
+<span class="sd">                :func:`~mciwb.get_client`). Pass False for a stopped server.</span>
 
-<span class="sd">        :raises ValueError: if the world folder is not a Minecraft world</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The path of the backup file.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the world folder has no ``level.dat``, so is not</span>
+<span class="sd">                a Minecraft world.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">world_folder</span> <span class="o">/</span> <span class="s2">"level.dat"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
@@ -561,16 +592,21 @@
         <span class="k">return</span> <span class="n">ordered</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
 
 <div class="viewcode-block" id="Backup.find">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Backup.find">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.Backup.find">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">find</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Find a backup file</span>
+<span class="sd">        Find a backup file in the backup folder.</span>
 
-<span class="sd">        :param name: the name of the backup file, defaults to the latest backup</span>
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the backup file, with or without ``.zip``.</span>
+<span class="sd">                Defaults to the most recently modified backup.</span>
 
-<span class="sd">        :returns: the path of the backup file</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The path of the backup file.</span>
 
-<span class="sd">        :raises ValueError: if the backup file does not exist</span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If there is no backup with that name, or the backup</span>
+<span class="sd">                folder has no backups at all.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">name</span><span class="p">:</span>
             <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_latest_zip</span><span class="p">()</span>
@@ -583,18 +619,23 @@
 
 
 <div class="viewcode-block" id="Backup.restore">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Backup.restore">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.Backup.restore">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">restore</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">backup</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Restore the world folder from a backup. The server must be stopped.</span>
 
 <span class="sd">        The current world folder is replaced. It is kept as a sibling folder</span>
-<span class="sd">        with the suffix '-old' if *backup* is True, and deleted otherwise.</span>
+<span class="sd">        with the suffix ``-old`` if *backup* is True, and deleted otherwise.</span>
 
-<span class="sd">        :param name: the name of the backup file, defaults to the latest backup</span>
-<span class="sd">        :param backup: keep the current world folder as '&lt;world&gt;-old'</span>
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the backup file, with or without ``.zip``.</span>
+<span class="sd">                Defaults to the most recently modified backup.</span>
+<span class="sd">            backup: Keep the current world folder as ``&lt;world&gt;-old``,</span>
+<span class="sd">                replacing any ``&lt;world&gt;-old`` that is already there.</span>
 
-<span class="sd">        :raises ValueError: if the backup file does not exist</span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the backup file does not exist. The current</span>
+<span class="sd">                world is then left as it is.</span>
 <span class="sd">        """</span>
 
         <span class="n">rfile</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">find</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>

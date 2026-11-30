@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.arches &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.builders.arches &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,9 +459,18 @@
                   
   <h1>Source code for mciwb.builders.arches</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Arches in a wall plane, and columns.</span>
+<span class="sd">Arches that stand in a wall, and columns.</span>
 
-<span class="sd">Each function returns the bounding box (a ``Volume``) of the blocks it placed.</span>
+<span class="sd">:func:`~mciwb.builders.arch` builds a round or a pointed arch between two</span>
+<span class="sd">blocks at its feet, and can cut its opening through a wall that is already</span>
+<span class="sd">there. :func:`~mciwb.builders.column` builds a square column, with an</span>
+<span class="sd">optional plinth and capital. Both return the bounding box of the blocks</span>
+<span class="sd">they placed, as a :class:`~mcwb.Volume`.</span>
+
+<span class="sd">An arch has short legs, so a tall archway is an arch on top of walls or</span>
+<span class="sd">columns: start the arch at the height where the curve should begin (the</span>
+<span class="sd">springing line). :func:`~mciwb.builders.arch_profile` works out the shape of</span>
+<span class="sd">an arch without building it, for example to find its height first.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -481,20 +489,39 @@
 
 
 <div class="viewcode-block" id="arch_profile">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.arch_profile">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/arches.html#mciwb.builders.arch_profile">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">arch_profile</span><span class="p">(</span>
     <span class="n">span</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">thickness</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">,</span> <span class="n">style</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">ROUND</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]]:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The blocks of an arch, as (u, v) cells where u counts across the span</span>
-<span class="sd">    from 0 to ``span - 1`` and v counts up from the springing line (v = 0).</span>
+<span class="sd">    Work out the shape of an arch, without building it.</span>
 
-<span class="sd">    :param span: the outside width of the arch, in blocks</span>
-<span class="sd">    :param thickness: the thickness of the ring of the arch, in blocks</span>
-<span class="sd">    :param style: ``"round"`` (a semicircle) or ``"pointed"`` (a gothic,</span>
-<span class="sd">        equilateral arch: two arcs whose radius is the width of the opening)</span>
-<span class="sd">    :returns: (ring, opening): the cells of the ring of the arch, and the</span>
-<span class="sd">        cells of the opening under it</span>
+<span class="sd">    The shape is given as ``(u, v)`` cells, where u counts across the span</span>
+<span class="sd">    from 0 to ``span - 1`` and v counts up from the springing line, the row</span>
+<span class="sd">    of the feet of the arch (v = 0). Nothing is sent to the server.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        span: The outside width of the arch, in blocks.</span>
+<span class="sd">        thickness: The thickness of the ring of the arch, in blocks.</span>
+<span class="sd">        style: ``"round"`` (a semicircle) or ``"pointed"`` (a gothic,</span>
+<span class="sd">            equilateral arch: two arcs whose radius is the width of the</span>
+<span class="sd">            opening).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A tuple ``(ring, opening)``: the cells of the ring of the arch, and</span>
+<span class="sd">        the cells of the opening under it.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *style* is not ``"round"`` or ``"pointed"``,</span>
+<span class="sd">            *thickness* is less than 1, or *span* is less than</span>
+<span class="sd">            ``2 * thickness + 1`` (which leaves no opening).</span>
+
+<span class="sd">    Example:</span>
+<span class="sd">        &gt;&gt;&gt; ring, opening = arch_profile(7)</span>
+<span class="sd">        &gt;&gt;&gt; max(v for u, v in ring) + 1  # the height of the arch</span>
+<span class="sd">        4</span>
+<span class="sd">        &gt;&gt;&gt; sorted(u for u, v in opening if v == 0)</span>
+<span class="sd">        [1, 2, 3, 4, 5]</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">style</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="n">ROUND</span><span class="p">,</span> <span class="n">POINTED</span><span class="p">):</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"style must be '</span><span class="si">{</span><span class="n">ROUND</span><span class="si">}</span><span class="s2">' or '</span><span class="si">{</span><span class="n">POINTED</span><span class="si">}</span><span class="s2">'"</span><span class="p">)</span>
@@ -540,7 +567,7 @@
 
 
 <div class="viewcode-block" id="arch">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.arch">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/arches.html#mciwb.builders.arch">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">arch</span><span class="p">(</span>
     <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
     <span class="n">end</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
@@ -552,7 +579,7 @@
     <span class="n">clear</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    An arch standing in a vertical wall plane.</span>
+<span class="sd">    Build an arch standing in a vertical wall plane.</span>
 
 <span class="sd">    *start* and *end* are the two outermost blocks at the foot of the arch,</span>
 <span class="sd">    on the same y and in a line along x or along z. The arch rises from</span>
@@ -564,20 +591,43 @@
 <span class="sd">        #.....#</span>
 <span class="sd">        #.....#        y = start.y: start and end are the # at each end</span>
 
-<span class="sd">    Its legs are short: build walls or a `column` under it for a taller</span>
-<span class="sd">    opening (or start it higher up). `arch_profile` gives the shape of any</span>
-<span class="sd">    arch without building it.</span>
+<span class="sd">    Its legs are short: build walls or a :func:`~mciwb.builders.column`</span>
+<span class="sd">    under it for a taller opening (or start it higher up).</span>
+<span class="sd">    :func:`~mciwb.builders.arch_profile` gives the shape of any arch without</span>
+<span class="sd">    building it.</span>
 
-<span class="sd">    :param start: the block at one foot of the arch</span>
-<span class="sd">    :param end: the block at the other foot, in line with *start* along x or z</span>
-<span class="sd">    :param block: the block to build the arch from</span>
-<span class="sd">    :param style: ``"round"`` (semicircular) or ``"pointed"`` (gothic)</span>
-<span class="sd">    :param thickness: the thickness of the ring of the arch, in blocks</span>
-<span class="sd">    :param depth: how many blocks thick the arch is through the wall. The</span>
-<span class="sd">        extra blocks go south (for an arch along x) or east (along z)</span>
-<span class="sd">    :param clear: also set the opening under the arch to air, e.g. to cut</span>
-<span class="sd">        an arched doorway through an existing wall</span>
-<span class="sd">    :returns: the bounding box of the arch, and the opening if cleared</span>
+<span class="sd">    Args:</span>
+<span class="sd">        start: The block at one foot of the arch.</span>
+<span class="sd">        end: The block at the other foot, in line with *start* along x or z.</span>
+<span class="sd">        block: The block to build the arch from.</span>
+<span class="sd">        style: ``"round"`` (semicircular) or ``"pointed"`` (gothic).</span>
+<span class="sd">        thickness: The thickness of the ring of the arch, in blocks.</span>
+<span class="sd">        depth: How many blocks thick the arch is through the wall. The</span>
+<span class="sd">            extra blocks go south of *start* and *end* (for an arch along</span>
+<span class="sd">            x) or east of them (for an arch along z).</span>
+<span class="sd">        clear: Also set the opening under the arch to air, for example to</span>
+<span class="sd">            cut an arched doorway through an existing wall.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The bounding box of the arch. The opening is inside it.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *start* and *end* are at different heights, are not</span>
+<span class="sd">            in a line along x or z, or are the same block, if *depth* is</span>
+<span class="sd">            less than 1, or if :func:`~mciwb.builders.arch_profile` rejects</span>
+<span class="sd">            the span, *thickness* or *style*.</span>
+<span class="sd">        ~mciwb.builders.BuildError: If the server rejects a command, for</span>
+<span class="sd">            example for an unknown block or an unloaded chunk.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Vec3, Volume, arch, get_client</span>
+
+<span class="sd">        # a wall 9 wide and 6 high, with a pointed doorway cut through it</span>
+<span class="sd">        wall = Volume.from_corners(Vec3(0, 70, 0), Vec3(8, 75, 0))</span>
+<span class="sd">        wall.fill(get_client(), Item.STONE_BRICKS)</span>
+<span class="sd">        arch(Vec3(2, 70, 0), Vec3(6, 70, 0), Item.CHISELED_STONE_BRICKS,</span>
+<span class="sd">             style="pointed", clear=True)</span>
 <span class="sd">    """</span>
     <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">start</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">(),</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">start</span><span class="o">.</span><span class="n">y</span> <span class="o">!=</span> <span class="n">end</span><span class="o">.</span><span class="n">y</span><span class="p">:</span>
@@ -613,7 +663,7 @@
 
 
 <div class="viewcode-block" id="column">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.column">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/arches.html#mciwb.builders.column">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">column</span><span class="p">(</span>
     <span class="n">base</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
     <span class="n">height</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span>
@@ -624,19 +674,37 @@
     <span class="n">capital</span><span class="p">:</span> <span class="n">Block</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    A square column standing on *base*.</span>
+<span class="sd">    Build a square column standing at *base*.</span>
 
-<span class="sd">    :param base: the bottom block in the middle of the column</span>
-<span class="sd">    :param height: the total height of the column, including any plinth and</span>
-<span class="sd">        capital</span>
-<span class="sd">    :param block: the block for the shaft</span>
-<span class="sd">    :param width: the width of the shaft. Odd widths are centred on *base*,</span>
-<span class="sd">        even widths have the extra block to the east and south</span>
-<span class="sd">    :param plinth: if given, the bottom layer is this block, one block wider</span>
-<span class="sd">        than the shaft on every side</span>
-<span class="sd">    :param capital: if given, the top layer is this block, one block wider</span>
-<span class="sd">        than the shaft on every side</span>
-<span class="sd">    :returns: the bounding box of the column</span>
+<span class="sd">    Args:</span>
+<span class="sd">        base: The bottom block in the middle of the column.</span>
+<span class="sd">        height: The total height of the column in blocks, including any</span>
+<span class="sd">            plinth and capital.</span>
+<span class="sd">        block: The block for the shaft.</span>
+<span class="sd">        width: The width of the shaft, in blocks. An odd width is centred</span>
+<span class="sd">            on *base*, an even width has its extra block to the east and</span>
+<span class="sd">            south.</span>
+<span class="sd">        plinth: If given, the bottom layer is this block, one block wider</span>
+<span class="sd">            than the shaft on every side.</span>
+<span class="sd">        capital: If given, the top layer is this block, one block wider</span>
+<span class="sd">            than the shaft on every side.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The bounding box of the column, including its plinth and capital.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *width* is less than 1, or *height* is too small to</span>
+<span class="sd">            hold one block of shaft as well as the plinth and capital asked</span>
+<span class="sd">            for.</span>
+<span class="sd">        ~mciwb.builders.BuildError: If the server rejects a command, for</span>
+<span class="sd">            example for an unknown block or an unloaded chunk.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Vec3, column</span>
+
+<span class="sd">        column(Vec3(0, 70, 0), 6, plinth=Item.QUARTZ_BRICKS,</span>
+<span class="sd">               capital=Item.CHISELED_QUARTZ_BLOCK)</span>
 <span class="sd">    """</span>
     <span class="n">base</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">base</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">width</span> <span class="o">&lt;</span> <span class="mi">1</span><span class="p">:</span>

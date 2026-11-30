@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.threads &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.threads &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,11 +459,32 @@
                   
   <h1>Source code for mciwb.threads</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Functions to manage threads.</span>
+<span class="sd">The RCON client that mciwb talks to the server with, and one client for</span>
+<span class="sd">each thread.</span>
 
-<span class="sd">Each thread maintains its own Client object for parallel execution of Minecraft</span>
-<span class="sd">Server functions. The 1st Client object is created on the main thread and then</span>
-<span class="sd">passed to new_thread.</span>
+<span class="sd">**One client per thread.** A :class:`~mciwb.Client` is one RCON connection</span>
+<span class="sd">to the server, and each thread that sends commands needs its own. The</span>
+<span class="sd">client of a thread is kept in thread local storage:</span>
+<span class="sd">:func:`~mciwb.get_client` returns the client of the thread that calls it,</span>
+<span class="sd">and everything in mciwb that sends a command gets its client that way. The</span>
+<span class="sd">first client is made on the main thread, by :class:`~mciwb.Iwb` (or by</span>
+<span class="sd">hand, and stored with :func:`~mciwb.set_client`). A thread started with</span>
+<span class="sd">:func:`~mciwb.new_thread`, as :class:`~mciwb.Monitor` does, opens its own</span>
+<span class="sd">connection to the same server. A plain :class:`threading.Thread` has no</span>
+<span class="sd">client until it calls :func:`~mciwb.set_client`.</span>
+
+<span class="sd">**Replies are checked and commands retried.** The Minecraft server</span>
+<span class="sd">collects the output of all its RCON connections in one buffer, so two</span>
+<span class="sd">connections that run commands at the same moment can get each other's</span>
+<span class="sd">output, or none. Within one process, mciwb sends one command at a time,</span>
+<span class="sd">whatever the thread, which prevents that. It can not stop another process</span>
+<span class="sd">(a second script, or a dashboard that polls the server) from running a</span>
+<span class="sd">command at the same moment. So the client checks the replies of</span>
+<span class="sd">``setblock``, ``fill`` and ``loot``, which are safe to send twice, and</span>
+<span class="sd">sends the command again, up to :data:`~mciwb.threads.RCON_ATTEMPTS` times</span>
+<span class="sd">in all, until the reply is the command's own. Every other command is sent</span>
+<span class="sd">once: for one that is safe to repeat, pass *expect* to</span>
+<span class="sd">:meth:`~mciwb.Iwb.cmd`, or use :func:`~mciwb.threads.retry_command`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -490,19 +510,40 @@
 <span class="c1"># are safe to send twice are retried, see retry_command.</span>
 <span class="n">_rcon_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">RLock</span><span class="p">()</span>
 
-<span class="c1">#: how many times to send an idempotent command whose reply is lost or</span>
-<span class="c1">#: garbled by another RCON client, before giving up and returning the reply</span>
+<span class="c1">#: The most times that a command which is safe to repeat is sent when its</span>
+<span class="c1">#: reply is lost or garbled by another RCON client. After that the last</span>
+<span class="c1">#: reply is returned as it is.</span>
 <span class="n">RCON_ATTEMPTS</span> <span class="o">=</span> <span class="mi">5</span>
 
-<span class="c1">#: a check of a command's reply: returns the command's own output, without</span>
-<span class="c1">#: any other client's output around it, or None if it is not in the reply</span>
+<span class="c1">#: The type of a check of a command's reply. It is a function that takes the</span>
+<span class="c1">#: reply and returns the command's own output, without any other client's</span>
+<span class="c1">#: output around it, or None if the command's output is not in the reply. See</span>
+<span class="c1">#: :func:`~mciwb.threads.reply_matches`.</span>
 <span class="n">ReplyCheck</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">str</span><span class="p">],</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span><span class="p">]</span>
 
 
+<div class="viewcode-block" id="reply_matches">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.reply_matches">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">reply_matches</span><span class="p">(</span><span class="n">pattern</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">re</span><span class="o">.</span><span class="n">Pattern</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">ReplyCheck</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    A `ReplyCheck` that accepts a reply containing *pattern*, and returns the</span>
-<span class="sd">    text that matched it</span>
+<span class="sd">    Make a reply check that looks for a regular expression in the reply.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        pattern: The regular expression that a command's own output</span>
+<span class="sd">            matches. It is searched for anywhere in the reply.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A :data:`~mciwb.threads.ReplyCheck` for</span>
+<span class="sd">        :func:`~mciwb.threads.retry_command`: given a reply, it returns</span>
+<span class="sd">        the first text in it that matches *pattern*, or None if nothing</span>
+<span class="sd">        matches.</span>
+
+<span class="sd">    &gt;&gt;&gt; from mciwb.threads import reply_matches</span>
+<span class="sd">    &gt;&gt;&gt; check = reply_matches("The time is [0-9]+")</span>
+<span class="sd">    &gt;&gt;&gt; check("There are 0 of a max of 20 players online: The time is 1000")</span>
+<span class="sd">    'The time is 1000'</span>
+<span class="sd">    &gt;&gt;&gt; check("") is None</span>
+<span class="sd">    True</span>
 <span class="sd">    """</span>
     <span class="n">regex</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="n">pattern</span><span class="p">)</span>
 
@@ -510,9 +551,12 @@
         <span class="n">match</span> <span class="o">=</span> <span class="n">regex</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">reply</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">0</span><span class="p">)</span> <span class="k">if</span> <span class="n">match</span> <span class="k">else</span> <span class="kc">None</span>
 
-    <span class="k">return</span> <span class="n">check</span>
+    <span class="k">return</span> <span class="n">check</span></div>
 
 
+
+<div class="viewcode-block" id="retry_command">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.retry_command">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">retry_command</span><span class="p">(</span>
     <span class="n">send</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">str</span><span class="p">],</span>
     <span class="n">check</span><span class="p">:</span> <span class="n">ReplyCheck</span><span class="p">,</span>
@@ -520,23 +564,46 @@
     <span class="n">attempts</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">RCON_ATTEMPTS</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Send a command until its reply passes *check*, for when another RCON</span>
-<span class="sd">    client may have emptied or added to the reply (see ``_rcon_lock``).</span>
+<span class="sd">    Send a command again until its reply is the command's own.</span>
 
-<span class="sd">    Only use this for commands that do the same thing when sent twice, e.g.</span>
-<span class="sd">    ``setblock`` or ``tp`` to a fixed place, but not ``give`` or ``summon``:</span>
-<span class="sd">    a garbled reply does not mean that the command failed.</span>
+<span class="sd">    This is for when another RCON client of the server may have emptied</span>
+<span class="sd">    the reply or added its own output to it (see :mod:`mciwb.threads`).</span>
+<span class="sd">    The command is sent until its reply passes *check*, or it has been</span>
+<span class="sd">    sent *attempts* times. Each failed reply is logged as a warning.</span>
 
-<span class="sd">    A non-empty reply that fails *check* twice in a row is the server's real</span>
-<span class="sd">    reply (e.g. an error such as "That position is not loaded"): garbled</span>
-<span class="sd">    replies are random, so it is returned at once rather than retried.</span>
+<span class="sd">    Only use this for commands that do the same thing when sent twice,</span>
+<span class="sd">    such as ``setblock`` or ``tp`` to a fixed place, but not ``give`` or</span>
+<span class="sd">    ``summon``: a garbled reply does not mean that the command failed.</span>
 
-<span class="sd">    :param send: sends the command and returns the reply</span>
-<span class="sd">    :param check: returns the command's own output from a reply, or None</span>
-<span class="sd">    :param description: the command, for log messages</span>
-<span class="sd">    :param attempts: the most times to send the command</span>
-<span class="sd">    :returns: the command's own output, as returned by *check*, or the last</span>
-<span class="sd">        reply if no reply passed the check</span>
+<span class="sd">    A non-empty reply that fails *check* twice in a row, word for word,</span>
+<span class="sd">    is taken to be the server's real reply (for example an error such as</span>
+<span class="sd">    "That position is not loaded"): garbled replies are random, so it is</span>
+<span class="sd">    returned at once and the command is not sent again.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        send: A function that sends the command and returns the reply.</span>
+<span class="sd">        check: A function that returns the command's own output from a</span>
+<span class="sd">            reply, or None if it is not there. See</span>
+<span class="sd">            :func:`~mciwb.threads.reply_matches`.</span>
+<span class="sd">        description: The command, for the log messages.</span>
+<span class="sd">        attempts: The most times to send the command.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The command's own output, as returned by *check*, or the last</span>
+<span class="sd">        reply as it is if no reply passed the check.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import get_client</span>
+<span class="sd">        from mciwb.threads import reply_matches, retry_command</span>
+
+<span class="sd">        client = get_client()</span>
+<span class="sd">        command = "tp Steve 0 70 0"</span>
+<span class="sd">        reply = retry_command(</span>
+<span class="sd">            lambda: client.run_raw(command),</span>
+<span class="sd">            reply_matches(r"Teleported Steve to "),</span>
+<span class="sd">            command,</span>
+<span class="sd">        )</span>
 <span class="sd">    """</span>
     <span class="n">previous</span> <span class="o">=</span> <span class="kc">None</span>
     <span class="n">reply</span> <span class="o">=</span> <span class="s2">""</span>
@@ -560,7 +627,8 @@
                 <span class="sa">f</span><span class="s2">"RCON reply to '</span><span class="si">{</span><span class="n">description</span><span class="si">}</span><span class="s2">' looks lost or garbled by "</span>
                 <span class="sa">f</span><span class="s2">"another client, retrying: </span><span class="si">{</span><span class="n">reply</span><span class="p">[:</span><span class="mi">200</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span>
             <span class="p">)</span>
-    <span class="k">return</span> <span class="n">reply</span>
+    <span class="k">return</span> <span class="n">reply</span></div>
+
 
 
 <span class="c1"># checks for the replies of the commands that the client retries itself:</span>
@@ -617,11 +685,18 @@
 
 
 <div class="viewcode-block" id="Client">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Client">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Client">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Client</span><span class="p">(</span><span class="n">_McipcClient</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    An RCON client for Minecraft Java Edition that copes with the other RCON</span>
-<span class="sd">    clients of the server.</span>
+<span class="sd">    An RCON client for Minecraft Java Edition that copes with the server's</span>
+<span class="sd">    other RCON clients.</span>
+
+<span class="sd">    This is :class:`mcipc.rcon.je.client.Client` with a different way of</span>
+<span class="sd">    sending commands, so it has a method for each Minecraft command</span>
+<span class="sd">    (``client.setblock(...)``, ``client.fill(...)``, ``client.data.get(...)``</span>
+<span class="sd">    and so on) and is created in the same way. Most code does not create</span>
+<span class="sd">    one: :class:`~mciwb.Iwb` connects the first client, and</span>
+<span class="sd">    :func:`~mciwb.get_client` returns the client of the current thread.</span>
 
 <span class="sd">    Each command waits for any command running on another connection of this</span>
 <span class="sd">    process to complete, so that the server returns the output of this</span>
@@ -633,26 +708,70 @@
 <span class="sd">    ``fill`` (except in ``destroy`` mode) and ``loot`` (as used by</span>
 <span class="sd">    ``mcwb.get_block``) are checked, the command is sent again if the reply</span>
 <span class="sd">    is lost, and only the command's own output is returned. Other commands,</span>
-<span class="sd">    including ``clone``, are sent once: use ``retry_command``, or</span>
-<span class="sd">    ``Iwb.cmd(..., expect=...)``, for those that are safe to send again.</span>
+<span class="sd">    including ``clone``, are sent once: use</span>
+<span class="sd">    :func:`~mciwb.threads.retry_command`, or the *expect* argument of</span>
+<span class="sd">    :meth:`~mciwb.Iwb.cmd`, for those that are safe to send again.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import Client, set_client</span>
+
+<span class="sd">        with Client("localhost", 25575, passwd="secret") as client:</span>
+<span class="sd">            set_client(client)</span>
+<span class="sd">            print(client.run("time", "query", "day"))</span>
 <span class="sd">    """</span>
 
 <div class="viewcode-block" id="Client.run">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Client.run">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Client.run">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">arguments</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Run a command, raising mcipc's exceptions (e.g. ``InvalidArgument``)</span>
-<span class="sd">        for the errors that mcipc recognises</span>
+<span class="sd">        Run a command and raise an exception for an error that mcipc knows.</span>
+
+<span class="sd">        Every command method of the client goes through here, so this is</span>
+<span class="sd">        where the reply is checked and the command sent again (for the</span>
+<span class="sd">        commands described in the class).</span>
+
+<span class="sd">        If the reply is one of the error messages that mcipc recognises,</span>
+<span class="sd">        such as ``Unknown or incomplete command`` or ``Incorrect argument</span>
+<span class="sd">        for command``, the matching exception from ``mcipc.rcon.exceptions``</span>
+<span class="sd">        is raised (``UnknownCommand``, ``InvalidArgument`` and so on, all</span>
+<span class="sd">        of them a ``CommandError``). Any other error message is returned</span>
+<span class="sd">        as the reply.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            command: The command, or its first word, with no leading</span>
+<span class="sd">                slash.</span>
+<span class="sd">            *arguments: More words of the command. They are joined to</span>
+<span class="sd">                *command* with spaces, and the first None ends the</span>
+<span class="sd">                command.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The server's reply, or just the command's own output for the</span>
+<span class="sd">            commands whose replies are checked.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">arguments</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Client.run_raw">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Client.run_raw">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Client.run_raw">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">run_raw</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">arguments</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Run a command and return the server's reply as it is, including any</span>
-<span class="sd">        error message, rather than raising mcipc's exceptions</span>
+<span class="sd">        Run a command and return the server's reply, whatever it says.</span>
+
+<span class="sd">        Like :meth:`~mciwb.Client.run`, with the same checks and retries,</span>
+<span class="sd">        but an error message from the server is returned as text and no</span>
+<span class="sd">        mcipc exception is raised. :meth:`~mciwb.Iwb.cmd` uses this.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            command: The command, or its first word, with no leading</span>
+<span class="sd">                slash.</span>
+<span class="sd">            *arguments: More words of the command. They are joined to</span>
+<span class="sd">                *command* with spaces, and the first None ends the</span>
+<span class="sd">                command.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The server's reply, or just the command's own output for the</span>
+<span class="sd">            commands whose replies are checked.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_run</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="n">arguments</span><span class="p">,</span> <span class="n">raw</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span></div>
 
@@ -687,20 +806,47 @@
 
 
 <div class="viewcode-block" id="new_thread">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.new_thread">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.new_thread">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">new_thread</span><span class="p">(</span>
     <span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="kc">None</span><span class="p">],</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Create a thread with its own RCON Client connection stored in thread local</span>
-<span class="sd">    storage.</span>
+<span class="sd">    Start a thread that has its own RCON connection to the server.</span>
+
+<span class="sd">    The new thread first opens a connection to the same server as *client*</span>
+<span class="sd">    and logs in, makes that its client (see :func:`~mciwb.get_client`),</span>
+<span class="sd">    then calls *target*. If the connection fails, the exception ends the</span>
+<span class="sd">    thread and *target* is not called.</span>
 
 <span class="sd">    The thread is a daemon thread so that it can never keep the Python</span>
-<span class="sd">    interpreter alive on exit. Use `Monitor.stop_all` to stop threads cleanly.</span>
+<span class="sd">    interpreter alive on exit. :class:`~mciwb.Monitor` starts its threads</span>
+<span class="sd">    with this function: use :meth:`~mciwb.Monitor.stop_all` to stop those</span>
+<span class="sd">    cleanly.</span>
 
-<span class="sd">    :param client: the client whose connection details the new thread copies</span>
-<span class="sd">    :param target: the function to run in the new thread</span>
-<span class="sd">    :param name: the name of the new thread</span>
+<span class="sd">    Args:</span>
+<span class="sd">        client: The client whose host, port and password the new thread</span>
+<span class="sd">            uses for its own connection.</span>
+<span class="sd">        target: The function to run in the new thread, called with no</span>
+<span class="sd">            arguments.</span>
+<span class="sd">        name: The name of the new thread, as returned by</span>
+<span class="sd">            :func:`~mciwb.threads.get_thread_name`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The thread, which has already been started.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import new_thread</span>
+<span class="sd">        from mciwb.imports import Item, Vec3, get_client, get_world</span>
+
+<span class="sd">        world = get_world()</span>
+
+<span class="sd">        def build() -&gt; None:</span>
+<span class="sd">            for x in range(100):</span>
+<span class="sd">                world.set_block(Vec3(x, 70, 0), Item.STONE)</span>
+
+<span class="sd">        thread = new_thread(get_client(), build, "builder")</span>
+<span class="sd">        thread.join()</span>
 <span class="sd">    """</span>
     <span class="c1"># Start a new thread and use _enter_thread to set it up with a new RCON client</span>
     <span class="n">thread</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span><span class="p">(</span>
@@ -713,11 +859,18 @@
 
 
 <div class="viewcode-block" id="set_client">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.set_client">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.set_client">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">set_client</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Set the client for this thread. Use this when the client object has been</span>
-<span class="sd">    created outside of `new_thread`.</span>
+<span class="sd">    Set the client for the current thread.</span>
+
+<span class="sd">    Use this when the client has been created by hand, not by</span>
+<span class="sd">    :class:`~mciwb.Iwb` or :func:`~mciwb.new_thread`. A client is one</span>
+<span class="sd">    connection, so do not give the same client to two threads.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        client: The connected client that this thread sends its commands</span>
+<span class="sd">            through from now on.</span>
 <span class="sd">    """</span>
     <span class="c1"># save our new client in the thread local storage</span>
     <span class="n">thread_local</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span></div>
@@ -725,24 +878,46 @@
 
 
 <div class="viewcode-block" id="get_client">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.get_client">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.get_client">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_client</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Retrieve the client for the current thread.</span>
+<span class="sd">    Get the RCON client of the current thread.</span>
 
-<span class="sd">    Every thread needs its own RCON connection. Threads created with</span>
-<span class="sd">    `new_thread` (e.g. by `Monitor`) get one automatically.</span>
+<span class="sd">    Every thread needs its own RCON connection. The thread that creates an</span>
+<span class="sd">    :class:`~mciwb.Iwb` gets one from it, and threads created with</span>
+<span class="sd">    :func:`~mciwb.new_thread` (as :class:`~mciwb.Monitor` does) get one</span>
+<span class="sd">    automatically.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The client that was set for the calling thread.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        AttributeError: If no client has been set for this thread: no</span>
+<span class="sd">            world has been connected, or this is a plain</span>
+<span class="sd">            :class:`threading.Thread`.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Vec3, get_client</span>
+
+<span class="sd">        reply = get_client().setblock(Vec3(0, 70, 0), Item.STONE)</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">thread_local</span><span class="o">.</span><span class="n">client</span></div>
 
 
 
+<div class="viewcode-block" id="get_thread_name">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.get_thread_name">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_thread_name</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Retrieve the name of the current thread. This is the name that was passed</span>
-<span class="sd">    to `new_thread`, or the Python thread name for other threads.</span>
+<span class="sd">    Get the name of the current thread.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The name that was passed to :func:`~mciwb.new_thread`, or the</span>
+<span class="sd">        Python thread name for any other thread.</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">thread_local</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">getattr</span><span class="p">(</span><span class="n">thread_local</span><span class="p">,</span> <span class="s2">"name"</span><span class="p">,</span> <span class="n">threading</span><span class="o">.</span><span class="n">current_thread</span><span class="p">()</span><span class="o">.</span><span class="n">name</span><span class="p">)</span></div>
+
 </pre></div>
 
                 </article>

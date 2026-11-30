@@ -1,0 +1,1484 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Scan and render &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/render';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Server and backups" href="server.html" />
+    <link rel="prev" title="Schematics" href="builders/schematic.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">Connect and world</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/blockstate.html">Block states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/schematic.html">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Scan and render</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-mciwb.render">
+<span id="scan-and-render"></span><h1>Scan and render<a class="headerlink" href="#module-mciwb.render" title="Link to this heading">#</a></h1>
+<p>Render a region of a Minecraft world to an image, so that you (or an AI agent)
+can see what a build looks like without joining the game.</p>
+<p>First read the blocks with <a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">scan()</span></code></a>, then draw them with
+<a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">render()</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iwb</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">get_client</span><span class="p">,</span> <span class="n">render</span><span class="p">,</span> <span class="n">scan</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">Iwb</span><span class="p">()</span>
+<span class="n">vol</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">31</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">scan</span><span class="p">(</span><span class="n">vol</span><span class="p">,</span> <span class="n">world</span><span class="o">.</span><span class="n">world_folder</span><span class="p">,</span> <span class="n">get_client</span><span class="p">())</span>
+<span class="n">render</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">views</span><span class="o">=</span><span class="p">[</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"iso"</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">])</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"build.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p><a class="reference internal" href="world.html#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a> and <a class="reference internal" href="world.html#mciwb.Iwb.render" title="mciwb.Iwb.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> do the same in one
+call each: <code class="docutils literal notranslate"><span class="pre">world.render(Vec3(0,</span> <span class="pre">64,</span> <span class="pre">0),</span> <span class="pre">Vec3(31,</span> <span class="pre">90,</span> <span class="pre">31),</span> <span class="pre">&quot;build.png&quot;)</span></code>.</p>
+<p>The views are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">top</span></code>: a plan, north up, showing the highest block of each column.
+Higher blocks are lighter, and a block higher than its northern
+neighbour has a light edge (a lower one a dark edge).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">north</span></code>, <code class="docutils literal notranslate"><span class="pre">south</span></code>, <code class="docutils literal notranslate"><span class="pre">east</span></code>, <code class="docutils literal notranslate"><span class="pre">west</span></code>: elevations, the region seen
+from that side, e.g. <code class="docutils literal notranslate"><span class="pre">south</span></code> looks north at the south face. Nearer
+blocks are lighter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iso</span></code>: a 3D isometric view from the south east, with shaded faces.
+<code class="docutils literal notranslate"><span class="pre">iso_ne</span></code>, <code class="docutils literal notranslate"><span class="pre">iso_nw</span></code> and <code class="docutils literal notranslate"><span class="pre">iso_sw</span></code> look from the other corners.</p></li>
+</ul>
+<p>Translucent blocks (glass, water, ice) and small ones (torches, flowers,
+fences) let the blocks behind them show through. Empty space is a pale sky
+blue, unlike any common block. Each view has axis labels with world
+coordinates, unless you ask for none.</p>
+<p>Each block is drawn in one flat colour, from a <a class="reference internal" href="#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-class docutils literal notranslate"><span class="pre">Palette</span></code></a>.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.render.scan</span></code></a></p></td>
+<td><p>Read the blocks in a region of the world, by the fastest means available.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.render.render</span></code></a></p></td>
+<td><p>Draw one or more views of a region side by side in one image.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.render.render_view" title="mciwb.render.render_view"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.render.render_view</span></code></a></p></td>
+<td><p>Draw one view of a region.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.render.auto_scale" title="mciwb.render.auto_scale"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.render.auto_scale</span></code></a></p></td>
+<td><p>Choose the pixels per block that make a view about 512 pixels across.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.BlockGrid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BlockGrid</span></code></a></p></td>
+<td><p>The blocks of a cuboid region of the world.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Palette</span></code></a></p></td>
+<td><p>The colour that each block is drawn in by <a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.render()</span></code></a>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.palette.set_colour" title="mciwb.palette.set_colour"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_colour</span></code></a></p></td>
+<td><p>Set the colour of a block for every render in this process.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="reading-and-drawing">
+<h2>Reading and drawing<a class="headerlink" href="#reading-and-drawing" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.render.scan">
+<span class="sig-prename descclassname"><span class="pre">mciwb.render.</span></span><span class="sig-name descname"><span class="pre">scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vol</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimension</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'overworld'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">max_rcon_blocks</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">MAX_RCON_BLOCKS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/render.html#scan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.render.scan" title="Link to this definition">#</a></dt>
+<dd><p>Read the blocks in a region of the world, by the fastest means available.</p>
+<p>If <em>world_folder</em> is a world (it contains <code class="docutils literal notranslate"><span class="pre">level.dat</span></code>), its region
+files are read directly with <a class="reference internal" href="#mciwb.anvil.read_world_blocks" title="mciwb.anvil.read_world_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_world_blocks()</span></code></a>,
+after asking the server (if <em>client</em> is given) to save its changes to
+disk. Otherwise the blocks are read over RCON with <em>client</em>, one at a
+time, with <a class="reference internal" href="#mciwb.blockgrid.grab_blocks" title="mciwb.blockgrid.grab_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">grab_blocks()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>vol</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The region to read.</p></li>
+<li><p><strong>world_folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><em>None</em>) -- The server’s world folder, for example
+<code class="docutils literal notranslate"><span class="pre">~/mciwb-server/world</span></code> for the server of <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code>. It
+must be on this machine.</p></li>
+<li><p><strong>client</strong> (<a class="reference internal" href="world.html#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a><em> | </em><em>None</em>) -- An RCON client for the running server, see
+<a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>.</p></li>
+<li><p><strong>dimension</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- <code class="docutils literal notranslate"><span class="pre">&quot;overworld&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;the_nether&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;the_end&quot;</span></code>. Only
+used when reading the world files.</p></li>
+<li><p><strong>max_rcon_blocks</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- Refuse to read regions of more blocks than this
+over RCON. Defaults to <a class="reference internal" href="#mciwb.render.MAX_RCON_BLOCKS" title="mciwb.render.MAX_RCON_BLOCKS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_RCON_BLOCKS</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The blocks of the region.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If there is no world in <em>world_folder</em> and no <em>client</em>,
+    or the region is too large to read over RCON, or the world
+    files cannot be read (see
+    <a class="reference internal" href="#mciwb.anvil.read_world_blocks" title="mciwb.anvil.read_world_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_world_blocks()</span></code></a>).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">scan</span>
+
+<span class="c1"># a stopped server: read its files, with no client</span>
+<span class="n">vol</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">31</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">scan</span><span class="p">(</span><span class="n">vol</span><span class="p">,</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"mciwb-server"</span> <span class="o">/</span> <span class="s2">"world"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">counts</span><span class="p">())</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.render.render">
+<span class="sig-prename descclassname"><span class="pre">mciwb.render.</span></span><span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">views</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('top',</span> <span class="pre">'iso')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">palette</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/render.html#render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.render.render" title="Link to this definition">#</a></dt>
+<dd><p>Draw one or more views of a region side by side in one image.</p>
+<p>The views are:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">top</span></code>: a plan, north up, showing the highest block of each column.
+Higher blocks are lighter, and a block higher than its northern
+neighbour has a light edge (a lower one a dark edge).</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">north</span></code>, <code class="docutils literal notranslate"><span class="pre">south</span></code>, <code class="docutils literal notranslate"><span class="pre">east</span></code>, <code class="docutils literal notranslate"><span class="pre">west</span></code>: elevations, the region seen
+from that side: <code class="docutils literal notranslate"><span class="pre">south</span></code> looks north at the south face. Nearer blocks
+are lighter.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">iso</span></code>: a 3D isometric view from the south east, with shaded faces.
+<code class="docutils literal notranslate"><span class="pre">iso_ne</span></code>, <code class="docutils literal notranslate"><span class="pre">iso_nw</span></code> and <code class="docutils literal notranslate"><span class="pre">iso_sw</span></code> look from the other corners.</p></li>
+</ul>
+<p>Up to three views go in one row, four make two rows of two, and more
+make rows of three.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid</strong> (<a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a>) -- The blocks, from <a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">scan()</span></code></a> or
+<a class="reference internal" href="world.html#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a>.</p></li>
+<li><p><strong>views</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- The views to draw: names from <a class="reference internal" href="#mciwb.render.VIEWS" title="mciwb.render.VIEWS"><code class="xref py py-data docutils literal notranslate"><span class="pre">VIEWS</span></code></a>,
+or the name of one view.</p></li>
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) -- Pixels per block for every view. By default each view gets
+its own scale (see <a class="reference internal" href="#mciwb.render.auto_scale" title="mciwb.render.auto_scale"><code class="xref py py-func docutils literal notranslate"><span class="pre">auto_scale()</span></code></a>), chosen to
+make it about 512 pixels across, or smaller if needed to keep
+the image no more than 1500 pixels wide.</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Add a header with the region’s coordinates and size, and
+give each view a title, axis labels and grid lines with world
+coordinates.</p></li>
+<li><p><strong>palette</strong> (<a class="reference internal" href="#mciwb.Palette" title="mciwb.palette.Palette"><em>Palette</em></a><em> | </em><em>None</em>) -- The block colours. Defaults to
+<a class="reference internal" href="#mciwb.palette.default_palette" title="mciwb.palette.default_palette"><code class="xref py py-data docutils literal notranslate"><span class="pre">default_palette</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A Pillow image. Call its <code class="docutils literal notranslate"><span class="pre">save(&quot;file.png&quot;)</span></code> method to save it.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>views</em> is empty or has a name that is not in
+    <a class="reference internal" href="#mciwb.render.VIEWS" title="mciwb.render.VIEWS"><code class="xref py py-data docutils literal notranslate"><span class="pre">VIEWS</span></code></a>, or <em>scale</em> is less than 1.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image" title="(in Pillow (PIL Fork) v13.0.0)"><em>Image</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Palette</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span>
+
+<span class="c1"># grid is from scan. Draw gold blocks in a brighter yellow</span>
+<span class="n">palette</span> <span class="o">=</span> <span class="n">Palette</span><span class="p">({</span><span class="s2">"gold_block"</span><span class="p">:</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">215</span><span class="p">,</span> <span class="mi">0</span><span class="p">)})</span>
+<span class="n">image</span> <span class="o">=</span> <span class="n">render</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="p">[</span><span class="s2">"iso"</span><span class="p">,</span> <span class="s2">"iso_nw"</span><span class="p">],</span> <span class="n">labels</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span> <span class="n">palette</span><span class="o">=</span><span class="n">palette</span><span class="p">)</span>
+<span class="n">image</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"build.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.render.render_view">
+<span class="sig-prename descclassname"><span class="pre">mciwb.render.</span></span><span class="sig-name descname"><span class="pre">render_view</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">palette</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/render.html#render_view"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.render.render_view" title="Link to this definition">#</a></dt>
+<dd><p>Draw one view of a region.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid</strong> (<a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a>) -- The blocks, from <a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">scan()</span></code></a>.</p></li>
+<li><p><strong>view</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the view, one of <a class="reference internal" href="#mciwb.render.VIEWS" title="mciwb.render.VIEWS"><code class="xref py py-data docutils literal notranslate"><span class="pre">VIEWS</span></code></a>. See
+<a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">render()</span></code></a> for what each shows.</p></li>
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) -- Pixels per block. Defaults to
+<a class="reference internal" href="#mciwb.render.auto_scale" title="mciwb.render.auto_scale"><code class="xref py py-func docutils literal notranslate"><span class="pre">auto_scale(grid,</span> <span class="pre">view)</span></code></a>.</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Add a title, axis labels and grid lines with world
+coordinates.</p></li>
+<li><p><strong>palette</strong> (<a class="reference internal" href="#mciwb.Palette" title="mciwb.palette.Palette"><em>Palette</em></a><em> | </em><em>None</em>) -- The block colours. Defaults to
+<a class="reference internal" href="#mciwb.palette.default_palette" title="mciwb.palette.default_palette"><code class="xref py py-data docutils literal notranslate"><span class="pre">default_palette</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A Pillow image of the view.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>view</em> is not one of <a class="reference internal" href="#mciwb.render.VIEWS" title="mciwb.render.VIEWS"><code class="xref py py-data docutils literal notranslate"><span class="pre">VIEWS</span></code></a>, or
+    <em>scale</em> is less than 1.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://pillow.readthedocs.io/en/stable/reference/Image.html#PIL.Image.Image" title="(in Pillow (PIL Fork) v13.0.0)"><em>Image</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render_view</span>
+
+<span class="n">render_view</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">,</span> <span class="n">scale</span><span class="o">=</span><span class="mi">8</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"south.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.render.auto_scale">
+<span class="sig-prename descclassname"><span class="pre">mciwb.render.</span></span><span class="sig-name descname"><span class="pre">auto_scale</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">grid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">view</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/render.html#auto_scale"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.render.auto_scale" title="Link to this definition">#</a></dt>
+<dd><p>Choose the pixels per block that make a view about 512 pixels across.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>grid</strong> (<a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a>) -- The blocks to be drawn.</p></li>
+<li><p><strong>view</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the view, one of <a class="reference internal" href="#mciwb.render.VIEWS" title="mciwb.render.VIEWS"><code class="xref py py-data docutils literal notranslate"><span class="pre">VIEWS</span></code></a>. If
+None, the scale suits every view of the region.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The largest whole number of pixels per block, from 1 to 16, that
+keeps the view (without its labels) within 512 pixels in width and
+height. A view of more than 512 blocks gets 1, so is larger.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>view</em> is not one of <a class="reference internal" href="#mciwb.render.VIEWS" title="mciwb.render.VIEWS"><code class="xref py py-data docutils literal notranslate"><span class="pre">VIEWS</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a></p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">import</span><span class="w"> </span><span class="nn">numpy</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">np</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockGrid</span><span class="p">,</span> <span class="n">Vec3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">((</span><span class="mi">32</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">32</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">int</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span> <span class="o">=</span> <span class="n">BlockGrid</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">ids</span><span class="p">,</span> <span class="p">[</span><span class="s2">"minecraft:stone"</span><span class="p">])</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">auto_scale</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">)</span>
+<span class="go">16</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">auto_scale</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="s2">"iso"</span><span class="p">)</span>
+<span class="go">8</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">auto_scale</span><span class="p">(</span><span class="n">grid</span><span class="p">)</span>
+<span class="go">8</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.render.VIEWS">
+<span class="sig-prename descclassname"><span class="pre">mciwb.render.</span></span><span class="sig-name descname"><span class="pre">VIEWS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">('top',</span> <span class="pre">'south',</span> <span class="pre">'north',</span> <span class="pre">'east',</span> <span class="pre">'west',</span> <span class="pre">'iso',</span> <span class="pre">'iso_se',</span> <span class="pre">'iso_ne',</span> <span class="pre">'iso_nw',</span> <span class="pre">'iso_sw')</span></span><a class="headerlink" href="#mciwb.render.VIEWS" title="Link to this definition">#</a></dt>
+<dd><p>The names of the views that <a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">render()</span></code></a> can draw.
+<code class="docutils literal notranslate"><span class="pre">&quot;iso_se&quot;</span></code> is another name for <code class="docutils literal notranslate"><span class="pre">&quot;iso&quot;</span></code>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.render.MAX_RCON_BLOCKS">
+<span class="sig-prename descclassname"><span class="pre">mciwb.render.</span></span><span class="sig-name descname"><span class="pre">MAX_RCON_BLOCKS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32768</span></span><a class="headerlink" href="#mciwb.render.MAX_RCON_BLOCKS" title="Link to this definition">#</a></dt>
+<dd><p>The largest region, in blocks, that <a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">scan()</span></code></a> reads over
+RCON by default: reading is one block at a time, so this takes minutes.</p>
+</dd></dl>
+
+</section>
+<section id="module-mciwb.blockgrid">
+<span id="block-grids"></span><h2>Block grids<a class="headerlink" href="#module-mciwb.blockgrid" title="Link to this heading">#</a></h2>
+<p>A compact 3D array of the blocks in a cuboid region of a Minecraft world.</p>
+<p><a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.BlockGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockGrid</span></code></a> is what the readers return
+(<a class="reference internal" href="#mciwb.anvil.read_world_blocks" title="mciwb.anvil.read_world_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_world_blocks()</span></code></a> reads the world’s region files,
+<a class="reference internal" href="#mciwb.blockgrid.grab_blocks" title="mciwb.blockgrid.grab_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">grab_blocks()</span></code></a> asks the server over RCON) and what
+<a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.render()</span></code></a> draws.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.BlockGrid">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">BlockGrid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">origin</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">ids</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">names</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/blockgrid.html#BlockGrid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.BlockGrid" title="Link to this definition">#</a></dt>
+<dd><p>The blocks of a cuboid region of the world.</p>
+<p>Each block is stored as an index into a list of block names, which keeps
+large regions small and makes per-block lookups (such as colours) cheap.
+Only block names are held, not block states: stairs do not know which
+way they face.</p>
+<p>A grid usually comes from <a class="reference internal" href="world.html#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a> or
+<a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.scan()</span></code></a>. To make one directly, pass the three fields
+below in order, or use <a class="reference internal" href="#mciwb.BlockGrid.from_blocks" title="mciwb.BlockGrid.from_blocks"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_blocks()</span></code></a>.</p>
+<p>Index a grid with a world position to get the name of the block there:
+<code class="docutils literal notranslate"><span class="pre">grid[Vec3(10,</span> <span class="pre">64,</span> <span class="pre">21)]</span></code>. A position outside the region raises
+<a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#IndexError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">IndexError</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>ids</em> is not a 3 dimensional array.</p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockGrid</span><span class="p">,</span> <span class="n">Vec3</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span> <span class="o">=</span> <span class="n">BlockGrid</span><span class="o">.</span><span class="n">from_blocks</span><span class="p">([[[</span><span class="s2">"stone"</span><span class="p">,</span> <span class="s2">"air"</span><span class="p">]]],</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span><span class="p">[</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">21</span><span class="p">)]</span>
+<span class="go">'minecraft:air'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span><span class="o">.</span><span class="n">end</span>
+<span class="go">Vec3(x=10, y=64, z=21)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">grid</span><span class="o">.</span><span class="n">counts</span><span class="p">()</span>
+<span class="go">{'minecraft:stone': 1}</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.origin">
+<span class="sig-name descname"><span class="pre">origin</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.BlockGrid.origin" title="Link to this definition">#</a></dt>
+<dd><p>The world position of the block at index <code class="docutils literal notranslate"><span class="pre">[0][0][0]</span></code>, which is the
+lowest (north west bottom) corner of the region. It is rounded down
+to whole blocks.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.ids">
+<span class="sig-name descname"><span class="pre">ids</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><span class="pre">ndarray</span></a></span><a class="headerlink" href="#mciwb.BlockGrid.ids" title="Link to this definition">#</a></dt>
+<dd><p>An integer array of shape (size x, size y, size z), indexed
+<code class="docutils literal notranslate"><span class="pre">ids[x][y][z]</span></code> like a <code class="docutils literal notranslate"><span class="pre">Cuboid</span></code> of mcwb. Each value is an index
+into <a class="reference internal" href="#mciwb.BlockGrid.names" title="mciwb.BlockGrid.names"><code class="xref py py-attr docutils literal notranslate"><span class="pre">names</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.names">
+<span class="sig-name descname"><span class="pre">names</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.BlockGrid.names" title="Link to this definition">#</a></dt>
+<dd><p>The namespaced block id for each index in <a class="reference internal" href="#mciwb.BlockGrid.ids" title="mciwb.BlockGrid.ids"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ids</span></code></a>, for
+example <code class="docutils literal notranslate"><span class="pre">&quot;minecraft:stone&quot;</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.from_blocks">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_blocks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">blocks</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">origin</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/blockgrid.html#BlockGrid.from_blocks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.BlockGrid.from_blocks" title="Link to this definition">#</a></dt>
+<dd><p>Make a grid from a 3D array of blocks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>blocks</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><em>Iterable</em></a>) -- A nested list or numpy array, indexed <code class="docutils literal notranslate"><span class="pre">[x][y][z]</span></code>, of
+block names or <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>: for example the
+<code class="docutils literal notranslate"><span class="pre">Cuboid</span></code> that <code class="docutils literal notranslate"><span class="pre">grab</span></code> of mcwb returns. Each entry is
+normalised with <a class="reference internal" href="#mciwb.blockgrid.block_name" title="mciwb.blockgrid.block_name"><code class="xref py py-func docutils literal notranslate"><span class="pre">block_name()</span></code></a>.</p></li>
+<li><p><strong>origin</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The world position of <code class="docutils literal notranslate"><span class="pre">blocks[0][0][0]</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The new grid.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>blocks</em> is not 3 dimensional, for example
+    because its rows differ in length.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockGrid</span><span class="p">,</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="c1"># one block wide (x), two high (y), one deep (z)</span>
+<span class="n">column</span> <span class="o">=</span> <span class="p">[[[</span><span class="n">Item</span><span class="o">.</span><span class="n">STONE</span><span class="p">],</span> <span class="p">[</span><span class="n">Item</span><span class="o">.</span><span class="n">OAK_PLANKS</span><span class="p">]]]</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">BlockGrid</span><span class="o">.</span><span class="n">from_blocks</span><span class="p">(</span><span class="n">column</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.size">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.BlockGrid.size" title="Link to this definition">#</a></dt>
+<dd><p>The size of the region in blocks, as (x, y, z).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.end">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">end</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.BlockGrid.end" title="Link to this definition">#</a></dt>
+<dd><p>The world position of the highest (south east top) corner block.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.volume">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">volume</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><span class="pre">Volume</span></a></span><a class="headerlink" href="#mciwb.BlockGrid.volume" title="Link to this definition">#</a></dt>
+<dd><p>The region as a <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.counts">
+<span class="sig-name descname"><span class="pre">counts</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">include_air</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/blockgrid.html#BlockGrid.counts"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.BlockGrid.counts" title="Link to this definition">#</a></dt>
+<dd><p>Count the blocks of each type.</p>
+<p>This is a quick way to check that a build contains what it should.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>include_air</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Also count air. By default every block whose name
+ends in <code class="docutils literal notranslate"><span class="pre">air</span></code> (air, cave air and void air) is left out.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of blocks for each namespaced block id that is in
+the region, most common first.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>]</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">scan</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">counts</span><span class="p">())</span>  <span class="c1"># {'minecraft:stone_bricks': 240, ...}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.BlockGrid.to_names">
+<span class="sig-name descname"><span class="pre">to_names</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/blockgrid.html#BlockGrid.to_names"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.BlockGrid.to_names" title="Link to this definition">#</a></dt>
+<dd><p>Expand the grid into an array of block names.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A 3D numpy array of namespaced block ids, indexed <code class="docutils literal notranslate"><span class="pre">[x][y][z]</span></code>
+and the same shape as <a class="reference internal" href="#mciwb.BlockGrid.ids" title="mciwb.BlockGrid.ids"><code class="xref py py-attr docutils literal notranslate"><span class="pre">ids</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.blockgrid.grab_blocks">
+<span class="sig-prename descclassname"><span class="pre">mciwb.blockgrid.</span></span><span class="sig-name descname"><span class="pre">grab_blocks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/blockgrid.html#grab_blocks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.blockgrid.grab_blocks" title="Link to this definition">#</a></dt>
+<dd><p>Read a region of the world one block at a time over RCON.</p>
+<p>This works with any server, local or remote, but makes one RCON command
+per block: use <a class="reference internal" href="#mciwb.anvil.read_world_blocks" title="mciwb.anvil.read_world_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_world_blocks()</span></code></a> for regions of
+more than a few thousand blocks when the world’s files are on this
+machine. <a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.scan()</span></code></a> chooses between the two for you.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference internal" href="world.html#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a>) -- An RCON client for the current thread, see
+<a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>.</p></li>
+<li><p><strong>vol</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The region to read.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The blocks of the region, with <em>vol</em>’s start as the origin.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.blockgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">grab_blocks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">get_client</span>
+
+<span class="n">vol</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">grab_blocks</span><span class="p">(</span><span class="n">get_client</span><span class="p">(),</span> <span class="n">vol</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.blockgrid.block_name">
+<span class="sig-prename descclassname"><span class="pre">mciwb.blockgrid.</span></span><span class="sig-name descname"><span class="pre">block_name</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/blockgrid.html#block_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.blockgrid.block_name" title="Link to this definition">#</a></dt>
+<dd><p>Normalise a block name to its namespaced id, without block states.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a>) -- A block, as an <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> or as text. Any block
+states (<code class="docutils literal notranslate"><span class="pre">[...]</span></code>) or NBT data (<code class="docutils literal notranslate"><span class="pre">{...}</span></code>) after the name are
+dropped.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The block id with its namespace. <code class="docutils literal notranslate"><span class="pre">minecraft:</span></code> is added to a name
+that has none.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">block_name</span><span class="p">(</span><span class="n">Item</span><span class="o">.</span><span class="n">STONE</span><span class="p">)</span>
+<span class="go">'minecraft:stone'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">block_name</span><span class="p">(</span><span class="s2">"stone"</span><span class="p">)</span>
+<span class="go">'minecraft:stone'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">block_name</span><span class="p">(</span><span class="s2">"minecraft:oak_stairs[facing=east]"</span><span class="p">)</span>
+<span class="go">'minecraft:oak_stairs'</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="module-mciwb.palette">
+<span id="colours"></span><h2>Colours<a class="headerlink" href="#module-mciwb.palette" title="Link to this heading">#</a></h2>
+<p>Colours for rendering blocks: a map from block name to an RGBA colour.</p>
+<p>mciwb does not ship Minecraft’s textures. Instead each block gets a single
+colour, close to the average colour of its texture, from:</p>
+<ol class="arabic simple">
+<li><p>a curated table of common blocks (<a class="reference internal" href="#mciwb.palette.BLOCK_COLOURS" title="mciwb.palette.BLOCK_COLOURS"><code class="xref py py-data docutils literal notranslate"><span class="pre">BLOCK_COLOURS</span></code></a>),</p></li>
+<li><p>rules for families of blocks: the 16 dye colours (<code class="docutils literal notranslate"><span class="pre">red_wool</span></code>,
+<code class="docutils literal notranslate"><span class="pre">blue_concrete</span></code>, <code class="docutils literal notranslate"><span class="pre">lime_stained_glass</span></code> …), the wood types
+(<code class="docutils literal notranslate"><span class="pre">spruce_planks</span></code>, <code class="docutils literal notranslate"><span class="pre">cherry_log</span></code>, <code class="docutils literal notranslate"><span class="pre">birch_leaves</span></code> …), shapes made from
+another block (<code class="docutils literal notranslate"><span class="pre">stone_brick_stairs</span></code> is coloured like <code class="docutils literal notranslate"><span class="pre">stone_bricks</span></code>),
+ores, and waxed or weathered copper,</p></li>
+<li><p>keywords in the name (<code class="docutils literal notranslate"><span class="pre">glass</span></code>, <code class="docutils literal notranslate"><span class="pre">sapling</span></code>, <code class="docutils literal notranslate"><span class="pre">coral</span></code> …),</p></li>
+<li><p>otherwise a muted colour made from a hash of the name, so that unknown
+blocks (e.g. from mods) still differ from each other.</p></li>
+</ol>
+<p>The alpha channel says how much light a block stops: 0 for air, 255 for a
+solid block. Translucent blocks such as glass and water, and small blocks such
+as torches, flowers and fences, are partly transparent, so the blocks behind
+them show through.</p>
+<p>Add or change colours for one render with a <a class="reference internal" href="#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-class docutils literal notranslate"><span class="pre">Palette</span></code></a>, or for
+every render with <a class="reference internal" href="#mciwb.palette.set_colour" title="mciwb.palette.set_colour"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_colour()</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.palette</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_colour</span>
+<span class="n">set_colour</span><span class="p">(</span><span class="s2">"minecraft:gold_block"</span><span class="p">,</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">215</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Palette">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Palette</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">colours</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/palette.html#Palette"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Palette" title="Link to this definition">#</a></dt>
+<dd><p>The colour that each block is drawn in by <a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.render()</span></code></a>.</p>
+<p>mciwb does not ship Minecraft’s textures. Each block gets one colour,
+close to the average colour of its texture, from the first of these
+that knows the block:</p>
+<ol class="arabic simple">
+<li><p>the colours given to this palette,</p></li>
+<li><p>a curated table of common blocks
+(<a class="reference internal" href="#mciwb.palette.BLOCK_COLOURS" title="mciwb.palette.BLOCK_COLOURS"><code class="xref py py-data docutils literal notranslate"><span class="pre">BLOCK_COLOURS</span></code></a>),</p></li>
+<li><p>rules for families of blocks: the 16 dye colours (<code class="docutils literal notranslate"><span class="pre">red_wool</span></code>,
+<code class="docutils literal notranslate"><span class="pre">blue_concrete</span></code>, <code class="docutils literal notranslate"><span class="pre">lime_stained_glass</span></code>), the wood types
+(<code class="docutils literal notranslate"><span class="pre">spruce_planks</span></code>, <code class="docutils literal notranslate"><span class="pre">cherry_log</span></code>, <code class="docutils literal notranslate"><span class="pre">birch_leaves</span></code>), shapes made
+from another block (<code class="docutils literal notranslate"><span class="pre">stone_brick_stairs</span></code> is coloured like
+<code class="docutils literal notranslate"><span class="pre">stone_bricks</span></code>), ores, and waxed or weathered copper,</p></li>
+<li><p>keywords in the name (<code class="docutils literal notranslate"><span class="pre">glass</span></code>, <code class="docutils literal notranslate"><span class="pre">sapling</span></code>, <code class="docutils literal notranslate"><span class="pre">coral</span></code>),</p></li>
+<li><p>a muted colour made from a hash of the name, so that unknown blocks
+(from mods, say) still differ from each other.</p></li>
+</ol>
+<p>The alpha value says how much light a block stops: 0 for air and the
+other blocks that are never drawn, 255 for a solid block. Translucent
+blocks such as glass (80) and water (150), and small blocks such as
+torches, flowers and fences (170), are partly transparent, so the blocks
+behind them show through.</p>
+<p>Pass a palette to <a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.render()</span></code></a> to use it for one render.
+To change a colour for every render, use
+<a class="reference internal" href="#mciwb.palette.set_colour" title="mciwb.palette.set_colour"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_colour()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>colours</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Mapping" title="(in Python v3.15)"><em>Mapping</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em><em>] </em><em>| </em><em>None</em>) -- Colours that take precedence over the defaults, keyed by
+block name (with or without the <code class="docutils literal notranslate"><span class="pre">minecraft:</span></code> namespace), as
+<code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b)</span></code> or <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a)</span></code> with values from 0 to 255.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If a colour is not 3 or 4 values from 0 to 255.</p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">palette</span> <span class="o">=</span> <span class="n">Palette</span><span class="p">({</span><span class="s2">"gold_block"</span><span class="p">:</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">215</span><span class="p">,</span> <span class="mi">0</span><span class="p">)})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">palette</span><span class="o">.</span><span class="n">colour</span><span class="p">(</span><span class="s2">"minecraft:gold_block"</span><span class="p">)</span>
+<span class="go">(255, 215, 0, 255)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">palette</span><span class="o">.</span><span class="n">colour</span><span class="p">(</span><span class="s2">"minecraft:stone"</span><span class="p">)</span>
+<span class="go">(125, 125, 125, 255)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">palette</span><span class="o">.</span><span class="n">colour</span><span class="p">(</span><span class="s2">"glass"</span><span class="p">)</span>
+<span class="go">(200, 220, 230, 80)</span>
+</pre></div>
+</div>
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Palette.set">
+<span class="sig-name descname"><span class="pre">set</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colour</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/palette.html#Palette.set"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Palette.set" title="Link to this definition">#</a></dt>
+<dd><p>Set the colour of a block in this palette.</p>
+<p>Shapes made from the block follow it: setting <code class="docutils literal notranslate"><span class="pre">&quot;stone_bricks&quot;</span></code>
+also colours <code class="docutils literal notranslate"><span class="pre">stone_brick_stairs</span></code> and <code class="docutils literal notranslate"><span class="pre">stone_brick_slab</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block name, with or without the namespace:
+<code class="docutils literal notranslate"><span class="pre">&quot;minecraft:stone&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;stone&quot;</span></code>.</p></li>
+<li><p><strong>colour</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b)</span></code> or <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a)</span></code>, with values from 0 to
+255. Without an alpha the block is solid (255).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>colour</em> is not 3 or 4 values from 0 to 255.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Palette.colour">
+<span class="sig-name descname"><span class="pre">colour</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/palette.html#Palette.colour"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Palette.colour" title="Link to this definition">#</a></dt>
+<dd><p>Return the colour of a block.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block name, with or without the namespace, such as
+<code class="docutils literal notranslate"><span class="pre">&quot;minecraft:red_wool&quot;</span></code>. Any block states, such as
+<code class="docutils literal notranslate"><span class="pre">[facing=north]</span></code>, are ignored.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a)</span></code> with values from 0 to 255. The alpha is 0 for
+blocks that are not drawn, and 255 for solid blocks.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.palette.set_colour">
+<span class="sig-prename descclassname"><span class="pre">mciwb.palette.</span></span><span class="sig-name descname"><span class="pre">set_colour</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">colour</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/palette.html#set_colour"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.palette.set_colour" title="Link to this definition">#</a></dt>
+<dd><p>Set the colour of a block for every render in this process.</p>
+<p>This changes <a class="reference internal" href="#mciwb.palette.default_palette" title="mciwb.palette.default_palette"><code class="xref py py-data docutils literal notranslate"><span class="pre">default_palette</span></code></a>, which is used by
+every render that is not given a <a class="reference internal" href="#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-class docutils literal notranslate"><span class="pre">Palette</span></code></a> of its own.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block name, with or without the namespace:
+<code class="docutils literal notranslate"><span class="pre">&quot;minecraft:stone&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;stone&quot;</span></code>.</p></li>
+<li><p><strong>colour</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>] </em><em>| </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b)</span></code> or <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a)</span></code>, with values from 0 to
+255. Without an alpha the block is solid (255).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>colour</em> is not 3 or 4 values from 0 to 255.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.palette</span><span class="w"> </span><span class="kn">import</span> <span class="n">set_colour</span>
+
+<span class="n">set_colour</span><span class="p">(</span><span class="s2">"minecraft:gold_block"</span><span class="p">,</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">215</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">render</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="s2">"gold.png"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.palette.default_palette">
+<span class="sig-prename descclassname"><span class="pre">mciwb.palette.</span></span><span class="sig-name descname"><span class="pre">default_palette</span></span><a class="headerlink" href="#mciwb.palette.default_palette" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-class docutils literal notranslate"><span class="pre">Palette</span></code></a> that <a class="reference internal" href="#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.render()</span></code></a> uses when it
+is not given one. Change its colours with
+<a class="reference internal" href="#mciwb.palette.set_colour" title="mciwb.palette.set_colour"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_colour()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.palette.BLOCK_COLOURS">
+<span class="sig-prename descclassname"><span class="pre">mciwb.palette.</span></span><span class="sig-name descname"><span class="pre">BLOCK_COLOURS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.palette.BLOCK_COLOURS" title="Link to this definition">#</a></dt>
+<dd><p>The curated colours of about 250 common blocks, close to the average
+colour of each block’s texture. The keys are block names without the
+<code class="docutils literal notranslate"><span class="pre">minecraft:</span></code> namespace, such as <code class="docutils literal notranslate"><span class="pre">&quot;stone&quot;</span></code>. The values are
+<code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b)</span></code> or <code class="docutils literal notranslate"><span class="pre">(r,</span> <span class="pre">g,</span> <span class="pre">b,</span> <span class="pre">a)</span></code> tuples of 0 to 255: alpha is 255
+(solid) when it is left out. To change a colour, use
+<a class="reference internal" href="#mciwb.palette.set_colour" title="mciwb.palette.set_colour"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_colour()</span></code></a> or a <a class="reference internal" href="#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-class docutils literal notranslate"><span class="pre">Palette</span></code></a>.</p>
+</dd></dl>
+
+</section>
+<section id="module-mciwb.anvil">
+<span id="world-files"></span><h2>World files<a class="headerlink" href="#module-mciwb.anvil" title="Link to this heading">#</a></h2>
+<p>Read blocks straight from the region (.mca) files of a Minecraft world.</p>
+<p>This is much faster than asking the server for one block at a time over RCON
+(see <a class="reference internal" href="#mciwb.blockgrid.grab_blocks" title="mciwb.blockgrid.grab_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">grab_blocks()</span></code></a>): it needs the world folder to be
+on this machine, as it is for the server that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> runs. A running
+server keeps recent changes in memory, so ask it to write them out first with
+<code class="docutils literal notranslate"><span class="pre">save-all</span> <span class="pre">flush</span></code> (<a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.scan()</span></code></a> does this for you).</p>
+<p>The readers here are small, read-only and use numpy for the bulky parts. They
+support the chunk format of Minecraft 1.18 and later, including the
+<code class="docutils literal notranslate"><span class="pre">dimensions/&lt;namespace&gt;/&lt;name&gt;</span></code> world layout of Minecraft 26.1 and later.
+See <a class="reference external" href="https://minecraft.wiki/w/Region_file_format">https://minecraft.wiki/w/Region_file_format</a> and
+<a class="reference external" href="https://minecraft.wiki/w/Chunk_format">https://minecraft.wiki/w/Chunk_format</a>.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.anvil.read_world_blocks">
+<span class="sig-prename descclassname"><span class="pre">mciwb.anvil.</span></span><span class="sig-name descname"><span class="pre">read_world_blocks</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimension</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'overworld'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/anvil.html#read_world_blocks"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.anvil.read_world_blocks" title="Link to this definition">#</a></dt>
+<dd><p>Read a region of a world from its region files.</p>
+<p>Chunks that have not been generated read as air, with a warning in the
+log. Block states (such as which way stairs face) are not read, just the
+block names.</p>
+<p>The files hold what the server last saved: for a running server, use
+<a class="reference internal" href="#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.scan()</span></code></a>, which asks it to save first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>world_folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The world folder (containing <code class="docutils literal notranslate"><span class="pre">level.dat</span></code>).</p></li>
+<li><p><strong>vol</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The region to read.</p></li>
+<li><p><strong>dimension</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- <code class="docutils literal notranslate"><span class="pre">&quot;overworld&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;the_nether&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;the_end&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The blocks of the region, with <em>vol</em>’s start as the origin.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the world folder has no region files for
+    <em>dimension</em>, or they are in a format that this reader does not
+    support: chunks from before Minecraft 1.18, or LZ4 compression.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.anvil</span><span class="w"> </span><span class="kn">import</span> <span class="n">read_world_blocks</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+
+<span class="n">vol</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">31</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">31</span><span class="p">))</span>
+<span class="n">grid</span> <span class="o">=</span> <span class="n">read_world_blocks</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"mciwb-server"</span> <span class="o">/</span> <span class="s2">"world"</span><span class="p">,</span> <span class="n">vol</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.anvil.region_folder">
+<span class="sig-prename descclassname"><span class="pre">mciwb.anvil.</span></span><span class="sig-name descname"><span class="pre">region_folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world_folder</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimension</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'overworld'</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/anvil.html#region_folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.anvil.region_folder" title="Link to this definition">#</a></dt>
+<dd><p>Find the folder of a dimension’s region files in a world folder.</p>
+<p>The layout of Minecraft 26.1 and later
+(<code class="docutils literal notranslate"><span class="pre">dimensions/minecraft/&lt;dimension&gt;/region</span></code>) is tried first, then the
+older one (<code class="docutils literal notranslate"><span class="pre">region</span></code>, <code class="docutils literal notranslate"><span class="pre">DIM-1/region</span></code> and <code class="docutils literal notranslate"><span class="pre">DIM1/region</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>world_folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The world folder (containing <code class="docutils literal notranslate"><span class="pre">level.dat</span></code>).</p></li>
+<li><p><strong>dimension</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- <code class="docutils literal notranslate"><span class="pre">&quot;overworld&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;the_nether&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;the_end&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The folder that holds the dimension’s <code class="docutils literal notranslate"><span class="pre">.mca</span></code> files.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>dimension</em> is not one of those three, or the world
+    folder has no region folder for it.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.anvil.RegionFile">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.anvil.</span></span><span class="sig-name descname"><span class="pre">RegionFile</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/anvil.html#RegionFile"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.anvil.RegionFile" title="Link to this definition">#</a></dt>
+<dd><p>One region (.mca) file: the chunks of a 32 x 32 chunk area.</p>
+<p>The whole file is read into memory when the object is made. A file that
+does not exist is treated as a region with no chunks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The path of the file, <code class="docutils literal notranslate"><span class="pre">r.&lt;region</span> <span class="pre">x&gt;.&lt;region</span> <span class="pre">z&gt;.mca</span></code>, where
+the region coordinates are the chunk coordinates divided by 32,
+rounded down.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.anvil</span><span class="w"> </span><span class="kn">import</span> <span class="n">RegionFile</span><span class="p">,</span> <span class="n">region_folder</span>
+
+<span class="n">folder</span> <span class="o">=</span> <span class="n">region_folder</span><span class="p">(</span><span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"mciwb-server"</span> <span class="o">/</span> <span class="s2">"world"</span><span class="p">)</span>
+<span class="c1"># the chunk that holds the block at x=40, z=-20</span>
+<span class="n">chunk</span> <span class="o">=</span> <span class="n">RegionFile</span><span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"r.0.-1.mca"</span><span class="p">)</span><span class="o">.</span><span class="n">chunk</span><span class="p">(</span><span class="mi">40</span> <span class="o">//</span> <span class="mi">16</span><span class="p">,</span> <span class="o">-</span><span class="mi">20</span> <span class="o">//</span> <span class="mi">16</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.anvil.RegionFile.path">
+<span class="sig-name descname"><span class="pre">path</span></span><a class="headerlink" href="#mciwb.anvil.RegionFile.path" title="Link to this definition">#</a></dt>
+<dd><p>The path of the region file.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.anvil.RegionFile.data">
+<span class="sig-name descname"><span class="pre">data</span></span><a class="headerlink" href="#mciwb.anvil.RegionFile.data" title="Link to this definition">#</a></dt>
+<dd><p>The bytes of the file, empty if the file does not exist.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.anvil.RegionFile.chunk">
+<span class="sig-name descname"><span class="pre">chunk</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cx</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">cz</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/anvil.html#RegionFile.chunk"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.anvil.RegionFile.chunk" title="Link to this definition">#</a></dt>
+<dd><p>Read the NBT data of one chunk.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cx</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The chunk’s x coordinate in the world (block x // 16). It
+must be a chunk of this region: only its position within
+the region is used.</p></li>
+<li><p><strong>cz</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The chunk’s z coordinate in the world (block z // 16).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The chunk’s NBT as decoded by <a class="reference internal" href="#mciwb.anvil.read_nbt" title="mciwb.anvil.read_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_nbt()</span></code></a>, or
+None if the chunk has not been generated.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the chunk is compressed with LZ4 (the
+    <code class="docutils literal notranslate"><span class="pre">region-file-compression=lz4</span></code> server property), which is
+    not supported.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>] | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.anvil.read_nbt">
+<span class="sig-prename descclassname"><span class="pre">mciwb.anvil.</span></span><span class="sig-name descname"><span class="pre">read_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/anvil.html#read_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.anvil.read_nbt" title="Link to this definition">#</a></dt>
+<dd><p>Decode uncompressed binary NBT into Python objects.</p>
+<p>Compounds become dicts, lists become lists, byte, int and long arrays
+become numpy arrays, and numbers and strings become <code class="docutils literal notranslate"><span class="pre">int</span></code>, <code class="docutils literal notranslate"><span class="pre">float</span></code>
+and <code class="docutils literal notranslate"><span class="pre">str</span></code>.</p>
+<p>This is the small reader that chunks are read with. It differs from
+<a class="reference internal" href="builders/schematic.html#mciwb.builders.nbtfile.read_nbt" title="mciwb.builders.nbtfile.read_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.builders.nbtfile.read_nbt()</span></code></a>, which also reads gzip compressed
+data, keeps the NBT type of each value so that the data can be written
+back, and returns <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">value)</span></code>: this one drops the name of the root
+tag and returns the value alone.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) -- The NBT document, not compressed. Its root must be a compound.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The value of the root compound.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the root is not a compound, or the data has an
+    unknown tag type.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="builders/schematic.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Schematics</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="server.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Server and backups</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#reading-and-drawing">Reading and drawing</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.render.scan"><code class="docutils literal notranslate"><span class="pre">scan()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.render.render"><code class="docutils literal notranslate"><span class="pre">render()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.render.render_view"><code class="docutils literal notranslate"><span class="pre">render_view()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.render.auto_scale"><code class="docutils literal notranslate"><span class="pre">auto_scale()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.render.VIEWS"><code class="docutils literal notranslate"><span class="pre">VIEWS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.render.MAX_RCON_BLOCKS"><code class="docutils literal notranslate"><span class="pre">MAX_RCON_BLOCKS</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mciwb.blockgrid">Block grids</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid"><code class="docutils literal notranslate"><span class="pre">BlockGrid</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.origin"><code class="docutils literal notranslate"><span class="pre">BlockGrid.origin</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.ids"><code class="docutils literal notranslate"><span class="pre">BlockGrid.ids</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.names"><code class="docutils literal notranslate"><span class="pre">BlockGrid.names</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.from_blocks"><code class="docutils literal notranslate"><span class="pre">BlockGrid.from_blocks()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.size"><code class="docutils literal notranslate"><span class="pre">BlockGrid.size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.end"><code class="docutils literal notranslate"><span class="pre">BlockGrid.end</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.volume"><code class="docutils literal notranslate"><span class="pre">BlockGrid.volume</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.counts"><code class="docutils literal notranslate"><span class="pre">BlockGrid.counts()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.BlockGrid.to_names"><code class="docutils literal notranslate"><span class="pre">BlockGrid.to_names()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.blockgrid.grab_blocks"><code class="docutils literal notranslate"><span class="pre">grab_blocks()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.blockgrid.block_name"><code class="docutils literal notranslate"><span class="pre">block_name()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mciwb.palette">Colours</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Palette"><code class="docutils literal notranslate"><span class="pre">Palette</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Palette.set"><code class="docutils literal notranslate"><span class="pre">Palette.set()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Palette.colour"><code class="docutils literal notranslate"><span class="pre">Palette.colour()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.palette.set_colour"><code class="docutils literal notranslate"><span class="pre">set_colour()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.palette.default_palette"><code class="docutils literal notranslate"><span class="pre">default_palette</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.palette.BLOCK_COLOURS"><code class="docutils literal notranslate"><span class="pre">BLOCK_COLOURS</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mciwb.anvil">World files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.anvil.read_world_blocks"><code class="docutils literal notranslate"><span class="pre">read_world_blocks()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.anvil.region_folder"><code class="docutils literal notranslate"><span class="pre">region_folder()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.anvil.RegionFile"><code class="docutils literal notranslate"><span class="pre">RegionFile</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.anvil.RegionFile.path"><code class="docutils literal notranslate"><span class="pre">RegionFile.path</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.anvil.RegionFile.data"><code class="docutils literal notranslate"><span class="pre">RegionFile.data</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.anvil.RegionFile.chunk"><code class="docutils literal notranslate"><span class="pre">RegionFile.chunk()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.anvil.read_nbt"><code class="docutils literal notranslate"><span class="pre">read_nbt()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/render.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/api/render.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

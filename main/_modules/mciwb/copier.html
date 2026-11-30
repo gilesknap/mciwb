@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.copier &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.copier &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,7 +459,7 @@
                   
   <h1>Source code for mciwb.copier</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Provide copy and paste actions on Volumes of blocks</span>
+<span class="sd">Copy and paste of a selected box of blocks, as used by the command signs.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">CloneMode</span><span class="p">,</span> <span class="n">MaskMode</span>
@@ -473,48 +472,117 @@
 
 
 <div class="viewcode-block" id="CopyPaste">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">CopyPaste</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Provides an interactive way to use copy and paste commands within a</span>
-<span class="sd">    Minecraft world.</span>
+<span class="sd">    Select a box of blocks in the world, then copy, fill or clear it.</span>
+
+<span class="sd">    A CopyPaste holds two things:</span>
+
+<span class="sd">    - the **selection**: a box of blocks with opposite corners</span>
+<span class="sd">      :attr:`~mciwb.CopyPaste.start_pos` and</span>
+<span class="sd">      :attr:`~mciwb.CopyPaste.stop_pos`. Nothing is read from the world</span>
+<span class="sd">      when it is set: the blocks are copied by the server at the time of</span>
+<span class="sd">      each paste.</span>
+<span class="sd">    - the **paste point**, :attr:`~mciwb.CopyPaste.paste_pos`: where the</span>
+<span class="sd">      copy of the start corner last went. Selecting moves it back to the</span>
+<span class="sd">      start corner.</span>
+
+<span class="sd">    Set the selection with two calls of :meth:`~mciwb.CopyPaste.select`</span>
+<span class="sd">    (one for each corner) or with :meth:`~mciwb.CopyPaste.apply_volume`,</span>
+<span class="sd">    and change it with :meth:`~mciwb.CopyPaste.expand` and</span>
+<span class="sd">    :meth:`~mciwb.CopyPaste.expand_to`. Then</span>
+<span class="sd">    :meth:`~mciwb.CopyPaste.paste` copies it somewhere else, any number of</span>
+<span class="sd">    times. :meth:`~mciwb.CopyPaste.fill` and</span>
+<span class="sd">    :meth:`~mciwb.CopyPaste.clear` work on the box at the paste point:</span>
+<span class="sd">    the selection itself until something is pasted, and the latest pasted</span>
+<span class="sd">    copy after that.</span>
+
+<span class="sd">    The other methods fail until a selection has been made.</span>
+
+<span class="sd">    The ``select``, ``paste``, ``expand`` and ``clear`` command signs of</span>
+<span class="sd">    :class:`~mciwb.Signs` call the methods of its CopyPaste, which is</span>
+<span class="sd">    ``world.copier`` for the player added with</span>
+<span class="sd">    :meth:`~mciwb.Iwb.add_player`.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import CopyPaste, Vec3</span>
+
+<span class="sd">        copier = CopyPaste()</span>
+<span class="sd">        copier.select(Vec3(4, 68, 4))</span>
+<span class="sd">        copier.select(Vec3(0, 64, 0))  # the start corner</span>
+<span class="sd">        # two copies, each with its copy of the start corner at the point</span>
+<span class="sd">        copier.paste(Vec3(10, 64, 0))</span>
+<span class="sd">        copier.paste(Vec3(20, 64, 0))</span>
+<span class="sd">        copier.clear()  # removes the second copy</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="c1">#: The corner of the selection that was selected last, or None</span>
+        <span class="c1">#: before the first select. Pasting puts the copy of this corner at</span>
+        <span class="c1">#: the paste point.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
+        <span class="c1">#: The opposite corner of the selection. It is the point selected</span>
+        <span class="c1">#: before :attr:`~mciwb.CopyPaste.start_pos`, or None before the</span>
+        <span class="c1">#: first select.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">stop_pos</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
+        <span class="c1">#: The paste point. It is where the last paste put the copy of the</span>
+        <span class="c1">#: start corner, or the start corner itself since the last select.</span>
+        <span class="c1">#: None before the first select.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">paste_pos</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_clone_dest</span> <span class="o">=</span> <span class="n">zero</span>
+        <span class="c1">#: The vector from the start corner to the stop corner of the</span>
+        <span class="c1">#: selection. Each part is one less than the number of blocks along</span>
+        <span class="c1">#: that axis, and is negative where the stop corner is the lower.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">=</span> <span class="n">zero</span>
 
 <div class="viewcode-block" id="CopyPaste.to_volume">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.to_volume">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.to_volume">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_volume</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Converts the copy buffer location and dimensions to a Volume</span>
+<span class="sd">        Get the selection as a volume.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The :class:`~mcwb.Volume` with the selection's two corners as</span>
+<span class="sd">            its opposite corners.</span>
 <span class="sd">        """</span>
         <span class="n">v</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">stop_pos</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">v</span></div>
 
 
 <div class="viewcode-block" id="CopyPaste.apply_volume">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.apply_volume">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.apply_volume">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">apply_volume</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Use a Volume to set the copy buffer location and dimensions.</span>
-<span class="sd">        The paste point is set to the start of the Volume.</span>
+<span class="sd">        Set the selection from a volume.</span>
+
+<span class="sd">        The start corner of the selection, and the paste point, are set to</span>
+<span class="sd">        the start of the volume (its lowest corner), and the stop corner to</span>
+<span class="sd">        its end.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            vol: The volume to select.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">vol</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">vol</span><span class="o">.</span><span class="n">start</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="CopyPaste.get_commands">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.get_commands">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.get_commands">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_commands</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        return a list of command names and the callback functions they</span>
-<span class="sd">        represent. For use in setting up a `Signs` object that can be</span>
-<span class="sd">        used to interactively call the copy paste functions.</span>
+<span class="sd">        Get the command signs for copy and paste, with the method for each.</span>
+
+<span class="sd">        :class:`~mciwb.Signs` uses this for its first set of signs.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            A dictionary of sign text to the method that the sign calls</span>
+<span class="sd">            with the position it points at: ``"select"`` to</span>
+<span class="sd">            :meth:`~mciwb.CopyPaste.select`, ``"paste"`` to</span>
+<span class="sd">            :meth:`~mciwb.CopyPaste.paste`, ``"expand"`` to</span>
+<span class="sd">            :meth:`~mciwb.CopyPaste.expand_to` and ``"clear"`` to</span>
+<span class="sd">            :meth:`~mciwb.CopyPaste.clear`.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="p">{</span>
             <span class="s2">"select"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">select</span><span class="p">,</span>
@@ -525,12 +593,21 @@
 
 
 <div class="viewcode-block" id="CopyPaste.select">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.select">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.select">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">select</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Select a new copy buffer start point in the world.</span>
-<span class="sd">        The previous start point becomes the stop point</span>
-<span class="sd">        (i.e. opposite corner of the paste buffer)</span>
+<span class="sd">        Select a corner of the box of blocks to copy.</span>
+
+<span class="sd">        *pos* becomes the start corner, and the previous start corner</span>
+<span class="sd">        becomes the stop corner, so the selection is always the box between</span>
+<span class="sd">        the last two points selected. After the first call it is the single</span>
+<span class="sd">        block at *pos*. The paste point moves to *pos* as well.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: The new start corner. Its coordinates are rounded down to</span>
+<span class="sd">                whole numbers for the start corner. On the first call the</span>
+<span class="sd">                stop corner is *pos* as it was given, not rounded, so pass</span>
+<span class="sd">                whole numbers to select exactly one block.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">stop_pos</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span> <span class="ow">or</span> <span class="n">pos</span>  <span class="c1"># init both to the same for first time</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span> <span class="o">=</span> <span class="n">pos</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
@@ -551,10 +628,22 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_clone_dest</span> <span class="o">+=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">x_off</span><span class="p">,</span> <span class="n">y_off</span><span class="p">,</span> <span class="n">z_off</span><span class="p">)</span>
 
 <div class="viewcode-block" id="CopyPaste.paste">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.paste">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.paste">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">True</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Copy the contents of past buffer to pos</span>
+<span class="sd">        Copy the blocks of the selection to another place.</span>
+
+<span class="sd">        The copy is placed so that the copy of the start corner (the</span>
+<span class="sd">        corner selected last) is at *pos*, and it extends from there in</span>
+<span class="sd">        the same directions as the selection does. Every block is copied,</span>
+<span class="sd">        air included, with the ``clone`` command. *pos* becomes the paste</span>
+<span class="sd">        point. The server's reply is logged.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: Where to put the copy of the start corner.</span>
+<span class="sd">            force: If True (the default), the copy may overlap the</span>
+<span class="sd">                selection. If False, the server refuses to make a copy</span>
+<span class="sd">                that would overlap.</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_set_paste</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span>
@@ -570,23 +659,37 @@
 
 
 <div class="viewcode-block" id="CopyPaste.paste_safe">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.paste_safe">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.paste_safe">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">paste_safe</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Paste the contents of the paste buffer to pos, but only if the</span>
-<span class="sd">        paste buffer does not overlap with the target area</span>
+<span class="sd">        Copy the blocks of the selection, unless the copy would overlap it.</span>
+
+<span class="sd">        The same as :meth:`~mciwb.CopyPaste.paste` with ``force=False``:</span>
+<span class="sd">        the server refuses to make a copy that overlaps the selection. The</span>
+<span class="sd">        paste point still moves to *pos*.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: Where to put the copy of the start corner.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="CopyPaste.fill">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.fill">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.fill">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="n">zero</span><span class="p">,</span> <span class="n">item</span><span class="p">:</span> <span class="n">Item</span> <span class="o">=</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        fill the paste buffer offset by pos with Air or a specified block</span>
+<span class="sd">        Fill the box at the paste point with one kind of block.</span>
 
-<span class="sd">        :param pos: offset from the paste buffer start point</span>
-<span class="sd">        :param item: block to fill with</span>
+<span class="sd">        The box has the size of the selection and its start corner at the</span>
+<span class="sd">        paste point. So after a paste it is the copy just made, and after a</span>
+<span class="sd">        select (with no paste since) it is the selection itself. The</span>
+<span class="sd">        server's reply is logged.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: An offset to move the filled box by, from the paste</span>
+<span class="sd">                point. The default is no offset.</span>
+<span class="sd">            item: The block to fill with. The default is air, which</span>
+<span class="sd">                clears the box.</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
 
@@ -597,20 +700,35 @@
 
 
 <div class="viewcode-block" id="CopyPaste.clear">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.clear">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.clear">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">clear</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">_</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="n">zero</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Clear the blocks in the current paste buffer</span>
+<span class="sd">        Clear the box at the paste point, by filling it with air.</span>
+
+<span class="sd">        This is :meth:`~mciwb.CopyPaste.fill` with its defaults. After a</span>
+<span class="sd">        paste it removes the copy just made, not the selection. After a</span>
+<span class="sd">        select (with no paste since) it empties the selection itself.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            _: Ignored. It is there so that this method can be the</span>
+<span class="sd">                callback of the ``clear`` command sign, which is called</span>
+<span class="sd">                with a position.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">fill</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="CopyPaste.expand_to">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.expand_to">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.expand_to">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">expand_to</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        expand one or more of the dimensions of the copy buffer by moving</span>
-<span class="sd">        the faces outwards to the specified point</span>
+<span class="sd">        Grow the selection so that it includes a point.</span>
+
+<span class="sd">        On each axis where *pos* is outside the selection, the nearer face</span>
+<span class="sd">        of the selection moves outwards to *pos*. The selection never</span>
+<span class="sd">        shrinks. The paste point moves back to the start corner.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: The point to include in the selection.</span>
 <span class="sd">        """</span>
         <span class="c1"># use mutable start and stop here to make the code more readable</span>
         <span class="n">start</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">start_pos</span><span class="o">.</span><span class="n">_asdict</span><span class="p">()</span>
@@ -633,11 +751,29 @@
 
 
 <div class="viewcode-block" id="CopyPaste.expand">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.CopyPaste.expand">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.CopyPaste.expand">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">expand</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">x</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">y</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">z</span><span class="o">=</span><span class="mi">0</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        expand one or more of the dimensions of the copy buffer by relative</span>
-<span class="sd">        amounts</span>
+<span class="sd">        Grow the selection by a number of blocks along each axis.</span>
+
+<span class="sd">        The sign of each argument chooses the face that moves: a positive</span>
+<span class="sd">        number moves the face at the higher coordinate that many blocks</span>
+<span class="sd">        further up the axis, and a negative number moves the face at the</span>
+<span class="sd">        lower coordinate that many blocks further down it. The paste point</span>
+<span class="sd">        moves back to the start corner.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            x: Blocks to grow by along x: positive to the east, negative</span>
+<span class="sd">                to the west.</span>
+<span class="sd">            y: Blocks to grow by along y: positive upwards, negative</span>
+<span class="sd">                downwards.</span>
+<span class="sd">            z: Blocks to grow by along z: positive to the south, negative</span>
+<span class="sd">                to the north.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            copier.expand(y=3)   # three blocks taller</span>
+<span class="sd">            copier.expand(x=-2)  # two blocks further west</span>
 <span class="sd">        """</span>
         <span class="n">expander</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
         <span class="c1"># use mutable start and stop here to make the code more readable</span>

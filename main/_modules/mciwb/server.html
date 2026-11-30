@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.server &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.server &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,10 +459,14 @@
                   
   <h1>Source code for mciwb.server</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Functions for launching and controlling a Minecraft server in a Podman container.</span>
+<span class="sd">Launch and control a Minecraft server in a Podman container.</span>
+
+<span class="sd">This is what ``mciwb start`` and ``mciwb stop`` use:</span>
+<span class="sd">:class:`~mciwb.MinecraftServer` creates, starts, stops and removes the</span>
+<span class="sd">container, and the constants here are the defaults of those commands.</span>
 
 <span class="sd">mciwb talks to the Podman service over its REST API socket, see</span>
-<span class="sd">`podman_client` for how the socket is found.</span>
+<span class="sd">:func:`~mciwb.server.container_host` for how the socket is found.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
@@ -480,18 +483,24 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span>
 
+<span class="c1">#: The address of a server that runs on this machine, and the default server</span>
+<span class="c1">#: of :class:`~mciwb.Iwb`.</span>
 <span class="n">HOST</span> <span class="o">=</span> <span class="s2">"localhost"</span>
 
-<span class="c1"># the default folder for backups of the server's world</span>
+<span class="c1">#: The default folder for backups of the server's world, ``~/mciwb-backups``.</span>
 <span class="n">backup_folder_default</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="s2">"mciwb-backups"</span>
+<span class="c1">#: The default name of the server's container.</span>
 <span class="n">server_name</span> <span class="o">=</span> <span class="s2">"mciwb-server"</span>
+<span class="c1">#: The default folder for the server's files, ``~/mciwb-server``. The world</span>
+<span class="c1">#: is in its ``world`` subfolder.</span>
 <span class="n">default_server_folder</span> <span class="o">=</span> <span class="n">Path</span><span class="o">.</span><span class="n">home</span><span class="p">()</span> <span class="o">/</span> <span class="n">server_name</span>
 
-<span class="c1"># The Minecraft Java Edition release that mciwb servers run. Keep this in step</span>
-<span class="c1"># with mcwb.MINECRAFT_VERSION, the release that mcwb.Item is generated from.</span>
+<span class="c1">#: The Minecraft Java Edition release that mciwb servers run. Keep this in</span>
+<span class="c1">#: step with ``mcwb.MINECRAFT_VERSION``, the release that ``mcwb.Item`` is</span>
+<span class="c1">#: generated from.</span>
 <span class="n">MINECRAFT_VERSION</span> <span class="o">=</span> <span class="s2">"26.3"</span>
-<span class="c1"># itzg/minecraft-server image, pinned for reproducibility. Minecraft 26.x</span>
-<span class="c1"># needs Java 25, hence the java25 variant.</span>
+<span class="c1">#: The itzg/minecraft-server image, pinned for reproducibility. Minecraft 26.x</span>
+<span class="c1">#: needs Java 25, hence the java25 variant.</span>
 <span class="n">SERVER_IMAGE</span> <span class="o">=</span> <span class="s2">"docker.io/itzg/minecraft-server:2026.10.0-java25"</span>
 
 <span class="c1"># the socket of a rootful podman service, used when there is no rootless one</span>
@@ -502,28 +511,53 @@
 <span class="c1"># container states that mean the server may still come up</span>
 <span class="n">STARTING_STATES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"configured"</span><span class="p">,</span> <span class="s2">"created"</span><span class="p">,</span> <span class="s2">"initialized"</span><span class="p">,</span> <span class="s2">"running"</span><span class="p">,</span> <span class="s2">"restarting"</span><span class="p">)</span>
 
+<span class="c1">#: The default RCON password. Anyone who can reach the RCON port can run</span>
+<span class="c1">#: commands with it, so choose another for a server that others can reach.</span>
 <span class="n">def_pass</span> <span class="o">=</span> <span class="s2">"default_pass"</span>
+<span class="c1">#: The default RCON port. The game port, which players connect to, is one</span>
+<span class="c1">#: higher: 20101.</span>
 <span class="n">def_port</span> <span class="o">=</span> <span class="mi">20100</span>
+<span class="c1">#: The default world preset, which gives Minecraft's normal terrain.</span>
 <span class="n">def_world_type</span> <span class="o">=</span> <span class="s2">"normal"</span>
 <span class="c1"># seconds to wait for a server to save and shut down before it is killed</span>
 <span class="n">stop_timeout</span> <span class="o">=</span> <span class="mi">60</span>
 
 
+<div class="viewcode-block" id="PodmanNotAvailableError">
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.PodmanNotAvailableError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PodmanNotAvailableError</span><span class="p">(</span><span class="ne">RuntimeError</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    No Podman service is reachable to run the Minecraft server in</span>
-<span class="sd">    """</span>
+<span class="sd">    No Podman service is reachable to run the Minecraft server in.</span>
+
+<span class="sd">    Raised by :func:`~mciwb.server.container_host` and</span>
+<span class="sd">    :func:`~mciwb.server.podman_client`, and so by</span>
+<span class="sd">    :meth:`~mciwb.MinecraftServer.create` and</span>
+<span class="sd">    :meth:`~mciwb.MinecraftServer.stop_named`. The message says where the</span>
+<span class="sd">    socket was looked for and how to start the service</span>
+<span class="sd">    (``systemctl --user enable --now podman.socket``).</span>
+<span class="sd">    """</span></div>
 
 
+
+<div class="viewcode-block" id="container_host">
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.container_host">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">container_host</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Find the URL of the Podman service socket. In order of preference:</span>
+<span class="sd">    Find the URL of the Podman service socket.</span>
 
-<span class="sd">    - the ``CONTAINER_HOST`` environment variable</span>
+<span class="sd">    In order of preference:</span>
+
+<span class="sd">    - the ``CONTAINER_HOST`` environment variable, used as it is</span>
 <span class="sd">    - the rootless socket ``$XDG_RUNTIME_DIR/podman/podman.sock``</span>
 <span class="sd">    - the rootful socket ``/run/podman/podman.sock``</span>
 
-<span class="sd">    :raises PodmanNotAvailableError: if no socket is found</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        The URL, for example ``unix:///run/user/1000/podman/podman.sock``.</span>
+<span class="sd">        Nothing is connected to yet, so the service may still not respond.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ~mciwb.server.PodmanNotAvailableError: If ``CONTAINER_HOST`` is not</span>
+<span class="sd">            set and neither socket exists.</span>
 <span class="sd">    """</span>
     <span class="n">host</span> <span class="o">=</span> <span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"CONTAINER_HOST"</span><span class="p">)</span>
     <span class="k">if</span> <span class="n">host</span><span class="p">:</span>
@@ -544,14 +578,32 @@
         <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">s</span><span class="p">)</span><span class="w"> </span><span class="k">for</span><span class="w"> </span><span class="n">s</span><span class="w"> </span><span class="ow">in</span><span class="w"> </span><span class="n">sockets</span><span class="p">)</span><span class="si">}</span><span class="s2">).</span><span class="se">\n</span><span class="s2">"</span>
         <span class="s2">"Start the Podman service with:</span><span class="se">\n</span><span class="s2">"</span>
         <span class="s2">"    systemctl --user enable --now podman.socket"</span>
-    <span class="p">)</span>
+    <span class="p">)</span></div>
 
 
+
+<div class="viewcode-block" id="podman_client">
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.podman_client">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">podman_client</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="n">PodmanClient</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Connect to the Podman service, see `container_host`</span>
+<span class="sd">    Connect to the Podman service and check that it responds.</span>
 
-<span class="sd">    :raises PodmanNotAvailableError: if the service does not respond</span>
+<span class="sd">    The service is found with :func:`~mciwb.server.container_host`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A connected ``podman.PodmanClient``. Close it when finished, most</span>
+<span class="sd">        easily by using it as a context manager.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ~mciwb.server.PodmanNotAvailableError: If no socket is found, or</span>
+<span class="sd">            the service does not respond.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.server import podman_client</span>
+
+<span class="sd">        with podman_client() as client:</span>
+<span class="sd">            print([c.name for c in client.containers.list(all=True)])</span>
 <span class="sd">    """</span>
     <span class="n">url</span> <span class="o">=</span> <span class="n">container_host</span><span class="p">()</span>
     <span class="n">client</span> <span class="o">=</span> <span class="n">PodmanClient</span><span class="p">(</span><span class="n">base_url</span><span class="o">=</span><span class="n">url</span><span class="p">)</span>
@@ -564,7 +616,8 @@
             <span class="s2">"Start the Podman service with:</span><span class="se">\n</span><span class="s2">"</span>
             <span class="s2">"    systemctl --user enable --now podman.socket"</span>
         <span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="nn">e</span>
-    <span class="k">return</span> <span class="n">client</span>
+    <span class="k">return</span> <span class="n">client</span></div>
+
 
 
 <span class="k">def</span><span class="w"> </span><span class="nf">_is_rootless</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">PodmanClient</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
@@ -572,24 +625,55 @@
 
 
 <div class="viewcode-block" id="MinecraftServer">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.MinecraftServer">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.MinecraftServer">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">MinecraftServer</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Create and monitor Minecraft servers on the local machine using Podman</span>
+<span class="sd">    A Minecraft server in a Podman container on this machine.</span>
 
-<span class="sd">    :param name: the name of the server</span>
-<span class="sd">    :param rcon: the rcon port for the server</span>
-<span class="sd">    :param password: the rcon password for the server</span>
-<span class="sd">    :param server_folder: the folder to store the server files in</span>
-<span class="sd">    :param world_type: the type of world to create (a world preset such as</span>
-<span class="sd">        "normal" or "flat")</span>
-<span class="sd">    :param keep: keep the server running: the container has the "always"</span>
-<span class="sd">        restart policy, so podman-restart.service restarts it after a reboot,</span>
-<span class="sd">        and `remove` does nothing unless forced</span>
-<span class="sd">    :param test: run the server in test mode (a flat world without structures</span>
-<span class="sd">        or mobs, regenerated by each `create`)</span>
-<span class="sd">    :param version: the Minecraft Java Edition release to run. Note that</span>
-<span class="sd">        an existing world is upgraded if it is opened with a newer release</span>
+<span class="sd">    Making a ``MinecraftServer`` only records the settings. Call</span>
+<span class="sd">    :meth:`~mciwb.MinecraftServer.create` to start the container (or to</span>
+<span class="sd">    adopt one of the same name that already exists). This is what</span>
+<span class="sd">    ``mciwb start`` does.</span>
+
+<span class="sd">    The server runs the image :data:`~mciwb.server.SERVER_IMAGE` in creative</span>
+<span class="sd">    mode with seed 0 and no spawn protection, and keeps ticking when no</span>
+<span class="sd">    players are online. Its</span>
+<span class="sd">    files, including the world, are in *server_folder* and belong to the</span>
+<span class="sd">    current user.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: The name of the server's container.</span>
+<span class="sd">        rcon: The RCON port of the server. The game port, which players</span>
+<span class="sd">            connect to, is ``rcon + 1``.</span>
+<span class="sd">        password: The RCON password of the server.</span>
+<span class="sd">        server_folder: The folder to store the server's files in. It is</span>
+<span class="sd">            created if it does not exist.</span>
+<span class="sd">        world_type: The type of world to create: a world preset such as</span>
+<span class="sd">            ``"normal"`` or ``"flat"``. Only used when the folder has no</span>
+<span class="sd">            world yet.</span>
+<span class="sd">        keep: Keep the server running: the container has the ``always``</span>
+<span class="sd">            restart policy, so ``podman-restart.service`` restarts it after</span>
+<span class="sd">            a reboot, and :meth:`~mciwb.MinecraftServer.remove` does nothing</span>
+<span class="sd">            unless forced.</span>
+<span class="sd">        test: Run the server in test mode: a flat world without structures</span>
+<span class="sd">            or mobs. *server_folder* is deleted, and so the world is made</span>
+<span class="sd">            afresh, each time :meth:`~mciwb.MinecraftServer.create` makes a</span>
+<span class="sd">            new container.</span>
+<span class="sd">        version: The Minecraft Java Edition release to run. Note that an</span>
+<span class="sd">            existing world is upgraded if it is opened with a newer release.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from pathlib import Path</span>
+
+<span class="sd">        from mciwb import MinecraftServer</span>
+
+<span class="sd">        folder = Path.home() / "flat-server"</span>
+<span class="sd">        server = MinecraftServer("flat-server", 20200, "secret", folder, "flat")</span>
+<span class="sd">        server.create()  # players join on port 20201</span>
+
+<span class="sd">        # later, from any process: stop the server and remove its container</span>
+<span class="sd">        MinecraftServer.stop_named("flat-server")</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -603,20 +687,30 @@
         <span class="n">test</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
         <span class="n">version</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">MINECRAFT_VERSION</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Create a `MinecraftServer` object only. Use `create` to</span>
-<span class="sd">        spin up the container.</span>
-<span class="sd">        """</span>
+        <span class="c1">#: The RCON port. If ``create`` adopts an existing container, this</span>
+        <span class="c1">#: and ``port``, ``password``, ``version`` and ``server_folder``</span>
+        <span class="c1">#: change to that container's settings.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">rcon</span> <span class="o">=</span> <span class="n">rcon</span>
+        <span class="c1">#: The game port that players connect to, which is ``rcon + 1``.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">port</span> <span class="o">=</span> <span class="n">rcon</span> <span class="o">+</span> <span class="mi">1</span>
+        <span class="c1">#: The name of the server's container.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="c1">#: The RCON password.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">password</span> <span class="o">=</span> <span class="n">password</span>
+        <span class="c1">#: The folder that holds the server's files.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">server_folder</span> <span class="o">=</span> <span class="n">server_folder</span>
+        <span class="c1">#: The world folder, which is ``server_folder / "world"``.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">world</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">server_folder</span> <span class="o">/</span> <span class="s2">"world"</span>
+        <span class="c1">#: The world preset for a new world.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">world_type</span> <span class="o">=</span> <span class="n">world_type</span>
+        <span class="c1">#: The Podman container, or None until ``create`` has run.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">container</span><span class="p">:</span> <span class="n">Container</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1">#: True if the container restarts by itself and ``remove`` needs</span>
+        <span class="c1">#: *force*.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">keep</span> <span class="o">=</span> <span class="n">keep</span>
+        <span class="c1">#: True for a test mode server.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">test</span> <span class="o">=</span> <span class="n">test</span>
+        <span class="c1">#: The Minecraft Java Edition release that the server runs.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">version</span> <span class="o">=</span> <span class="n">version</span>
 
     <span class="c1"># how long to wait for a server to start: a new world or a world upgrade</span>
@@ -632,14 +726,21 @@
         <span class="k">return</span> <span class="n">logs</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">errors</span><span class="o">=</span><span class="s2">"replace"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="MinecraftServer.wait_server">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.MinecraftServer.wait_server">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.MinecraftServer.wait_server">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">wait_server</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Wait until the server is ready to accept rcon connections</span>
+<span class="sd">        Wait until the server is ready to accept RCON connections.</span>
 
-<span class="sd">        :raises RuntimeError: if the container stops, or the server does not</span>
-<span class="sd">            accept connections within ``start_timeout`` seconds. The error</span>
-<span class="sd">            includes the end of the server log.</span>
+<span class="sd">        RCON is the last part of the server to come up, so the server is</span>
+<span class="sd">        then ready for players too. A wrong RCON password raises</span>
+<span class="sd">        ``rcon.exceptions.WrongPassword`` at once. The container must exist</span>
+<span class="sd">        (see :meth:`~mciwb.MinecraftServer.create`).</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            RuntimeError: If the container stops, or the server does not</span>
+<span class="sd">                accept connections within 300 seconds (the class attribute</span>
+<span class="sd">                ``start_timeout``: a new world, or a world upgrade, can take</span>
+<span class="sd">                minutes). The error includes the end of the server log.</span>
 <span class="sd">        """</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">container</span><span class="p">,</span> <span class="n">Container</span><span class="p">)</span>
 
@@ -677,10 +778,15 @@
 
 
 <div class="viewcode-block" id="MinecraftServer.stop">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.MinecraftServer.stop">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.MinecraftServer.stop">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop the minecraft server</span>
+<span class="sd">        Stop the Minecraft server, leaving its container in place.</span>
+
+<span class="sd">        The server gets 60 seconds to save the world and shut down before</span>
+<span class="sd">        it is killed. A server that is already stopped is left alone. Start</span>
+<span class="sd">        it again with :meth:`~mciwb.MinecraftServer.start`. The container</span>
+<span class="sd">        must exist (see :meth:`~mciwb.MinecraftServer.create`).</span>
 <span class="sd">        """</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">container</span><span class="p">,</span> <span class="n">Container</span><span class="p">)</span>
         <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Stopping Minecraft Server </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> ..."</span><span class="p">)</span>
@@ -693,10 +799,17 @@
 
 
 <div class="viewcode-block" id="MinecraftServer.start">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.MinecraftServer.start">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.MinecraftServer.start">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">start</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Start the minecraft server</span>
+<span class="sd">        Start the stopped container of the server and wait until it is ready.</span>
+
+<span class="sd">        The container must exist: use</span>
+<span class="sd">        :meth:`~mciwb.MinecraftServer.create` to make it.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            RuntimeError: If the server fails to start, see</span>
+<span class="sd">                :meth:`~mciwb.MinecraftServer.wait_server`.</span>
 <span class="sd">        """</span>
         <span class="k">assert</span> <span class="nb">isinstance</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">container</span><span class="p">,</span> <span class="n">Container</span><span class="p">)</span>
         <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Starting Minecraft Server </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> on port </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">port</span><span class="si">}</span><span class="s2">..."</span><span class="p">)</span>
@@ -706,12 +819,18 @@
 
 
 <div class="viewcode-block" id="MinecraftServer.remove">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.MinecraftServer.remove">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.MinecraftServer.remove">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">force</span><span class="o">=</span><span class="kc">False</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Remove a minecraft server container</span>
+<span class="sd">        Stop the server and remove its container.</span>
 
-<span class="sd">        :param force: force the removal of the container</span>
+<span class="sd">        This does nothing for a server made with *keep* set, unless *force*</span>
+<span class="sd">        is True, and nothing if there is no container. The server folder,</span>
+<span class="sd">        with the world, is never deleted.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            force: Remove the container even if the server was made with</span>
+<span class="sd">                *keep* set.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">container</span> <span class="ow">and</span> <span class="p">(</span><span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">keep</span> <span class="ow">or</span> <span class="n">force</span><span class="p">):</span>
             <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Removing Minecraft Server </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> ..."</span><span class="p">)</span>
@@ -720,17 +839,34 @@
 
 
 <div class="viewcode-block" id="MinecraftServer.create">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.MinecraftServer.create">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.MinecraftServer.create">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">force</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Spin up a minecraft server in a container, creating a new world if</span>
-<span class="sd">        the server folder has none.</span>
+<span class="sd">        Spin up a Minecraft server in a container, and wait until it is ready.</span>
 
-<span class="sd">        If the container already exists it is reused (and started if it is</span>
-<span class="sd">        stopped) with the settings that it was created with. Use *force*, or</span>
-<span class="sd">        ``mciwb stop``, to recreate it with new settings.</span>
+<span class="sd">        A new world is created if the server folder has none. A new server</span>
+<span class="sd">        also gets a few settings over RCON: the chunk at the world origin is</span>
+<span class="sd">        kept loaded, and the world spawn is set to (632, 73, -1658), a good</span>
+<span class="sd">        place to start in the seed 0 world. A test mode server gets</span>
+<span class="sd">        different ones: the blocks from -48 to 47 in x and z are kept loaded</span>
+<span class="sd">        and mobs do not spawn, and its world spawn is not set.</span>
 
-<span class="sd">        :param force: force the server to be removed if it already exists</span>
+<span class="sd">        If a container of this name already exists it is reused (and started</span>
+<span class="sd">        if it is stopped) with the settings that it was created with: this</span>
+<span class="sd">        object's port, password, version and folder change to match, with a</span>
+<span class="sd">        warning. Use *force*, or ``mciwb stop``, to recreate it with new</span>
+<span class="sd">        settings.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            force: Remove a container of this name that already exists, and</span>
+<span class="sd">                make a new one. The world in the server folder is kept</span>
+<span class="sd">                (except in test mode).</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.server.PodmanNotAvailableError: If no Podman service is</span>
+<span class="sd">                reachable.</span>
+<span class="sd">            RuntimeError: If the server fails to start, see</span>
+<span class="sd">                :meth:`~mciwb.MinecraftServer.wait_server`.</span>
 <span class="sd">        """</span>
         <span class="k">with</span> <span class="n">podman_client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">client</span><span class="o">.</span><span class="n">containers</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">):</span>
@@ -893,13 +1029,25 @@
                 <span class="n">client</span><span class="o">.</span><span class="n">setworldspawn</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">632</span><span class="p">,</span> <span class="mi">73</span><span class="p">,</span> <span class="o">-</span><span class="mi">1658</span><span class="p">))</span>
 
 <div class="viewcode-block" id="MinecraftServer.stop_named">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.MinecraftServer.stop_named">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/server.html#mciwb.MinecraftServer.stop_named">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stop_named</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop a minecraft server by name</span>
+<span class="sd">        Stop a Minecraft server by name, and remove its container.</span>
 
-<span class="sd">        :param name: the name of the server to stop</span>
+<span class="sd">        This is what ``mciwb stop`` does. The container is removed whether</span>
+<span class="sd">        or not the server was made with *keep* set. The server folder, with</span>
+<span class="sd">        the world, is not touched, so ``mciwb start`` (or</span>
+<span class="sd">        :meth:`~mciwb.MinecraftServer.create`) with the same folder brings</span>
+<span class="sd">        the same world back. If there is no such container, a warning is</span>
+<span class="sd">        logged and nothing else happens.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the server's container.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.server.PodmanNotAvailableError: If no Podman service is</span>
+<span class="sd">                reachable.</span>
 <span class="sd">        """</span>
         <span class="k">with</span> <span class="n">podman_client</span><span class="p">()</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
             <span class="k">if</span> <span class="ow">not</span> <span class="n">client</span><span class="o">.</span><span class="n">containers</span><span class="o">.</span><span class="n">exists</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>

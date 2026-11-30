@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.blockgrid &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.blockgrid &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -462,9 +461,10 @@
 <span></span><span class="sd">"""</span>
 <span class="sd">A compact 3D array of the blocks in a cuboid region of a Minecraft world.</span>
 
-<span class="sd">`BlockGrid` is what the readers return (`read_world_blocks` reads the world's</span>
-<span class="sd">region files, `grab_blocks` asks the server over RCON) and what</span>
-<span class="sd">`mciwb.render` draws.</span>
+<span class="sd">:class:`~mciwb.BlockGrid` is what the readers return</span>
+<span class="sd">(:func:`~mciwb.anvil.read_world_blocks` reads the world's region files,</span>
+<span class="sd">:func:`~mciwb.blockgrid.grab_blocks` asks the server over RCON) and what</span>
+<span class="sd">:func:`mciwb.render.render` draws.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -484,35 +484,77 @@
 <span class="n">AIR</span> <span class="o">=</span> <span class="s2">"minecraft:air"</span>
 
 
+<div class="viewcode-block" id="block_name">
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.block_name">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">block_name</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">object</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Normalise a block name to its namespaced id, e.g. ``Item.STONE``,</span>
-<span class="sd">    ``"stone"`` and ``"minecraft:stone[axis=y]"`` all give ``"minecraft:stone"``</span>
+<span class="sd">    Normalise a block name to its namespaced id, without block states.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: A block, as an :class:`~mcwb.Item` or as text. Any block</span>
+<span class="sd">            states (``[...]``) or NBT data (``{...}``) after the name are</span>
+<span class="sd">            dropped.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The block id with its namespace. ``minecraft:`` is added to a name</span>
+<span class="sd">        that has none.</span>
+
+<span class="sd">    &gt;&gt;&gt; from mciwb.imports import Item</span>
+<span class="sd">    &gt;&gt;&gt; block_name(Item.STONE)</span>
+<span class="sd">    'minecraft:stone'</span>
+<span class="sd">    &gt;&gt;&gt; block_name("stone")</span>
+<span class="sd">    'minecraft:stone'</span>
+<span class="sd">    &gt;&gt;&gt; block_name("minecraft:oak_stairs[facing=east]")</span>
+<span class="sd">    'minecraft:oak_stairs'</span>
 <span class="sd">    """</span>
     <span class="n">text</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"["</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"{"</span><span class="p">,</span> <span class="mi">1</span><span class="p">)[</span><span class="mi">0</span><span class="p">]</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span>
-    <span class="k">return</span> <span class="n">text</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">text</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"minecraft:</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="n">text</span> <span class="k">if</span> <span class="s2">":"</span> <span class="ow">in</span> <span class="n">text</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"minecraft:</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2">"</span></div>
+
 
 
 <div class="viewcode-block" id="BlockGrid">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.BlockGrid">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.BlockGrid">[docs]</a>
 <span class="nd">@dataclass</span>
 <span class="k">class</span><span class="w"> </span><span class="nc">BlockGrid</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    The blocks of a cuboid region of the world.</span>
 
 <span class="sd">    Each block is stored as an index into a list of block names, which keeps</span>
-<span class="sd">    large regions small and makes per-block lookups (e.g. colours) cheap.</span>
+<span class="sd">    large regions small and makes per-block lookups (such as colours) cheap.</span>
+<span class="sd">    Only block names are held, not block states: stairs do not know which</span>
+<span class="sd">    way they face.</span>
 
-<span class="sd">    :ivar origin: the world position of the block at index [0, 0, 0], the</span>
-<span class="sd">        lowest (north west bottom) corner of the region</span>
-<span class="sd">    :ivar ids: integer array of shape (size x, size y, size z), indexed</span>
-<span class="sd">        ``ids[x][y][z]`` like a ``mcwb.Cuboid``</span>
-<span class="sd">    :ivar names: the namespaced block id for each index in *ids*, e.g.</span>
-<span class="sd">        ``"minecraft:stone"``</span>
+<span class="sd">    A grid usually comes from :meth:`~mciwb.Iwb.scan` or</span>
+<span class="sd">    :func:`mciwb.render.scan`. To make one directly, pass the three fields</span>
+<span class="sd">    below in order, or use :meth:`~mciwb.BlockGrid.from_blocks`.</span>
+
+<span class="sd">    Index a grid with a world position to get the name of the block there:</span>
+<span class="sd">    ``grid[Vec3(10, 64, 21)]``. A position outside the region raises</span>
+<span class="sd">    :exc:`IndexError`.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *ids* is not a 3 dimensional array.</span>
+
+<span class="sd">    &gt;&gt;&gt; from mciwb.imports import BlockGrid, Vec3</span>
+<span class="sd">    &gt;&gt;&gt; grid = BlockGrid.from_blocks([[["stone", "air"]]], Vec3(10, 64, 20))</span>
+<span class="sd">    &gt;&gt;&gt; grid[Vec3(10, 64, 21)]</span>
+<span class="sd">    'minecraft:air'</span>
+<span class="sd">    &gt;&gt;&gt; grid.end</span>
+<span class="sd">    Vec3(x=10, y=64, z=21)</span>
+<span class="sd">    &gt;&gt;&gt; grid.counts()</span>
+<span class="sd">    {'minecraft:stone': 1}</span>
 <span class="sd">    """</span>
 
+    <span class="c1">#: The world position of the block at index ``[0][0][0]``, which is the</span>
+    <span class="c1">#: lowest (north west bottom) corner of the region. It is rounded down</span>
+    <span class="c1">#: to whole blocks.</span>
     <span class="n">origin</span><span class="p">:</span> <span class="n">Vec3</span>
+    <span class="c1">#: An integer array of shape (size x, size y, size z), indexed</span>
+    <span class="c1">#: ``ids[x][y][z]`` like a ``Cuboid`` of mcwb. Each value is an index</span>
+    <span class="c1">#: into :attr:`~mciwb.BlockGrid.names`.</span>
     <span class="n">ids</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span>
+    <span class="c1">#: The namespaced block id for each index in :attr:`~mciwb.BlockGrid.ids`, for</span>
+    <span class="c1">#: example ``"minecraft:stone"``.</span>
     <span class="n">names</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">__post_init__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
@@ -521,15 +563,33 @@
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"ids must be 3 dimensional, not </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
 <div class="viewcode-block" id="BlockGrid.from_blocks">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.BlockGrid.from_blocks">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.BlockGrid.from_blocks">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_blocks</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">blocks</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">origin</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockGrid</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Make a grid from a 3D array of block names or ``mcwb.Item``, indexed</span>
-<span class="sd">        ``[x][y][z]``, such as the ``mcwb.Cuboid`` returned by ``grab``</span>
+<span class="sd">        Make a grid from a 3D array of blocks.</span>
 
-<span class="sd">        :param blocks: a nested list or numpy array of blocks</span>
-<span class="sd">        :param origin: the world position of blocks[0][0][0]</span>
+<span class="sd">        Args:</span>
+<span class="sd">            blocks: A nested list or numpy array, indexed ``[x][y][z]``, of</span>
+<span class="sd">                block names or :class:`~mcwb.Item`: for example the</span>
+<span class="sd">                ``Cuboid`` that ``grab`` of mcwb returns. Each entry is</span>
+<span class="sd">                normalised with :func:`~mciwb.blockgrid.block_name`.</span>
+<span class="sd">            origin: The world position of ``blocks[0][0][0]``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The new grid.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *blocks* is not 3 dimensional, for example</span>
+<span class="sd">                because its rows differ in length.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import BlockGrid, Item, Vec3</span>
+
+<span class="sd">            # one block wide (x), two high (y), one deep (z)</span>
+<span class="sd">            column = [[[Item.STONE], [Item.OAK_PLANKS]]]</span>
+<span class="sd">            grid = BlockGrid.from_blocks(column, Vec3(0, 64, 0))</span>
 <span class="sd">        """</span>
         <span class="n">array</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">blocks</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">array</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
@@ -543,34 +603,58 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""the size of the region in blocks (x, y, z)"""</span>
+<span class="w">        </span><span class="sd">"""The size of the region in blocks, as (x, y, z)."""</span>
         <span class="k">return</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">end</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""the world position of the highest (south east top) corner block"""</span>
+<span class="w">        </span><span class="sd">"""The world position of the highest (south east top) corner block."""</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin</span> <span class="o">+</span> <span class="bp">self</span><span class="o">.</span><span class="n">size</span> <span class="o">-</span> <span class="mi">1</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">volume</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""the region as a ``mcwb.Volume``"""</span>
+<span class="w">        </span><span class="sd">"""The region as a :class:`~mcwb.Volume`."""</span>
         <span class="k">return</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">origin</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__getitem__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""the name of the block at a world position, e.g. grid[Vec3(1, 2, 3)]"""</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Return the name of the block at a world position.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: A world position inside the region, as in</span>
+<span class="sd">                ``grid[Vec3(1, 2, 3)]``. It is rounded down to whole blocks.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The namespaced block id, for example ``"minecraft:stone"``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            IndexError: If *pos* is outside the region.</span>
+<span class="sd">        """</span>
         <span class="n">local</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">pos</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span> <span class="o">-</span> <span class="bp">self</span><span class="o">.</span><span class="n">origin</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">all</span><span class="p">(</span><span class="mi">0</span> <span class="o">&lt;=</span> <span class="n">c</span> <span class="o">&lt;</span> <span class="n">s</span> <span class="k">for</span> <span class="n">c</span><span class="p">,</span> <span class="n">s</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">local</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">shape</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
             <span class="k">raise</span> <span class="ne">IndexError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pos</span><span class="si">}</span><span class="s2"> is outside </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">origin</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">end</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">ids</span><span class="p">[</span><span class="n">local</span><span class="o">.</span><span class="n">i_tuple</span><span class="p">]]</span>
 
 <div class="viewcode-block" id="BlockGrid.counts">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.BlockGrid.counts">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.BlockGrid.counts">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">counts</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">include_air</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">int</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Count the blocks of each type, most common first. A quick way to</span>
-<span class="sd">        check that a build contains what it should.</span>
+<span class="sd">        Count the blocks of each type.</span>
 
-<span class="sd">        :param include_air: also count air (and cave air and void air)</span>
+<span class="sd">        This is a quick way to check that a build contains what it should.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            include_air: Also count air. By default every block whose name</span>
+<span class="sd">                ends in ``air`` (air, cave air and void air) is left out.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The number of blocks for each namespaced block id that is in</span>
+<span class="sd">            the region, most common first.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            grid = world.scan(Vec3(0, 64, 0), Vec3(9, 70, 9))</span>
+<span class="sd">            print(grid.counts())  # {'minecraft:stone_bricks': 240, ...}</span>
 <span class="sd">        """</span>
         <span class="n">totals</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">bincount</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">ids</span><span class="o">.</span><span class="n">ravel</span><span class="p">(),</span> <span class="n">minlength</span><span class="o">=</span><span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">))</span>
         <span class="n">counter</span> <span class="o">=</span> <span class="n">Counter</span><span class="p">(</span>
@@ -584,30 +668,53 @@
 
 
 <div class="viewcode-block" id="BlockGrid.to_names">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.BlockGrid.to_names">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.BlockGrid.to_names">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_names</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""a 3D numpy array of block names, indexed [x][y][z]"""</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Expand the grid into an array of block names.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            A 3D numpy array of namespaced block ids, indexed ``[x][y][z]``</span>
+<span class="sd">            and the same shape as :attr:`~mciwb.BlockGrid.ids`.</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">names</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)[</span><span class="bp">self</span><span class="o">.</span><span class="n">ids</span><span class="p">]</span></div>
 </div>
 
 
 
+<div class="viewcode-block" id="grab_blocks">
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.grab_blocks">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">grab_blocks</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n">Client</span><span class="p">,</span> <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockGrid</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read a region of the world one block at a time over RCON.</span>
 
 <span class="sd">    This works with any server, local or remote, but makes one RCON command</span>
-<span class="sd">    per block: use `mciwb.anvil.read_world_blocks` for regions of more than a</span>
-<span class="sd">    few thousand blocks when the world's files are on this machine.</span>
+<span class="sd">    per block: use :func:`~mciwb.anvil.read_world_blocks` for regions of</span>
+<span class="sd">    more than a few thousand blocks when the world's files are on this</span>
+<span class="sd">    machine. :func:`mciwb.render.scan` chooses between the two for you.</span>
 
-<span class="sd">    :param client: an RCON client for the current thread</span>
-<span class="sd">    :param vol: the region to read</span>
+<span class="sd">    Args:</span>
+<span class="sd">        client: An RCON client for the current thread, see</span>
+<span class="sd">            :func:`~mciwb.get_client`.</span>
+<span class="sd">        vol: The region to read.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The blocks of the region, with *vol*'s start as the origin.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.blockgrid import grab_blocks</span>
+<span class="sd">        from mciwb.imports import Vec3, Volume, get_client</span>
+
+<span class="sd">        vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(4, 68, 4))</span>
+<span class="sd">        grid = grab_blocks(get_client(), vol)</span>
 <span class="sd">    """</span>
     <span class="n">start</span> <span class="o">=</span> <span class="n">monotonic</span><span class="p">()</span>
     <span class="n">grid</span> <span class="o">=</span> <span class="n">BlockGrid</span><span class="o">.</span><span class="n">from_blocks</span><span class="p">(</span><span class="n">grab</span><span class="p">(</span><span class="n">client</span><span class="p">,</span> <span class="n">vol</span><span class="p">),</span> <span class="n">vol</span><span class="o">.</span><span class="n">start</span><span class="p">)</span>
     <span class="n">elapsed</span> <span class="o">=</span> <span class="n">monotonic</span><span class="p">()</span> <span class="o">-</span> <span class="n">start</span>
     <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"read </span><span class="si">{</span><span class="n">vol</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">volume</span><span class="si">}</span><span class="s2"> blocks over RCON in </span><span class="si">{</span><span class="n">elapsed</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">s"</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">grid</span>
+    <span class="k">return</span> <span class="n">grid</span></div>
+
 </pre></div>
 
                 </article>

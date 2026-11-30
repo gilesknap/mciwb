@@ -1,0 +1,1599 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Connect and world &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/world';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Builders" href="builders.html" />
+    <link rel="prev" title="mciwb.imports" href="imports.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Connect and world</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/blockstate.html">Block states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/schematic.html">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Connect and world</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="connect-and-world">
+<h1>Connect and world<a class="headerlink" href="#connect-and-world" title="Link to this heading">#</a></h1>
+<p>A script talks to a Minecraft server through an <a class="reference internal" href="#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> object.
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> make one and call it <code class="docutils literal notranslate"><span class="pre">world</span></code>; a
+standalone script makes its own.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Iwb</span></code></a></p></td>
+<td><p>The connection to a Minecraft world, for scripts and the shell.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.get_world" title="mciwb.get_world"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_world</span></code></a></p></td>
+<td><p>Return the current world object: the most recently created one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Client" title="mciwb.Client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Client</span></code></a></p></td>
+<td><p>An RCON client for Minecraft Java Edition that copes with the server's other RCON clients.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_client</span></code></a></p></td>
+<td><p>Get the RCON client of the current thread.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.set_client" title="mciwb.set_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_client</span></code></a></p></td>
+<td><p>Set the client for the current thread.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-obj docutils literal notranslate"><span class="pre">new_thread</span></code></a></p></td>
+<td><p>Start a thread that has its own RCON connection to the server.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.logging.init_logging" title="mciwb.logging.init_logging"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init_logging</span></code></a></p></td>
+<td><p>Set up the mciwb log, which writes to stderr.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-world">
+<h2>The world<a class="headerlink" href="#the-world" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Iwb">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Iwb</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">server</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">HOST</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">port</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">def_port</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">passwd</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">def_pass</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb" title="Link to this definition">#</a></dt>
+<dd><p>The connection to a Minecraft world, for scripts and the shell.</p>
+<p>Making an <code class="docutils literal notranslate"><span class="pre">Iwb</span></code> connects to the server’s RCON port. The new object
+becomes the current world (see <a class="reference internal" href="#mciwb.get_world" title="mciwb.get_world"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_world()</span></code></a>), and its
+connection becomes the client of the current thread, which
+<a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> returns and the builders use. <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code>
+and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> make one for you and call it <code class="docutils literal notranslate"><span class="pre">world</span></code>.</p>
+<p>With it a script can place and read blocks
+(<a class="reference internal" href="#mciwb.Iwb.set_block" title="mciwb.Iwb.set_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_block()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.get_block" title="mciwb.Iwb.get_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_block()</span></code></a>), run any
+command (<a class="reference internal" href="#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a>), save and load regions
+(<a class="reference internal" href="#mciwb.Iwb.save" title="mciwb.Iwb.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.load" title="mciwb.Iwb.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>), and read and draw
+what was built (<a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.render" title="mciwb.Iwb.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a>).</p>
+<p>The members for interactive play are frozen: they still work, but are no
+longer developed. They are <a class="reference internal" href="#mciwb.Iwb.player" title="mciwb.Iwb.player"><code class="xref py py-attr docutils literal notranslate"><span class="pre">player</span></code></a>,
+<a class="reference internal" href="#mciwb.Iwb.copier" title="mciwb.Iwb.copier"><code class="xref py py-attr docutils literal notranslate"><span class="pre">copier</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.signs" title="mciwb.Iwb.signs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">signs</span></code></a>,
+<a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.get_player" title="mciwb.Iwb.get_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_player()</span></code></a> and
+<a class="reference internal" href="#mciwb.Iwb.players" title="mciwb.Iwb.players"><code class="xref py py-attr docutils literal notranslate"><span class="pre">players</span></code></a>, which follow a player in the game with the
+<a class="reference internal" href="interactive.html#mciwb.Player" title="mciwb.Player"><code class="xref py py-class docutils literal notranslate"><span class="pre">Player</span></code></a>, <a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-class docutils literal notranslate"><span class="pre">CopyPaste</span></code></a>,
+<a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a> and <a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> classes. Call
+<a class="reference internal" href="#mciwb.Iwb.stop" title="mciwb.Iwb.stop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop()</span></code></a> when finished, to stop their monitoring threads.</p>
+<p>Connecting also turns off the <code class="docutils literal notranslate"><span class="pre">send_command_feedback</span></code> game rule, so
+that operators in the game are not told of every RCON command.</p>
+<p>If the server is the one that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> runs in its default
+folder, <a class="reference internal" href="#mciwb.Iwb.world_folder" title="mciwb.Iwb.world_folder"><code class="xref py py-attr docutils literal notranslate"><span class="pre">world_folder</span></code></a> is set and
+<a class="reference internal" href="#mciwb.Iwb.backup" title="mciwb.Iwb.backup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">backup()</span></code></a> works.
+That is so when <em>server</em> is <code class="docutils literal notranslate"><span class="pre">&quot;localhost&quot;</span></code>, <em>port</em> is 20100 or the
+<code class="docutils literal notranslate"><span class="pre">rcon.port</span></code> in <code class="docutils literal notranslate"><span class="pre">~/mciwb-server/server.properties</span></code>, and
+<code class="docutils literal notranslate"><span class="pre">~/mciwb-server/world</span></code> holds a world.</p>
+<p>A wrong password raises <code class="docutils literal notranslate"><span class="pre">rcon.exceptions.WrongPassword</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>server</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The address of the server. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;localhost&quot;</span></code>, for
+the server that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> runs on this machine.</p></li>
+<li><p><strong>port</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The RCON port of the server (not the game port that players
+use, which is one higher for a <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> server).</p></li>
+<li><p><strong>passwd</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The RCON password of the server.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ConnectionRefusedError" title="(in Python v3.15)"><strong>ConnectionRefusedError</strong></a> -- If nothing is listening on that port, for
+    example because the server is not running or is still starting.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> -- For other network failures, such as an unknown host name.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Iwb</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">Iwb</span><span class="p">(</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="mi">20100</span><span class="p">,</span> <span class="s2">"default_pass"</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">GOLD_BLOCK</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Iwb.player">
+<span class="sig-name descname"><span class="pre">player</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="interactive.html#mciwb.Player" title="mciwb.player.Player"><span class="pre">Player</span></a></span><a class="headerlink" href="#mciwb.Iwb.player" title="Link to this definition">#</a></dt>
+<dd><p>The default <a class="reference internal" href="interactive.html#mciwb.Player" title="mciwb.Player"><code class="xref py py-class docutils literal notranslate"><span class="pre">Player</span></code></a> (frozen interactive feature).
+None until <a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a> is called.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Iwb.copier">
+<span class="sig-name descname"><span class="pre">copier</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.copier.CopyPaste"><span class="pre">CopyPaste</span></a></span><a class="headerlink" href="#mciwb.Iwb.copier" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-class docutils literal notranslate"><span class="pre">CopyPaste</span></code></a> of the default player (frozen
+interactive feature). None until a player is added. When there is
+one, <a class="reference internal" href="#mciwb.Iwb.save" title="mciwb.Iwb.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> and <a class="reference internal" href="#mciwb.Iwb.load" title="mciwb.Iwb.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a> default
+to its copy buffer.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Iwb.signs">
+<span class="sig-name descname"><span class="pre">signs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.signs.Signs"><span class="pre">Signs</span></a></span><a class="headerlink" href="#mciwb.Iwb.signs" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a> of the default player (frozen
+interactive feature). None until a player is added.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Iwb.world_folder">
+<span class="sig-name descname"><span class="pre">world_folder</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mciwb.Iwb.world_folder" title="Link to this definition">#</a></dt>
+<dd><p>The server’s world folder, if it is on this machine, otherwise
+None. <a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a> and <a class="reference internal" href="#mciwb.Iwb.render" title="mciwb.Iwb.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a> read
+blocks from its files, which is much faster than over RCON. It is
+set for the server of <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> when that uses the default
+<code class="docutils literal notranslate"><span class="pre">--folder</span></code>. For another folder, set it yourself:
+<code class="docutils literal notranslate"><span class="pre">world.world_folder</span> <span class="pre">=</span> <span class="pre">Path(&quot;/my/server/world&quot;)</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.debug">
+<span class="sig-name descname"><span class="pre">debug</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">enable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.debug"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.debug" title="Link to this definition">#</a></dt>
+<dd><p>Turn debug logging on or off.</p>
+<p>Debug logging adds mciwb’s debug messages, and the file, line and
+function of every message. In <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> it also shows the full
+traceback of an error, in place of a one line report. See
+<a class="reference internal" href="#mciwb.logging.init_logging" title="mciwb.logging.init_logging"><code class="xref py py-func docutils literal notranslate"><span class="pre">init_logging()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>enable</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- True to turn debug logging on, False to turn it off.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.backup">
+<span class="sig-name descname"><span class="pre">backup</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.backup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.backup" title="Link to this definition">#</a></dt>
+<dd><p>Backup the Minecraft world to a zip file in <code class="docutils literal notranslate"><span class="pre">~/mciwb-backups</span></code>.</p>
+<p>This only works for the server that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code> runs in its
+default folder (see the class description). For any other server
+it logs the warning “no backup available” and does nothing: use
+<a class="reference internal" href="server.html#mciwb.Backup" title="mciwb.Backup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Backup</span></code></a> with the server’s own folders.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the backup file, see
+<a class="reference internal" href="server.html#mciwb.Backup.backup" title="mciwb.Backup.backup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">backup()</span></code></a>. Defaults to the current date
+and time.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.connect">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.connect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.connect" title="Link to this definition">#</a></dt>
+<dd><p>Connect to the Minecraft server and make this the current thread’s client.</p>
+<p>This is called when the <code class="docutils literal notranslate"><span class="pre">Iwb</span></code> is made. Call it again if the
+connection is lost, for example after the server restarts. It also
+turns off the <code class="docutils literal notranslate"><span class="pre">send_command_feedback</span></code> game rule. A wrong password
+raises <code class="docutils literal notranslate"><span class="pre">rcon.exceptions.WrongPassword</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The new RCON client, which <a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> now returns
+in this thread.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ConnectionRefusedError" title="(in Python v3.15)"><strong>ConnectionRefusedError</strong></a> -- If nothing is listening on the port.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> -- For other network failures.</p></li>
+</ul>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.get_player">
+<span class="sig-name descname"><span class="pre">get_player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.get_player"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.get_player" title="Link to this definition">#</a></dt>
+<dd><p>Get the player object for a player that has been added.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the player, as given to
+<a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The <a class="reference internal" href="interactive.html#mciwb.Player" title="mciwb.Player"><code class="xref py py-class docutils literal notranslate"><span class="pre">Player</span></code></a> for that name.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><strong>KeyError</strong></a> -- If no player of that name has been added.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="interactive.html#mciwb.Player" title="mciwb.player.Player"><em>Player</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Iwb.players">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">players</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.Iwb.players" title="Link to this definition">#</a></dt>
+<dd><p>The names of the players added with <a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.add_player">
+<span class="sig-name descname"><span class="pre">add_player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">me</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">setup</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.add_player"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.add_player" title="Link to this definition">#</a></dt>
+<dd><p>Add a player to the world object, for interactive play.</p>
+<p>This is a frozen interactive feature. It starts a background
+<a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> thread that watches for the action signs
+that the player places (see <a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a>), and gives the
+player a set of those signs.</p>
+<p>The default player is then available as <code class="docutils literal notranslate"><span class="pre">world.player</span></code>, with its
+<code class="docutils literal notranslate"><span class="pre">world.copier</span></code> and <code class="docutils literal notranslate"><span class="pre">world.signs</span></code>. Every added player is
+available by name from <a class="reference internal" href="#mciwb.Iwb.get_player" title="mciwb.Iwb.get_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_player()</span></code></a>, and the names
+are in <a class="reference internal" href="#mciwb.Iwb.players" title="mciwb.Iwb.players"><code class="xref py py-attr docutils literal notranslate"><span class="pre">players</span></code></a>.</p>
+<p>If the player is not in the world, or the server does not respond,
+a warning is logged: the player is still added, but has not been
+set up or given signs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the player.</p></li>
+<li><p><strong>me</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Make this player the default player. The first player
+added becomes the default whatever this is.</p></li>
+<li><p><strong>setup</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Make the player an operator in creative mode, see
+<a class="reference internal" href="interactive.html#mciwb.Player.setup" title="mciwb.Player.setup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setup()</span></code></a>.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">add_player</span><span class="p">(</span><span class="s2">"Steve"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.stop" title="Link to this definition">#</a></dt>
+<dd><p>Stop all background monitoring threads.</p>
+<p>Call this when finished with the world, for example at the end of a
+script that is run with plain <code class="docutils literal notranslate"><span class="pre">python</span></code>. <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> call it for you. It stops every
+<a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a>, including any that the script made itself.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.set_block">
+<span class="sig-name descname"><span class="pre">set_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">nbt</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.set_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.set_block" title="Link to this definition">#</a></dt>
+<dd><p>Place a block in the world.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position to place the block at. It is rounded down to
+whole blocks.</p></li>
+<li><p><strong>block</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The type of block.</p></li>
+<li><p><strong>facing</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em> | </em><em>None</em>) -- The direction that the block should face, for blocks
+that have a <code class="docutils literal notranslate"><span class="pre">facing</span></code> state such as stairs and doors: one
+of the horizontal <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> values, for
+example <code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code>.</p></li>
+<li><p><strong>nbt</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>] </em><em>| </em><em>None</em>) -- A list of block states to apply to the block, each as
+<code class="docutils literal notranslate"><span class="pre">&quot;name=value&quot;</span></code>. (Despite the name these are block states,
+not NBT data.)</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the block is now in place, including when it was there
+already. False if the server rejected the command, for example
+for an unloaded position or a state that the block does not
+have: the server’s reply is logged as an error.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="c1"># an upside down stair that faces east</span>
+<span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span>
+    <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">OAK_STAIRS</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">EAST</span><span class="p">,</span> <span class="n">nbt</span><span class="o">=</span><span class="p">[</span><span class="s2">"half=top"</span><span class="p">]</span>
+<span class="p">)</span>
+<span class="c1"># the top half of an open door with its hinge on the left</span>
+<span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span>
+    <span class="n">Vec3</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">71</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span>
+    <span class="n">Item</span><span class="o">.</span><span class="n">OAK_DOOR</span><span class="p">,</span>
+    <span class="n">Direction</span><span class="o">.</span><span class="n">NORTH</span><span class="p">,</span>
+    <span class="n">nbt</span><span class="o">=</span><span class="p">[</span><span class="s2">"half=upper"</span><span class="p">,</span> <span class="s2">"hinge=left"</span><span class="p">,</span> <span class="s2">"open=true"</span><span class="p">],</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.place_door">
+<span class="sig-name descname"><span class="pre">place_door</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">door_type</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Direction.NORTH</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">open</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">right_hinge</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.place_door"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.place_door" title="Link to this definition">#</a></dt>
+<dd><p>Place a door in the world.</p>
+<p>Doors are two blocks high: both halves are placed, replacing
+whatever was there (including another door).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the bottom half of the door.</p></li>
+<li><p><strong>door_type</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The type of door to place, for example
+<code class="docutils literal notranslate"><span class="pre">Item.OAK_DOOR</span></code>.</p></li>
+<li><p><strong>facing</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The direction that the door should face. Defaults to
+<code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code>.</p></li>
+<li><p><strong>open</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- True for an open door, False for a closed one.</p></li>
+<li><p><strong>right_hinge</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- True for a hinge on the right, False for the left.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>door_type</em> is not a door (its name does not end
+    in <code class="docutils literal notranslate"><span class="pre">_DOOR</span></code>).</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">world</span><span class="o">.</span><span class="n">place_door</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">SPRUCE_DOOR</span><span class="p">,</span> <span class="n">Direction</span><span class="o">.</span><span class="n">SOUTH</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.get_block">
+<span class="sig-name descname"><span class="pre">get_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.get_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.get_block" title="Link to this definition">#</a></dt>
+<dd><p>Get the type of the block at a position in the world.</p>
+<p>This asks the server over RCON, one block for each call. To read a
+region, use <a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the block. It is rounded down to whole
+blocks.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The type of the block.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">if</span> <span class="n">world</span><span class="o">.</span><span class="n">get_block</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span> <span class="o">==</span> <span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">:</span>
+    <span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.save" title="Link to this definition">#</a></dt>
+<dd><p>Save the blocks of a region of the world to a file.</p>
+<p>The file is saved in the mcwb format, which is a JSON file
+containing a 3D array of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> names. If the filename
+ends in <code class="docutils literal notranslate"><span class="pre">.schem</span></code> it is saved as a Sponge schematic instead, with
+the block states of stairs, slabs and logs (see
+<a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_world()</span></code></a>), which other Minecraft
+tools such as WorldEdit can load.</p>
+<p>The file can be loaded into a world with <a class="reference internal" href="#mciwb.Iwb.load" title="mciwb.Iwb.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The name of the file to save to.</p></li>
+<li><p><strong>vol</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a><em> | </em><em>None</em>) -- The region to save. Defaults to the copy buffer that the
+default player has selected (a frozen interactive feature).</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If no <em>vol</em> is given and there is no copy buffer.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+
+<span class="n">vol</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"tower.schem"</span><span class="p">,</span> <span class="n">vol</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.load">
+<span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">position</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">anchor</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Anchor3.BOTTOM_SW</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.load" title="Link to this definition">#</a></dt>
+<dd><p>Load a saved set of blocks into the world.</p>
+<p>The blocks are loaded from a file in the mcwb format, which is a
+JSON file containing a 3D array of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> names, and
+placed with <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Blocks" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a>. If the filename ends in
+<code class="docutils literal notranslate"><span class="pre">.schem</span></code> they are loaded from a Sponge schematic instead (see
+<a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a>).</p>
+<p>If a player has been added, the copy buffer is then set to the
+region that was loaded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The name of the file to load from.</p></li>
+<li><p><strong>position</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em> | </em><em>None</em>) -- Where to put the blocks. Defaults to the start of the
+copy buffer that the default player has selected (a frozen
+interactive feature).</p></li>
+<li><p><strong>anchor</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Anchor3" title="(in mcwb main)"><em>Anchor3</em></a>) -- Which point of the loaded blocks goes at <em>position</em>.
+Defaults to the bottom south west corner.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If no <em>position</em> is given and there is no copy
+    buffer.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor3</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">world</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"tower.schem"</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_NW</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.scan">
+<span class="sig-name descname"><span class="pre">scan</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.scan"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.scan" title="Link to this definition">#</a></dt>
+<dd><p>Read the blocks between two opposite corners of a region.</p>
+<p>The blocks are read from the world’s files if <code class="docutils literal notranslate"><span class="pre">world_folder</span></code> is
+set (after asking the server to save its changes), otherwise over
+RCON one block at a time. See <a class="reference internal" href="render.html#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.scan()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- A corner of the region.</p></li>
+<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The opposite corner of the region.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The blocks of the region, both corners included.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the region has more than 32768 blocks and has to
+    be read over RCON, or the world’s files cannot be read.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="render.html#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">grid</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">scan</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">grid</span><span class="o">.</span><span class="n">counts</span><span class="p">())</span>  <span class="c1"># {'minecraft:stone_bricks': 240, ...}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.render">
+<span class="sig-name descname"><span class="pre">render</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'render.png'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">views</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">('top',</span> <span class="pre">'iso')</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">scale</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">labels</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.render"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.render" title="Link to this definition">#</a></dt>
+<dd><p>Render the region between two opposite corners to an image file.</p>
+<p>This shows what a build looks like without joining the game. The
+region is read with <a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a> and drawn with
+<a class="reference internal" href="render.html#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.render()</span></code></a>, which describes the views.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- A corner of the region.</p></li>
+<li><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The opposite corner of the region.</p></li>
+<li><p><strong>file</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The image file to write. The format follows the file
+extension: use <code class="docutils literal notranslate"><span class="pre">.png</span></code>.</p></li>
+<li><p><strong>views</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- The views to draw, side by side: a list of names from
+<a class="reference internal" href="render.html#mciwb.render.VIEWS" title="mciwb.render.VIEWS"><code class="xref py py-data docutils literal notranslate"><span class="pre">mciwb.render.VIEWS</span></code></a> (<code class="docutils literal notranslate"><span class="pre">&quot;top&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;iso&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;north&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;south&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;east&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;west&quot;</span></code>,
+<code class="docutils literal notranslate"><span class="pre">&quot;iso_ne&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;iso_nw&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;iso_sw&quot;</span></code>), or the name of
+one view.</p></li>
+<li><p><strong>scale</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) -- Pixels per block for every view. By default each view
+gets its own scale, chosen to fit.</p></li>
+<li><p><strong>labels</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Add titles, and axis labels and grid lines with world
+coordinates.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The blocks that were rendered.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If a view is unknown, <em>scale</em> is less than 1, or the
+    region cannot be read (see <a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a>).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="render.html#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">render</span><span class="p">(</span>
+    <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">9</span><span class="p">,</span> <span class="mi">75</span><span class="p">,</span> <span class="mi">9</span><span class="p">),</span> <span class="s2">"tower.png"</span><span class="p">,</span> <span class="n">views</span><span class="o">=</span><span class="p">[</span><span class="s2">"iso"</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">]</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.cmd">
+<span class="sig-name descname"><span class="pre">cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">expect</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.cmd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.cmd" title="Link to this definition">#</a></dt>
+<dd><p>Run any arbitrary Minecraft console command on the server.</p>
+<p>The server’s reply is returned as it is, including error messages
+such as <code class="docutils literal notranslate"><span class="pre">Incorrect</span> <span class="pre">argument</span> <span class="pre">for</span> <span class="pre">command...&lt;--[HERE]</span></code>. (On Minecraft
+26.x, for example, game rules have snake case names, so
+<code class="docutils literal notranslate"><span class="pre">gamerule</span> <span class="pre">doDaylightCycle</span></code> is an error: use
+<code class="docutils literal notranslate"><span class="pre">gamerule</span> <span class="pre">advance_time</span></code>. And <code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">query</span> <span class="pre">daytime</span></code> is an error
+too: use <code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">query</span> <span class="pre">day</span></code> for the ticks into the current day, and
+<code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">query</span> <span class="pre">day</span> <span class="pre">repetition</span></code> for the number of days.)</p>
+<p>Changed: before mciwb#166 the errors that mcipc recognises were
+raised as mcipc exceptions (e.g. <code class="docutils literal notranslate"><span class="pre">InvalidArgument</span></code>); now they are
+returned as text like any other reply.</p>
+<p>Another RCON client of the server (e.g. a dashboard) can, rarely,
+garble the reply: empty it or add its own output to it. Pass
+<em>expect</em> to check the reply and send the command again if needed.
+Only do that for a command that is safe to send twice (e.g.
+<code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">tp</span></code> to a fixed place, <code class="docutils literal notranslate"><span class="pre">gamerule</span> <span class="pre">...</span></code>, but not
+<code class="docutils literal notranslate"><span class="pre">give</span></code> or <code class="docutils literal notranslate"><span class="pre">summon</span></code>).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>cmd</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command to run, without the leading slash, for example
+<code class="docutils literal notranslate"><span class="pre">&quot;time</span> <span class="pre">set</span> <span class="pre">day&quot;</span></code>.</p></li>
+<li><p><strong>expect</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- A regular expression that the reply must contain, for
+example <code class="docutils literal notranslate"><span class="pre">r&quot;Game</span> <span class="pre">rule</span> <span class="pre">\S+</span> <span class="pre">is</span> <span class="pre">currently</span> <span class="pre">set</span> <span class="pre">to</span> <span class="pre">\S+&quot;</span></code>. See
+<a class="reference internal" href="#mciwb.threads.retry_command" title="mciwb.threads.retry_command"><code class="xref py py-func docutils literal notranslate"><span class="pre">retry_command()</span></code></a> for how the command is
+sent again.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The server’s response. With <em>expect</em>, just the part of it that
+matched, or the whole response if it never matched.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"time set day"</span><span class="p">)</span>
+<span class="n">reply</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span>
+    <span class="s2">"gamerule advance_time"</span><span class="p">,</span>
+    <span class="n">expect</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Game rule \S+ is currently set to \S+"</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.get_world">
+<span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">get_world</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#get_world"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.get_world" title="Link to this definition">#</a></dt>
+<dd><p>Return the current world object: the most recently created one.</p>
+<p>In a script run by <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code>, and in <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code>, this is the
+<code class="docutils literal notranslate"><span class="pre">world</span></code> that is already connected. Modules that a script imports use
+this to reach it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The most recently created <a class="reference internal" href="#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a>, or None if none has
+been created yet in this process.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.Iwb" title="mciwb.iwb.Iwb"><em>Iwb</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_world</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">marker</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">):</span>
+    <span class="n">get_world</span><span class="p">()</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">Item</span><span class="o">.</span><span class="n">GOLD_BLOCK</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="module-mciwb.threads">
+<span id="rcon-clients-and-threads"></span><h2>RCON clients and threads<a class="headerlink" href="#module-mciwb.threads" title="Link to this heading">#</a></h2>
+<p>The RCON client that mciwb talks to the server with, and one client for
+each thread.</p>
+<p><strong>One client per thread.</strong> A <a class="reference internal" href="#mciwb.Client" title="mciwb.Client"><code class="xref py py-class docutils literal notranslate"><span class="pre">Client</span></code></a> is one RCON connection
+to the server, and each thread that sends commands needs its own. The
+client of a thread is kept in thread local storage:
+<a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> returns the client of the thread that calls it,
+and everything in mciwb that sends a command gets its client that way. The
+first client is made on the main thread, by <a class="reference internal" href="#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> (or by
+hand, and stored with <a class="reference internal" href="#mciwb.set_client" title="mciwb.set_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_client()</span></code></a>). A thread started with
+<a class="reference internal" href="#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a>, as <a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> does, opens its own
+connection to the same server. A plain <a class="reference external" href="https://docs.python.org/3/library/threading.html#threading.Thread" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">threading.Thread</span></code></a> has no
+client until it calls <a class="reference internal" href="#mciwb.set_client" title="mciwb.set_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_client()</span></code></a>.</p>
+<p><strong>Replies are checked and commands retried.</strong> The Minecraft server
+collects the output of all its RCON connections in one buffer, so two
+connections that run commands at the same moment can get each other’s
+output, or none. Within one process, mciwb sends one command at a time,
+whatever the thread, which prevents that. It can not stop another process
+(a second script, or a dashboard that polls the server) from running a
+command at the same moment. So the client checks the replies of
+<code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and <code class="docutils literal notranslate"><span class="pre">loot</span></code>, which are safe to send twice, and
+sends the command again, up to <a class="reference internal" href="#mciwb.threads.RCON_ATTEMPTS" title="mciwb.threads.RCON_ATTEMPTS"><code class="xref py py-data docutils literal notranslate"><span class="pre">RCON_ATTEMPTS</span></code></a> times
+in all, until the reply is the command’s own. Every other command is sent
+once: for one that is safe to repeat, pass <em>expect</em> to
+<a class="reference internal" href="#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a>, or use <a class="reference internal" href="#mciwb.threads.retry_command" title="mciwb.threads.retry_command"><code class="xref py py-func docutils literal notranslate"><span class="pre">retry_command()</span></code></a>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Client">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Client</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">frag_threshold</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">4096</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#Client"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Client" title="Link to this definition">#</a></dt>
+<dd><p>Bases: <a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.je.html#mcipc.rcon.je.client.Client" title="(in mcipc)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Client</span></code></a></p>
+<p>An RCON client for Minecraft Java Edition that copes with the server’s
+other RCON clients.</p>
+<p>This is <a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.je.html#mcipc.rcon.je.client.Client" title="(in mcipc)"><code class="xref py py-class docutils literal notranslate"><span class="pre">mcipc.rcon.je.client.Client</span></code></a> with a different way of
+sending commands, so it has a method for each Minecraft command
+(<code class="docutils literal notranslate"><span class="pre">client.setblock(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">client.fill(...)</span></code>, <code class="docutils literal notranslate"><span class="pre">client.data.get(...)</span></code>
+and so on) and is created in the same way. Most code does not create
+one: <a class="reference internal" href="#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> connects the first client, and
+<a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> returns the client of the current thread.</p>
+<p>Each command waits for any command running on another connection of this
+process to complete, so that the server returns the output of this
+command only.</p>
+<p>Other processes can still run commands at the same moment, which can
+empty our reply or add theirs to it (about 1 in 10000 commands while
+another client polls the server). So the replies of <code class="docutils literal notranslate"><span class="pre">setblock</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fill</span></code> (except in <code class="docutils literal notranslate"><span class="pre">destroy</span></code> mode) and <code class="docutils literal notranslate"><span class="pre">loot</span></code> (as used by
+<code class="docutils literal notranslate"><span class="pre">mcwb.get_block</span></code>) are checked, the command is sent again if the reply
+is lost, and only the command’s own output is returned. Other commands,
+including <code class="docutils literal notranslate"><span class="pre">clone</span></code>, are sent once: use
+<a class="reference internal" href="#mciwb.threads.retry_command" title="mciwb.threads.retry_command"><code class="xref py py-func docutils literal notranslate"><span class="pre">retry_command()</span></code></a>, or the <em>expect</em> argument of
+<a class="reference internal" href="#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a>, for those that are safe to send again.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Client</span><span class="p">,</span> <span class="n">set_client</span>
+
+<span class="k">with</span> <span class="n">Client</span><span class="p">(</span><span class="s2">"localhost"</span><span class="p">,</span> <span class="mi">25575</span><span class="p">,</span> <span class="n">passwd</span><span class="o">=</span><span class="s2">"secret"</span><span class="p">)</span> <span class="k">as</span> <span class="n">client</span><span class="p">:</span>
+    <span class="n">set_client</span><span class="p">(</span><span class="n">client</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">client</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"time"</span><span class="p">,</span> <span class="s2">"query"</span><span class="p">,</span> <span class="s2">"day"</span><span class="p">))</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+</dl>
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Client.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arguments</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#Client.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Client.run" title="Link to this definition">#</a></dt>
+<dd><p>Run a command and raise an exception for an error that mcipc knows.</p>
+<p>Every command method of the client goes through here, so this is
+where the reply is checked and the command sent again (for the
+commands described in the class).</p>
+<p>If the reply is one of the error messages that mcipc recognises,
+such as <code class="docutils literal notranslate"><span class="pre">Unknown</span> <span class="pre">or</span> <span class="pre">incomplete</span> <span class="pre">command</span></code> or <code class="docutils literal notranslate"><span class="pre">Incorrect</span> <span class="pre">argument</span>
+<span class="pre">for</span> <span class="pre">command</span></code>, the matching exception from <code class="docutils literal notranslate"><span class="pre">mcipc.rcon.exceptions</span></code>
+is raised (<code class="docutils literal notranslate"><span class="pre">UnknownCommand</span></code>, <code class="docutils literal notranslate"><span class="pre">InvalidArgument</span></code> and so on, all
+of them a <code class="docutils literal notranslate"><span class="pre">CommandError</span></code>). Any other error message is returned
+as the reply.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command, or its first word, with no leading
+slash.</p></li>
+<li><p><strong>*arguments</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- More words of the command. They are joined to
+<em>command</em> with spaces, and the first None ends the
+command.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The server’s reply, or just the command’s own output for the
+commands whose replies are checked.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Client.run_raw">
+<span class="sig-name descname"><span class="pre">run_raw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">arguments</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#Client.run_raw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Client.run_raw" title="Link to this definition">#</a></dt>
+<dd><p>Run a command and return the server’s reply, whatever it says.</p>
+<p>Like <a class="reference internal" href="#mciwb.Client.run" title="mciwb.Client.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a>, with the same checks and retries,
+but an error message from the server is returned as text and no
+mcipc exception is raised. <a class="reference internal" href="#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a> uses this.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command, or its first word, with no leading
+slash.</p></li>
+<li><p><strong>*arguments</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- More words of the command. They are joined to
+<em>command</em> with spaces, and the first None ends the
+command.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The server’s reply, or just the command’s own output for the
+commands whose replies are checked.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.get_client">
+<span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">get_client</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#get_client"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.get_client" title="Link to this definition">#</a></dt>
+<dd><p>Get the RCON client of the current thread.</p>
+<p>Every thread needs its own RCON connection. The thread that creates an
+<a class="reference internal" href="#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> gets one from it, and threads created with
+<a class="reference internal" href="#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a> (as <a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> does) get one
+automatically.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The client that was set for the calling thread.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><strong>AttributeError</strong></a> -- If no client has been set for this thread: no
+    world has been connected, or this is a plain
+    <a class="reference external" href="https://docs.python.org/3/library/threading.html#threading.Thread" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">threading.Thread</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_client</span>
+
+<span class="n">reply</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span><span class="o">.</span><span class="n">setblock</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.set_client">
+<span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">set_client</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#set_client"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.set_client" title="Link to this definition">#</a></dt>
+<dd><p>Set the client for the current thread.</p>
+<p>Use this when the client has been created by hand, not by
+<a class="reference internal" href="#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> or <a class="reference internal" href="#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a>. A client is one
+connection, so do not give the same client to two threads.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>client</strong> (<a class="reference internal" href="#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a>) -- The connected client that this thread sends its commands
+through from now on.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.new_thread">
+<span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">new_thread</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#new_thread"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.new_thread" title="Link to this definition">#</a></dt>
+<dd><p>Start a thread that has its own RCON connection to the server.</p>
+<p>The new thread first opens a connection to the same server as <em>client</em>
+and logs in, makes that its client (see <a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>),
+then calls <em>target</em>. If the connection fails, the exception ends the
+thread and <em>target</em> is not called.</p>
+<p>The thread is a daemon thread so that it can never keep the Python
+interpreter alive on exit. <a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> starts its threads
+with this function: use <a class="reference internal" href="interactive.html#mciwb.Monitor.stop_all" title="mciwb.Monitor.stop_all"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop_all()</span></code></a> to stop those
+cleanly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> (<a class="reference internal" href="#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a>) -- The client whose host, port and password the new thread
+uses for its own connection.</p></li>
+<li><p><strong>target</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><em>]</em><em>, </em><em>None</em><em>]</em>) -- The function to run in the new thread, called with no
+arguments.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the new thread, as returned by
+<a class="reference internal" href="#mciwb.threads.get_thread_name" title="mciwb.threads.get_thread_name"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_thread_name()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The thread, which has already been started.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/threading.html#threading.Thread" title="(in Python v3.15)"><em>Thread</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">new_thread</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_client</span><span class="p">,</span> <span class="n">get_world</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">get_world</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">build</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">100</span><span class="p">):</span>
+        <span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE</span><span class="p">)</span>
+
+<span class="n">thread</span> <span class="o">=</span> <span class="n">new_thread</span><span class="p">(</span><span class="n">get_client</span><span class="p">(),</span> <span class="n">build</span><span class="p">,</span> <span class="s2">"builder"</span><span class="p">)</span>
+<span class="n">thread</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<section id="retries">
+<h3>Retries<a class="headerlink" href="#retries" title="Link to this heading">#</a></h3>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.threads.retry_command">
+<span class="sig-prename descclassname"><span class="pre">mciwb.threads.</span></span><span class="sig-name descname"><span class="pre">retry_command</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">send</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">check</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">attempts</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">RCON_ATTEMPTS</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#retry_command"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.threads.retry_command" title="Link to this definition">#</a></dt>
+<dd><p>Send a command again until its reply is the command’s own.</p>
+<p>This is for when another RCON client of the server may have emptied
+the reply or added its own output to it (see <a class="reference internal" href="#module-mciwb.threads" title="mciwb.threads"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.threads</span></code></a>).
+The command is sent until its reply passes <em>check</em>, or it has been
+sent <em>attempts</em> times. Each failed reply is logged as a warning.</p>
+<p>Only use this for commands that do the same thing when sent twice,
+such as <code class="docutils literal notranslate"><span class="pre">setblock</span></code> or <code class="docutils literal notranslate"><span class="pre">tp</span></code> to a fixed place, but not <code class="docutils literal notranslate"><span class="pre">give</span></code> or
+<code class="docutils literal notranslate"><span class="pre">summon</span></code>: a garbled reply does not mean that the command failed.</p>
+<p>A non-empty reply that fails <em>check</em> twice in a row, word for word,
+is taken to be the server’s real reply (for example an error such as
+“That position is not loaded”): garbled replies are random, so it is
+returned at once and the command is not sent again.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>send</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- A function that sends the command and returns the reply.</p></li>
+<li><p><strong>check</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em><em>]</em>) -- A function that returns the command’s own output from a
+reply, or None if it is not there. See
+<a class="reference internal" href="#mciwb.threads.reply_matches" title="mciwb.threads.reply_matches"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply_matches()</span></code></a>.</p></li>
+<li><p><strong>description</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command, for the log messages.</p></li>
+<li><p><strong>attempts</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The most times to send the command.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The command’s own output, as returned by <em>check</em>, or the last
+reply as it is if no reply passed the check.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_client</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">reply_matches</span><span class="p">,</span> <span class="n">retry_command</span>
+
+<span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
+<span class="n">command</span> <span class="o">=</span> <span class="s2">"tp Steve 0 70 0"</span>
+<span class="n">reply</span> <span class="o">=</span> <span class="n">retry_command</span><span class="p">(</span>
+    <span class="k">lambda</span><span class="p">:</span> <span class="n">client</span><span class="o">.</span><span class="n">run_raw</span><span class="p">(</span><span class="n">command</span><span class="p">),</span>
+    <span class="n">reply_matches</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Teleported Steve to "</span><span class="p">),</span>
+    <span class="n">command</span><span class="p">,</span>
+<span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.threads.reply_matches">
+<span class="sig-prename descclassname"><span class="pre">mciwb.threads.</span></span><span class="sig-name descname"><span class="pre">reply_matches</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pattern</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#reply_matches"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.threads.reply_matches" title="Link to this definition">#</a></dt>
+<dd><p>Make a reply check that looks for a regular expression in the reply.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pattern</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/re.html#re.Pattern" title="(in Python v3.15)"><em>Pattern</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- The regular expression that a command’s own output
+matches. It is searched for anywhere in the reply.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <a class="reference internal" href="#mciwb.threads.ReplyCheck" title="mciwb.threads.ReplyCheck"><code class="xref py py-data docutils literal notranslate"><span class="pre">ReplyCheck</span></code></a> for
+<a class="reference internal" href="#mciwb.threads.retry_command" title="mciwb.threads.retry_command"><code class="xref py py-func docutils literal notranslate"><span class="pre">retry_command()</span></code></a>: given a reply, it returns
+the first text in it that matches <em>pattern</em>, or None if nothing
+matches.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a>[[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>], <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a> | <em>None</em>]</p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">reply_matches</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">check</span> <span class="o">=</span> <span class="n">reply_matches</span><span class="p">(</span><span class="s2">"The time is [0-9]+"</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">check</span><span class="p">(</span><span class="s2">"There are 0 of a max of 20 players online: The time is 1000"</span><span class="p">)</span>
+<span class="go">'The time is 1000'</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">check</span><span class="p">(</span><span class="s2">""</span><span class="p">)</span> <span class="ow">is</span> <span class="kc">None</span>
+<span class="go">True</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.threads.ReplyCheck">
+<span class="sig-prename descclassname"><span class="pre">mciwb.threads.</span></span><span class="sig-name descname"><span class="pre">ReplyCheck</span></span><a class="headerlink" href="#mciwb.threads.ReplyCheck" title="Link to this definition">#</a></dt>
+<dd><p>The type of a check of a command’s reply. It is a function that takes the
+reply and returns the command’s own output, without any other client’s
+output around it, or None if the command’s output is not in the reply. See
+<a class="reference internal" href="#mciwb.threads.reply_matches" title="mciwb.threads.reply_matches"><code class="xref py py-func docutils literal notranslate"><span class="pre">reply_matches()</span></code></a>.</p>
+<p>alias of <a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Callable</span></code></a>[[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a>], <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><code class="xref py py-class docutils literal notranslate"><span class="pre">str</span></code></a> | <a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">None</span></code></a>]</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.threads.RCON_ATTEMPTS">
+<span class="sig-prename descclassname"><span class="pre">mciwb.threads.</span></span><span class="sig-name descname"><span class="pre">RCON_ATTEMPTS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5</span></span><a class="headerlink" href="#mciwb.threads.RCON_ATTEMPTS" title="Link to this definition">#</a></dt>
+<dd><p>The most times that a command which is safe to repeat is sent when its
+reply is lost or garbled by another RCON client. After that the last
+reply is returned as it is.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.threads.get_thread_name">
+<span class="sig-prename descclassname"><span class="pre">mciwb.threads.</span></span><span class="sig-name descname"><span class="pre">get_thread_name</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/threads.html#get_thread_name"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.threads.get_thread_name" title="Link to this definition">#</a></dt>
+<dd><p>Get the name of the current thread.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The name that was passed to <a class="reference internal" href="#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a>, or the
+Python thread name for any other thread.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+</section>
+<section id="logging">
+<h2>Logging<a class="headerlink" href="#logging" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.logging.init_logging">
+<span class="sig-prename descclassname"><span class="pre">mciwb.logging.</span></span><span class="sig-name descname"><span class="pre">init_logging</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">debug</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/logging.html#init_logging"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.logging.init_logging" title="Link to this definition">#</a></dt>
+<dd><p>Set up the mciwb log, which writes to stderr.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> call this for you (with <em>debug</em> set by
+their <code class="docutils literal notranslate"><span class="pre">--debug</span></code> option). A script that is run with plain <code class="docutils literal notranslate"><span class="pre">python</span></code>
+calls it itself: until it does, only mciwb’s warnings and errors are
+shown, in Python’s default format. It can be called again to change the
+level, as <a class="reference internal" href="#mciwb.Iwb.debug" title="mciwb.Iwb.debug"><code class="xref py py-meth docutils literal notranslate"><span class="pre">debug()</span></code></a> does.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>debug</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- False for messages of level INFO and above, as
+<code class="docutils literal notranslate"><span class="pre">INFO:&lt;tab&gt;message</span></code>. True for DEBUG messages too, each with
+the file, line number and function that logged it.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Iwb</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging</span>
+
+<span class="n">init_logging</span><span class="p">(</span><span class="n">debug</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="n">world</span> <span class="o">=</span> <span class="n">Iwb</span><span class="p">()</span>  <span class="c1"># logs "INFO:   Connected to localhost on 20100"</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="imports.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="builders.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Builders</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-world">The world</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb"><code class="docutils literal notranslate"><span class="pre">Iwb</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.player"><code class="docutils literal notranslate"><span class="pre">Iwb.player</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.copier"><code class="docutils literal notranslate"><span class="pre">Iwb.copier</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.signs"><code class="docutils literal notranslate"><span class="pre">Iwb.signs</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.world_folder"><code class="docutils literal notranslate"><span class="pre">Iwb.world_folder</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.debug"><code class="docutils literal notranslate"><span class="pre">Iwb.debug()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.backup"><code class="docutils literal notranslate"><span class="pre">Iwb.backup()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.connect"><code class="docutils literal notranslate"><span class="pre">Iwb.connect()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.get_player"><code class="docutils literal notranslate"><span class="pre">Iwb.get_player()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.players"><code class="docutils literal notranslate"><span class="pre">Iwb.players</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.add_player"><code class="docutils literal notranslate"><span class="pre">Iwb.add_player()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.stop"><code class="docutils literal notranslate"><span class="pre">Iwb.stop()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.set_block"><code class="docutils literal notranslate"><span class="pre">Iwb.set_block()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.place_door"><code class="docutils literal notranslate"><span class="pre">Iwb.place_door()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.get_block"><code class="docutils literal notranslate"><span class="pre">Iwb.get_block()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.save"><code class="docutils literal notranslate"><span class="pre">Iwb.save()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.load"><code class="docutils literal notranslate"><span class="pre">Iwb.load()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.scan"><code class="docutils literal notranslate"><span class="pre">Iwb.scan()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.render"><code class="docutils literal notranslate"><span class="pre">Iwb.render()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.cmd"><code class="docutils literal notranslate"><span class="pre">Iwb.cmd()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.get_world"><code class="docutils literal notranslate"><span class="pre">get_world()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mciwb.threads">RCON clients and threads</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Client"><code class="docutils literal notranslate"><span class="pre">Client</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Client.run"><code class="docutils literal notranslate"><span class="pre">Client.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Client.run_raw"><code class="docutils literal notranslate"><span class="pre">Client.run_raw()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.get_client"><code class="docutils literal notranslate"><span class="pre">get_client()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.set_client"><code class="docutils literal notranslate"><span class="pre">set_client()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.new_thread"><code class="docutils literal notranslate"><span class="pre">new_thread()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#retries">Retries</a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.threads.retry_command"><code class="docutils literal notranslate"><span class="pre">retry_command()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.threads.reply_matches"><code class="docutils literal notranslate"><span class="pre">reply_matches()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.threads.ReplyCheck"><code class="docutils literal notranslate"><span class="pre">ReplyCheck</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.threads.RCON_ATTEMPTS"><code class="docutils literal notranslate"><span class="pre">RCON_ATTEMPTS</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.threads.get_thread_name"><code class="docutils literal notranslate"><span class="pre">get_thread_name()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#logging">Logging</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.logging.init_logging"><code class="docutils literal notranslate"><span class="pre">init_logging()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/world.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/api/world.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

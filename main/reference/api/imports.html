@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>mciwb.imports &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/imports';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Connect and world" href="world.html" />
+    <link rel="prev" title="API" href="index.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">Connect and world</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/blockstate.html">Block states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/schematic.html">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-mciwb.imports">
+<span id="mciwb-imports"></span><h1><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code><a class="headerlink" href="#module-mciwb.imports" title="Link to this heading">#</a></h1>
+<p>The names that a build script needs, in one place: import them from here.</p>
+<p>A script, or a module that a script uses, imports what it needs with:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_world</span>
+</pre></div>
+</div>
+<p>A script run with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code>, and the <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> session, already
+have every one of these names, plus <code class="docutils literal notranslate"><span class="pre">world</span></code>: the <a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> that
+is connected to the server. (A module that the script imports does not: it
+uses the import above, and <a class="reference internal" href="world.html#mciwb.get_world" title="mciwb.get_world"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_world()</span></code></a> for <code class="docutils literal notranslate"><span class="pre">world</span></code>.)</p>
+<p>The names come from three places:</p>
+<ul class="simple">
+<li><p>mciwb itself: <a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a>, <a class="reference internal" href="world.html#mciwb.get_world" title="mciwb.get_world"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_world()</span></code></a>,
+<a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>, <a class="reference internal" href="render.html#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">scan()</span></code></a>,
+<a class="reference internal" href="render.html#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">render()</span></code></a>, <a class="reference internal" href="render.html#mciwb.BlockGrid" title="mciwb.BlockGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockGrid</span></code></a>, the interactive
+classes, and everything in <a class="reference internal" href="builders.html#module-mciwb.builders" title="mciwb.builders"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.builders</span></code></a>. Note that <code class="docutils literal notranslate"><span class="pre">render</span></code>
+here is the function, not the <a class="reference internal" href="render.html#module-mciwb.render" title="mciwb.render"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.render</span></code></a> module.</p></li>
+<li><p>mcwb: <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>, <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a>,
+<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a>, <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Anchor3" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Anchor3</span></code></a>, <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Blocks" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a>,
+<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Planes3d" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Planes3d</span></code></a>, <code class="docutils literal notranslate"><span class="pre">Cuboid</span></code>, <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.polygon" title="(in mcwb main)"><code class="xref py py-func docutils literal notranslate"><span class="pre">polygon()</span></code></a>,
+<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.make_tunnel" title="(in mcwb main)"><code class="xref py py-func docutils literal notranslate"><span class="pre">make_tunnel()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">grab</span></code>, <code class="docutils literal notranslate"><span class="pre">load_items</span></code> and <code class="docutils literal notranslate"><span class="pre">save_items</span></code>.</p></li>
+<li><p>mcipc: <a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.FillMode" title="(in mcipc)"><code class="xref py py-class docutils literal notranslate"><span class="pre">FillMode</span></code></a> and
+<a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.SetblockMode" title="(in mcipc)"><code class="xref py py-class docutils literal notranslate"><span class="pre">SetblockMode</span></code></a>.</p></li>
+</ul>
+<p>A few names are not here. Import <a class="reference internal" href="server.html#mciwb.Backup" title="mciwb.Backup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Backup</span></code></a>,
+<a class="reference internal" href="server.html#mciwb.MinecraftServer" title="mciwb.MinecraftServer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MinecraftServer</span></code></a>, <a class="reference internal" href="render.html#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-class docutils literal notranslate"><span class="pre">Palette</span></code></a>,
+<a class="reference internal" href="interactive.html#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">PlayerNotInWorldError</span></code></a>, <a class="reference internal" href="world.html#mciwb.set_client" title="mciwb.set_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_client()</span></code></a> and
+<a class="reference internal" href="world.html#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a> from <code class="docutils literal notranslate"><span class="pre">mciwb</span></code>, and
+<a class="reference internal" href="render.html#mciwb.palette.set_colour" title="mciwb.palette.set_colour"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_colour()</span></code></a> from <code class="docutils literal notranslate"><span class="pre">mciwb.palette</span></code>.</p>
+<p>The tables below list every name in <code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code>. Each name links to
+where it is documented: in this reference, or in the documentation of
+<a class="reference external" href="https://gilesknap.github.io/mcwb/main/">mcwb</a> or
+<a class="reference external" href="https://mcipc.readthedocs.io/en/latest/">mcipc</a> for the names that come
+from those libraries.</p>
+<section id="world">
+<h2>World<a class="headerlink" href="#world" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Iwb</span></code></a></p></td>
+<td><p>The connection to a Minecraft world, for scripts and the shell.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="world.html#mciwb.get_world" title="mciwb.get_world"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_world</span></code></a></p></td>
+<td><p>Return the current world object: the most recently created one.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="world.html#mciwb.Client" title="mciwb.Client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Client</span></code></a></p></td>
+<td><p>An RCON client for Minecraft Java Edition that copes with the server's other RCON clients.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_client</span></code></a></p></td>
+<td><p>Get the RCON client of the current thread.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>See <a class="reference internal" href="world.html"><span class="doc">Connect and world</span></a>.</p>
+</section>
+<section id="positions-blocks-and-shapes">
+<h2>Positions, blocks and shapes<a class="headerlink" href="#positions-blocks-and-shapes" title="Link to this heading">#</a></h2>
+<p>These come from mcwb, and their documentation is on its site.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Vec3</span></code></a></p></td>
+<td><p>A 3D vector.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Direction</span></code></a></p></td>
+<td><p>Available directions.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Item</span></code></a></p></td>
+<td><p>Minecraft Java Edition blocks and items.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Volume</span></code></a></p></td>
+<td><p>Describes a 3d space in a Minecraft world using one of:</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Anchor3" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Anchor3</span></code></a></p></td>
+<td><p>Anchor point for cuboids.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Planes3d" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Planes3d</span></code></a></p></td>
+<td><p>Represents all 3 planes in a 3d space as a pair of dimension indices as used in np.array: 0=X 1=Y 2=Z</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Blocks" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Blocks</span></code></a></p></td>
+<td><p>Represents a cubiod of arbitrary blocks in a minecraft world with functions for transforming and rendering those blocks in the world</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.polygon" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">polygon</span></code></a></p></td>
+<td><p>Place a polygon in the world</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.make_tunnel" title="(in mcwb main)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">make_tunnel</span></code></a></p></td>
+<td><p>Creates a tunnel with the given profile.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>mcwb’s documentation is brief, so in short:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Vec3(x,</span> <span class="pre">y,</span> <span class="pre">z)</span></code> is a position or an offset. Y is up. It supports <code class="docutils literal notranslate"><span class="pre">+</span></code>,
+<code class="docutils literal notranslate"><span class="pre">-</span></code> and <code class="docutils literal notranslate"><span class="pre">*</span> <span class="pre">number</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Direction</span></code> holds the unit vectors <code class="docutils literal notranslate"><span class="pre">NORTH</span></code> (0, 0, -1), <code class="docutils literal notranslate"><span class="pre">SOUTH</span></code>
+(0, 0, 1), <code class="docutils literal notranslate"><span class="pre">EAST</span></code> (1, 0, 0), <code class="docutils literal notranslate"><span class="pre">WEST</span></code> (-1, 0, 0), <code class="docutils literal notranslate"><span class="pre">UP</span></code> and <code class="docutils literal notranslate"><span class="pre">DOWN</span></code>.
+<code class="docutils literal notranslate"><span class="pre">Direction.cardinals()</span></code> lists the four compass directions.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Item</span></code> has a member for every block and item of the Minecraft release
+that mciwb supports, for example <code class="docutils literal notranslate"><span class="pre">Item.STONE_BRICKS</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Volume.from_corners(a,</span> <span class="pre">b)</span></code> is a box of blocks, and its <code class="docutils literal notranslate"><span class="pre">fill(client,</span>
+<span class="pre">item)</span></code> fills it. <code class="docutils literal notranslate"><span class="pre">Anchor3</span></code> says which corner or face of a box a
+position refers to, for example <code class="docutils literal notranslate"><span class="pre">Anchor3.BOTTOM_NW</span></code>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Blocks(client,</span> <span class="pre">position,</span> <span class="pre">cuboid)</span></code> places a 3D array of items in the
+world.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">polygon(client,</span> <span class="pre">center,</span> <span class="pre">height,</span> <span class="pre">diameter,</span> <span class="pre">sides=4,</span> <span class="pre">direction=UP,</span>
+<span class="pre">item=...,</span> <span class="pre">mode=FillMode.KEEP)</span></code> builds a hollow prism, and
+<code class="docutils literal notranslate"><span class="pre">make_tunnel(client,</span> <span class="pre">profile,</span> <span class="pre">start,</span> <span class="pre">direction=...,</span> <span class="pre">length=...)</span></code>
+extrudes a 2D profile.</p></li>
+</ul>
+<p>Four more names from mcwb have no entry in its documentation:</p>
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.imports.Cuboid">
+<span class="sig-prename descclassname"><span class="pre">mciwb.imports.</span></span><span class="sig-name descname"><span class="pre">Cuboid</span></span><a class="headerlink" href="#mciwb.imports.Cuboid" title="Link to this definition">#</a></dt>
+<dd><p>The type of a 3D array of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, indexed
+<code class="docutils literal notranslate"><span class="pre">cuboid[x][y][z]</span></code>: nested lists, or a <a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><code class="xref py py-class docutils literal notranslate"><span class="pre">numpy.ndarray</span></code></a>. It is
+what <a class="reference internal" href="#mciwb.imports.grab" title="mciwb.imports.grab"><code class="xref py py-func docutils literal notranslate"><span class="pre">grab()</span></code></a> returns and what <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Blocks" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a> places.</p>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.imports.grab">
+<span class="sig-prename descclassname"><span class="pre">mciwb.imports.</span></span><span class="sig-name descname"><span class="pre">grab</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">vol</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mcwb/itemlists.html#grab"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.imports.grab" title="Link to this definition">#</a></dt>
+<dd><p>Read the blocks of a region of the world, one block at a time.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>client</strong> -- The RCON client, from <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>.</p></li>
+<li><p><strong>vol</strong> -- The <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a> to read.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <a class="reference internal" href="#mciwb.imports.Cuboid" title="mciwb.imports.Cuboid"><code class="xref py py-data docutils literal notranslate"><span class="pre">Cuboid</span></code></a> of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>. Block states such
+as the facing of stairs are not read: for those use
+<a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Schematic.from_world()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.imports.save_items">
+<span class="sig-prename descclassname"><span class="pre">mciwb.imports.</span></span><span class="sig-name descname"><span class="pre">save_items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mcwb/itemlists.html#save_items"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.imports.save_items" title="Link to this definition">#</a></dt>
+<dd><p>Save a cuboid, a profile (a 2D list) or a row (a list) of
+<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> to a JSON file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>items</strong> -- The items to save.</p></li>
+<li><p><strong>filename</strong> -- The file to write.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>items</em> is not a regular 1D, 2D or 3D array of
+items.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.imports.load_items">
+<span class="sig-prename descclassname"><span class="pre">mciwb.imports.</span></span><span class="sig-name descname"><span class="pre">load_items</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">dimensions</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mcwb/itemlists.html#load_items"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.imports.load_items" title="Link to this definition">#</a></dt>
+<dd><p>Load the items that <a class="reference internal" href="#mciwb.imports.save_items" title="mciwb.imports.save_items"><code class="xref py py-func docutils literal notranslate"><span class="pre">save_items()</span></code></a> saved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> -- The file to read.</p></li>
+<li><p><strong>dimensions</strong> -- If given, the number of dimensions (1, 2 or 3) that
+the file must hold.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The row, profile or cuboid of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the file does not hold items, or holds a
+different number of dimensions from <em>dimensions</em>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="command-modes">
+<h2>Command modes<a class="headerlink" href="#command-modes" title="Link to this heading">#</a></h2>
+<p>These come from mcipc. <a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.FillMode" title="(in mcipc)"><code class="xref py py-class docutils literal notranslate"><span class="pre">FillMode</span></code></a> is the
+<em>mode</em> of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.polygon" title="(in mcwb main)"><code class="xref py py-func docutils literal notranslate"><span class="pre">polygon()</span></code></a> and of
+<a class="reference internal" href="builders/placer.html#mciwb.builders.Placer.fill" title="mciwb.builders.Placer.fill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Placer.fill()</span></code></a>.</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.FillMode" title="(in mcipc)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">FillMode</span></code></a></p></td>
+<td><p>Available fill modes.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.SetblockMode" title="(in mcipc)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">SetblockMode</span></code></a></p></td>
+<td><p>Available modes to set blocks.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="builders">
+<h2>Builders<a class="headerlink" href="#builders" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/placer.html#mciwb.builders.Placer" title="mciwb.builders.Placer"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Placer</span></code></a></p></td>
+<td><p>Place blocks, recording the bounding box of every block placed.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/placer.html#mciwb.builders.BuildError" title="mciwb.builders.BuildError"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BuildError</span></code></a></p></td>
+<td><p>The server rejected a building command.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/roofs.html#mciwb.builders.gable_roof" title="mciwb.builders.gable_roof"><code class="xref py py-obj docutils literal notranslate"><span class="pre">gable_roof</span></code></a></p></td>
+<td><p>Build a gable (pitched) roof: two slopes of stairs that meet at a ridge.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/roofs.html#mciwb.builders.hip_roof" title="mciwb.builders.hip_roof"><code class="xref py py-obj docutils literal notranslate"><span class="pre">hip_roof</span></code></a></p></td>
+<td><p>Build a hip roof: four slopes of stairs, one from each side.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/roofs.html#mciwb.builders.flat_roof" title="mciwb.builders.flat_roof"><code class="xref py py-obj docutils literal notranslate"><span class="pre">flat_roof</span></code></a></p></td>
+<td><p>Build a flat roof: one layer of blocks, with an optional parapet.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/arches.html#mciwb.builders.arch" title="mciwb.builders.arch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">arch</span></code></a></p></td>
+<td><p>Build an arch standing in a vertical wall plane.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/arches.html#mciwb.builders.arch_profile" title="mciwb.builders.arch_profile"><code class="xref py py-obj docutils literal notranslate"><span class="pre">arch_profile</span></code></a></p></td>
+<td><p>Work out the shape of an arch, without building it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/arches.html#mciwb.builders.column" title="mciwb.builders.column"><code class="xref py py-obj docutils literal notranslate"><span class="pre">column</span></code></a></p></td>
+<td><p>Build a square column standing at <em>base</em>.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/paths.html#mciwb.builders.stairway" title="mciwb.builders.stairway"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stairway</span></code></a></p></td>
+<td><p>Build a stairway along a path, climbing between the heights of its points.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/paths.html#mciwb.builders.road" title="mciwb.builders.road"><code class="xref py py-obj docutils literal notranslate"><span class="pre">road</span></code></a></p></td>
+<td><p>Build a road along a path, following the terrain.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/paths.html#mciwb.builders.trace_path" title="mciwb.builders.trace_path"><code class="xref py py-obj docutils literal notranslate"><span class="pre">trace_path</span></code></a></p></td>
+<td><p>List the blocks along the middle of a path through some points.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/paths.html#mciwb.builders.PathStep" title="mciwb.builders.PathStep"><code class="xref py py-obj docutils literal notranslate"><span class="pre">PathStep</span></code></a></p></td>
+<td><p>One block along the middle of a path.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/terrain.html#mciwb.builders.foundation" title="mciwb.builders.foundation"><code class="xref py py-obj docutils literal notranslate"><span class="pre">foundation</span></code></a></p></td>
+<td><p>Build a foundation that follows the terrain, with a level top.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/terrain.html#mciwb.builders.ground_height" title="mciwb.builders.ground_height"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ground_height</span></code></a></p></td>
+<td><p>Find the y of the top ground block of one column.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/terrain.html#mciwb.builders.ground_heights" title="mciwb.builders.ground_heights"><code class="xref py py-obj docutils literal notranslate"><span class="pre">ground_heights</span></code></a></p></td>
+<td><p>Find the y of the top ground block of each of a set of columns.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/terrain.html#mciwb.builders.Heightmap" title="mciwb.builders.Heightmap"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Heightmap</span></code></a></p></td>
+<td><p>The Minecraft heightmaps: what counts as the ground.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BlockState</span></code></a></p></td>
+<td><p>A block id, its block state properties and its block entity data.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/blockstate.html#mciwb.builders.facing_name" title="mciwb.builders.facing_name"><code class="xref py py-obj docutils literal notranslate"><span class="pre">facing_name</span></code></a></p></td>
+<td><p>Give the block state name of a direction.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/blockstate.html#mciwb.builders.stair_shapes" title="mciwb.builders.stair_shapes"><code class="xref py py-obj docutils literal notranslate"><span class="pre">stair_shapes</span></code></a></p></td>
+<td><p>Work out the <code class="docutils literal notranslate"><span class="pre">shape</span></code> that Minecraft gives each block in a layer of stairs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/blockstate.html#mciwb.builders.slab_of" title="mciwb.builders.slab_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">slab_of</span></code></a></p></td>
+<td><p>Find the slab made of the same material as a stairs block.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="builders/blockstate.html#mciwb.builders.full_block_of" title="mciwb.builders.full_block_of"><code class="xref py py-obj docutils literal notranslate"><span class="pre">full_block_of</span></code></a></p></td>
+<td><p>Find the full block made of the same material as a stairs block.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Schematic</span></code></a></p></td>
+<td><p>A box of blocks with their block states.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>and two that are not functions or classes: <a class="reference internal" href="builders/blockstate.html#mciwb.builders.Block" title="mciwb.builders.Block"><code class="xref py py-data docutils literal notranslate"><span class="pre">Block</span></code></a>,
+the type of every argument that takes a block, and
+<a class="reference internal" href="builders/schematic.html#mciwb.builders.DATA_VERSION" title="mciwb.builders.DATA_VERSION"><code class="xref py py-data docutils literal notranslate"><span class="pre">DATA_VERSION</span></code></a>, the Minecraft data version written in
+saved schematics.</p>
+<p>See <a class="reference internal" href="builders.html"><span class="doc">Builders</span></a>.</p>
+</section>
+<section id="scan-and-render">
+<h2>Scan and render<a class="headerlink" href="#scan-and-render" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="render.html#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.render.scan</span></code></a></p></td>
+<td><p>Read the blocks in a region of the world, by the fastest means available.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="render.html#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.render.render</span></code></a></p></td>
+<td><p>Draw one or more views of a region side by side in one image.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="render.html#mciwb.BlockGrid" title="mciwb.BlockGrid"><code class="xref py py-obj docutils literal notranslate"><span class="pre">BlockGrid</span></code></a></p></td>
+<td><p>The blocks of a cuboid region of the world.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>See <a class="reference internal" href="render.html"><span class="doc">Scan and render</span></a>.</p>
+</section>
+<section id="interactive-frozen">
+<h2>Interactive (frozen)<a class="headerlink" href="#interactive-frozen" title="Link to this heading">#</a></h2>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="interactive.html#mciwb.Player" title="mciwb.Player"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Player</span></code></a></p></td>
+<td><p>A player in the world, with their position and the way they are facing.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Monitor</span></code></a></p></td>
+<td><p>A background thread that calls a list of functions again and again.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="interactive.html#mciwb.Switch" title="mciwb.Switch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Switch</span></code></a></p></td>
+<td><p>A lever, button, pressure plate or tripwire hook that calls a function.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Signs</span></code></a></p></td>
+<td><p>Watch for command signs placed by one player, and call a function for each.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CopyPaste</span></code></a></p></td>
+<td><p>Select a box of blocks in the world, then copy, fill or clear it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="interactive.html#mciwb.Wall" title="mciwb.Wall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Wall</span></code></a></p></td>
+<td><p>Draw walls between pairs of points in the world.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="interactive.html#mciwb.WallMaker" title="mciwb.WallMaker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WallMaker</span></code></a></p></td>
+<td><p>Build walls interactively with command signs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="interactive.html#mciwb.parse_nbt" title="mciwb.parse_nbt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_nbt</span></code></a></p></td>
+<td><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>See <a class="reference internal" href="interactive.html"><span class="doc">Interactive (frozen)</span></a>.</p>
+</section>
+<section id="not-in-mciwb-imports">
+<h2>Not in <code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code><a class="headerlink" href="#not-in-mciwb-imports" title="Link to this heading">#</a></h2>
+<p>A few names that scripts sometimes need are imported from elsewhere:</p>
+<ul class="simple">
+<li><p>from <code class="docutils literal notranslate"><span class="pre">mciwb</span></code>: <a class="reference internal" href="server.html#mciwb.Backup" title="mciwb.Backup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Backup</span></code></a>, <a class="reference internal" href="server.html#mciwb.MinecraftServer" title="mciwb.MinecraftServer"><code class="xref py py-class docutils literal notranslate"><span class="pre">MinecraftServer</span></code></a>,
+<a class="reference internal" href="render.html#mciwb.Palette" title="mciwb.Palette"><code class="xref py py-class docutils literal notranslate"><span class="pre">Palette</span></code></a>, <a class="reference internal" href="world.html#mciwb.set_client" title="mciwb.set_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_client()</span></code></a>,
+<a class="reference internal" href="world.html#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a> and <a class="reference internal" href="interactive.html#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">PlayerNotInWorldError</span></code></a>;</p></li>
+<li><p>from <code class="docutils literal notranslate"><span class="pre">mciwb.palette</span></code>: <a class="reference internal" href="render.html#mciwb.palette.set_colour" title="mciwb.palette.set_colour"><code class="xref py py-func docutils literal notranslate"><span class="pre">set_colour()</span></code></a>;</p></li>
+<li><p>from <code class="docutils literal notranslate"><span class="pre">mciwb.render</span></code>: <a class="reference internal" href="render.html#mciwb.render.render_view" title="mciwb.render.render_view"><code class="xref py py-func docutils literal notranslate"><span class="pre">render_view()</span></code></a> and
+<a class="reference internal" href="render.html#mciwb.render.auto_scale" title="mciwb.render.auto_scale"><code class="xref py py-func docutils literal notranslate"><span class="pre">auto_scale()</span></code></a>.</p></li>
+</ul>
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="index.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">API</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="world.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Connect and world</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#world">World</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#positions-blocks-and-shapes">Positions, blocks and shapes</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.imports.Cuboid"><code class="docutils literal notranslate"><span class="pre">Cuboid</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.imports.grab"><code class="docutils literal notranslate"><span class="pre">grab()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.imports.save_items"><code class="docutils literal notranslate"><span class="pre">save_items()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.imports.load_items"><code class="docutils literal notranslate"><span class="pre">load_items()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#command-modes">Command modes</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#builders">Builders</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#scan-and-render">Scan and render</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#interactive-frozen">Interactive (frozen)</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#not-in-mciwb-imports">Not in <code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/imports.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/api/imports.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

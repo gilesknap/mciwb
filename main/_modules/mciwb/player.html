@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.player &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.player &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,8 +459,7 @@
                   
   <h1>Source code for mciwb.player</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Represent a player in the world and provide functions for monitoring their</span>
-<span class="sd">state</span>
+<span class="sd">Read the state of a player in the world: position, facing and inventory.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">math</span>
@@ -483,34 +481,62 @@
 
 
 <div class="viewcode-block" id="PlayerNotInWorldError">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.PlayerNotInWorldError">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.PlayerNotInWorldError">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">PlayerNotInWorldError</span><span class="p">(</span><span class="ne">Exception</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""The player (or named entity) could not be found in the world."""</span></div>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The player (or named entity) could not be found in the world.</span>
+
+<span class="sd">    Raised by :attr:`~mciwb.Player.pos`, :attr:`~mciwb.Player.pos_f`,</span>
+<span class="sd">    :attr:`~mciwb.Player.facing` and :attr:`~mciwb.Player.rotation` when the</span>
+<span class="sd">    server has returned no data for the entity in five tries, 0.1 seconds</span>
+<span class="sd">    apart. That happens when the player has left the game, and for a while</span>
+<span class="sd">    when they respawn or change dimension. A :class:`~mciwb.Monitor` that</span>
+<span class="sd">    gets this error from one of its functions logs a warning and polls again</span>
+<span class="sd">    after :attr:`~mciwb.Monitor.player_missing_backoff` seconds.</span>
+<span class="sd">    """</span></div>
 
 
 
 <div class="viewcode-block" id="Player">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Player">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Player">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Player</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Represent a player in the world and provide functions for monitoring their</span>
-<span class="sd">    position and direction they are facing.</span>
+<span class="sd">    A player in the world, with their position and the way they are facing.</span>
 
-<span class="sd">    Creating a Player only reads from the world. Call `setup` to make the</span>
-<span class="sd">    player an operator in creative mode (`Iwb.add_player` does this).</span>
+<span class="sd">    Each property asks the server when it is read, through the client of</span>
+<span class="sd">    the calling thread (see :func:`~mciwb.get_client`), so the values are</span>
+<span class="sd">    always current and nothing is cached.</span>
 
-<span class="sd">    :param name: the name of the player, or the CustomName of any other entity</span>
+<span class="sd">    Creating a Player sends nothing to the server and does not check that</span>
+<span class="sd">    the player exists. Call :meth:`~mciwb.Player.setup` to make the player</span>
+<span class="sd">    an operator in creative mode (:meth:`~mciwb.Iwb.add_player` does this).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: The name of the player, or the ``CustomName`` of any other</span>
+<span class="sd">            entity, such as an armour stand. If several entities have the</span>
+<span class="sd">            name, the server picks one.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Player</span>
+
+<span class="sd">        player = Player("Steve")</span>
+<span class="sd">        print(player.pos, player.facing)</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1">#: The name of the player or entity, as passed to the constructor.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
 
 <div class="viewcode-block" id="Player.setup">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Player.setup">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Player.setup">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">setup</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Make the player an operator in creative mode, so that they can use</span>
-<span class="sd">        command signs and build freely.</span>
+<span class="sd">        Make the player an operator in creative mode.</span>
+
+<span class="sd">        Runs the ``op`` and ``gamemode creative`` commands for the player,</span>
+<span class="sd">        so that they can use command signs and build freely. Only works</span>
+<span class="sd">        for a real player, not for another kind of entity.</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
         <span class="n">client</span><span class="o">.</span><span class="n">op</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
@@ -538,7 +564,18 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">inventory</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get the player's inventory</span>
+<span class="sd">        The player's inventory, as the server's reply to ``data get``.</span>
+
+<span class="sd">        Despite the annotation, this is one string, not a list: the raw</span>
+<span class="sd">        reply to ``data get entity &lt;name&gt; Inventory``, such as</span>
+<span class="sd">        ``Steve has the following entity data: [{Slot: 0b, id:</span>
+<span class="sd">        "minecraft:oak_sign", count: 1}]``. Pass it to</span>
+<span class="sd">        :func:`~mciwb.parse_nbt` to get a list of dictionaries, one for each</span>
+<span class="sd">        occupied slot.</span>
+
+<span class="sd">        Only works for a real player who is in the game. For anything else</span>
+<span class="sd">        the string is the server's error message:</span>
+<span class="sd">        :exc:`~mciwb.PlayerNotInWorldError` is not raised.</span>
 <span class="sd">        """</span>
         <span class="c1"># TODO long term this should return a list of Item objects</span>
         <span class="c1"># TODO and Item should be extended to allow properties</span>
@@ -547,7 +584,13 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">pos_f</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the player's precise position</span>
+<span class="sd">        The player's exact position, with fractional coordinates.</span>
+
+<span class="sd">        This is the position of the player's feet.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.PlayerNotInWorldError: If the player is not found in the</span>
+<span class="sd">                world.</span>
 <span class="sd">        """</span>
         <span class="n">match</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_entity_data</span><span class="p">(</span><span class="s2">"Pos"</span><span class="p">,</span> <span class="n">regex_coord</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">Vec3</span><span class="p">(</span><span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">3</span><span class="p">)))</span>
@@ -555,20 +598,37 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">pos</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the player's block position</span>
+<span class="sd">        The position of the block that the player's feet are in.</span>
+
+<span class="sd">        This is :attr:`~mciwb.Player.pos_f` with each coordinate rounded down to a whole</span>
+<span class="sd">        number.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.PlayerNotInWorldError: If the player is not found in the</span>
+<span class="sd">                world.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">pos_f</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">facing</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the player's facing direction</span>
+<span class="sd">        The compass direction that the player is facing, as a unit vector.</span>
 
-<span class="sd">        :return: a Vec3 representing the direction the player is facing</span>
-<span class="sd">            NORTH = Vec3(0, 0, -1)</span>
-<span class="sd">            SOUTH = Vec3(0, 0, 1)</span>
-<span class="sd">            EAST = Vec3(1, 0, 0)</span>
-<span class="sd">            WEST = Vec3(-1, 0, 0)</span>
+<span class="sd">        The player's yaw is rounded to the nearest of the four compass</span>
+<span class="sd">        points, and whether they look up or down is ignored. The result is</span>
+<span class="sd">        one of the :class:`~mcwb.Direction` constants:</span>
+
+<span class="sd">        - ``Direction.NORTH``, which is ``Vec3(0, 0, -1)``</span>
+<span class="sd">        - ``Direction.SOUTH``, which is ``Vec3(0, 0, 1)``</span>
+<span class="sd">        - ``Direction.EAST``, which is ``Vec3(1, 0, 0)``</span>
+<span class="sd">        - ``Direction.WEST``, which is ``Vec3(-1, 0, 0)``</span>
+
+<span class="sd">        So ``player.pos + player.facing * 3`` is the block three blocks in</span>
+<span class="sd">        front of the player.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.PlayerNotInWorldError: If the player is not found in the</span>
+<span class="sd">                world.</span>
 <span class="sd">        """</span>
         <span class="n">match</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_entity_data</span><span class="p">(</span><span class="s2">"Rotation"</span><span class="p">,</span> <span class="n">regex_angle</span><span class="p">)</span>
         <span class="n">angle</span> <span class="o">=</span> <span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span>
@@ -579,29 +639,64 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">rotation</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Rotation</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get the player's rotation in degrees</span>
+<span class="sd">        The way the player is looking, as ``(yaw, pitch)`` in degrees.</span>
+
+<span class="sd">        Despite the annotation (an mcipc type for the arguments of</span>
+<span class="sd">        commands), the value is always a tuple of two floats, as Minecraft</span>
+<span class="sd">        stores them. The yaw is the compass bearing, from -180 to 180: 0 is</span>
+<span class="sd">        south, 90 is west, -90 is east and 180 or -180 is north. The pitch</span>
+<span class="sd">        is from -90, looking straight up, to 90, looking straight down.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.PlayerNotInWorldError: If the player is not found in the</span>
+<span class="sd">                world.</span>
 <span class="sd">        """</span>
         <span class="n">match</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_entity_data</span><span class="p">(</span><span class="s2">"Rotation"</span><span class="p">,</span> <span class="n">regex_rot</span><span class="p">)</span>
         <span class="c1"># TODO how to coerce this?</span>
         <span class="k">return</span> <span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">)),</span> <span class="nb">float</span><span class="p">(</span><span class="n">match</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">))</span>  <span class="c1"># type: ignore</span>
 
 <div class="viewcode-block" id="Player.player_in">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Player.player_in">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Player.player_in">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">player_in</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">volume</span><span class="p">:</span> <span class="n">Volume</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Check if the player is inside the Volume</span>
+<span class="sd">        Check whether the player is inside a volume.</span>
 
-<span class="sd">        :param volume: the volume of blocks to check</span>
+<span class="sd">        Args:</span>
+<span class="sd">            volume: The volume of blocks to check.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            True if the block that the player's feet are in</span>
+<span class="sd">            (:attr:`~mciwb.Player.pos`) is in *volume*, counting the blocks of its</span>
+<span class="sd">            faces.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.PlayerNotInWorldError: If the player is not found in the</span>
+<span class="sd">                world.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">volume</span><span class="o">.</span><span class="n">inside</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pos</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Player.players_in">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Player.players_in">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Player.players_in">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">players_in</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">volume</span><span class="p">:</span> <span class="n">Volume</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        return a list of player names whose position is inside the Volume</span>
+<span class="sd">        List the players who are inside a volume.</span>
+
+<span class="sd">        Asks the server which players are online, then for the position of</span>
+<span class="sd">        each. A player whose position can not be read (for example while</span>
+<span class="sd">        they respawn) is left out, so this does not raise</span>
+<span class="sd">        :exc:`~mciwb.PlayerNotInWorldError`.</span>
+
+<span class="sd">        Unlike :meth:`~mciwb.Player.player_in`, the volume is widened by 2</span>
+<span class="sd">        blocks at each end of its x axis for this test (and not in y or z).</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            volume: The volume of blocks to check.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The names of the online players whose block position is in the</span>
+<span class="sd">            widened *volume*.</span>
 <span class="sd">        """</span>
 
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>

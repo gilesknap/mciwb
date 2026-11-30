@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.render &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.render &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -463,12 +462,18 @@
 <span class="sd">Render a region of a Minecraft world to an image, so that you (or an AI agent)</span>
 <span class="sd">can see what a build looks like without joining the game.</span>
 
-<span class="sd">First read the blocks with `scan`, then draw them with `render`::</span>
+<span class="sd">First read the blocks with :func:`~mciwb.render.scan`, then draw them with</span>
+<span class="sd">:func:`~mciwb.render.render`::</span>
 
-<span class="sd">    from mciwb.render import scan, render</span>
+<span class="sd">    from mciwb.imports import Iwb, Vec3, Volume, get_client, render, scan</span>
 
-<span class="sd">    grid = scan(Volume.from_corners(a, b), world_folder, client)</span>
+<span class="sd">    world = Iwb()</span>
+<span class="sd">    vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(31, 90, 31))</span>
+<span class="sd">    grid = scan(vol, world.world_folder, get_client())</span>
 <span class="sd">    render(grid, views=["top", "iso", "south"]).save("build.png")</span>
+
+<span class="sd">:meth:`~mciwb.Iwb.scan` and :meth:`~mciwb.Iwb.render` do the same in one</span>
+<span class="sd">call each: ``world.render(Vec3(0, 64, 0), Vec3(31, 90, 31), "build.png")``.</span>
 
 <span class="sd">The views are:</span>
 
@@ -482,8 +487,11 @@
 <span class="sd">  ``iso_ne``, ``iso_nw`` and ``iso_sw`` look from the other corners.</span>
 
 <span class="sd">Translucent blocks (glass, water, ice) and small ones (torches, flowers,</span>
-<span class="sd">fences) let the blocks behind them show through. Each view has axis labels</span>
-<span class="sd">with world coordinates, unless you ask for none.</span>
+<span class="sd">fences) let the blocks behind them show through. Empty space is a pale sky</span>
+<span class="sd">blue, unlike any common block. Each view has axis labels with world</span>
+<span class="sd">coordinates, unless you ask for none.</span>
+
+<span class="sd">Each block is drawn in one flat colour, from a :class:`~mciwb.Palette`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -508,7 +516,8 @@
 <span class="n">CANVAS</span> <span class="o">=</span> <span class="p">(</span><span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">)</span>
 <span class="n">INK</span> <span class="o">=</span> <span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span>
 <span class="n">GRID</span> <span class="o">=</span> <span class="p">(</span><span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">60</span><span class="p">)</span>
-<span class="c1"># the largest region that `scan` reads over RCON, one block at a time</span>
+<span class="c1">#: The largest region, in blocks, that :func:`~mciwb.render.scan` reads over</span>
+<span class="c1">#: RCON by default: reading is one block at a time, so this takes minutes.</span>
 <span class="n">MAX_RCON_BLOCKS</span> <span class="o">=</span> <span class="mi">32768</span>
 <span class="c1"># the auto scale aims for views about this many pixels across</span>
 <span class="n">TARGET_PIXELS</span> <span class="o">=</span> <span class="mi">512</span>
@@ -551,7 +560,8 @@
 <span class="c1"># south east, the viewpoint that the iso renderer draws</span>
 <span class="n">_ISO_VIEWS</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"iso"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"iso_se"</span><span class="p">:</span> <span class="mi">0</span><span class="p">,</span> <span class="s2">"iso_ne"</span><span class="p">:</span> <span class="mi">1</span><span class="p">,</span> <span class="s2">"iso_nw"</span><span class="p">:</span> <span class="mi">2</span><span class="p">,</span> <span class="s2">"iso_sw"</span><span class="p">:</span> <span class="mi">3</span><span class="p">}</span>
 
-<span class="c1">#: the names of the views that `render` can draw</span>
+<span class="c1">#: The names of the views that :func:`~mciwb.render.render` can draw.</span>
+<span class="c1">#: ``"iso_se"`` is another name for ``"iso"``.</span>
 <span class="n">VIEWS</span> <span class="o">=</span> <span class="p">(</span><span class="o">*</span><span class="n">_ORTHO_VIEWS</span><span class="p">,</span> <span class="o">*</span><span class="n">_ISO_VIEWS</span><span class="p">)</span>
 <span class="n">_AXIS_NAMES</span> <span class="o">=</span> <span class="s2">"xyz"</span>
 
@@ -567,7 +577,7 @@
 
 
 <div class="viewcode-block" id="scan">
-<a class="viewcode-back" href="../../_api/mciwb.render.html#mciwb.render.scan">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.render.scan">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">scan</span><span class="p">(</span>
     <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span><span class="p">,</span>
     <span class="n">world_folder</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
@@ -578,18 +588,43 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read the blocks in a region of the world, by the fastest means available.</span>
 
-<span class="sd">    If *world_folder* is a world, its region files are read directly, after</span>
-<span class="sd">    asking the server (if *client* is given) to save its changes to disk.</span>
-<span class="sd">    Otherwise the blocks are read over RCON with *client*, one at a time.</span>
+<span class="sd">    If *world_folder* is a world (it contains ``level.dat``), its region</span>
+<span class="sd">    files are read directly with :func:`~mciwb.anvil.read_world_blocks`,</span>
+<span class="sd">    after asking the server (if *client* is given) to save its changes to</span>
+<span class="sd">    disk. Otherwise the blocks are read over RCON with *client*, one at a</span>
+<span class="sd">    time, with :func:`~mciwb.blockgrid.grab_blocks`.</span>
 
-<span class="sd">    :param vol: the region to read</span>
-<span class="sd">    :param world_folder: the server's world folder, e.g.</span>
-<span class="sd">        ``~/mciwb-server/world`` for the server of ``mciwb start``</span>
-<span class="sd">    :param client: an RCON client for the running server</span>
-<span class="sd">    :param dimension: overworld, the_nether or the_end (world files only)</span>
-<span class="sd">    :param max_rcon_blocks: refuse to read larger regions over RCON</span>
+<span class="sd">    Args:</span>
+<span class="sd">        vol: The region to read.</span>
+<span class="sd">        world_folder: The server's world folder, for example</span>
+<span class="sd">            ``~/mciwb-server/world`` for the server of ``mciwb start``. It</span>
+<span class="sd">            must be on this machine.</span>
+<span class="sd">        client: An RCON client for the running server, see</span>
+<span class="sd">            :func:`~mciwb.get_client`.</span>
+<span class="sd">        dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``. Only</span>
+<span class="sd">            used when reading the world files.</span>
+<span class="sd">        max_rcon_blocks: Refuse to read regions of more blocks than this</span>
+<span class="sd">            over RCON. Defaults to :data:`~mciwb.render.MAX_RCON_BLOCKS`.</span>
 
-<span class="sd">    :raises ValueError: if neither source can read the region</span>
+<span class="sd">    Returns:</span>
+<span class="sd">        The blocks of the region.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If there is no world in *world_folder* and no *client*,</span>
+<span class="sd">            or the region is too large to read over RCON, or the world</span>
+<span class="sd">            files cannot be read (see</span>
+<span class="sd">            :func:`~mciwb.anvil.read_world_blocks`).</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from pathlib import Path</span>
+
+<span class="sd">        from mciwb.imports import Vec3, Volume, scan</span>
+
+<span class="sd">        # a stopped server: read its files, with no client</span>
+<span class="sd">        vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(31, 90, 31))</span>
+<span class="sd">        grid = scan(vol, Path.home() / "mciwb-server" / "world")</span>
+<span class="sd">        print(grid.counts())</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">world_folder</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="p">(</span><span class="n">Path</span><span class="p">(</span><span class="n">world_folder</span><span class="p">)</span> <span class="o">/</span> <span class="s2">"level.dat"</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
         <span class="k">if</span> <span class="n">client</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
@@ -620,7 +655,7 @@
 
 
 <div class="viewcode-block" id="render">
-<a class="viewcode-back" href="../../_api/mciwb.render.html#mciwb.render.render">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.render.render">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span>
     <span class="n">grid</span><span class="p">:</span> <span class="n">BlockGrid</span><span class="p">,</span>
     <span class="n">views</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"iso"</span><span class="p">),</span>
@@ -631,17 +666,51 @@
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Draw one or more views of a region side by side in one image.</span>
 
-<span class="sd">    :param grid: the blocks, from `scan`</span>
-<span class="sd">    :param views: the views to draw, see the module documentation, or the</span>
-<span class="sd">        name of one view</span>
-<span class="sd">    :param scale: pixels per block for every view. By default each view gets</span>
-<span class="sd">        its own scale, chosen to make it about 512 pixels across, or smaller</span>
-<span class="sd">        if needed to keep the image under 1500 pixels wide</span>
-<span class="sd">    :param labels: add a title, axis labels and grid lines with world</span>
-<span class="sd">        coordinates</span>
-<span class="sd">    :param palette: block colours, defaults to ``mciwb.palette.default_palette``</span>
+<span class="sd">    The views are:</span>
 
-<span class="sd">    :returns: a Pillow image: call its ``save("file.png")`` method to save it</span>
+<span class="sd">    - ``top``: a plan, north up, showing the highest block of each column.</span>
+<span class="sd">      Higher blocks are lighter, and a block higher than its northern</span>
+<span class="sd">      neighbour has a light edge (a lower one a dark edge).</span>
+<span class="sd">    - ``north``, ``south``, ``east``, ``west``: elevations, the region seen</span>
+<span class="sd">      from that side: ``south`` looks north at the south face. Nearer blocks</span>
+<span class="sd">      are lighter.</span>
+<span class="sd">    - ``iso``: a 3D isometric view from the south east, with shaded faces.</span>
+<span class="sd">      ``iso_ne``, ``iso_nw`` and ``iso_sw`` look from the other corners.</span>
+
+<span class="sd">    Up to three views go in one row, four make two rows of two, and more</span>
+<span class="sd">    make rows of three.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        grid: The blocks, from :func:`~mciwb.render.scan` or</span>
+<span class="sd">            :meth:`~mciwb.Iwb.scan`.</span>
+<span class="sd">        views: The views to draw: names from :data:`~mciwb.render.VIEWS`,</span>
+<span class="sd">            or the name of one view.</span>
+<span class="sd">        scale: Pixels per block for every view. By default each view gets</span>
+<span class="sd">            its own scale (see :func:`~mciwb.render.auto_scale`), chosen to</span>
+<span class="sd">            make it about 512 pixels across, or smaller if needed to keep</span>
+<span class="sd">            the image no more than 1500 pixels wide.</span>
+<span class="sd">        labels: Add a header with the region's coordinates and size, and</span>
+<span class="sd">            give each view a title, axis labels and grid lines with world</span>
+<span class="sd">            coordinates.</span>
+<span class="sd">        palette: The block colours. Defaults to</span>
+<span class="sd">            :data:`~mciwb.palette.default_palette`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A Pillow image. Call its ``save("file.png")`` method to save it.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *views* is empty or has a name that is not in</span>
+<span class="sd">            :data:`~mciwb.render.VIEWS`, or *scale* is less than 1.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import Palette</span>
+<span class="sd">        from mciwb.imports import render</span>
+
+<span class="sd">        # grid is from scan. Draw gold blocks in a brighter yellow</span>
+<span class="sd">        palette = Palette({"gold_block": (255, 215, 0)})</span>
+<span class="sd">        image = render(grid, ["iso", "iso_nw"], labels=False, palette=palette)</span>
+<span class="sd">        image.save("build.png")</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">views</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
         <span class="n">views</span> <span class="o">=</span> <span class="p">[</span><span class="n">views</span><span class="p">]</span>
@@ -725,7 +794,7 @@
 
 
 <div class="viewcode-block" id="render_view">
-<a class="viewcode-back" href="../../_api/mciwb.render.html#mciwb.render.render_view">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.render.render_view">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">render_view</span><span class="p">(</span>
     <span class="n">grid</span><span class="p">:</span> <span class="n">BlockGrid</span><span class="p">,</span>
     <span class="n">view</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
@@ -734,9 +803,31 @@
     <span class="n">palette</span><span class="p">:</span> <span class="n">Palette</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Image</span><span class="o">.</span><span class="n">Image</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Draw one view of a region, see `render` for the parameters</span>
+<span class="sd">    Draw one view of a region.</span>
 
-<span class="sd">    :raises ValueError: if the view is not one of `VIEWS`</span>
+<span class="sd">    Args:</span>
+<span class="sd">        grid: The blocks, from :func:`~mciwb.render.scan`.</span>
+<span class="sd">        view: The name of the view, one of :data:`~mciwb.render.VIEWS`. See</span>
+<span class="sd">            :func:`~mciwb.render.render` for what each shows.</span>
+<span class="sd">        scale: Pixels per block. Defaults to</span>
+<span class="sd">            :func:`auto_scale(grid, view) &lt;mciwb.render.auto_scale&gt;`.</span>
+<span class="sd">        labels: Add a title, axis labels and grid lines with world</span>
+<span class="sd">            coordinates.</span>
+<span class="sd">        palette: The block colours. Defaults to</span>
+<span class="sd">            :data:`~mciwb.palette.default_palette`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        A Pillow image of the view.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *view* is not one of :data:`~mciwb.render.VIEWS`, or</span>
+<span class="sd">            *scale* is less than 1.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.render import render_view</span>
+
+<span class="sd">        render_view(grid, "south", scale=8).save("south.png")</span>
 <span class="sd">    """</span>
     <span class="n">palette</span> <span class="o">=</span> <span class="n">palette</span> <span class="ow">or</span> <span class="n">default_palette</span>
     <span class="k">if</span> <span class="n">scale</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -754,11 +845,34 @@
 
 
 <div class="viewcode-block" id="auto_scale">
-<a class="viewcode-back" href="../../_api/mciwb.render.html#mciwb.render.auto_scale">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/render.html#mciwb.render.auto_scale">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">auto_scale</span><span class="p">(</span><span class="n">grid</span><span class="p">:</span> <span class="n">BlockGrid</span><span class="p">,</span> <span class="n">view</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    The pixels per block that make *view* about 512 pixels across and no more</span>
-<span class="sd">    than 512 pixels high, or that do so for every view if *view* is None</span>
+<span class="sd">    Choose the pixels per block that make a view about 512 pixels across.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        grid: The blocks to be drawn.</span>
+<span class="sd">        view: The name of the view, one of :data:`~mciwb.render.VIEWS`. If</span>
+<span class="sd">            None, the scale suits every view of the region.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The largest whole number of pixels per block, from 1 to 16, that</span>
+<span class="sd">        keeps the view (without its labels) within 512 pixels in width and</span>
+<span class="sd">        height. A view of more than 512 blocks gets 1, so is larger.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *view* is not one of :data:`~mciwb.render.VIEWS`.</span>
+
+<span class="sd">    &gt;&gt;&gt; import numpy as np</span>
+<span class="sd">    &gt;&gt;&gt; from mciwb.imports import BlockGrid, Vec3</span>
+<span class="sd">    &gt;&gt;&gt; ids = np.zeros((32, 8, 32), dtype=int)</span>
+<span class="sd">    &gt;&gt;&gt; grid = BlockGrid(Vec3(0, 64, 0), ids, ["minecraft:stone"])</span>
+<span class="sd">    &gt;&gt;&gt; auto_scale(grid, "top")</span>
+<span class="sd">    16</span>
+<span class="sd">    &gt;&gt;&gt; auto_scale(grid, "iso")</span>
+<span class="sd">    8</span>
+<span class="sd">    &gt;&gt;&gt; auto_scale(grid)</span>
+<span class="sd">    8</span>
 <span class="sd">    """</span>
     <span class="k">if</span> <span class="n">view</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
         <span class="n">blocks</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">_view_size</span><span class="p">(</span><span class="n">grid</span><span class="p">,</span> <span class="n">v</span><span class="p">))</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"top"</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">,</span> <span class="s2">"iso"</span><span class="p">))</span>

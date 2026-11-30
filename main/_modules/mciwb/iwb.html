@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -461,7 +460,7 @@
   <h1>Source code for mciwb.iwb</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
 <span class="sd">The Interactive World Builder: the main entry point for building in a</span>
-<span class="sd">Minecraft world</span>
+<span class="sd">Minecraft world.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Sequence</span>
@@ -514,36 +513,88 @@
 
 
 <div class="viewcode-block" id="get_world">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.get_world">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.get_world">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">get_world</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="s2">"Iwb"</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Return the current `Iwb` world object, i.e. the most recently created one.</span>
+<span class="sd">    Return the current world object: the most recently created one.</span>
+
+<span class="sd">    In a script run by ``mciwb run``, and in ``mciwb shell``, this is the</span>
+<span class="sd">    ``world`` that is already connected. Modules that a script imports use</span>
+<span class="sd">    this to reach it.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The most recently created :class:`~mciwb.Iwb`, or None if none has</span>
+<span class="sd">        been created yet in this process.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Vec3, get_world</span>
+
+<span class="sd">        def marker(pos: Vec3):</span>
+<span class="sd">            get_world().set_block(pos, Item.GOLD_BLOCK)</span>
 <span class="sd">    """</span>
     <span class="k">return</span> <span class="n">Iwb</span><span class="o">.</span><span class="n">the_world</span></div>
 
 
 
 <div class="viewcode-block" id="Iwb">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Iwb</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Interactive World Builder class. Provides a very simple interface for</span>
-<span class="sd">    interactive functions for use in an IPython shell, or in scripts.</span>
+<span class="sd">    The connection to a Minecraft world, for scripts and the shell.</span>
 
-<span class="sd">    Connect to the server started by ``mciwb start`` with::</span>
+<span class="sd">    Making an ``Iwb`` connects to the server's RCON port. The new object</span>
+<span class="sd">    becomes the current world (see :func:`~mciwb.get_world`), and its</span>
+<span class="sd">    connection becomes the client of the current thread, which</span>
+<span class="sd">    :func:`~mciwb.get_client` returns and the builders use. ``mciwb run``</span>
+<span class="sd">    and ``mciwb shell`` make one for you and call it ``world``.</span>
 
-<span class="sd">        world = Iwb()</span>
+<span class="sd">    With it a script can place and read blocks</span>
+<span class="sd">    (:meth:`~mciwb.Iwb.set_block`, :meth:`~mciwb.Iwb.get_block`), run any</span>
+<span class="sd">    command (:meth:`~mciwb.Iwb.cmd`), save and load regions</span>
+<span class="sd">    (:meth:`~mciwb.Iwb.save`, :meth:`~mciwb.Iwb.load`), and read and draw</span>
+<span class="sd">    what was built (:meth:`~mciwb.Iwb.scan`, :meth:`~mciwb.Iwb.render`).</span>
 
-<span class="sd">    Call `stop` when finished to stop any background monitoring threads.</span>
+<span class="sd">    The members for interactive play are frozen: they still work, but are no</span>
+<span class="sd">    longer developed. They are :attr:`~mciwb.Iwb.player`,</span>
+<span class="sd">    :attr:`~mciwb.Iwb.copier`, :attr:`~mciwb.Iwb.signs`,</span>
+<span class="sd">    :meth:`~mciwb.Iwb.add_player`, :meth:`~mciwb.Iwb.get_player` and</span>
+<span class="sd">    :attr:`~mciwb.Iwb.players`, which follow a player in the game with the</span>
+<span class="sd">    :class:`~mciwb.Player`, :class:`~mciwb.CopyPaste`,</span>
+<span class="sd">    :class:`~mciwb.Signs` and :class:`~mciwb.Monitor` classes. Call</span>
+<span class="sd">    :meth:`~mciwb.Iwb.stop` when finished, to stop their monitoring threads.</span>
 
-<span class="sd">    :ivar player: The default `Player` object.</span>
-<span class="sd">    :ivar copier: `CopyPaste` object for the above player.</span>
-<span class="sd">    :ivar signs: The `Signs` object for the above player.</span>
-<span class="sd">    :ivar world_folder: The server's world folder, if it is on this machine.</span>
-<span class="sd">        ``scan`` and ``render`` read blocks from its files, which is much faster</span>
-<span class="sd">        than over RCON. Set for the server of ``mciwb start`` when it uses</span>
-<span class="sd">        the default ``--folder``: for another folder, set it yourself, e.g.</span>
-<span class="sd">        ``world.world_folder = Path("/my/server/world")``.</span>
+<span class="sd">    Connecting also turns off the ``send_command_feedback`` game rule, so</span>
+<span class="sd">    that operators in the game are not told of every RCON command.</span>
+
+<span class="sd">    If the server is the one that ``mciwb start`` runs in its default</span>
+<span class="sd">    folder, :attr:`~mciwb.Iwb.world_folder` is set and</span>
+<span class="sd">    :meth:`~mciwb.Iwb.backup` works.</span>
+<span class="sd">    That is so when *server* is ``"localhost"``, *port* is 20100 or the</span>
+<span class="sd">    ``rcon.port`` in ``~/mciwb-server/server.properties``, and</span>
+<span class="sd">    ``~/mciwb-server/world`` holds a world.</span>
+
+<span class="sd">    A wrong password raises ``rcon.exceptions.WrongPassword``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        server: The address of the server. Defaults to ``"localhost"``, for</span>
+<span class="sd">            the server that ``mciwb start`` runs on this machine.</span>
+<span class="sd">        port: The RCON port of the server (not the game port that players</span>
+<span class="sd">            use, which is one higher for a ``mciwb start`` server).</span>
+<span class="sd">        passwd: The RCON password of the server.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ConnectionRefusedError: If nothing is listening on that port, for</span>
+<span class="sd">            example because the server is not running or is still starting.</span>
+<span class="sd">        OSError: For other network failures, such as an unknown host name.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Iwb, Vec3</span>
+
+<span class="sd">        world = Iwb("localhost", 20100, "default_pass")</span>
+<span class="sd">        world.set_block(Vec3(0, 70, 0), Item.GOLD_BLOCK)</span>
+<span class="sd">        world.stop()</span>
 <span class="sd">    """</span>
 
     <span class="n">the_world</span><span class="p">:</span> <span class="s2">"Iwb"</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
@@ -551,17 +602,6 @@
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span> <span class="n">server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">HOST</span><span class="p">,</span> <span class="n">port</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">def_port</span><span class="p">,</span> <span class="n">passwd</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">def_pass</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Initialise the world object.</span>
-
-<span class="sd">        :param server: the server address, defaults to the local server</span>
-<span class="sd">            started by ``mciwb start``</span>
-<span class="sd">        :param port: the server's RCON port</span>
-<span class="sd">        :param passwd: the server's RCON password</span>
-
-<span class="sd">        :raises SessionTimeout: if the connection to the server fails</span>
-
-<span class="sd">        """</span>
         <span class="n">Iwb</span><span class="o">.</span><span class="n">the_world</span> <span class="o">=</span> <span class="bp">self</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_server</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="n">server</span>
@@ -570,8 +610,16 @@
 
         <span class="bp">self</span><span class="o">.</span><span class="n">connect</span><span class="p">()</span>
 
+        <span class="c1">#: The default :class:`~mciwb.Player` (frozen interactive feature).</span>
+        <span class="c1">#: None until :meth:`~mciwb.Iwb.add_player` is called.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="p">:</span> <span class="n">Player</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
+        <span class="c1">#: The :class:`~mciwb.CopyPaste` of the default player (frozen</span>
+        <span class="c1">#: interactive feature). None until a player is added. When there is</span>
+        <span class="c1">#: one, :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default</span>
+        <span class="c1">#: to its copy buffer.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="p">:</span> <span class="n">CopyPaste</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
+        <span class="c1">#: The :class:`~mciwb.Signs` of the default player (frozen</span>
+        <span class="c1">#: interactive feature). None until a player is added.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">signs</span><span class="p">:</span> <span class="n">Signs</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Player</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -580,6 +628,12 @@
         <span class="c1"># if we are using the server created by mciwb start (with its default</span>
         <span class="c1"># folder) then we know where the folders are for doing backups</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_backup</span><span class="p">:</span> <span class="n">Backup</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="c1">#: The server's world folder, if it is on this machine, otherwise</span>
+        <span class="c1">#: None. :meth:`~mciwb.Iwb.scan` and :meth:`~mciwb.Iwb.render` read</span>
+        <span class="c1">#: blocks from its files, which is much faster than over RCON. It is</span>
+        <span class="c1">#: set for the server of ``mciwb start`` when that uses the default</span>
+        <span class="c1">#: ``--folder``. For another folder, set it yourself:</span>
+        <span class="c1">#: ``world.world_folder = Path("/my/server/world")``.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">world_folder</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">server</span> <span class="o">==</span> <span class="n">HOST</span> <span class="ow">and</span> <span class="p">(</span>
             <span class="n">port</span> <span class="o">==</span> <span class="n">def_port</span> <span class="ow">or</span> <span class="n">_rcon_port</span><span class="p">(</span><span class="n">default_server_folder</span><span class="p">)</span> <span class="o">==</span> <span class="n">port</span>
@@ -596,25 +650,37 @@
                 <span class="p">)</span>
 
 <div class="viewcode-block" id="Iwb.debug">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.debug">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.debug">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">debug</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">enable</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Enable/disable debug log. Enabling this will also enable</span>
-<span class="sd">        full Traceback log.</span>
+<span class="sd">        Turn debug logging on or off.</span>
 
-<span class="sd">        :param enable: True to enable debug log, False to disable</span>
+<span class="sd">        Debug logging adds mciwb's debug messages, and the file, line and</span>
+<span class="sd">        function of every message. In ``mciwb shell`` it also shows the full</span>
+<span class="sd">        traceback of an error, in place of a one line report. See</span>
+<span class="sd">        :func:`~mciwb.logging.init_logging`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            enable: True to turn debug logging on, False to turn it off.</span>
 <span class="sd">        """</span>
         <span class="n">init_logging</span><span class="p">(</span><span class="n">debug</span><span class="o">=</span><span class="n">enable</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Iwb.backup">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.backup">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.backup">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">backup</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Backup the Minecraft world to a file. If no name is given then the</span>
-<span class="sd">        backup will be named using the current date and time.</span>
+<span class="sd">        Backup the Minecraft world to a zip file in ``~/mciwb-backups``.</span>
 
-<span class="sd">        :param name: the name of the backup file</span>
+<span class="sd">        This only works for the server that ``mciwb start`` runs in its</span>
+<span class="sd">        default folder (see the class description). For any other server</span>
+<span class="sd">        it logs the warning "no backup available" and does nothing: use</span>
+<span class="sd">        :class:`~mciwb.Backup` with the server's own folders.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the backup file, see</span>
+<span class="sd">                :meth:`~mciwb.Backup.backup`. Defaults to the current date</span>
+<span class="sd">                and time.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_backup</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="s2">"no backup available"</span><span class="p">)</span>
@@ -623,11 +689,23 @@
 
 
 <div class="viewcode-block" id="Iwb.connect">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.connect">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.connect">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">connect</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Client</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Makes a connection to the Minecraft Server. Can be called again</span>
-<span class="sd">        if the connection is lost e.g. due to server reboot.</span>
+<span class="sd">        Connect to the Minecraft server and make this the current thread's client.</span>
+
+<span class="sd">        This is called when the ``Iwb`` is made. Call it again if the</span>
+<span class="sd">        connection is lost, for example after the server restarts. It also</span>
+<span class="sd">        turns off the ``send_command_feedback`` game rule. A wrong password</span>
+<span class="sd">        raises ``rcon.exceptions.WrongPassword``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The new RCON client, which :func:`~mciwb.get_client` now returns</span>
+<span class="sd">            in this thread.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ConnectionRefusedError: If nothing is listening on the port.</span>
+<span class="sd">            OSError: For other network failures.</span>
 <span class="sd">        """</span>
 
         <span class="n">client</span> <span class="o">=</span> <span class="n">Client</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_server</span><span class="p">,</span> <span class="nb">int</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_port</span><span class="p">),</span> <span class="n">passwd</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">_passwd</span><span class="p">)</span>
@@ -644,12 +722,20 @@
 
 
 <div class="viewcode-block" id="Iwb.get_player">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.get_player">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.get_player">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_player</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Player</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get the player object for the given player name.</span>
+<span class="sd">        Get the player object for a player that has been added.</span>
 
-<span class="sd">        :param name: the name of the player</span>
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the player, as given to</span>
+<span class="sd">                :meth:`~mciwb.Iwb.add_player`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The :class:`~mciwb.Player` for that name.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            KeyError: If no player of that name has been added.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>
 
@@ -657,30 +743,41 @@
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">players</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Get a list of the names of players being monitored.</span>
+<span class="sd">        The names of the players added with :meth:`~mciwb.Iwb.add_player`.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="o">.</span><span class="n">keys</span><span class="p">())</span>
 
 <div class="viewcode-block" id="Iwb.add_player">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.add_player">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.add_player">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_player</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">me</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span> <span class="n">setup</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Add a player to the world object. This provides monitoring of the</span>
-<span class="sd">        player's position and handles the player's placing of action signs.</span>
-<span class="sd">        The player is also given a set of the action signs.</span>
+<span class="sd">        Add a player to the world object, for interactive play.</span>
 
-<span class="sd">        If me is True then the player will be set as the current default</span>
-<span class="sd">        player. The default player is available using::</span>
+<span class="sd">        This is a frozen interactive feature. It starts a background</span>
+<span class="sd">        :class:`~mciwb.Monitor` thread that watches for the action signs</span>
+<span class="sd">        that the player places (see :class:`~mciwb.Signs`), and gives the</span>
+<span class="sd">        player a set of those signs.</span>
 
-<span class="sd">            Iwb.the_world.player</span>
+<span class="sd">        The default player is then available as ``world.player``, with its</span>
+<span class="sd">        ``world.copier`` and ``world.signs``. Every added player is</span>
+<span class="sd">        available by name from :meth:`~mciwb.Iwb.get_player`, and the names</span>
+<span class="sd">        are in :attr:`~mciwb.Iwb.players`.</span>
 
-<span class="sd">        All players are available using::</span>
+<span class="sd">        If the player is not in the world, or the server does not respond,</span>
+<span class="sd">        a warning is logged: the player is still added, but has not been</span>
+<span class="sd">        set up or given signs.</span>
 
-<span class="sd">            Iwb.the_world._players</span>
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the player.</span>
+<span class="sd">            me: Make this player the default player. The first player</span>
+<span class="sd">                added becomes the default whatever this is.</span>
+<span class="sd">            setup: Make the player an operator in creative mode, see</span>
+<span class="sd">                :meth:`~mciwb.Player.setup`.</span>
 
-<span class="sd">        :param name: the name of the player</span>
-<span class="sd">        :param me: if True, set this player as the default player</span>
-<span class="sd">        :param setup: if True, make the player an operator in creative mode</span>
+<span class="sd">        Example::</span>
+
+<span class="sd">            world.add_player("Steve")</span>
+<span class="sd">            print(world.player.pos)</span>
 <span class="sd">        """</span>
         <span class="n">player</span> <span class="o">=</span> <span class="n">Player</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">player</span>
@@ -715,17 +812,21 @@
 
 
 <div class="viewcode-block" id="Iwb.stop">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.stop">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.stop">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop all background monitoring threads. Call this when finished with</span>
-<span class="sd">        the world, e.g. at the end of a script.</span>
+<span class="sd">        Stop all background monitoring threads.</span>
+
+<span class="sd">        Call this when finished with the world, for example at the end of a</span>
+<span class="sd">        script that is run with plain ``python``. ``mciwb run`` and</span>
+<span class="sd">        ``mciwb shell`` call it for you. It stops every</span>
+<span class="sd">        :class:`~mciwb.Monitor`, including any that the script made itself.</span>
 <span class="sd">        """</span>
         <span class="n">Monitor</span><span class="o">.</span><span class="n">stop_all</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="Iwb.set_block">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.set_block">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.set_block">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">set_block</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
@@ -734,21 +835,41 @@
         <span class="n">nbt</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Places a block in the world</span>
+<span class="sd">        Place a block in the world.</span>
 
-<span class="sd">        :param pos: the position to place the block</span>
-<span class="sd">        :param block: the type of block</span>
-<span class="sd">        :param facing: the direction the block should face (if applicable)</span>
-<span class="sd">        :param nbt: a list of block states to apply to the block</span>
+<span class="sd">        Args:</span>
+<span class="sd">            pos: The position to place the block at. It is rounded down to</span>
+<span class="sd">                whole blocks.</span>
+<span class="sd">            block: The type of block.</span>
+<span class="sd">            facing: The direction that the block should face, for blocks</span>
+<span class="sd">                that have a ``facing`` state such as stairs and doors: one</span>
+<span class="sd">                of the horizontal :class:`~mcwb.Direction` values, for</span>
+<span class="sd">                example ``Direction.NORTH``.</span>
+<span class="sd">            nbt: A list of block states to apply to the block, each as</span>
+<span class="sd">                ``"name=value"``. (Despite the name these are block states,</span>
+<span class="sd">                not NBT data.)</span>
 
-<span class="sd">        nbt examples:</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            True if the block is now in place, including when it was there</span>
+<span class="sd">            already. False if the server rejected the command, for example</span>
+<span class="sd">            for an unloaded position or a state that the block does not</span>
+<span class="sd">            have: the server's reply is logged as an error.</span>
 
-<span class="sd">        Placing a top half of a door, open, with hinge on the left:</span>
+<span class="sd">        Example::</span>
 
-<span class="sd">        nbt=["half=upper", "hinge=left", "open=true"]</span>
+<span class="sd">            from mciwb.imports import Direction, Item, Vec3</span>
 
-<span class="sd">        :returns: True if the block is now in place. False if the server</span>
-<span class="sd">            rejected the command (the server's response is logged as an error)</span>
+<span class="sd">            # an upside down stair that faces east</span>
+<span class="sd">            world.set_block(</span>
+<span class="sd">                Vec3(0, 70, 0), Item.OAK_STAIRS, Direction.EAST, nbt=["half=top"]</span>
+<span class="sd">            )</span>
+<span class="sd">            # the top half of an open door with its hinge on the left</span>
+<span class="sd">            world.set_block(</span>
+<span class="sd">                Vec3(2, 71, 0),</span>
+<span class="sd">                Item.OAK_DOOR,</span>
+<span class="sd">                Direction.NORTH,</span>
+<span class="sd">                nbt=["half=upper", "hinge=left", "open=true"],</span>
+<span class="sd">            )</span>
 <span class="sd">        """</span>
         <span class="c1"># TODO at present the nbt are free form strings. In the spirit of mcwb</span>
         <span class="c1"># we should provide a set of types that represent the block states and</span>
@@ -777,7 +898,7 @@
 
 
 <div class="viewcode-block" id="Iwb.place_door">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.place_door">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.place_door">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">place_door</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
@@ -787,13 +908,29 @@
         <span class="n">right_hinge</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Place a door in the world (doors are 2 blocks high)</span>
+<span class="sd">        Place a door in the world.</span>
 
-<span class="sd">        :param pos: the position of the bottom half of the door</span>
-<span class="sd">        :param door_type: the type of door to place e.g. Item.OAK_DOOR</span>
-<span class="sd">        :param facing: the direction the door should face</span>
-<span class="sd">        :param open: whether the door should be open or closed</span>
-<span class="sd">        :param right_hinge: True for a hinge on the right, False for the left</span>
+<span class="sd">        Doors are two blocks high: both halves are placed, replacing</span>
+<span class="sd">        whatever was there (including another door).</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: The position of the bottom half of the door.</span>
+<span class="sd">            door_type: The type of door to place, for example</span>
+<span class="sd">                ``Item.OAK_DOOR``.</span>
+<span class="sd">            facing: The direction that the door should face. Defaults to</span>
+<span class="sd">                ``Direction.NORTH``.</span>
+<span class="sd">            open: True for an open door, False for a closed one.</span>
+<span class="sd">            right_hinge: True for a hinge on the right, False for the left.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *door_type* is not a door (its name does not end</span>
+<span class="sd">                in ``_DOOR``).</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Direction, Item, Vec3</span>
+
+<span class="sd">            world.place_door(Vec3(3, 70, 0), Item.SPRUCE_DOOR, Direction.SOUTH)</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="nb">str</span><span class="p">(</span><span class="n">door_type</span><span class="p">)</span><span class="o">.</span><span class="n">upper</span><span class="p">()</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"_DOOR"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"door_type must be a door"</span><span class="p">)</span>
@@ -814,12 +951,25 @@
 
 
 <div class="viewcode-block" id="Iwb.get_block">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.get_block">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.get_block">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">get_block</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Item</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Gets a block in the world</span>
+<span class="sd">        Get the type of the block at a position in the world.</span>
 
-<span class="sd">        :param pos: the position to get the block from</span>
+<span class="sd">        This asks the server over RCON, one block for each call. To read a</span>
+<span class="sd">        region, use :meth:`~mciwb.Iwb.scan`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            pos: The position of the block. It is rounded down to whole</span>
+<span class="sd">                blocks.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The type of the block.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            if world.get_block(Vec3(0, 70, 0)) == Item.AIR:</span>
+<span class="sd">                world.set_block(Vec3(0, 70, 0), Item.STONE)</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
 
@@ -852,24 +1002,34 @@
         <span class="k">return</span> <span class="n">report</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">o</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Iwb.save">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.save">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.save">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Save a Volume of blocks to a file. The volume can be specified in</span>
-<span class="sd">        the *vol* parameter or alternatively defaults to the current copy buffer.</span>
+<span class="sd">        Save the blocks of a region of the world to a file.</span>
 
-<span class="sd">        The file is saved in the mcwb format which is a JSON file containing</span>
-<span class="sd">        a 3d array of Item objects. If the filename ends in ``.schem`` it is</span>
-<span class="sd">        saved as a Sponge schematic instead, with the block states of stairs,</span>
-<span class="sd">        slabs and logs (see `mciwb.builders.Schematic.from_world`), which</span>
-<span class="sd">        other Minecraft tools such as WorldEdit can load.</span>
+<span class="sd">        The file is saved in the mcwb format, which is a JSON file</span>
+<span class="sd">        containing a 3D array of :class:`~mcwb.Item` names. If the filename</span>
+<span class="sd">        ends in ``.schem`` it is saved as a Sponge schematic instead, with</span>
+<span class="sd">        the block states of stairs, slabs and logs (see</span>
+<span class="sd">        :meth:`~mciwb.builders.Schematic.from_world`), which other Minecraft</span>
+<span class="sd">        tools such as WorldEdit can load.</span>
 
-<span class="sd">        The file can be loaded into a world using the `load` method.</span>
+<span class="sd">        The file can be loaded into a world with :meth:`~mciwb.Iwb.load`.</span>
 
-<span class="sd">        :param filename: the name of the file to save to</span>
-<span class="sd">        :param vol: the volume to save</span>
+<span class="sd">        Args:</span>
+<span class="sd">            filename: The name of the file to save to.</span>
+<span class="sd">            vol: The region to save. Defaults to the copy buffer that the</span>
+<span class="sd">                default player has selected (a frozen interactive feature).</span>
 
-<span class="sd">        :raises ValueError: if no *vol* is given and there is no copy buffer</span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If no *vol* is given and there is no copy buffer.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Vec3, Volume</span>
+
+<span class="sd">            vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(9, 75, 9))</span>
+<span class="sd">            world.save("tower.schem", vol)</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">vol</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="o">.</span><span class="n">start_pos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -887,7 +1047,7 @@
 
 
 <div class="viewcode-block" id="Iwb.load">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.load">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.load">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">filename</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
@@ -895,22 +1055,34 @@
         <span class="n">anchor</span><span class="p">:</span> <span class="n">Anchor3</span> <span class="o">=</span> <span class="n">Anchor3</span><span class="o">.</span><span class="n">BOTTOM_SW</span><span class="p">,</span>
     <span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Load a saved set of blocks into a location. The location can be</span>
-<span class="sd">        specified in argument *position* or alternatively defaults</span>
-<span class="sd">        to the copy buffer start position.</span>
+<span class="sd">        Load a saved set of blocks into the world.</span>
 
-<span class="sd">        The blocks are loaded from a file in the mcwb format which is a</span>
-<span class="sd">        JSON file containing a 3d array of Item objects, or from a Sponge</span>
-<span class="sd">        schematic if the filename ends in ``.schem`` (see</span>
-<span class="sd">        `mciwb.builders.Schematic`).</span>
+<span class="sd">        The blocks are loaded from a file in the mcwb format, which is a</span>
+<span class="sd">        JSON file containing a 3D array of :class:`~mcwb.Item` names, and</span>
+<span class="sd">        placed with :class:`~mcwb.Blocks`. If the filename ends in</span>
+<span class="sd">        ``.schem`` they are loaded from a Sponge schematic instead (see</span>
+<span class="sd">        :class:`~mciwb.builders.Schematic`).</span>
 
-<span class="sd">        The blocks are loaded into the world using the Blocks class.</span>
+<span class="sd">        If a player has been added, the copy buffer is then set to the</span>
+<span class="sd">        region that was loaded.</span>
 
-<span class="sd">        :param filename: the name of the file to load from</span>
-<span class="sd">        :param position: the position to load the blocks to</span>
-<span class="sd">        :param anchor: the anchor point for the blocks</span>
+<span class="sd">        Args:</span>
+<span class="sd">            filename: The name of the file to load from.</span>
+<span class="sd">            position: Where to put the blocks. Defaults to the start of the</span>
+<span class="sd">                copy buffer that the default player has selected (a frozen</span>
+<span class="sd">                interactive feature).</span>
+<span class="sd">            anchor: Which point of the loaded blocks goes at *position*.</span>
+<span class="sd">                Defaults to the bottom south west corner.</span>
 
-<span class="sd">        :raises ValueError: if no *position* is given and there is no copy buffer</span>
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If no *position* is given and there is no copy</span>
+<span class="sd">                buffer.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Anchor3, Vec3</span>
+
+<span class="sd">            world.load("tower.schem", Vec3(20, 64, 0), Anchor3.BOTTOM_NW)</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">position</span><span class="p">:</span>
             <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="o">.</span><span class="n">start_pos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
@@ -935,23 +1107,37 @@
 
 
 <div class="viewcode-block" id="Iwb.scan">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.scan">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.scan">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">scan</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">end</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockGrid</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Read the blocks between two opposite corners of a region, from the</span>
-<span class="sd">        world's files if ``world_folder`` is set, otherwise over RCON.</span>
+<span class="sd">        Read the blocks between two opposite corners of a region.</span>
 
-<span class="sd">        :param start: a corner of the region</span>
-<span class="sd">        :param end: the opposite corner of the region</span>
+<span class="sd">        The blocks are read from the world's files if ``world_folder`` is</span>
+<span class="sd">        set (after asking the server to save its changes), otherwise over</span>
+<span class="sd">        RCON one block at a time. See :func:`mciwb.render.scan`.</span>
 
-<span class="sd">        :returns: the blocks, e.g. ``world.scan(a, b).counts()`` counts them</span>
+<span class="sd">        Args:</span>
+<span class="sd">            start: A corner of the region.</span>
+<span class="sd">            end: The opposite corner of the region.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The blocks of the region, both corners included.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the region has more than 32768 blocks and has to</span>
+<span class="sd">                be read over RCON, or the world's files cannot be read.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            grid = world.scan(Vec3(0, 64, 0), Vec3(9, 75, 9))</span>
+<span class="sd">            print(grid.counts())  # {'minecraft:stone_bricks': 240, ...}</span>
 <span class="sd">        """</span>
         <span class="n">vol</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">start</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">end</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">scan</span><span class="p">(</span><span class="n">vol</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_folder</span><span class="p">,</span> <span class="n">get_client</span><span class="p">())</span></div>
 
 
 <div class="viewcode-block" id="Iwb.render">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.render">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.render">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">render</span><span class="p">(</span>
         <span class="bp">self</span><span class="p">,</span>
         <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
@@ -962,18 +1148,39 @@
         <span class="n">labels</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockGrid</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Render the region between two opposite corners to a PNG image, to</span>
-<span class="sd">        see what a build looks like. See `render_howto` for the views.</span>
+<span class="sd">        Render the region between two opposite corners to an image file.</span>
 
-<span class="sd">        :param start: a corner of the region</span>
-<span class="sd">        :param end: the opposite corner of the region</span>
-<span class="sd">        :param file: the image file to write</span>
-<span class="sd">        :param views: the views to draw: top, iso, north, south, east, west,</span>
-<span class="sd">            iso_ne, iso_nw or iso_sw; a list, or the name of one view</span>
-<span class="sd">        :param scale: pixels per block, chosen automatically by default</span>
-<span class="sd">        :param labels: add titles and world coordinate labels</span>
+<span class="sd">        This shows what a build looks like without joining the game. The</span>
+<span class="sd">        region is read with :meth:`~mciwb.Iwb.scan` and drawn with</span>
+<span class="sd">        :func:`mciwb.render.render`, which describes the views.</span>
 
-<span class="sd">        :returns: the blocks that were rendered, see `scan`</span>
+<span class="sd">        Args:</span>
+<span class="sd">            start: A corner of the region.</span>
+<span class="sd">            end: The opposite corner of the region.</span>
+<span class="sd">            file: The image file to write. The format follows the file</span>
+<span class="sd">                extension: use ``.png``.</span>
+<span class="sd">            views: The views to draw, side by side: a list of names from</span>
+<span class="sd">                :data:`mciwb.render.VIEWS` (``"top"``, ``"iso"``,</span>
+<span class="sd">                ``"north"``, ``"south"``, ``"east"``, ``"west"``,</span>
+<span class="sd">                ``"iso_ne"``, ``"iso_nw"``, ``"iso_sw"``), or the name of</span>
+<span class="sd">                one view.</span>
+<span class="sd">            scale: Pixels per block for every view. By default each view</span>
+<span class="sd">                gets its own scale, chosen to fit.</span>
+<span class="sd">            labels: Add titles, and axis labels and grid lines with world</span>
+<span class="sd">                coordinates.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The blocks that were rendered.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If a view is unknown, *scale* is less than 1, or the</span>
+<span class="sd">                region cannot be read (see :meth:`~mciwb.Iwb.scan`).</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            world.render(</span>
+<span class="sd">                Vec3(0, 64, 0), Vec3(9, 75, 9), "tower.png", views=["iso", "south"]</span>
+<span class="sd">            )</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">views</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
             <span class="n">views</span> <span class="o">=</span> <span class="p">[</span><span class="n">views</span><span class="p">]</span>
@@ -984,7 +1191,7 @@
 
 
 <div class="viewcode-block" id="Iwb.cmd">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Iwb.cmd">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.cmd">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">cmd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cmd</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expect</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
 <span class="sd">        Run any arbitrary Minecraft console command on the server.</span>
@@ -1008,13 +1215,25 @@
 <span class="sd">        ``setblock``, ``tp`` to a fixed place, ``gamerule ...``, but not</span>
 <span class="sd">        ``give`` or ``summon``).</span>
 
-<span class="sd">        :param cmd: the command to run, without the leading slash</span>
-<span class="sd">            e.g. "time set day"</span>
-<span class="sd">        :param expect: a regular expression that the reply must contain,</span>
-<span class="sd">            e.g. ``r"Game rule \\S+ is currently set to \\S+"``</span>
+<span class="sd">        Args:</span>
+<span class="sd">            cmd: The command to run, without the leading slash, for example</span>
+<span class="sd">                ``"time set day"``.</span>
+<span class="sd">            expect: A regular expression that the reply must contain, for</span>
+<span class="sd">                example ``r"Game rule \\S+ is currently set to \\S+"``. See</span>
+<span class="sd">                :func:`~mciwb.threads.retry_command` for how the command is</span>
+<span class="sd">                sent again.</span>
 
-<span class="sd">        :returns: the server's response. With *expect*, just the part of it</span>
-<span class="sd">            that matched, or the whole response if it never matched</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The server's response. With *expect*, just the part of it that</span>
+<span class="sd">            matched, or the whole response if it never matched.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            world.cmd("time set day")</span>
+<span class="sd">            reply = world.cmd(</span>
+<span class="sd">                "gamerule advance_time",</span>
+<span class="sd">                expect=r"Game rule \\S+ is currently set to \\S+",</span>
+<span class="sd">            )</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
         <span class="k">if</span> <span class="n">expect</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>

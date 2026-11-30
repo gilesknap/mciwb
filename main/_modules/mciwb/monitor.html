@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.monitor &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.monitor &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,8 +459,8 @@
                   
   <h1>Source code for mciwb.monitor</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Thread functions for running any background tasks. Primarily used for</span>
-<span class="sd">monitoring the state of objects in Minecraft.</span>
+<span class="sd">Background threads that call functions repeatedly, mostly to watch the</span>
+<span class="sd">state of things in the Minecraft world.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">threading</span>
@@ -480,33 +479,76 @@
 
 
 <div class="viewcode-block" id="Monitor">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Monitor">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Monitor</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    A class to provide threads for monitoring. Each thread maintains a</span>
-<span class="sd">    list of functions to call repeatedly.</span>
+<span class="sd">    A background thread that calls a list of functions again and again.</span>
 
-<span class="sd">    Each thread has its own Client object for parallel</span>
-<span class="sd">    execution of Minecraft server functions.</span>
+<span class="sd">    The thread calls each of its functions in turn, sleeps for *poll_rate*</span>
+<span class="sd">    seconds, and repeats until the monitor is stopped. It is made with</span>
+<span class="sd">    :func:`~mciwb.new_thread`, so it has its own connection to the server,</span>
+<span class="sd">    and the functions use it without doing anything special: any call that</span>
+<span class="sd">    goes through :func:`~mciwb.get_client` or :func:`~mciwb.get_world`</span>
+<span class="sd">    works. The thread that creates (or starts) the monitor must have a</span>
+<span class="sd">    client itself, as the new connection copies its details.</span>
 
-<span class="sd">    :param func: a function to call in the Monitor thread</span>
-<span class="sd">    :param params: parameters to pass to the above function. Note that</span>
-<span class="sd">        *func* and *params* can be None, () in which case you must use</span>
-<span class="sd">        `add_poller_func` to add functions to be called.</span>
-<span class="sd">    :param once: if True, stop polling after first poll - use for a single</span>
-<span class="sd">                background operation</span>
-<span class="sd">    :param name: name of the thread</span>
-<span class="sd">    :param poll_rate: rate at which to poll the functions</span>
-<span class="sd">    :param start: if True, start the thread immediately</span>
+<span class="sd">    An exception in a function does not stop the monitor. The rest of that</span>
+<span class="sd">    round is skipped (with no sleep) and the next round starts:</span>
+
+<span class="sd">    - a :exc:`~mciwb.PlayerNotInWorldError` is logged as a warning, and the</span>
+<span class="sd">      monitor waits :attr:`~mciwb.Monitor.player_missing_backoff` seconds</span>
+<span class="sd">      before the next round, as the player may come back</span>
+<span class="sd">    - a timeout of the connection is logged as a warning</span>
+<span class="sd">    - anything else is logged as an error with its traceback</span>
+
+<span class="sd">    Only a lost connection to the server (a :exc:`BrokenPipeError`) stops</span>
+<span class="sd">    the monitor.</span>
+
+<span class="sd">    The threads are daemon threads, so they do not keep a script running:</span>
+<span class="sd">    a script that only starts monitors exits at once, and must wait for as</span>
+<span class="sd">    long as it wants them to run. Call :meth:`~mciwb.Monitor.stop_all`</span>
+<span class="sd">    before exiting.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        func: A function to call in the monitor's thread. If None, the</span>
+<span class="sd">            monitor starts with no functions: add them with</span>
+<span class="sd">            :meth:`~mciwb.Monitor.add_poller_func`.</span>
+<span class="sd">        params: The positional arguments to pass to *func*.</span>
+<span class="sd">        once: If True, call the functions once only and then stop. Use</span>
+<span class="sd">            this to run one task in the background.</span>
+<span class="sd">        name: The name of the monitor and of its thread. Defaults to</span>
+<span class="sd">            ``"Monitor0"``, ``"Monitor1"`` and so on.</span>
+<span class="sd">        poll_rate: How long to sleep between rounds of calls, in seconds.</span>
+<span class="sd">        start: If True, start the thread at once. If False, call</span>
+<span class="sd">            :meth:`~mciwb.Monitor.start_poller` to start it.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from time import sleep</span>
+
+<span class="sd">        from mciwb.imports import Item, Monitor, Vec3, get_world</span>
+
+<span class="sd">        world = get_world()</span>
+
+<span class="sd">        def flash(pos: Vec3) -&gt; None:</span>
+<span class="sd">            lit = world.get_block(pos) == Item.GLOWSTONE</span>
+<span class="sd">            world.set_block(pos, Item.STONE if lit else Item.GLOWSTONE)</span>
+
+<span class="sd">        Monitor(flash, params=(Vec3(0, 70, 0),), name="flasher", poll_rate=1)</span>
+<span class="sd">        sleep(30)</span>
+<span class="sd">        Monitor.stop_named("flasher")</span>
 <span class="sd">    """</span>
 
     <span class="n">monitor_num</span> <span class="o">=</span> <span class="mi">0</span>
+    <span class="c1">#: The monitors of this process whose threads are running (or about to</span>
+    <span class="c1">#: stop). A monitor is added when it starts and taken out when it stops.</span>
     <span class="n">monitors</span><span class="p">:</span> <span class="n">ClassVar</span><span class="p">[</span><span class="nb">list</span><span class="p">[</span><span class="s2">"Monitor"</span><span class="p">]]</span> <span class="o">=</span> <span class="p">[]</span>
     <span class="c1"># protects the monitors list, which the monitor threads also modify</span>
     <span class="n">_lock</span> <span class="o">=</span> <span class="n">threading</span><span class="o">.</span><span class="n">Lock</span><span class="p">()</span>
 
-    <span class="c1"># seconds to wait before polling again after the player has gone missing</span>
-    <span class="c1"># (e.g. while they respawn, change dimension or briefly disconnect)</span>
+    <span class="c1">#: Seconds to wait before polling again after a function raised</span>
+    <span class="c1">#: :exc:`~mciwb.PlayerNotInWorldError`, which happens while the player</span>
+    <span class="c1">#: respawns, changes dimension or is briefly disconnected.</span>
     <span class="n">player_missing_backoff</span> <span class="o">=</span> <span class="mf">5.0</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -522,15 +564,21 @@
             <span class="n">name</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"Monitor</span><span class="si">{</span><span class="n">Monitor</span><span class="o">.</span><span class="n">monitor_num</span><span class="si">}</span><span class="s2">"</span>
             <span class="n">Monitor</span><span class="o">.</span><span class="n">monitor_num</span> <span class="o">+=</span> <span class="mi">1</span>
 
-        <span class="c1"># pollers is a list of functions, param tuples. It may be initialized</span>
-        <span class="c1"># with a single function passed in func, params</span>
+        <span class="c1">#: The functions that the thread calls, each with the tuple of</span>
+        <span class="c1">#: arguments to pass to it, in the order they are called. Emptied</span>
+        <span class="c1">#: when the monitor stops.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pollers</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="n">CallbackFunction</span><span class="p">,</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]]]</span> <span class="o">=</span> <span class="p">(</span>
             <span class="p">[]</span> <span class="k">if</span> <span class="n">func</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="p">[(</span><span class="n">func</span><span class="p">,</span> <span class="n">params</span><span class="p">)]</span>
         <span class="p">)</span>
 
+        <span class="c1">#: The name of the monitor, which is also the name of its thread.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="c1">#: True if the monitor stops after calling its functions once.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">once</span> <span class="o">=</span> <span class="n">once</span>
+        <span class="c1">#: Seconds to sleep between rounds of calls. May be changed while</span>
+        <span class="c1">#: the monitor is running.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">poll_rate</span> <span class="o">=</span> <span class="n">poll_rate</span>
+        <span class="c1">#: The monitor's thread, or None when it is not running.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">poll_thread</span><span class="p">:</span> <span class="n">threading</span><span class="o">.</span><span class="n">Thread</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_polling</span> <span class="o">=</span> <span class="kc">False</span>
 
@@ -538,10 +586,18 @@
             <span class="bp">self</span><span class="o">.</span><span class="n">start_poller</span><span class="p">()</span>
 
 <div class="viewcode-block" id="Monitor.start_poller">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Monitor.start_poller">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor.start_poller">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">start_poller</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Begin polling the functions in the pollers list</span>
+<span class="sd">        Start the monitor's thread, which calls the functions repeatedly.</span>
+
+<span class="sd">        Only needed for a monitor created with ``start=False``, or to start</span>
+<span class="sd">        a monitor again after it has stopped (add its functions again</span>
+<span class="sd">        first, as stopping empties the list). Does nothing if the monitor</span>
+<span class="sd">        has a thread already.</span>
+
+<span class="sd">        Call this from a thread that has a client, such as the main thread</span>
+<span class="sd">        of a script: the new thread connects to the same server.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">poll_thread</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">log</span><span class="o">.</span><span class="n">debug</span><span class="p">(</span><span class="sa">f</span><span class="s2">"starting polling thread </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
@@ -593,13 +649,17 @@
                 <span class="bp">self</span><span class="o">.</span><span class="n">monitors</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Monitor.add_poller_func">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Monitor.add_poller_func">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor.add_poller_func">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_poller_func</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">:</span> <span class="n">CallbackFunction</span><span class="p">,</span> <span class="n">params</span><span class="p">:</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Any</span><span class="p">,</span> <span class="o">...</span><span class="p">]</span> <span class="o">=</span> <span class="p">()):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Add a function to the pollers list</span>
+<span class="sd">        Add a function to those that the monitor calls.</span>
 
-<span class="sd">        :param func: function to add</span>
-<span class="sd">        :param params: parameters to pass to the function</span>
+<span class="sd">        It is called after the functions already in the list, starting</span>
+<span class="sd">        with the next round if the monitor is running.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            func: The function to add.</span>
+<span class="sd">            params: The positional arguments to pass to *func*.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pollers</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">func</span><span class="p">,</span> <span class="n">params</span><span class="p">))</span></div>
 
@@ -607,12 +667,17 @@
     <span class="c1"># TODO: consider using a dict or indexing pollers in some fashion</span>
     <span class="c1"># currently this does not support 2 calls to same function</span>
 <div class="viewcode-block" id="Monitor.remove_poller_func">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Monitor.remove_poller_func">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor.remove_poller_func">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">remove_poller_func</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">func</span><span class="p">:</span> <span class="n">CallbackFunction</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Remove a function from the pollers list</span>
+<span class="sd">        Remove a function from those that the monitor calls.</span>
 
-<span class="sd">        :param func: function to remove</span>
+<span class="sd">        If the function was added more than once, only its first entry is</span>
+<span class="sd">        removed. If it is not in the list, an error is logged and nothing</span>
+<span class="sd">        else happens.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            func: The function to remove.</span>
 <span class="sd">        """</span>
         <span class="k">for</span> <span class="n">t</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">pollers</span><span class="p">:</span>
             <span class="n">f</span><span class="p">,</span> <span class="n">_params</span> <span class="o">=</span> <span class="n">t</span>
@@ -624,14 +689,17 @@
 
 
 <div class="viewcode-block" id="Monitor.stop_all">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Monitor.stop_all">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor.stop_all">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stop_all</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">timeout</span><span class="p">:</span> <span class="nb">float</span> <span class="o">=</span> <span class="mf">5.0</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop all instances of Monitor and tidy up. Call this before exiting</span>
-<span class="sd">        the program so that background work is finished cleanly.</span>
+<span class="sd">        Stop every running monitor and wait for their threads to finish.</span>
 
-<span class="sd">        :param timeout: seconds to wait for each thread to finish</span>
+<span class="sd">        Call this before exiting the program so that background work is</span>
+<span class="sd">        finished cleanly.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            timeout: The most seconds to wait for each thread to finish.</span>
 <span class="sd">        """</span>
         <span class="k">with</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
             <span class="n">monitors</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">monitors</span><span class="p">)</span>
@@ -646,20 +714,35 @@
 
 
 <div class="viewcode-block" id="Monitor.stop">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Monitor.stop">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor.stop">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop this instance of Monitor</span>
+<span class="sd">        Ask this monitor to stop.</span>
+
+<span class="sd">        This returns at once. The thread finishes the round of calls that</span>
+<span class="sd">        it is in (and its sleep), then exits, empties</span>
+<span class="sd">        :attr:`~mciwb.Monitor.pollers` and takes the monitor out of</span>
+<span class="sd">        :attr:`~mciwb.Monitor.monitors`. Calling it from one of the</span>
+<span class="sd">        monitor's own functions is fine. Use</span>
+<span class="sd">        :meth:`~mciwb.Monitor.stop_all` to wait for threads to finish.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_polling</span> <span class="o">=</span> <span class="kc">False</span></div>
 
 
 <div class="viewcode-block" id="Monitor.stop_named">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Monitor.stop_named">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor.stop_named">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stop_named</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop a named instance of Monitor</span>
+<span class="sd">        Ask every running monitor with the given name to stop.</span>
+
+<span class="sd">        Like :meth:`~mciwb.Monitor.stop`, this does not wait for the</span>
+<span class="sd">        threads to finish, but the monitors are taken out of</span>
+<span class="sd">        :attr:`~mciwb.Monitor.monitors` at once. Does nothing if no running</span>
+<span class="sd">        monitor has the name.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name given to the monitor when it was created.</span>
 <span class="sd">        """</span>
         <span class="k">with</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_lock</span><span class="p">:</span>
             <span class="n">matches</span> <span class="o">=</span> <span class="p">[</span><span class="n">m</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">monitors</span> <span class="k">if</span> <span class="n">m</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">]</span>

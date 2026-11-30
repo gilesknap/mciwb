@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.schematic &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.builders.schematic &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,18 +459,23 @@
                   
   <h1>Source code for mciwb.builders.schematic</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Sponge schematic (``.schem``) files: the format that WorldEdit, Litematica</span>
-<span class="sd">and most other Minecraft tools exchange structures in.</span>
+<span class="sd">Schematics: boxes of blocks to copy, turn, paste, save and load.</span>
 
-<span class="sd">A `Schematic` holds a box of block states in memory, indexed</span>
-<span class="sd">``blocks[x][y][z]`` from its bottom north west corner, like the cuboids of</span>
-<span class="sd">``mcwb.Item`` that ``grab`` returns and ``Blocks`` renders. It can be grabbed from</span>
-<span class="sd">the world, pasted into it, converted to and from those cuboids, rotated and</span>
-<span class="sd">mirrored, and loaded from and saved to files.</span>
+<span class="sd">A :class:`~mciwb.builders.Schematic` holds a box of block states in memory,</span>
+<span class="sd">indexed ``blocks[x][y][z]`` from its bottom north west corner, like the</span>
+<span class="sd">cuboids of :class:`~mcwb.Item` that ``grab`` returns and</span>
+<span class="sd">:class:`~mcwb.Blocks` renders. It can be read from the world, pasted into</span>
+<span class="sd">it, converted to and from those cuboids, rotated and mirrored, and loaded</span>
+<span class="sd">from and saved to files. Unlike a cuboid of :class:`~mcwb.Item`, it keeps</span>
+<span class="sd">block states, so stairs, slabs and logs still face the right way after a</span>
+<span class="sd">copy or a turn.</span>
 
-<span class="sd">The specification of the format is at</span>
+<span class="sd">The files are Sponge schematics (``.schem``): the format that WorldEdit,</span>
+<span class="sd">Litematica and most other Minecraft tools exchange structures in. The</span>
+<span class="sd">specification of the format is at</span>
 <span class="sd">https://github.com/SpongePowered/Schematic-Specification. Files are written</span>
-<span class="sd">in version 3, versions 2 and 3 can be read.</span>
+<span class="sd">in version 3, and versions 2 and 3 can be read. They are NBT files, read</span>
+<span class="sd">and written with :mod:`mciwb.builders.nbtfile`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -580,27 +584,49 @@
 
 
 <div class="viewcode-block" id="Schematic">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Schematic</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    A box of blocks with their block states, e.g. to save to, or load from,</span>
-<span class="sd">    a Sponge schematic ``.schem`` file.</span>
+<span class="sd">    A box of blocks with their block states.</span>
 
-<span class="sd">    For example, copy a building with its stairs and slabs facing the right</span>
-<span class="sd">    way, turned a quarter turn clockwise::</span>
+<span class="sd">    Make one with :meth:`~mciwb.builders.Schematic.from_world`,</span>
+<span class="sd">    :meth:`~mciwb.builders.Schematic.from_cuboid` or</span>
+<span class="sd">    :meth:`~mciwb.builders.Schematic.load`, or from an array of your own.</span>
+<span class="sd">    :meth:`~mciwb.builders.Schematic.rotate` and</span>
+<span class="sd">    :meth:`~mciwb.builders.Schematic.mirror` return a new schematic and</span>
+<span class="sd">    leave this one as it was.</span>
 
+<span class="sd">    Block entity data (the contents of a chest, the text of a sign) can be</span>
+<span class="sd">    held in two ways, which behave differently. Data in</span>
+<span class="sd">    :attr:`~mciwb.builders.Schematic.block_entities`, where a file keeps</span>
+<span class="sd">    it, is saved but not pasted. Data in the</span>
+<span class="sd">    :attr:`~mciwb.builders.BlockState.nbt` of a block state is pasted, but</span>
+<span class="sd">    such a schematic cannot be saved.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        blocks: A 3D numpy array of :class:`~mciwb.builders.BlockState`,</span>
+<span class="sd">            indexed ``[x, y, z]``. It is used as it is, not copied.</span>
+<span class="sd">        block_entities: The block entities, as Sponge BlockEntity</span>
+<span class="sd">            compounds. Defaults to none.</span>
+<span class="sd">        offset: The Sponge ``Offset`` to save in a file.</span>
+<span class="sd">        metadata: The Sponge ``Metadata`` compound. Defaults to empty.</span>
+<span class="sd">        data_version: The Minecraft data version that the blocks are from.</span>
+<span class="sd">            Defaults to :data:`~mciwb.builders.DATA_VERSION`.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *blocks* is not 3 dimensional, or one of its sides</span>
+<span class="sd">            has no blocks.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Schematic, Vec3, Volume</span>
+
+<span class="sd">        # copy a building with its stairs and slabs facing the right way,</span>
+<span class="sd">        # and paste it turned a quarter turn clockwise</span>
+<span class="sd">        corner1, corner2 = Vec3(0, 64, 0), Vec3(8, 72, 6)</span>
 <span class="sd">        house = Schematic.from_world(Volume.from_corners(corner1, corner2))</span>
 <span class="sd">        house.save("house.schem")</span>
 <span class="sd">        Schematic.load("house.schem").rotate(1).paste(Vec3(100, 64, 0))</span>
-
-<span class="sd">    :ivar blocks: a 3D numpy array of `BlockState`, indexed ``[x][y][z]``</span>
-<span class="sd">    :ivar block_entities: the block entities (chests, signs ...) from a</span>
-<span class="sd">        file, as Sponge BlockEntity compounds (``Pos``, ``Id``, ``Data``).</span>
-<span class="sd">        These are kept when saving, but not pasted into the world</span>
-<span class="sd">    :ivar offset: the Sponge ``Offset`` of the file, kept when saving, but</span>
-<span class="sd">        not used when pasting</span>
-<span class="sd">    :ivar metadata: the Sponge ``Metadata`` compound (``Name``, ``Author``...)</span>
-<span class="sd">    :ivar data_version: the Minecraft data version that the blocks are from</span>
 <span class="sd">    """</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
@@ -614,15 +640,29 @@
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="k">if</span> <span class="n">blocks</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span> <span class="ow">or</span> <span class="mi">0</span> <span class="ow">in</span> <span class="n">blocks</span><span class="o">.</span><span class="n">shape</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"blocks must be a 3D array with no empty sides"</span><span class="p">)</span>
+        <span class="c1">#: The blocks, as a 3D numpy array of</span>
+        <span class="c1">#: :class:`~mciwb.builders.BlockState` indexed ``[x, y, z]``.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span> <span class="o">=</span> <span class="n">blocks</span>
+        <span class="c1">#: The block entities (chests, signs and so on) from a file, as</span>
+        <span class="c1">#: Sponge BlockEntity compounds: dictionaries with ``Pos`` (the</span>
+        <span class="c1">#: position in the schematic), ``Id`` and ``Data``. They are kept</span>
+        <span class="c1">#: when saving and moved by</span>
+        <span class="c1">#: :meth:`~mciwb.builders.Schematic.rotate` and</span>
+        <span class="c1">#: :meth:`~mciwb.builders.Schematic.mirror`, but are not pasted</span>
+        <span class="c1">#: into the world.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">block_entities</span> <span class="o">=</span> <span class="n">block_entities</span> <span class="ow">or</span> <span class="p">[]</span>
+        <span class="c1">#: The Sponge ``Offset`` of the file, kept when saving, but not</span>
+        <span class="c1">#: used when pasting.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">offset</span> <span class="o">=</span> <span class="n">offset</span>
+        <span class="c1">#: The Sponge ``Metadata`` compound (``Name``, ``Author`` and so</span>
+        <span class="c1">#: on), kept when saving.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">metadata</span> <span class="o">=</span> <span class="n">metadata</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="c1">#: The Minecraft data version that the blocks are from.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">data_version</span> <span class="o">=</span> <span class="n">data_version</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">size</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
-<span class="w">        </span><span class="sd">"""The size of the schematic, as (width x, height y, length z)"""</span>
+<span class="w">        </span><span class="sd">"""The size of the schematic in blocks, as (width x, height y, length z)."""</span>
         <span class="k">return</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">shape</span><span class="p">)</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
@@ -631,19 +671,47 @@
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">palette</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">BlockState</span><span class="p">]:</span>
-<span class="w">        </span><span class="sd">"""The different block states in the schematic"""</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        The different block states in the schematic.</span>
+
+<span class="sd">        A new list each time, with each state once, in the order that the</span>
+<span class="sd">        states first appear in :attr:`~mciwb.builders.Schematic.blocks`</span>
+<span class="sd">        (x slowest, z fastest).</span>
+<span class="sd">        """</span>
         <span class="k">return</span> <span class="nb">list</span><span class="p">(</span><span class="nb">dict</span><span class="o">.</span><span class="n">fromkeys</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">ravel</span><span class="p">()))</span>
 
     <span class="c1"># conversions #############################################################</span>
 
 <div class="viewcode-block" id="Schematic.from_cuboid">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.from_cuboid">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.from_cuboid">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_cuboid</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">cuboid</span><span class="p">:</span> <span class="n">Sequence</span><span class="p">[</span><span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Schematic</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Make a schematic from a 3D list (or numpy array) of blocks indexed</span>
-<span class="sd">        ``[x][y][z]``, e.g. from ``grab`` or ``load_items``. The blocks may be</span>
-<span class="sd">        ``Item``, block state strings or `BlockState`.</span>
+<span class="sd">        Make a schematic from a 3D list or array of blocks.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            cuboid: The blocks, indexed ``[x][y][z]``: a ``Cuboid`` from</span>
+<span class="sd">                ``grab`` or ``load_items``, or any 3D list or numpy array</span>
+<span class="sd">                of :class:`~mcwb.Item`, block state strings or</span>
+<span class="sd">                :class:`~mciwb.builders.BlockState`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The schematic.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *cuboid* is not 3 dimensional, one of its sides</span>
+<span class="sd">                has no blocks, or a string in it is not a valid block</span>
+<span class="sd">                state.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Item, Schematic, Vec3</span>
+
+<span class="sd">            # 2 blocks along x, 1 high, 2 along z</span>
+<span class="sd">            pad = Schematic.from_cuboid(</span>
+<span class="sd">                [[[Item.STONE, Item.GOLD_BLOCK]], [["oak_slab[type=top]", "air"]]]</span>
+<span class="sd">            )</span>
+<span class="sd">            pad.paste(Vec3(0, 70, 0))</span>
 <span class="sd">        """</span>
         <span class="n">items</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cuboid</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
         <span class="k">if</span> <span class="n">items</span><span class="o">.</span><span class="n">ndim</span> <span class="o">!=</span> <span class="mi">3</span><span class="p">:</span>
@@ -652,13 +720,19 @@
 
 
 <div class="viewcode-block" id="Schematic.to_cuboid">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.to_cuboid">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.to_cuboid">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">to_cuboid</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        The blocks as a 3D list of ``Item`` indexed ``[x][y][z]``, for use with</span>
-<span class="sd">        ``Blocks`` or ``save_items``. This loses the block states.</span>
+<span class="sd">        Convert the blocks to a 3D list of items, losing their block states.</span>
 
-<span class="sd">        :raises ValueError: if a block is not in ``Item`` e.g. a modded block</span>
+<span class="sd">        Returns:</span>
+<span class="sd">            The blocks as a 3D list of :class:`~mcwb.Item` indexed</span>
+<span class="sd">            ``[x][y][z]``, for use with :class:`~mcwb.Blocks` or</span>
+<span class="sd">            ``save_items``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If a block is not in :class:`~mcwb.Item`, such as a</span>
+<span class="sd">                block from a mod or from a newer Minecraft release.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="n">np</span><span class="o">.</span><span class="n">vectorize</span><span class="p">(</span><span class="k">lambda</span> <span class="n">state</span><span class="p">:</span> <span class="n">state</span><span class="o">.</span><span class="n">item</span><span class="p">,</span> <span class="n">otypes</span><span class="o">=</span><span class="p">[</span><span class="nb">object</span><span class="p">])(</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span>
@@ -666,22 +740,44 @@
 
 
 <div class="viewcode-block" id="Schematic.from_world">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.from_world">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.from_world">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">from_world</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">volume</span><span class="p">:</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">states</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">True</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Schematic</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Read the blocks in a Volume of the world.</span>
+<span class="sd">        Read the blocks in a box of the world.</span>
 
 <span class="sd">        Reading is slow: one RCON command for each block, and when *states*</span>
 <span class="sd">        is True a few more for each stairs, slab and log-like block, to find</span>
-<span class="sd">        its ``facing``, ``half``, ``shape``, ``type`` or ``axis``. Other block</span>
-<span class="sd">        states (e.g. the facing of a door or a furnace) can not be read</span>
-<span class="sd">        back, and those blocks take their default state. Block entity data</span>
-<span class="sd">        (e.g. chest contents) is not read either. Some blocks read back as</span>
-<span class="sd">        a related block, e.g. a wall torch as a torch, see ``get_block``.</span>
+<span class="sd">        its ``facing``, ``half``, ``shape``, ``type`` or ``axis``. Other</span>
+<span class="sd">        block states, such as the facing of a door or a furnace, cannot be</span>
+<span class="sd">        read back, and those blocks take their default state. Block entity</span>
+<span class="sd">        data, such as the contents of a chest, is not read either. Some</span>
+<span class="sd">        blocks read back as a related block: a wall torch as a torch, and a</span>
+<span class="sd">        wall sign as a sign.</span>
 
-<span class="sd">        :param volume: the box of the world to read</span>
-<span class="sd">        :param states: read the block states of stairs, slabs and logs</span>
+<span class="sd">        Uses the RCON client of the current thread, from</span>
+<span class="sd">        :func:`~mciwb.get_client`. The box must be in loaded chunks.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            volume: The box of the world to read.</span>
+<span class="sd">            states: Whether to read the block states of stairs, slabs and</span>
+<span class="sd">                log-like blocks. If False, every block takes its default</span>
+<span class="sd">                state, which is quicker.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The schematic, with ``blocks[0][0][0]`` at the bottom north</span>
+<span class="sd">            west corner of *volume*.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If a position is not in a loaded chunk, or holds a</span>
+<span class="sd">                block that is not in :class:`~mcwb.Item`.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Schematic, Vec3, Volume</span>
+
+<span class="sd">            box = Volume.from_corners(Vec3(0, 64, 0), Vec3(8, 72, 6))</span>
+<span class="sd">            house = Schematic.from_world(box)</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
         <span class="n">blocks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">empty</span><span class="p">(</span><span class="n">volume</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">i_tuple</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="nb">object</span><span class="p">)</span>
@@ -704,19 +800,40 @@
 
 
 <div class="viewcode-block" id="Schematic.paste">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.paste">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.paste">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">paste</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">position</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">air</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Place the blocks in the world, with the schematic's bottom north west</span>
-<span class="sd">        corner (``blocks[0][0][0]``) at *position*. Uses one ``fill`` for</span>
-<span class="sd">        each rectangle of the same block state in each layer, bottom layer</span>
-<span class="sd">        first.</span>
+<span class="sd">        Place the blocks in the world.</span>
 
-<span class="sd">        :param position: where to put the bottom north west corner</span>
-<span class="sd">        :param air: if True, also place the air blocks, clearing whatever is</span>
-<span class="sd">            in the box. If False, leave the world unchanged where the</span>
-<span class="sd">            schematic has air</span>
-<span class="sd">        :returns: the box that the schematic covers in the world</span>
+<span class="sd">        The blocks are placed a layer at a time, bottom layer first, with</span>
+<span class="sd">        :meth:`Placer.layer &lt;mciwb.builders.Placer.layer&gt;`: one command for</span>
+<span class="sd">        each rectangle of the same block state. A block state that carries</span>
+<span class="sd">        block entity data (:attr:`~mciwb.builders.BlockState.nbt`) is placed</span>
+<span class="sd">        with it. The :attr:`~mciwb.builders.Schematic.block_entities` are</span>
+<span class="sd">        not placed: if there are any, a warning is logged.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            position: Where to put the schematic's bottom north west corner</span>
+<span class="sd">                (``blocks[0][0][0]``). Rounded down to a whole block.</span>
+<span class="sd">            air: If True, also place the air blocks, clearing whatever is in</span>
+<span class="sd">                the box. If False, leave the world unchanged where the</span>
+<span class="sd">                schematic has air.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The box that the schematic covers in the world, whether or not</span>
+<span class="sd">            every block in it was placed.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.builders.BuildError: If the server rejects a command, for</span>
+<span class="sd">                example for an unknown block or an unloaded chunk. The</span>
+<span class="sd">                layers below the one that failed stay in the world.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Schematic, Vec3</span>
+
+<span class="sd">            house = Schematic.load("house.schem")</span>
+<span class="sd">            box = house.paste(Vec3(100, 64, 0), air=True)</span>
 <span class="sd">        """</span>
         <span class="n">position</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">position</span><span class="p">)</span><span class="o">.</span><span class="n">with_ints</span><span class="p">()</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">block_entities</span><span class="p">:</span>
@@ -765,13 +882,34 @@
         <span class="p">)</span>
 
 <div class="viewcode-block" id="Schematic.rotate">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.rotate">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.rotate">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">rotate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">steps</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Schematic</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        A copy of the schematic turned about the Y axis by *steps* quarter</span>
-<span class="sd">        turns clockwise, viewed from above (so a stairs block facing north</span>
-<span class="sd">        faces east after one step). See `BlockState.rotate` for the block</span>
-<span class="sd">        states that turn with it.</span>
+<span class="sd">        Make a copy of the schematic turned about the y axis.</span>
+
+<span class="sd">        The blocks move, and each block state turns too: see</span>
+<span class="sd">        :meth:`BlockState.rotate &lt;mciwb.builders.BlockState.rotate&gt;` for the</span>
+<span class="sd">        properties that are updated. The ``Pos`` of each of the</span>
+<span class="sd">        :attr:`~mciwb.builders.Schematic.block_entities` moves with its</span>
+<span class="sd">        block, but their data is not changed. The</span>
+<span class="sd">        :attr:`~mciwb.builders.Schematic.offset` is kept as it is.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            steps: The number of quarter turns clockwise, viewed from above,</span>
+<span class="sd">                so that a stairs block facing north faces east after one</span>
+<span class="sd">                step. Negative numbers turn anticlockwise.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The turned schematic. After an odd number of steps its x and z</span>
+<span class="sd">            sizes are swapped. After a whole number of full turns it is</span>
+<span class="sd">            this schematic itself, not a copy.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Schematic, Vec3</span>
+
+<span class="sd">            house = Schematic.load("house.schem")</span>
+<span class="sd">            house.rotate(2).paste(Vec3(100, 64, 0))   # facing the other way</span>
 <span class="sd">        """</span>
         <span class="n">steps</span> <span class="o">%=</span> <span class="mi">4</span>
         <span class="n">result</span> <span class="o">=</span> <span class="bp">self</span>
@@ -788,11 +926,35 @@
 
 
 <div class="viewcode-block" id="Schematic.mirror">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.mirror">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.mirror">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">mirror</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">axis</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Schematic</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        A mirror image copy of the schematic: ``"x"`` swaps east and west,</span>
-<span class="sd">        ``"z"`` swaps north and south. See `BlockState.mirror`.</span>
+<span class="sd">        Make a mirror image copy of the schematic.</span>
+
+<span class="sd">        The blocks move, and each block state is mirrored too: see</span>
+<span class="sd">        :meth:`BlockState.mirror &lt;mciwb.builders.BlockState.mirror&gt;` for the</span>
+<span class="sd">        properties that are updated. The ``Pos`` of each of the</span>
+<span class="sd">        :attr:`~mciwb.builders.Schematic.block_entities` moves with its</span>
+<span class="sd">        block, but their data is not changed. The</span>
+<span class="sd">        :attr:`~mciwb.builders.Schematic.offset` is kept as it is.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            axis: The axis to mirror along: ``"x"`` swaps east and west,</span>
+<span class="sd">                ``"z"`` swaps north and south.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The mirrored schematic.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If *axis* is not ``"x"`` or ``"z"``.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Schematic, Vec3</span>
+
+<span class="sd">            wing = Schematic.load("wing.schem")</span>
+<span class="sd">            wing.paste(Vec3(100, 64, 0))</span>
+<span class="sd">            wing.mirror("x").paste(Vec3(120, 64, 0))</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">axis</span> <span class="ow">not</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"x"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">):</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"axis must be 'x' or 'z'"</span><span class="p">)</span>
@@ -814,11 +976,32 @@
     <span class="c1"># files ###################################################################</span>
 
 <div class="viewcode-block" id="Schematic.load">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.load">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.load">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">load</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Schematic</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Load a Sponge schematic file (version 2 or 3).</span>
+<span class="sd">        Load a Sponge schematic file, version 2 or 3.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            filename: The file to read, usually a ``.schem`` file. It may</span>
+<span class="sd">                be gzip compressed (as they normally are) or not.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The schematic, with the file's block entities, offset, metadata</span>
+<span class="sd">            and data version.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the file is not NBT, is not a Sponge schematic</span>
+<span class="sd">                of version 2 or 3, or does not hold as many blocks as its</span>
+<span class="sd">                size says.</span>
+<span class="sd">            OSError: If the file cannot be read.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Schematic</span>
+
+<span class="sd">            house = Schematic.load("house.schem")</span>
+<span class="sd">            print(house.size, house.palette)</span>
 <span class="sd">        """</span>
         <span class="n">_</span><span class="p">,</span> <span class="n">root</span> <span class="o">=</span> <span class="n">load_nbt</span><span class="p">(</span><span class="n">filename</span><span class="p">)</span>
         <span class="k">if</span> <span class="s2">"Schematic"</span> <span class="ow">in</span> <span class="n">root</span><span class="p">:</span>  <span class="c1"># version 3 nests everything in 'Schematic'</span>
@@ -857,14 +1040,31 @@
 
 
 <div class="viewcode-block" id="Schematic.save">
-<a class="viewcode-back" href="../../../_api/mciwb.builders.html#mciwb.builders.Schematic.save">[docs]</a>
+<a class="viewcode-back" href="../../../reference/api/builders/schematic.html#mciwb.builders.Schematic.save">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">save</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">filename</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Save as a Sponge schematic version 3 file (``.schem``).</span>
+<span class="sd">        Save as a Sponge schematic version 3 file.</span>
 
-<span class="sd">        :raises ValueError: if a block state carries block entity data</span>
-<span class="sd">            (``BlockState.nbt``): a Sponge palette holds block states only,</span>
-<span class="sd">            and its block entities are NBT compounds in ``block_entities``</span>
+<span class="sd">        The file is gzip compressed NBT. An existing file is replaced.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            filename: The file to write, usually named ``.schem``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If a block state carries block entity data</span>
+<span class="sd">                (:attr:`~mciwb.builders.BlockState.nbt`): a Sponge palette</span>
+<span class="sd">                holds block states only, and its block entities are NBT</span>
+<span class="sd">                compounds in</span>
+<span class="sd">                :attr:`~mciwb.builders.Schematic.block_entities`. Also if a</span>
+<span class="sd">                side of the schematic is longer than 65535 blocks.</span>
+<span class="sd">            OSError: If the file cannot be written.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Schematic, Vec3, Volume</span>
+
+<span class="sd">            box = Volume.from_corners(Vec3(0, 64, 0), Vec3(8, 72, 6))</span>
+<span class="sd">            Schematic.from_world(box).save("house.schem")</span>
 <span class="sd">        """</span>
         <span class="n">palette</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="n">BlockState</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="n">ordered</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">blocks</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">)</span><span class="o">.</span><span class="n">ravel</span><span class="p">()</span>

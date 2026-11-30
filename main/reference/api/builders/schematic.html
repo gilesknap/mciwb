@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Schematics &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../../_static/documentation_options.js?v=903c834e"></script>
+    <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/builders/schematic';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../../genindex.html" />
+    <link rel="search" title="Search" href="../../../search.html" />
+    <link rel="next" title="Scan and render" href="../render.html" />
+    <link rel="prev" title="Block states" href="blockstate.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../../_static/searchtools.js"></script>
+    <script src="../../../_static/language_data.js"></script>
+    <script src="../../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="../index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="../imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="../world.html">Connect and world</a></li>
+<li class="toctree-l2 current active has-children"><a class="reference internal" href="../builders.html">Builders</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l3"><a class="reference internal" href="placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="blockstate.html">Block states</a></li>
+<li class="toctree-l3 current active"><a aria-current="page" class="current reference internal" href="#">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="../render.html">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../server.html">Server and backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="../interactive.html">Interactive (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">API</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="../builders.html" class="nav-link">Builders</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Schematics</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-mciwb.builders.schematic">
+<span id="schematics"></span><h1>Schematics<a class="headerlink" href="#module-mciwb.builders.schematic" title="Link to this heading">#</a></h1>
+<p>Schematics: boxes of blocks to copy, turn, paste, save and load.</p>
+<p>A <a class="reference internal" href="#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a> holds a box of block states in memory,
+indexed <code class="docutils literal notranslate"><span class="pre">blocks[x][y][z]</span></code> from its bottom north west corner, like the
+cuboids of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> that <code class="docutils literal notranslate"><span class="pre">grab</span></code> returns and
+<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Blocks" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a> renders. It can be read from the world, pasted into
+it, converted to and from those cuboids, rotated and mirrored, and loaded
+from and saved to files. Unlike a cuboid of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, it keeps
+block states, so stairs, slabs and logs still face the right way after a
+copy or a turn.</p>
+<p>The files are Sponge schematics (<code class="docutils literal notranslate"><span class="pre">.schem</span></code>): the format that WorldEdit,
+Litematica and most other Minecraft tools exchange structures in. The
+specification of the format is at
+<a class="github reference external" href="https://github.com/SpongePowered/Schematic-Specification">SpongePowered/Schematic-Specification</a>. Files are written
+in version 3, and versions 2 and 3 can be read. They are NBT files, read
+and written with <a class="reference internal" href="#module-mciwb.builders.nbtfile" title="mciwb.builders.nbtfile"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.builders.nbtfile</span></code></a>.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.</span></span><span class="sig-name descname"><span class="pre">Schematic</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">blocks</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_entities</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">offset</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">ORIGIN</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">metadata</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">data_version</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">DATA_VERSION</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic" title="Link to this definition">#</a></dt>
+<dd><p>A box of blocks with their block states.</p>
+<p>Make one with <a class="reference internal" href="#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_world()</span></code></a>,
+<a class="reference internal" href="#mciwb.builders.Schematic.from_cuboid" title="mciwb.builders.Schematic.from_cuboid"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_cuboid()</span></code></a> or
+<a class="reference internal" href="#mciwb.builders.Schematic.load" title="mciwb.builders.Schematic.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>, or from an array of your own.
+<a class="reference internal" href="#mciwb.builders.Schematic.rotate" title="mciwb.builders.Schematic.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a> and
+<a class="reference internal" href="#mciwb.builders.Schematic.mirror" title="mciwb.builders.Schematic.mirror"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mirror()</span></code></a> return a new schematic and
+leave this one as it was.</p>
+<p>Block entity data (the contents of a chest, the text of a sign) can be
+held in two ways, which behave differently. Data in
+<a class="reference internal" href="#mciwb.builders.Schematic.block_entities" title="mciwb.builders.Schematic.block_entities"><code class="xref py py-attr docutils literal notranslate"><span class="pre">block_entities</span></code></a>, where a file keeps
+it, is saved but not pasted. Data in the
+<a class="reference internal" href="blockstate.html#mciwb.builders.BlockState.nbt" title="mciwb.builders.BlockState.nbt"><code class="xref py py-attr docutils literal notranslate"><span class="pre">nbt</span></code></a> of a block state is pasted, but
+such a schematic cannot be saved.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>blocks</strong> (<a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) -- A 3D numpy array of <a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockState</span></code></a>,
+indexed <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">z]</span></code>. It is used as it is, not copied.</p></li>
+<li><p><strong>block_entities</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>]</em><em>] </em><em>| </em><em>None</em>) -- The block entities, as Sponge BlockEntity
+compounds. Defaults to none.</p></li>
+<li><p><strong>offset</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The Sponge <code class="docutils literal notranslate"><span class="pre">Offset</span></code> to save in a file.</p></li>
+<li><p><strong>metadata</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>] </em><em>| </em><em>None</em>) -- The Sponge <code class="docutils literal notranslate"><span class="pre">Metadata</span></code> compound. Defaults to empty.</p></li>
+<li><p><strong>data_version</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The Minecraft data version that the blocks are from.
+Defaults to <a class="reference internal" href="#mciwb.builders.DATA_VERSION" title="mciwb.builders.DATA_VERSION"><code class="xref py py-data docutils literal notranslate"><span class="pre">DATA_VERSION</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>blocks</em> is not 3 dimensional, or one of its sides
+    has no blocks.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+
+<span class="c1"># copy a building with its stairs and slabs facing the right way,</span>
+<span class="c1"># and paste it turned a quarter turn clockwise</span>
+<span class="n">corner1</span><span class="p">,</span> <span class="n">corner2</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">6</span><span class="p">)</span>
+<span class="n">house</span> <span class="o">=</span> <span class="n">Schematic</span><span class="o">.</span><span class="n">from_world</span><span class="p">(</span><span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">corner1</span><span class="p">,</span> <span class="n">corner2</span><span class="p">))</span>
+<span class="n">house</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"house.schem"</span><span class="p">)</span>
+<span class="n">Schematic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"house.schem"</span><span class="p">)</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.blocks">
+<span class="sig-name descname"><span class="pre">blocks</span></span><a class="headerlink" href="#mciwb.builders.Schematic.blocks" title="Link to this definition">#</a></dt>
+<dd><p>The blocks, as a 3D numpy array of
+<a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockState</span></code></a> indexed <code class="docutils literal notranslate"><span class="pre">[x,</span> <span class="pre">y,</span> <span class="pre">z]</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.block_entities">
+<span class="sig-name descname"><span class="pre">block_entities</span></span><a class="headerlink" href="#mciwb.builders.Schematic.block_entities" title="Link to this definition">#</a></dt>
+<dd><p>The block entities (chests, signs and so on) from a file, as
+Sponge BlockEntity compounds: dictionaries with <code class="docutils literal notranslate"><span class="pre">Pos</span></code> (the
+position in the schematic), <code class="docutils literal notranslate"><span class="pre">Id</span></code> and <code class="docutils literal notranslate"><span class="pre">Data</span></code>. They are kept
+when saving and moved by
+<a class="reference internal" href="#mciwb.builders.Schematic.rotate" title="mciwb.builders.Schematic.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">rotate()</span></code></a> and
+<a class="reference internal" href="#mciwb.builders.Schematic.mirror" title="mciwb.builders.Schematic.mirror"><code class="xref py py-meth docutils literal notranslate"><span class="pre">mirror()</span></code></a>, but are not pasted
+into the world.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.offset">
+<span class="sig-name descname"><span class="pre">offset</span></span><a class="headerlink" href="#mciwb.builders.Schematic.offset" title="Link to this definition">#</a></dt>
+<dd><p>The Sponge <code class="docutils literal notranslate"><span class="pre">Offset</span></code> of the file, kept when saving, but not
+used when pasting.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.metadata">
+<span class="sig-name descname"><span class="pre">metadata</span></span><a class="headerlink" href="#mciwb.builders.Schematic.metadata" title="Link to this definition">#</a></dt>
+<dd><p>The Sponge <code class="docutils literal notranslate"><span class="pre">Metadata</span></code> compound (<code class="docutils literal notranslate"><span class="pre">Name</span></code>, <code class="docutils literal notranslate"><span class="pre">Author</span></code> and so
+on), kept when saving.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.data_version">
+<span class="sig-name descname"><span class="pre">data_version</span></span><a class="headerlink" href="#mciwb.builders.Schematic.data_version" title="Link to this definition">#</a></dt>
+<dd><p>The Minecraft data version that the blocks are from.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.size">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">size</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.builders.Schematic.size" title="Link to this definition">#</a></dt>
+<dd><p>The size of the schematic in blocks, as (width x, height y, length z).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.palette">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">palette</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.blockstate.BlockState"><span class="pre">BlockState</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.builders.Schematic.palette" title="Link to this definition">#</a></dt>
+<dd><p>The different block states in the schematic.</p>
+<p>A new list each time, with each state once, in the order that the
+states first appear in <a class="reference internal" href="#mciwb.builders.Schematic.blocks" title="mciwb.builders.Schematic.blocks"><code class="xref py py-attr docutils literal notranslate"><span class="pre">blocks</span></code></a>
+(x slowest, z fastest).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.from_cuboid">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_cuboid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cuboid</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.from_cuboid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.from_cuboid" title="Link to this definition">#</a></dt>
+<dd><p>Make a schematic from a 3D list or array of blocks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cuboid</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Sequence" title="(in Python v3.15)"><em>Sequence</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>] </em><em>| </em><a class="reference external" href="https://numpy.org/doc/stable/reference/generated/numpy.ndarray.html#numpy.ndarray" title="(in NumPy v2.5)"><em>ndarray</em></a>) -- The blocks, indexed <code class="docutils literal notranslate"><span class="pre">[x][y][z]</span></code>: a <code class="docutils literal notranslate"><span class="pre">Cuboid</span></code> from
+<code class="docutils literal notranslate"><span class="pre">grab</span></code> or <code class="docutils literal notranslate"><span class="pre">load_items</span></code>, or any 3D list or numpy array
+of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, block state strings or
+<a class="reference internal" href="blockstate.html#mciwb.builders.BlockState" title="mciwb.builders.BlockState"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockState</span></code></a>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The schematic.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>cuboid</em> is not 3 dimensional, one of its sides
+    has no blocks, or a string in it is not a valid block
+    state.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.builders.Schematic" title="mciwb.builders.schematic.Schematic"><em>Schematic</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Schematic</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="c1"># 2 blocks along x, 1 high, 2 along z</span>
+<span class="n">pad</span> <span class="o">=</span> <span class="n">Schematic</span><span class="o">.</span><span class="n">from_cuboid</span><span class="p">(</span>
+    <span class="p">[[[</span><span class="n">Item</span><span class="o">.</span><span class="n">STONE</span><span class="p">,</span> <span class="n">Item</span><span class="o">.</span><span class="n">GOLD_BLOCK</span><span class="p">]],</span> <span class="p">[[</span><span class="s2">"oak_slab[type=top]"</span><span class="p">,</span> <span class="s2">"air"</span><span class="p">]]]</span>
+<span class="p">)</span>
+<span class="n">pad</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.to_cuboid">
+<span class="sig-name descname"><span class="pre">to_cuboid</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.to_cuboid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.to_cuboid" title="Link to this definition">#</a></dt>
+<dd><p>Convert the blocks to a 3D list of items, losing their block states.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The blocks as a 3D list of <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> indexed
+<code class="docutils literal notranslate"><span class="pre">[x][y][z]</span></code>, for use with <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Blocks" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a> or
+<code class="docutils literal notranslate"><span class="pre">save_items</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If a block is not in <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>, such as a
+    block from a mod or from a newer Minecraft release.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.from_world">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">from_world</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">states</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.from_world"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.from_world" title="Link to this definition">#</a></dt>
+<dd><p>Read the blocks in a box of the world.</p>
+<p>Reading is slow: one RCON command for each block, and when <em>states</em>
+is True a few more for each stairs, slab and log-like block, to find
+its <code class="docutils literal notranslate"><span class="pre">facing</span></code>, <code class="docutils literal notranslate"><span class="pre">half</span></code>, <code class="docutils literal notranslate"><span class="pre">shape</span></code>, <code class="docutils literal notranslate"><span class="pre">type</span></code> or <code class="docutils literal notranslate"><span class="pre">axis</span></code>. Other
+block states, such as the facing of a door or a furnace, cannot be
+read back, and those blocks take their default state. Block entity
+data, such as the contents of a chest, is not read either. Some
+blocks read back as a related block: a wall torch as a torch, and a
+wall sign as a sign.</p>
+<p>Uses the RCON client of the current thread, from
+<a class="reference internal" href="../world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>. The box must be in loaded chunks.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>volume</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The box of the world to read.</p></li>
+<li><p><strong>states</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Whether to read the block states of stairs, slabs and
+log-like blocks. If False, every block takes its default
+state, which is quicker.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The schematic, with <code class="docutils literal notranslate"><span class="pre">blocks[0][0][0]</span></code> at the bottom north
+west corner of <em>volume</em>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If a position is not in a loaded chunk, or holds a
+    block that is not in <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.builders.Schematic" title="mciwb.builders.schematic.Schematic"><em>Schematic</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+
+<span class="n">box</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">house</span> <span class="o">=</span> <span class="n">Schematic</span><span class="o">.</span><span class="n">from_world</span><span class="p">(</span><span class="n">box</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.paste">
+<span class="sig-name descname"><span class="pre">paste</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">air</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.paste"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.paste" title="Link to this definition">#</a></dt>
+<dd><p>Place the blocks in the world.</p>
+<p>The blocks are placed a layer at a time, bottom layer first, with
+<a class="reference internal" href="placer.html#mciwb.builders.Placer.layer" title="mciwb.builders.Placer.layer"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Placer.layer</span></code></a>: one command for
+each rectangle of the same block state. A block state that carries
+block entity data (<a class="reference internal" href="blockstate.html#mciwb.builders.BlockState.nbt" title="mciwb.builders.BlockState.nbt"><code class="xref py py-attr docutils literal notranslate"><span class="pre">nbt</span></code></a>) is placed
+with it. The <a class="reference internal" href="#mciwb.builders.Schematic.block_entities" title="mciwb.builders.Schematic.block_entities"><code class="xref py py-attr docutils literal notranslate"><span class="pre">block_entities</span></code></a> are
+not placed: if there are any, a warning is logged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Where to put the schematic’s bottom north west corner
+(<code class="docutils literal notranslate"><span class="pre">blocks[0][0][0]</span></code>). Rounded down to a whole block.</p></li>
+<li><p><strong>air</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- If True, also place the air blocks, clearing whatever is in
+the box. If False, leave the world unchanged where the
+schematic has air.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The box that the schematic covers in the world, whether or not
+every block in it was placed.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="placer.html#mciwb.builders.BuildError" title="mciwb.builders.BuildError"><strong>BuildError</strong></a> -- If the server rejects a command, for
+    example for an unknown block or an unloaded chunk. The
+    layers below the one that failed stay in the world.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">house</span> <span class="o">=</span> <span class="n">Schematic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"house.schem"</span><span class="p">)</span>
+<span class="n">box</span> <span class="o">=</span> <span class="n">house</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">air</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.rotate">
+<span class="sig-name descname"><span class="pre">rotate</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">steps</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">1</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.rotate"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.rotate" title="Link to this definition">#</a></dt>
+<dd><p>Make a copy of the schematic turned about the y axis.</p>
+<p>The blocks move, and each block state turns too: see
+<a class="reference internal" href="blockstate.html#mciwb.builders.BlockState.rotate" title="mciwb.builders.BlockState.rotate"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BlockState.rotate</span></code></a> for the
+properties that are updated. The <code class="docutils literal notranslate"><span class="pre">Pos</span></code> of each of the
+<a class="reference internal" href="#mciwb.builders.Schematic.block_entities" title="mciwb.builders.Schematic.block_entities"><code class="xref py py-attr docutils literal notranslate"><span class="pre">block_entities</span></code></a> moves with its
+block, but their data is not changed. The
+<a class="reference internal" href="#mciwb.builders.Schematic.offset" title="mciwb.builders.Schematic.offset"><code class="xref py py-attr docutils literal notranslate"><span class="pre">offset</span></code></a> is kept as it is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>steps</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The number of quarter turns clockwise, viewed from above,
+so that a stairs block facing north faces east after one
+step. Negative numbers turn anticlockwise.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The turned schematic. After an odd number of steps its x and z
+sizes are swapped. After a whole number of full turns it is
+this schematic itself, not a copy.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.builders.Schematic" title="mciwb.builders.schematic.Schematic"><em>Schematic</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">house</span> <span class="o">=</span> <span class="n">Schematic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"house.schem"</span><span class="p">)</span>
+<span class="n">house</span><span class="o">.</span><span class="n">rotate</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>   <span class="c1"># facing the other way</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.mirror">
+<span class="sig-name descname"><span class="pre">mirror</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">axis</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.mirror"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.mirror" title="Link to this definition">#</a></dt>
+<dd><p>Make a mirror image copy of the schematic.</p>
+<p>The blocks move, and each block state is mirrored too: see
+<a class="reference internal" href="blockstate.html#mciwb.builders.BlockState.mirror" title="mciwb.builders.BlockState.mirror"><code class="xref py py-meth docutils literal notranslate"><span class="pre">BlockState.mirror</span></code></a> for the
+properties that are updated. The <code class="docutils literal notranslate"><span class="pre">Pos</span></code> of each of the
+<a class="reference internal" href="#mciwb.builders.Schematic.block_entities" title="mciwb.builders.Schematic.block_entities"><code class="xref py py-attr docutils literal notranslate"><span class="pre">block_entities</span></code></a> moves with its
+block, but their data is not changed. The
+<a class="reference internal" href="#mciwb.builders.Schematic.offset" title="mciwb.builders.Schematic.offset"><code class="xref py py-attr docutils literal notranslate"><span class="pre">offset</span></code></a> is kept as it is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>axis</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The axis to mirror along: <code class="docutils literal notranslate"><span class="pre">&quot;x&quot;</span></code> swaps east and west,
+<code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code> swaps north and south.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The mirrored schematic.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>axis</em> is not <code class="docutils literal notranslate"><span class="pre">&quot;x&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;z&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.builders.Schematic" title="mciwb.builders.schematic.Schematic"><em>Schematic</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">wing</span> <span class="o">=</span> <span class="n">Schematic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"wing.schem"</span><span class="p">)</span>
+<span class="n">wing</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">100</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">wing</span><span class="o">.</span><span class="n">mirror</span><span class="p">(</span><span class="s2">"x"</span><span class="p">)</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">120</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.load">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">load</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.load"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.load" title="Link to this definition">#</a></dt>
+<dd><p>Load a Sponge schematic file, version 2 or 3.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The file to read, usually a <code class="docutils literal notranslate"><span class="pre">.schem</span></code> file. It may
+be gzip compressed (as they normally are) or not.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The schematic, with the file’s block entities, offset, metadata
+and data version.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the file is not NBT, is not a Sponge schematic
+    of version 2 or 3, or does not hold as many blocks as its
+    size says.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> -- If the file cannot be read.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.builders.Schematic" title="mciwb.builders.schematic.Schematic"><em>Schematic</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span>
+
+<span class="n">house</span> <span class="o">=</span> <span class="n">Schematic</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="s2">"house.schem"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">house</span><span class="o">.</span><span class="n">size</span><span class="p">,</span> <span class="n">house</span><span class="o">.</span><span class="n">palette</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.builders.Schematic.save">
+<span class="sig-name descname"><span class="pre">save</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/schematic.html#Schematic.save"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.Schematic.save" title="Link to this definition">#</a></dt>
+<dd><p>Save as a Sponge schematic version 3 file.</p>
+<p>The file is gzip compressed NBT. An existing file is replaced.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The file to write, usually named <code class="docutils literal notranslate"><span class="pre">.schem</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If a block state carries block entity data
+    (<a class="reference internal" href="blockstate.html#mciwb.builders.BlockState.nbt" title="mciwb.builders.BlockState.nbt"><code class="xref py py-attr docutils literal notranslate"><span class="pre">nbt</span></code></a>): a Sponge palette
+    holds block states only, and its block entities are NBT
+    compounds in
+    <a class="reference internal" href="#mciwb.builders.Schematic.block_entities" title="mciwb.builders.Schematic.block_entities"><code class="xref py py-attr docutils literal notranslate"><span class="pre">block_entities</span></code></a>. Also if a
+    side of the schematic is longer than 65535 blocks.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> -- If the file cannot be written.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
+
+<span class="n">box</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span> <span class="mi">72</span><span class="p">,</span> <span class="mi">6</span><span class="p">))</span>
+<span class="n">Schematic</span><span class="o">.</span><span class="n">from_world</span><span class="p">(</span><span class="n">box</span><span class="p">)</span><span class="o">.</span><span class="n">save</span><span class="p">(</span><span class="s2">"house.schem"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.builders.DATA_VERSION">
+<span class="sig-prename descclassname"><span class="pre">mciwb.builders.</span></span><span class="sig-name descname"><span class="pre">DATA_VERSION</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a></span><a class="headerlink" href="#mciwb.builders.DATA_VERSION" title="Link to this definition">#</a></dt>
+<dd><p>The data version of the Minecraft release that mciwb supports
+(<a class="reference internal" href="../server.html#mciwb.server.MINECRAFT_VERSION" title="mciwb.server.MINECRAFT_VERSION"><code class="xref py py-data docutils literal notranslate"><span class="pre">mciwb.server.MINECRAFT_VERSION</span></code></a>), written in saved schematics.</p>
+</dd></dl>
+
+<section id="module-mciwb.builders.nbtfile">
+<span id="nbt-files"></span><h2>NBT files<a class="headerlink" href="#module-mciwb.builders.nbtfile" title="Link to this heading">#</a></h2>
+<p>Read and write binary NBT files, the format of Sponge schematics.</p>
+<p>NBT is the format of Minecraft’s data files, described at
+<a class="reference external" href="https://minecraft.wiki/w/NBT_format">https://minecraft.wiki/w/NBT_format</a>. This module reads and writes whole
+files in Java Edition’s big-endian form, gzip compressed or not, and is
+what <a class="reference internal" href="#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a> loads and saves with. Its names are
+not in <a class="reference internal" href="../imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>: import them from <code class="docutils literal notranslate"><span class="pre">mciwb.builders.nbtfile</span></code>.</p>
+<p>Tags map to Python types as follows. Reading always gives the typed
+wrappers, so that a file that is read and written again keeps its tag
+types. Writing also accepts the plain Python types in the last column.</p>
+<div class="pst-scrollable-table-container"><table class="table">
+<thead>
+<tr class="row-odd"><th class="head"><p>NBT tag</p></th>
+<th class="head"><p>Read as</p></th>
+<th class="head"><p>Also written</p></th>
+</tr>
+</thead>
+<tbody>
+<tr class="row-even"><td><p>Byte</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.Byte" title="mciwb.builders.nbtfile.Byte"><code class="xref py py-class docutils literal notranslate"><span class="pre">Byte</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Short</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.Short" title="mciwb.builders.nbtfile.Short"><code class="xref py py-class docutils literal notranslate"><span class="pre">Short</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Int</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.Int" title="mciwb.builders.nbtfile.Int"><code class="xref py py-class docutils literal notranslate"><span class="pre">Int</span></code></a></p></td>
+<td><p>int, bool</p></td>
+</tr>
+<tr class="row-odd"><td><p>Long</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.Long" title="mciwb.builders.nbtfile.Long"><code class="xref py py-class docutils literal notranslate"><span class="pre">Long</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Float</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.Float" title="mciwb.builders.nbtfile.Float"><code class="xref py py-class docutils literal notranslate"><span class="pre">Float</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Double</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.Double" title="mciwb.builders.nbtfile.Double"><code class="xref py py-class docutils literal notranslate"><span class="pre">Double</span></code></a></p></td>
+<td><p>float</p></td>
+</tr>
+<tr class="row-even"><td><p>Byte Array</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.ByteArray" title="mciwb.builders.nbtfile.ByteArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">ByteArray</span></code></a></p></td>
+<td><p>bytes</p></td>
+</tr>
+<tr class="row-odd"><td><p>String</p></td>
+<td><p>str</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>List</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.TagList" title="mciwb.builders.nbtfile.TagList"><code class="xref py py-class docutils literal notranslate"><span class="pre">TagList</span></code></a></p></td>
+<td><p>list</p></td>
+</tr>
+<tr class="row-odd"><td><p>Compound</p></td>
+<td><p>dict</p></td>
+<td></td>
+</tr>
+<tr class="row-even"><td><p>Int Array</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.IntArray" title="mciwb.builders.nbtfile.IntArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">IntArray</span></code></a></p></td>
+<td></td>
+</tr>
+<tr class="row-odd"><td><p>Long Array</p></td>
+<td><p><a class="reference internal" href="#mciwb.builders.nbtfile.LongArray" title="mciwb.builders.nbtfile.LongArray"><code class="xref py py-class docutils literal notranslate"><span class="pre">LongArray</span></code></a></p></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p><a class="reference internal" href="../render.html#mciwb.anvil.read_nbt" title="mciwb.anvil.read_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.anvil.read_nbt()</span></code></a> is a different function with the same name: it
+decodes uncompressed NBT from a world’s region files into a plain
+dictionary, with arrays as numpy arrays, for reading only.
+<a class="reference internal" href="#mciwb.builders.nbtfile.read_nbt" title="mciwb.builders.nbtfile.read_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_nbt()</span></code></a> here also returns the name of the
+root tag, and keeps the tag types so that the data can be written back.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.Byte">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">Byte</span></span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#Byte"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.Byte" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Byte: a whole number from -128 to 127 (tag type 1).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.ByteArray">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">ByteArray</span></span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#ByteArray"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.ByteArray" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Byte Array, as <code class="docutils literal notranslate"><span class="pre">bytes</span></code> (tag type 7).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.Double">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">Double</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#Double"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.Double" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Double: a 64 bit floating point number (tag type 6).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.Float">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">Float</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#Float"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.Float" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Float: a 32 bit floating point number (tag type 5).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.Int">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">Int</span></span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#Int"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.Int" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Int: a 32 bit signed whole number (tag type 3).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.IntArray">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">IntArray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#IntArray"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.IntArray" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Int Array: a list of 32 bit signed whole numbers (tag type 11).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.Long">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">Long</span></span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#Long"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.Long" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Long: a 64 bit signed whole number (tag type 4).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.LongArray">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">LongArray</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">iterable</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#LongArray"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.LongArray" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Long Array: a list of 64 bit signed whole numbers (tag type 12).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.Short">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">Short</span></span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#Short"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.Short" title="Link to this definition">#</a></dt>
+<dd><p>An NBT Short: a whole number from -32768 to 32767 (tag type 2).</p>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.TagList">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">TagList</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">items</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tag_type</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#TagList"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.TagList" title="Link to this definition">#</a></dt>
+<dd><p>An NBT List: a list whose items all have the same tag type (tag type 9).</p>
+<p>When a list is written, its items are all written with the tag type of
+its first item. A plain <code class="docutils literal notranslate"><span class="pre">list</span></code> is written in the same way.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>items</strong> -- The items of the list.</p></li>
+<li><p><strong>tag_type</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) -- The tag type number of the items. It only matters for an
+empty list, which is written with this type (or with type 0,
+End, if it is <code class="docutils literal notranslate"><span class="pre">None</span></code>), so that an empty list that was read is
+written back with the type it had.</p></li>
+</ul>
+</dd>
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.TagList.tag_type">
+<span class="sig-name descname"><span class="pre">tag_type</span></span><a class="headerlink" href="#mciwb.builders.nbtfile.TagList.tag_type" title="Link to this definition">#</a></dt>
+<dd><p>The tag type number of the items as read from a file, or
+<code class="docutils literal notranslate"><span class="pre">None</span></code>. Only used when writing an empty list.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.load_nbt">
+<span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">load_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#load_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.load_nbt" title="Link to this definition">#</a></dt>
+<dd><p>Read an NBT file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The file to read, gzip compressed or not.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">value)</span></code> -- the name of the root tag and its value,
+as from <a class="reference internal" href="#mciwb.builders.nbtfile.read_nbt" title="mciwb.builders.nbtfile.read_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_nbt()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the file is not NBT with a root compound tag.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> -- If the file cannot be read.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>]</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.nbtfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">load_nbt</span>
+
+<span class="n">name</span><span class="p">,</span> <span class="n">root</span> <span class="o">=</span> <span class="n">load_nbt</span><span class="p">(</span><span class="s2">"house.schem"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">root</span><span class="p">[</span><span class="s2">"Schematic"</span><span class="p">][</span><span class="s2">"Version"</span><span class="p">])</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.read_nbt">
+<span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">read_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">data</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#read_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.read_nbt" title="Link to this definition">#</a></dt>
+<dd><p>Decode NBT data that holds a root compound tag.</p>
+<p>This is not <a class="reference internal" href="../render.html#mciwb.anvil.read_nbt" title="mciwb.anvil.read_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.anvil.read_nbt()</span></code></a>, which returns only a
+dictionary (with numpy arrays) and does not accept compressed data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>data</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a>) -- The whole contents of an NBT file, gzip compressed or not.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A tuple <code class="docutils literal notranslate"><span class="pre">(name,</span> <span class="pre">value)</span></code> -- the name of the root tag (usually
+<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>), and its value as a dictionary of the typed wrappers of
+this module. Anything after the root tag is ignored.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the data does not start with a compound tag, ends
+    too soon, or holds an unknown tag type.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>]</p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">write_nbt</span><span class="p">({</span><span class="s2">"Version"</span><span class="p">:</span> <span class="n">Int</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"Name"</span><span class="p">:</span> <span class="s2">"house"</span><span class="p">})</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">read_nbt</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="go">('', {'Version': 3, 'Name': 'house'})</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.save_nbt">
+<span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">save_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">filename</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#save_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.save_nbt" title="Link to this definition">#</a></dt>
+<dd><p>Write a gzip compressed NBT file.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>filename</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The file to write. An existing file is replaced.</p></li>
+<li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) -- The contents of the root tag, as for
+<a class="reference internal" href="#mciwb.builders.nbtfile.write_nbt" title="mciwb.builders.nbtfile.write_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">write_nbt()</span></code></a>.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the root tag.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> -- If a value has a type that cannot be written.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/library/struct.html#struct.error" title="(in Python v3.15)"><strong>error</strong></a> -- If a number does not fit in its tag.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#OSError" title="(in Python v3.15)"><strong>OSError</strong></a> -- If the file cannot be written.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.nbtfile</span><span class="w"> </span><span class="kn">import</span> <span class="n">Byte</span><span class="p">,</span> <span class="n">save_nbt</span>
+
+<span class="n">save_nbt</span><span class="p">(</span><span class="s2">"data.nbt"</span><span class="p">,</span> <span class="p">{</span><span class="s2">"Count"</span><span class="p">:</span> <span class="n">Byte</span><span class="p">(</span><span class="mi">3</span><span class="p">),</span> <span class="s2">"Name"</span><span class="p">:</span> <span class="s2">"apple"</span><span class="p">})</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.builders.nbtfile.write_nbt">
+<span class="sig-prename descclassname"><span class="pre">mciwb.builders.nbtfile.</span></span><span class="sig-name descname"><span class="pre">write_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">value</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">compress</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../../_modules/mciwb/builders/nbtfile.html#write_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.builders.nbtfile.write_nbt" title="Link to this definition">#</a></dt>
+<dd><p>Encode a root compound tag as NBT data.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>value</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) -- The contents of the root tag. The values may be the typed
+wrappers of this module, <code class="docutils literal notranslate"><span class="pre">str</span></code>, <code class="docutils literal notranslate"><span class="pre">dict</span></code>, or the plain types
+that have a default tag: <code class="docutils literal notranslate"><span class="pre">int</span></code> and <code class="docutils literal notranslate"><span class="pre">bool</span></code> (written as Int),
+<code class="docutils literal notranslate"><span class="pre">float</span></code> (Double), <code class="docutils literal notranslate"><span class="pre">bytes</span></code> (Byte Array) and <code class="docutils literal notranslate"><span class="pre">list</span></code> (List).</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the root tag.</p></li>
+<li><p><strong>compress</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Whether to gzip compress the data, as Minecraft and
+schematic files are.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The NBT data. The same <em>value</em> always gives the same bytes.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#TypeError" title="(in Python v3.15)"><strong>TypeError</strong></a> -- If a value has a type that cannot be written, such as
+    <code class="docutils literal notranslate"><span class="pre">None</span></code> or a tuple.</p></li>
+<li><p><a class="reference external" href="https://docs.python.org/3/library/struct.html#struct.error" title="(in Python v3.15)"><strong>error</strong></a> -- If a number does not fit in its tag, or an item of a
+    list does not suit the tag type of the first item.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#bytes" title="(in Python v3.15)"><em>bytes</em></a></p>
+</dd>
+</dl>
+<p class="rubric">Example</p>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="n">data</span> <span class="o">=</span> <span class="n">write_nbt</span><span class="p">({</span><span class="s2">"Width"</span><span class="p">:</span> <span class="n">Short</span><span class="p">(</span><span class="mi">5</span><span class="p">),</span> <span class="s2">"Tags"</span><span class="p">:</span> <span class="p">[</span><span class="s2">"a"</span><span class="p">,</span> <span class="s2">"b"</span><span class="p">]},</span> <span class="n">compress</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">read_nbt</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
+<span class="go">('', {'Width': 5, 'Tags': ['a', 'b']})</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="blockstate.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Block states</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../render.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Scan and render</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic"><code class="docutils literal notranslate"><span class="pre">Schematic</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.blocks"><code class="docutils literal notranslate"><span class="pre">Schematic.blocks</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.block_entities"><code class="docutils literal notranslate"><span class="pre">Schematic.block_entities</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.offset"><code class="docutils literal notranslate"><span class="pre">Schematic.offset</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.metadata"><code class="docutils literal notranslate"><span class="pre">Schematic.metadata</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.data_version"><code class="docutils literal notranslate"><span class="pre">Schematic.data_version</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.size"><code class="docutils literal notranslate"><span class="pre">Schematic.size</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.palette"><code class="docutils literal notranslate"><span class="pre">Schematic.palette</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.from_cuboid"><code class="docutils literal notranslate"><span class="pre">Schematic.from_cuboid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.to_cuboid"><code class="docutils literal notranslate"><span class="pre">Schematic.to_cuboid()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.from_world"><code class="docutils literal notranslate"><span class="pre">Schematic.from_world()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.paste"><code class="docutils literal notranslate"><span class="pre">Schematic.paste()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.rotate"><code class="docutils literal notranslate"><span class="pre">Schematic.rotate()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.mirror"><code class="docutils literal notranslate"><span class="pre">Schematic.mirror()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.load"><code class="docutils literal notranslate"><span class="pre">Schematic.load()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.Schematic.save"><code class="docutils literal notranslate"><span class="pre">Schematic.save()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.DATA_VERSION"><code class="docutils literal notranslate"><span class="pre">DATA_VERSION</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mciwb.builders.nbtfile">NBT files</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.Byte"><code class="docutils literal notranslate"><span class="pre">Byte</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.ByteArray"><code class="docutils literal notranslate"><span class="pre">ByteArray</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.Double"><code class="docutils literal notranslate"><span class="pre">Double</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.Float"><code class="docutils literal notranslate"><span class="pre">Float</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.Int"><code class="docutils literal notranslate"><span class="pre">Int</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.IntArray"><code class="docutils literal notranslate"><span class="pre">IntArray</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.Long"><code class="docutils literal notranslate"><span class="pre">Long</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.LongArray"><code class="docutils literal notranslate"><span class="pre">LongArray</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.Short"><code class="docutils literal notranslate"><span class="pre">Short</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.TagList"><code class="docutils literal notranslate"><span class="pre">TagList</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.TagList.tag_type"><code class="docutils literal notranslate"><span class="pre">TagList.tag_type</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.load_nbt"><code class="docutils literal notranslate"><span class="pre">load_nbt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.read_nbt"><code class="docutils literal notranslate"><span class="pre">read_nbt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.save_nbt"><code class="docutils literal notranslate"><span class="pre">save_nbt()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.builders.nbtfile.write_nbt"><code class="docutils literal notranslate"><span class="pre">write_nbt()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/builders/schematic.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../../_sources/reference/api/builders/schematic.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

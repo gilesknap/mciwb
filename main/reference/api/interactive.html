@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Interactive (frozen) &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/interactive';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Command line" href="../cli.html" />
+    <link rel="prev" title="Server and backups" href="server.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">Connect and world</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/blockstate.html">Block states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/schematic.html">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Interactive (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Interactive (frozen)</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="interactive-frozen">
+<h1>Interactive (frozen)<a class="headerlink" href="#interactive-frozen" title="Link to this heading">#</a></h1>
+<p>These classes are for building by hand: a player in the game works together
+with an IPython session started by <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code>. They place signs and
+levers that run Python functions, follow a player around, and copy and
+paste regions that the player marks out.</p>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p>This side of mciwb is <strong>frozen</strong>. It works and it is tested, but it is
+no longer being developed, and scripts run with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> are now
+the main way to use mciwb. For new work use <a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> and the
+<a class="reference internal" href="builders.html"><span class="doc">builders</span></a>.</p>
+</div>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Player" title="mciwb.Player"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Player</span></code></a></p></td>
+<td><p>A player in the world, with their position and the way they are facing.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Monitor</span></code></a></p></td>
+<td><p>A background thread that calls a list of functions again and again.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Switch" title="mciwb.Switch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Switch</span></code></a></p></td>
+<td><p>A lever, button, pressure plate or tripwire hook that calls a function.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Signs</span></code></a></p></td>
+<td><p>Watch for command signs placed by one player, and call a function for each.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CopyPaste</span></code></a></p></td>
+<td><p>Select a box of blocks in the world, then copy, fill or clear it.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Wall" title="mciwb.Wall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Wall</span></code></a></p></td>
+<td><p>Draw walls between pairs of points in the world.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.WallMaker" title="mciwb.WallMaker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WallMaker</span></code></a></p></td>
+<td><p>Build walls interactively with command signs.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.parse_nbt" title="mciwb.parse_nbt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_nbt</span></code></a></p></td>
+<td><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="players">
+<h2>Players<a class="headerlink" href="#players" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Player">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/player.html#Player"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Player" title="Link to this definition">#</a></dt>
+<dd><p>A player in the world, with their position and the way they are facing.</p>
+<p>Each property asks the server when it is read, through the client of
+the calling thread (see <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>), so the values are
+always current and nothing is cached.</p>
+<p>Creating a Player sends nothing to the server and does not check that
+the player exists. Call <a class="reference internal" href="#mciwb.Player.setup" title="mciwb.Player.setup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">setup()</span></code></a> to make the player
+an operator in creative mode (<a class="reference internal" href="world.html#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a> does this).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the player, or the <code class="docutils literal notranslate"><span class="pre">CustomName</span></code> of any other
+entity, such as an armour stand. If several entities have the
+name, the server picks one.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Player</span>
+
+<span class="n">player</span> <span class="o">=</span> <span class="n">Player</span><span class="p">(</span><span class="s2">"Steve"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span> <span class="n">player</span><span class="o">.</span><span class="n">facing</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Player.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#mciwb.Player.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the player or entity, as passed to the constructor.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Player.setup">
+<span class="sig-name descname"><span class="pre">setup</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/player.html#Player.setup"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Player.setup" title="Link to this definition">#</a></dt>
+<dd><p>Make the player an operator in creative mode.</p>
+<p>Runs the <code class="docutils literal notranslate"><span class="pre">op</span></code> and <code class="docutils literal notranslate"><span class="pre">gamemode</span> <span class="pre">creative</span></code> commands for the player,
+so that they can use command signs and build freely. Only works
+for a real player, not for another kind of entity.</p>
+<dl class="field-list simple">
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Player.inventory">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">inventory</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.Player.inventory" title="Link to this definition">#</a></dt>
+<dd><p>The player’s inventory, as the server’s reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>.</p>
+<p>Despite the annotation, this is one string, not a list: the raw
+reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span> <span class="pre">entity</span> <span class="pre">&lt;name&gt;</span> <span class="pre">Inventory</span></code>, such as
+<code class="docutils literal notranslate"><span class="pre">Steve</span> <span class="pre">has</span> <span class="pre">the</span> <span class="pre">following</span> <span class="pre">entity</span> <span class="pre">data:</span> <span class="pre">[{Slot:</span> <span class="pre">0b,</span> <span class="pre">id:</span>
+<span class="pre">&quot;minecraft:oak_sign&quot;,</span> <span class="pre">count:</span> <span class="pre">1}]</span></code>. Pass it to
+<a class="reference internal" href="#mciwb.parse_nbt" title="mciwb.parse_nbt"><code class="xref py py-func docutils literal notranslate"><span class="pre">parse_nbt()</span></code></a> to get a list of dictionaries, one for each
+occupied slot.</p>
+<p>Only works for a real player who is in the game. For anything else
+the string is the server’s error message:
+<a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">PlayerNotInWorldError</span></code></a> is not raised.</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Player.pos_f">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pos_f</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.pos_f" title="Link to this definition">#</a></dt>
+<dd><p>The player’s exact position, with fractional coordinates.</p>
+<p>This is the position of the player’s feet.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><strong>PlayerNotInWorldError</strong></a> -- If the player is not found in the
+    world.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Player.pos">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.pos" title="Link to this definition">#</a></dt>
+<dd><p>The position of the block that the player’s feet are in.</p>
+<p>This is <a class="reference internal" href="#mciwb.Player.pos_f" title="mciwb.Player.pos_f"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pos_f</span></code></a> with each coordinate rounded down to a whole
+number.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><strong>PlayerNotInWorldError</strong></a> -- If the player is not found in the
+    world.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Player.facing">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">facing</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.Player.facing" title="Link to this definition">#</a></dt>
+<dd><p>The compass direction that the player is facing, as a unit vector.</p>
+<p>The player’s yaw is rounded to the nearest of the four compass
+points, and whether they look up or down is ignored. The result is
+one of the <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Direction" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a> constants:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">Direction.NORTH</span></code>, which is <code class="docutils literal notranslate"><span class="pre">Vec3(0,</span> <span class="pre">0,</span> <span class="pre">-1)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Direction.SOUTH</span></code>, which is <code class="docutils literal notranslate"><span class="pre">Vec3(0,</span> <span class="pre">0,</span> <span class="pre">1)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Direction.EAST</span></code>, which is <code class="docutils literal notranslate"><span class="pre">Vec3(1,</span> <span class="pre">0,</span> <span class="pre">0)</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">Direction.WEST</span></code>, which is <code class="docutils literal notranslate"><span class="pre">Vec3(-1,</span> <span class="pre">0,</span> <span class="pre">0)</span></code></p></li>
+</ul>
+<p>So <code class="docutils literal notranslate"><span class="pre">player.pos</span> <span class="pre">+</span> <span class="pre">player.facing</span> <span class="pre">*</span> <span class="pre">3</span></code> is the block three blocks in
+front of the player.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><strong>PlayerNotInWorldError</strong></a> -- If the player is not found in the
+    world.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Player.rotation">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">rotation</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mciwb.Player.rotation" title="Link to this definition">#</a></dt>
+<dd><p>The way the player is looking, as <code class="docutils literal notranslate"><span class="pre">(yaw,</span> <span class="pre">pitch)</span></code> in degrees.</p>
+<p>Despite the annotation (an mcipc type for the arguments of
+commands), the value is always a tuple of two floats, as Minecraft
+stores them. The yaw is the compass bearing, from -180 to 180: 0 is
+south, 90 is west, -90 is east and 180 or -180 is north. The pitch
+is from -90, looking straight up, to 90, looking straight down.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><strong>PlayerNotInWorldError</strong></a> -- If the player is not found in the
+    world.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Player.player_in">
+<span class="sig-name descname"><span class="pre">player_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/player.html#Player.player_in"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Player.player_in" title="Link to this definition">#</a></dt>
+<dd><p>Check whether the player is inside a volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>volume</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The volume of blocks to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the block that the player’s feet are in
+(<a class="reference internal" href="#mciwb.Player.pos" title="mciwb.Player.pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pos</span></code></a>) is in <em>volume</em>, counting the blocks of its
+faces.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><strong>PlayerNotInWorldError</strong></a> -- If the player is not found in the
+    world.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Player.players_in">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">players_in</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/player.html#Player.players_in"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Player.players_in" title="Link to this definition">#</a></dt>
+<dd><p>List the players who are inside a volume.</p>
+<p>Asks the server which players are online, then for the position of
+each. A player whose position can not be read (for example while
+they respawn) is left out, so this does not raise
+<a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">PlayerNotInWorldError</span></code></a>.</p>
+<p>Unlike <a class="reference internal" href="#mciwb.Player.player_in" title="mciwb.Player.player_in"><code class="xref py py-meth docutils literal notranslate"><span class="pre">player_in()</span></code></a>, the volume is widened by 2
+blocks at each end of its x axis for this test (and not in y or z).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>volume</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The volume of blocks to check.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The names of the online players whose block position is in the
+widened <em>volume</em>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="mciwb.PlayerNotInWorldError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">PlayerNotInWorldError</span></span><a class="reference internal" href="../../_modules/mciwb/player.html#PlayerNotInWorldError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.PlayerNotInWorldError" title="Link to this definition">#</a></dt>
+<dd><p>The player (or named entity) could not be found in the world.</p>
+<p>Raised by <a class="reference internal" href="#mciwb.Player.pos" title="mciwb.Player.pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pos</span></code></a>, <a class="reference internal" href="#mciwb.Player.pos_f" title="mciwb.Player.pos_f"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pos_f</span></code></a>,
+<a class="reference internal" href="#mciwb.Player.facing" title="mciwb.Player.facing"><code class="xref py py-attr docutils literal notranslate"><span class="pre">facing</span></code></a> and <a class="reference internal" href="#mciwb.Player.rotation" title="mciwb.Player.rotation"><code class="xref py py-attr docutils literal notranslate"><span class="pre">rotation</span></code></a> when the
+server has returned no data for the entity in five tries, 0.1 seconds
+apart. That happens when the player has left the game, and for a while
+when they respawn or change dimension. A <a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> that
+gets this error from one of its functions logs a warning and polls again
+after <a class="reference internal" href="#mciwb.Monitor.player_missing_backoff" title="mciwb.Monitor.player_missing_backoff"><code class="xref py py-attr docutils literal notranslate"><span class="pre">player_missing_backoff</span></code></a> seconds.</p>
+</dd></dl>
+
+</section>
+<section id="background-threads">
+<h2>Background threads<a class="headerlink" href="#background-threads" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Monitor">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Monitor</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">once</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">poll_rate</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0.2</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">start</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor" title="Link to this definition">#</a></dt>
+<dd><p>A background thread that calls a list of functions again and again.</p>
+<p>The thread calls each of its functions in turn, sleeps for <em>poll_rate</em>
+seconds, and repeats until the monitor is stopped. It is made with
+<a class="reference internal" href="world.html#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a>, so it has its own connection to the server,
+and the functions use it without doing anything special: any call that
+goes through <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> or <a class="reference internal" href="world.html#mciwb.get_world" title="mciwb.get_world"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_world()</span></code></a>
+works. The thread that creates (or starts) the monitor must have a
+client itself, as the new connection copies its details.</p>
+<p>An exception in a function does not stop the monitor. The rest of that
+round is skipped (with no sleep) and the next round starts:</p>
+<ul class="simple">
+<li><p>a <a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">PlayerNotInWorldError</span></code></a> is logged as a warning, and the
+monitor waits <a class="reference internal" href="#mciwb.Monitor.player_missing_backoff" title="mciwb.Monitor.player_missing_backoff"><code class="xref py py-attr docutils literal notranslate"><span class="pre">player_missing_backoff</span></code></a> seconds
+before the next round, as the player may come back</p></li>
+<li><p>a timeout of the connection is logged as a warning</p></li>
+<li><p>anything else is logged as an error with its traceback</p></li>
+</ul>
+<p>Only a lost connection to the server (a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#BrokenPipeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BrokenPipeError</span></code></a>) stops
+the monitor.</p>
+<p>The threads are daemon threads, so they do not keep a script running:
+a script that only starts monitors exits at once, and must wait for as
+long as it wants them to run. Call <a class="reference internal" href="#mciwb.Monitor.stop_all" title="mciwb.Monitor.stop_all"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop_all()</span></code></a>
+before exiting.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>func</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><em>...</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>] </em><em>| </em><em>None</em>) -- A function to call in the monitor’s thread. If None, the
+monitor starts with no functions: add them with
+<a class="reference internal" href="#mciwb.Monitor.add_poller_func" title="mciwb.Monitor.add_poller_func"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_poller_func()</span></code></a>.</p></li>
+<li><p><strong>params</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>, </em><em>...</em><em>]</em>) -- The positional arguments to pass to <em>func</em>.</p></li>
+<li><p><strong>once</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- If True, call the functions once only and then stop. Use
+this to run one task in the background.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the monitor and of its thread. Defaults to
+<code class="docutils literal notranslate"><span class="pre">&quot;Monitor0&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;Monitor1&quot;</span></code> and so on.</p></li>
+<li><p><strong>poll_rate</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) -- How long to sleep between rounds of calls, in seconds.</p></li>
+<li><p><strong>start</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- If True, start the thread at once. If False, call
+<a class="reference internal" href="#mciwb.Monitor.start_poller" title="mciwb.Monitor.start_poller"><code class="xref py py-meth docutils literal notranslate"><span class="pre">start_poller()</span></code></a> to start it.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Monitor</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_world</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">get_world</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">flash</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">lit</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">get_block</span><span class="p">(</span><span class="n">pos</span><span class="p">)</span> <span class="o">==</span> <span class="n">Item</span><span class="o">.</span><span class="n">GLOWSTONE</span>
+    <span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE</span> <span class="k">if</span> <span class="n">lit</span> <span class="k">else</span> <span class="n">Item</span><span class="o">.</span><span class="n">GLOWSTONE</span><span class="p">)</span>
+
+<span class="n">Monitor</span><span class="p">(</span><span class="n">flash</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),),</span> <span class="n">name</span><span class="o">=</span><span class="s2">"flasher"</span><span class="p">,</span> <span class="n">poll_rate</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">sleep</span><span class="p">(</span><span class="mi">30</span><span class="p">)</span>
+<span class="n">Monitor</span><span class="o">.</span><span class="n">stop_named</span><span class="p">(</span><span class="s2">"flasher"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Monitor.monitors">
+<span class="sig-name descname"><span class="pre">monitors</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.ClassVar" title="(in Python v3.15)"><span class="pre">ClassVar</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mciwb.Monitor" title="mciwb.monitor.Monitor"><span class="pre">Monitor</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#mciwb.Monitor.monitors" title="Link to this definition">#</a></dt>
+<dd><p>The monitors of this process whose threads are running (or about to
+stop). A monitor is added when it starts and taken out when it stops.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Monitor.player_missing_backoff">
+<span class="sig-name descname"><span class="pre">player_missing_backoff</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">5.0</span></span><a class="headerlink" href="#mciwb.Monitor.player_missing_backoff" title="Link to this definition">#</a></dt>
+<dd><p>Seconds to wait before polling again after a function raised
+<a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">PlayerNotInWorldError</span></code></a>, which happens while the player
+respawns, changes dimension or is briefly disconnected.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Monitor.pollers">
+<span class="sig-name descname"><span class="pre">pollers</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><span class="pre">Any</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><span class="p"><span class="pre">...</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.Monitor.pollers" title="Link to this definition">#</a></dt>
+<dd><p>The functions that the thread calls, each with the tuple of
+arguments to pass to it, in the order they are called. Emptied
+when the monitor stops.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Monitor.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#mciwb.Monitor.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the monitor, which is also the name of its thread.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Monitor.once">
+<span class="sig-name descname"><span class="pre">once</span></span><a class="headerlink" href="#mciwb.Monitor.once" title="Link to this definition">#</a></dt>
+<dd><p>True if the monitor stops after calling its functions once.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Monitor.poll_rate">
+<span class="sig-name descname"><span class="pre">poll_rate</span></span><a class="headerlink" href="#mciwb.Monitor.poll_rate" title="Link to this definition">#</a></dt>
+<dd><p>Seconds to sleep between rounds of calls. May be changed while
+the monitor is running.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Monitor.poll_thread">
+<span class="sig-name descname"><span class="pre">poll_thread</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/threading.html#threading.Thread" title="(in Python v3.15)"><span class="pre">Thread</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mciwb.Monitor.poll_thread" title="Link to this definition">#</a></dt>
+<dd><p>The monitor’s thread, or None when it is not running.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Monitor.start_poller">
+<span class="sig-name descname"><span class="pre">start_poller</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor.start_poller"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor.start_poller" title="Link to this definition">#</a></dt>
+<dd><p>Start the monitor’s thread, which calls the functions repeatedly.</p>
+<p>Only needed for a monitor created with <code class="docutils literal notranslate"><span class="pre">start=False</span></code>, or to start
+a monitor again after it has stopped (add its functions again
+first, as stopping empties the list). Does nothing if the monitor
+has a thread already.</p>
+<p>Call this from a thread that has a client, such as the main thread
+of a script: the new thread connects to the same server.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Monitor.add_poller_func">
+<span class="sig-name descname"><span class="pre">add_poller_func</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">params</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor.add_poller_func"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor.add_poller_func" title="Link to this definition">#</a></dt>
+<dd><p>Add a function to those that the monitor calls.</p>
+<p>It is called after the functions already in the list, starting
+with the next round if the monitor is running.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>func</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><em>...</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>]</em>) -- The function to add.</p></li>
+<li><p><strong>params</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>, </em><em>...</em><em>]</em>) -- The positional arguments to pass to <em>func</em>.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Monitor.remove_poller_func">
+<span class="sig-name descname"><span class="pre">remove_poller_func</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor.remove_poller_func"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor.remove_poller_func" title="Link to this definition">#</a></dt>
+<dd><p>Remove a function from those that the monitor calls.</p>
+<p>If the function was added more than once, only its first entry is
+removed. If it is not in the list, an error is logged and nothing
+else happens.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>func</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><em>...</em><em>]</em><em>, </em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>]</em>) -- The function to remove.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Monitor.stop_all">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stop_all</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">timeout</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">5.0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor.stop_all"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor.stop_all" title="Link to this definition">#</a></dt>
+<dd><p>Stop every running monitor and wait for their threads to finish.</p>
+<p>Call this before exiting the program so that background work is
+finished cleanly.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>timeout</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#float" title="(in Python v3.15)"><em>float</em></a>) -- The most seconds to wait for each thread to finish.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Monitor.stop">
+<span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor.stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor.stop" title="Link to this definition">#</a></dt>
+<dd><p>Ask this monitor to stop.</p>
+<p>This returns at once. The thread finishes the round of calls that
+it is in (and its sleep), then exits, empties
+<a class="reference internal" href="#mciwb.Monitor.pollers" title="mciwb.Monitor.pollers"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pollers</span></code></a> and takes the monitor out of
+<a class="reference internal" href="#mciwb.Monitor.monitors" title="mciwb.Monitor.monitors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">monitors</span></code></a>. Calling it from one of the
+monitor’s own functions is fine. Use
+<a class="reference internal" href="#mciwb.Monitor.stop_all" title="mciwb.Monitor.stop_all"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop_all()</span></code></a> to wait for threads to finish.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Monitor.stop_named">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stop_named</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor.stop_named"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor.stop_named" title="Link to this definition">#</a></dt>
+<dd><p>Ask every running monitor with the given name to stop.</p>
+<p>Like <a class="reference internal" href="#mciwb.Monitor.stop" title="mciwb.Monitor.stop"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop()</span></code></a>, this does not wait for the
+threads to finish, but the monitors are taken out of
+<a class="reference internal" href="#mciwb.Monitor.monitors" title="mciwb.Monitor.monitors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">monitors</span></code></a> at once. Does nothing if no running
+monitor has the name.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name given to the monitor when it was created.</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="switches">
+<h2>Switches<a class="headerlink" href="#switches" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Switch">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Switch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/switch.html#Switch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Switch" title="Link to this definition">#</a></dt>
+<dd><p>A lever, button, pressure plate or tripwire hook that calls a function.</p>
+<p>Creating a Switch places the block in the world, replacing whatever is
+at <em>position</em>, and starts a <a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> thread that reads
+the block’s <code class="docutils literal notranslate"><span class="pre">powered</span></code> state about five times a second. Each time the
+state changes, <em>callback</em> is called in that thread with the Switch as
+its only argument, and <a class="reference internal" href="#mciwb.Switch.powered" title="mciwb.Switch.powered"><code class="xref py py-attr docutils literal notranslate"><span class="pre">powered</span></code></a> holds the new
+state. A lever calls it once for on and once for off. A button or a
+pressure plate calls it when pressed and again when it springs back.</p>
+<p>The block is placed with the properties in
+<a class="reference internal" href="#mciwb.switch.item_types" title="mciwb.switch.item_types"><code class="xref py py-data docutils literal notranslate"><span class="pre">item_types</span></code></a>: a lever or button always sits on top
+of the block below it, facing north.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>position</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Where to place the switch.</p></li>
+<li><p><strong>item</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The kind of switch. Its name must contain one of the keys of
+<a class="reference internal" href="#mciwb.switch.item_types" title="mciwb.switch.item_types"><code class="xref py py-data docutils literal notranslate"><span class="pre">item_types</span></code></a>, so <code class="docutils literal notranslate"><span class="pre">Item.LEVER</span></code>,
+<code class="docutils literal notranslate"><span class="pre">Item.STONE_BUTTON</span></code> and <code class="docutils literal notranslate"><span class="pre">Item.OAK_PRESSURE_PLATE</span></code> are all
+accepted.</p></li>
+<li><p><strong>callback</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference internal" href="#mciwb.Switch" title="mciwb.switch.Switch"><em>Switch</em></a><em>]</em><em>, </em><em>None</em><em>]</em>) -- The function to call, with this Switch, when the state
+of the switch changes.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- A name for the switch and its monitor thread, for
+<a class="reference internal" href="#mciwb.Switch.remove_named" title="mciwb.Switch.remove_named"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove_named()</span></code></a>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;switch&quot;</span></code>
+followed by <a class="reference internal" href="#mciwb.Switch.id" title="mciwb.Switch.id"><code class="xref py py-attr docutils literal notranslate"><span class="pre">id</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>item</em> is not a supported kind of switch. Nothing
+    is placed in the world.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Switch</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_world</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">get_world</span><span class="p">()</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">lamp</span><span class="p">(</span><span class="n">switch</span><span class="p">:</span> <span class="n">Switch</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="n">block</span> <span class="o">=</span> <span class="n">Item</span><span class="o">.</span><span class="n">GLOWSTONE</span> <span class="k">if</span> <span class="n">switch</span><span class="o">.</span><span class="n">powered</span> <span class="k">else</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE</span>
+    <span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">switch</span><span class="o">.</span><span class="n">pos</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">block</span><span class="p">)</span>
+
+<span class="n">Switch</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">LEVER</span><span class="p">,</span> <span class="n">lamp</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="s2">"lamp"</span><span class="p">)</span>
+<span class="o">...</span>
+<span class="n">Switch</span><span class="o">.</span><span class="n">remove_named</span><span class="p">(</span><span class="s2">"lamp"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.switches">
+<span class="sig-name descname"><span class="pre">switches</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference internal" href="#mciwb.Switch" title="mciwb.switch.Switch"><span class="pre">Switch</span></a><span class="p"><span class="pre">]</span></span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">[]</span></span><a class="headerlink" href="#mciwb.Switch.switches" title="Link to this definition">#</a></dt>
+<dd><p>The switches made by this process that have not been removed, in the
+order they were made. Switches made by another script, or in an
+earlier run, are not in it.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.pos">
+<span class="sig-name descname"><span class="pre">pos</span></span><a class="headerlink" href="#mciwb.Switch.pos" title="Link to this definition">#</a></dt>
+<dd><p>The position of the switch in the world.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.callback">
+<span class="sig-name descname"><span class="pre">callback</span></span><a class="headerlink" href="#mciwb.Switch.callback" title="Link to this definition">#</a></dt>
+<dd><p>The function called with this Switch when its state changes.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.id">
+<span class="sig-name descname"><span class="pre">id</span></span><a class="headerlink" href="#mciwb.Switch.id" title="Link to this definition">#</a></dt>
+<dd><p>The number of the switch. It is 1 for the first one made by this
+process, 2 for the next and so on.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#mciwb.Switch.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the switch, which is also the name of its monitor.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.powered">
+<span class="sig-name descname"><span class="pre">powered</span></span><a class="headerlink" href="#mciwb.Switch.powered" title="Link to this definition">#</a></dt>
+<dd><p>The state of the switch when it was last read. True if it is on
+(powered), and False until the monitor first sees it on.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.on">
+<span class="sig-name descname"><span class="pre">on</span></span><a class="headerlink" href="#mciwb.Switch.on" title="Link to this definition">#</a></dt>
+<dd><p>The block state of the switch when on, such as
+<code class="docutils literal notranslate"><span class="pre">minecraft:lever[powered=true]</span></code>, for
+<a class="reference internal" href="#mciwb.Switch.check_state" title="mciwb.Switch.check_state"><code class="xref py py-meth docutils literal notranslate"><span class="pre">check_state()</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.off">
+<span class="sig-name descname"><span class="pre">off</span></span><a class="headerlink" href="#mciwb.Switch.off" title="Link to this definition">#</a></dt>
+<dd><p>The block state of the switch when off, such as
+<code class="docutils literal notranslate"><span class="pre">minecraft:lever[powered=false]</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Switch.monitor">
+<span class="sig-name descname"><span class="pre">monitor</span></span><a class="headerlink" href="#mciwb.Switch.monitor" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> whose thread reads the switch’s state.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Switch.remove_named">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">remove_named</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/switch.html#Switch.remove_named"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Switch.remove_named" title="Link to this definition">#</a></dt>
+<dd><p>Remove every switch with the given name from the world.</p>
+<p>Does nothing if there is no such switch in
+<a class="reference internal" href="#mciwb.Switch.switches" title="mciwb.Switch.switches"><code class="xref py py-attr docutils literal notranslate"><span class="pre">switches</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name given to the switch when it was made.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Switch.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/switch.html#Switch.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Switch.remove" title="Link to this definition">#</a></dt>
+<dd><p>Remove the switch from the world and stop watching it.</p>
+<p>The switch is taken out of <a class="reference internal" href="#mciwb.Switch.switches" title="mciwb.Switch.switches"><code class="xref py py-attr docutils literal notranslate"><span class="pre">switches</span></code></a>, its
+monitor is stopped and its block is replaced with air.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Switch.stop">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">stop</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/switch.html#Switch.stop"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Switch.stop" title="Link to this definition">#</a></dt>
+<dd><p>Stop monitoring the state of all switches.</p>
+<p>The switches stay in the world, and in
+<a class="reference internal" href="#mciwb.Switch.switches" title="mciwb.Switch.switches"><code class="xref py py-attr docutils literal notranslate"><span class="pre">switches</span></code></a>, but their callbacks are no longer
+called. Monitoring can not be started again: make new switches
+instead.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Switch.check_state">
+<span class="sig-name descname"><span class="pre">check_state</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">state</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/switch.html#Switch.check_state"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Switch.check_state" title="Link to this definition">#</a></dt>
+<dd><p>Test whether the switch’s block is in a given state.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>state</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block and state to test for, as in the <code class="docutils literal notranslate"><span class="pre">execute</span> <span class="pre">if</span>
+<span class="pre">block</span></code> command: normally <a class="reference internal" href="#mciwb.Switch.on" title="mciwb.Switch.on"><code class="xref py py-attr docutils literal notranslate"><span class="pre">on</span></code></a> or
+<a class="reference internal" href="#mciwb.Switch.off" title="mciwb.Switch.off"><code class="xref py py-attr docutils literal notranslate"><span class="pre">off</span></code></a>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if the block at <a class="reference internal" href="#mciwb.Switch.pos" title="mciwb.Switch.pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">pos</span></code></a> matches <em>state</em>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.switch.item_types">
+<span class="sig-prename descclassname"><span class="pre">mciwb.switch.</span></span><span class="sig-name descname"><span class="pre">item_types</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BUTTON':</span> <span class="pre">'[face=floor,</span> <span class="pre">facing=north]',</span> <span class="pre">'LEVER':</span> <span class="pre">'[face=floor,</span> <span class="pre">facing=north]',</span> <span class="pre">'PRESSURE_PLATE':</span> <span class="pre">'[]',</span> <span class="pre">'TRIPWIRE_HOOK':</span> <span class="pre">'[]'}</span></span><a class="headerlink" href="#mciwb.switch.item_types" title="Link to this definition">#</a></dt>
+<dd><p>supported switch types and the properties to set on them</p>
+</dd></dl>
+
+</section>
+<section id="signs">
+<h2>Signs<a class="headerlink" href="#signs" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Signs">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Signs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs" title="Link to this definition">#</a></dt>
+<dd><p>Watch for command signs placed by one player, and call a function for each.</p>
+<p>A command sign is a sign whose first line of text is the name of a
+command. When the player places one in front of themselves, the sign is
+removed and the function registered for its text is called with the
+position of the block that the sign points at: the block behind a wall
+sign, or the block below a standing sign.</p>
+<p>A new Signs object knows the four signs of its own
+<a class="reference internal" href="#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-class docutils literal notranslate"><span class="pre">CopyPaste</span></code></a> (see
+<a class="reference internal" href="#mciwb.CopyPaste.get_commands" title="mciwb.CopyPaste.get_commands"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_commands()</span></code></a>): <code class="docutils literal notranslate"><span class="pre">select</span></code>, <code class="docutils literal notranslate"><span class="pre">paste</span></code>,
+<code class="docutils literal notranslate"><span class="pre">expand</span></code> and <code class="docutils literal notranslate"><span class="pre">clear</span></code>. Add more with <a class="reference internal" href="#mciwb.Signs.add_sign" title="mciwb.Signs.add_sign"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_sign()</span></code></a>.
+For best results, use the bound methods of an object as the callback
+functions, so that the object can keep state between signs.</p>
+<p>Nothing happens until <a class="reference internal" href="#mciwb.Signs.poll" title="mciwb.Signs.poll"><code class="xref py py-meth docutils literal notranslate"><span class="pre">poll()</span></code></a> is called repeatedly,
+which is a job for a <a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a>.
+<a class="reference internal" href="world.html#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a> does all of this: it makes the Signs
+object for the player (<code class="docutils literal notranslate"><span class="pre">world.signs</span></code> for the first player), starts a
+Monitor that polls it and gives the player the signs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>player</strong> (<a class="reference internal" href="#mciwb.Player" title="mciwb.player.Player"><em>Player</em></a>) -- The player whose signs are watched for.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_world</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">get_world</span><span class="p">()</span>  <span class="c1"># connected with a player, see Iwb.add_player</span>
+
+<span class="k">def</span><span class="w"> </span><span class="nf">pillar</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+    <span class="k">for</span> <span class="n">height</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">6</span><span class="p">):</span>
+        <span class="n">world</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">pos</span> <span class="o">+</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">height</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Item</span><span class="o">.</span><span class="n">QUARTZ_PILLAR</span><span class="p">)</span>
+
+<span class="n">world</span><span class="o">.</span><span class="n">signs</span><span class="o">.</span><span class="n">add_sign</span><span class="p">(</span><span class="s2">"pillar"</span><span class="p">,</span> <span class="n">pillar</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">signs</span><span class="o">.</span><span class="n">give_signs</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Signs.player">
+<span class="sig-name descname"><span class="pre">player</span></span><a class="headerlink" href="#mciwb.Signs.player" title="Link to this definition">#</a></dt>
+<dd><p>The player whose signs are watched for.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Signs.copy">
+<span class="sig-name descname"><span class="pre">copy</span></span><a class="headerlink" href="#mciwb.Signs.copy" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-class docutils literal notranslate"><span class="pre">CopyPaste</span></code></a> that the <code class="docutils literal notranslate"><span class="pre">select</span></code>, <code class="docutils literal notranslate"><span class="pre">paste</span></code>,
+<code class="docutils literal notranslate"><span class="pre">expand</span></code> and <code class="docutils literal notranslate"><span class="pre">clear</span></code> signs work on.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Signs.signs">
+<span class="sig-name descname"><span class="pre">signs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><span class="pre">Callable</span></a><span class="p"><span class="pre">[</span></span><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.Signs.signs" title="Link to this definition">#</a></dt>
+<dd><p>The known command signs. Each sign’s text is mapped to the
+function that is called, with the position the sign points at,
+when the player places it.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Signs.poll">
+<span class="sig-name descname"><span class="pre">poll</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs.poll"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs.poll" title="Link to this definition">#</a></dt>
+<dd><p>Look for a sign in front of the player and act on its text.</p>
+<p>Call this repeatedly, for example from a <a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a>.
+Each call reads twelve blocks: those 1, 2 and 3 blocks away from
+the player in the compass direction that they are facing, from one
+block below the player’s feet to two blocks above them. For each
+one that is a sign with text on the first line of its front,
+<a class="reference internal" href="#mciwb.Signs.do_action" title="mciwb.Signs.do_action"><code class="xref py py-meth docutils literal notranslate"><span class="pre">do_action()</span></code></a> is called.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.PlayerNotInWorldError" title="mciwb.PlayerNotInWorldError"><strong>PlayerNotInWorldError</strong></a> -- If the player is not found in the
+    world.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Signs.do_action">
+<span class="sig-name descname"><span class="pre">do_action</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">target</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block_pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs.do_action"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs.do_action" title="Link to this definition">#</a></dt>
+<dd><p>Call the function registered for the text of a sign.</p>
+<p>If <em>command</em> is one of the known signs, the sign is removed from
+the world (its block is set to air) and the function is called
+with <em>target</em>. Any other text is taken to be an ordinary sign: it
+is left alone and nothing is called.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The text of the first line of the sign.</p></li>
+<li><p><strong>target</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the block that the sign points at,
+which is passed to the function.</p></li>
+<li><p><strong>block_pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The position of the sign itself.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Signs.add_sign">
+<span class="sig-name descname"><span class="pre">add_sign</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">function</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs.add_sign"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs.add_sign" title="Link to this definition">#</a></dt>
+<dd><p>Add a new command sign and the function that it calls.</p>
+<p>A sign that is already known by this name is replaced. The player
+gets the new sign at the next call of
+<a class="reference internal" href="#mciwb.Signs.give_signs" title="mciwb.Signs.give_signs"><code class="xref py py-meth docutils literal notranslate"><span class="pre">give_signs()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The text of the sign.</p></li>
+<li><p><strong>function</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><em>Callable</em></a><em>[</em><em>[</em><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em>]</em><em>, </em><em>None</em><em>]</em>) -- The function to call when the player places the
+sign. It is called, in the thread that polls, with one
+argument: the position (a <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>) of the block
+that the sign points at.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Signs.remove_sign">
+<span class="sig-name descname"><span class="pre">remove_sign</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs.remove_sign"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs.remove_sign" title="Link to this definition">#</a></dt>
+<dd><p>Stop responding to the sign with the given name.</p>
+<p>Does nothing if there is no such sign. Signs that the player
+already holds stay in their inventory, as ordinary signs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The text of the sign.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Signs.sign_block">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sign_block</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs.sign_block"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs.sign_block" title="Link to this definition">#</a></dt>
+<dd><p>Make the block string for a standing oak sign with the given text.</p>
+<p>For use with the <code class="docutils literal notranslate"><span class="pre">setblock</span></code> command, for example to place a
+command sign from code.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The text for the first line of the sign.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The block name with the NBT data that holds the text, such as
+<code class="docutils literal notranslate"><span class="pre">minecraft:oak_sign{front_text:{messages:[&quot;select&quot;,&quot;&quot;,&quot;&quot;,&quot;&quot;]}}</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Signs</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">get_client</span>
+
+<span class="n">get_client</span><span class="p">()</span><span class="o">.</span><span class="n">setblock</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">Signs</span><span class="o">.</span><span class="n">sign_block</span><span class="p">(</span><span class="s2">"select"</span><span class="p">))</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Signs.sign_item">
+<span class="property"><span class="k"><span class="pre">classmethod</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">sign_item</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs.sign_item"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs.sign_item" title="Link to this definition">#</a></dt>
+<dd><p>Make the item string for an oak sign with the text already on it.</p>
+<p>For use with the <code class="docutils literal notranslate"><span class="pre">give</span></code> command. The item is also named <em>text</em>,
+so the player can tell their command signs apart, and a sign placed
+from it has <em>text</em> as its first line.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The text for the first line of the sign.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The item name with its components, for the <code class="docutils literal notranslate"><span class="pre">give</span></code> command.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Signs.give_signs">
+<span class="sig-name descname"><span class="pre">give_signs</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs.give_signs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs.give_signs" title="Link to this definition">#</a></dt>
+<dd><p>Give the player one of each command sign that they do not have.</p>
+<p>The player’s inventory is read first, and a sign is given for each
+entry of <a class="reference internal" href="#mciwb.Signs.signs" title="mciwb.Signs.signs"><code class="xref py py-attr docutils literal notranslate"><span class="pre">signs</span></code></a> that is not in it. Since a
+placed sign is used up, call this again to hand out replacements.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="copy-and-paste">
+<h2>Copy and paste<a class="headerlink" href="#copy-and-paste" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.CopyPaste">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">CopyPaste</span></span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste" title="Link to this definition">#</a></dt>
+<dd><p>Select a box of blocks in the world, then copy, fill or clear it.</p>
+<p>A CopyPaste holds two things:</p>
+<ul class="simple">
+<li><p>the <strong>selection</strong>: a box of blocks with opposite corners
+<a class="reference internal" href="#mciwb.CopyPaste.start_pos" title="mciwb.CopyPaste.start_pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">start_pos</span></code></a> and
+<a class="reference internal" href="#mciwb.CopyPaste.stop_pos" title="mciwb.CopyPaste.stop_pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">stop_pos</span></code></a>. Nothing is read from the world
+when it is set: the blocks are copied by the server at the time of
+each paste.</p></li>
+<li><p>the <strong>paste point</strong>, <a class="reference internal" href="#mciwb.CopyPaste.paste_pos" title="mciwb.CopyPaste.paste_pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">paste_pos</span></code></a>: where the
+copy of the start corner last went. Selecting moves it back to the
+start corner.</p></li>
+</ul>
+<p>Set the selection with two calls of <a class="reference internal" href="#mciwb.CopyPaste.select" title="mciwb.CopyPaste.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>
+(one for each corner) or with <a class="reference internal" href="#mciwb.CopyPaste.apply_volume" title="mciwb.CopyPaste.apply_volume"><code class="xref py py-meth docutils literal notranslate"><span class="pre">apply_volume()</span></code></a>,
+and change it with <a class="reference internal" href="#mciwb.CopyPaste.expand" title="mciwb.CopyPaste.expand"><code class="xref py py-meth docutils literal notranslate"><span class="pre">expand()</span></code></a> and
+<a class="reference internal" href="#mciwb.CopyPaste.expand_to" title="mciwb.CopyPaste.expand_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">expand_to()</span></code></a>. Then
+<a class="reference internal" href="#mciwb.CopyPaste.paste" title="mciwb.CopyPaste.paste"><code class="xref py py-meth docutils literal notranslate"><span class="pre">paste()</span></code></a> copies it somewhere else, any number of
+times. <a class="reference internal" href="#mciwb.CopyPaste.fill" title="mciwb.CopyPaste.fill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fill()</span></code></a> and
+<a class="reference internal" href="#mciwb.CopyPaste.clear" title="mciwb.CopyPaste.clear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clear()</span></code></a> work on the box at the paste point:
+the selection itself until something is pasted, and the latest pasted
+copy after that.</p>
+<p>The other methods fail until a selection has been made.</p>
+<p>The <code class="docutils literal notranslate"><span class="pre">select</span></code>, <code class="docutils literal notranslate"><span class="pre">paste</span></code>, <code class="docutils literal notranslate"><span class="pre">expand</span></code> and <code class="docutils literal notranslate"><span class="pre">clear</span></code> command signs of
+<a class="reference internal" href="#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a> call the methods of its CopyPaste, which is
+<code class="docutils literal notranslate"><span class="pre">world.copier</span></code> for the player added with
+<a class="reference internal" href="world.html#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a>.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">CopyPaste</span><span class="p">,</span> <span class="n">Vec3</span>
+
+<span class="n">copier</span> <span class="o">=</span> <span class="n">CopyPaste</span><span class="p">()</span>
+<span class="n">copier</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">68</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+<span class="n">copier</span><span class="o">.</span><span class="n">select</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>  <span class="c1"># the start corner</span>
+<span class="c1"># two copies, each with its copy of the start corner at the point</span>
+<span class="n">copier</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">copier</span><span class="o">.</span><span class="n">paste</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">copier</span><span class="o">.</span><span class="n">clear</span><span class="p">()</span>  <span class="c1"># removes the second copy</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.start_pos">
+<span class="sig-name descname"><span class="pre">start_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.start_pos" title="Link to this definition">#</a></dt>
+<dd><p>The corner of the selection that was selected last, or None
+before the first select. Pasting puts the copy of this corner at
+the paste point.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.stop_pos">
+<span class="sig-name descname"><span class="pre">stop_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.stop_pos" title="Link to this definition">#</a></dt>
+<dd><p>The opposite corner of the selection. It is the point selected
+before <a class="reference internal" href="#mciwb.CopyPaste.start_pos" title="mciwb.CopyPaste.start_pos"><code class="xref py py-attr docutils literal notranslate"><span class="pre">start_pos</span></code></a>, or None before the
+first select.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.paste_pos">
+<span class="sig-name descname"><span class="pre">paste_pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.CopyPaste.paste_pos" title="Link to this definition">#</a></dt>
+<dd><p>The paste point. It is where the last paste put the copy of the
+start corner, or the start corner itself since the last select.
+None before the first select.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.size">
+<span class="sig-name descname"><span class="pre">size</span></span><a class="headerlink" href="#mciwb.CopyPaste.size" title="Link to this definition">#</a></dt>
+<dd><p>The vector from the start corner to the stop corner of the
+selection. Each part is one less than the number of blocks along
+that axis, and is negative where the stop corner is the lower.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.to_volume">
+<span class="sig-name descname"><span class="pre">to_volume</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.to_volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.to_volume" title="Link to this definition">#</a></dt>
+<dd><p>Get the selection as a volume.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Volume</span></code></a> with the selection’s two corners as
+its opposite corners.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.apply_volume">
+<span class="sig-name descname"><span class="pre">apply_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">vol</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.apply_volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.apply_volume" title="Link to this definition">#</a></dt>
+<dd><p>Set the selection from a volume.</p>
+<p>The start corner of the selection, and the paste point, are set to
+the start of the volume (its lowest corner), and the stop corner to
+its end.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>vol</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Volume" title="(in mcwb main)"><em>Volume</em></a>) -- The volume to select.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.get_commands">
+<span class="sig-name descname"><span class="pre">get_commands</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.get_commands"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.get_commands" title="Link to this definition">#</a></dt>
+<dd><p>Get the command signs for copy and paste, with the method for each.</p>
+<p><a class="reference internal" href="#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a> uses this for its first set of signs.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A dictionary of sign text to the method that the sign calls
+with the position it points at: <code class="docutils literal notranslate"><span class="pre">&quot;select&quot;</span></code> to
+<a class="reference internal" href="#mciwb.CopyPaste.select" title="mciwb.CopyPaste.select"><code class="xref py py-meth docutils literal notranslate"><span class="pre">select()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">&quot;paste&quot;</span></code> to
+<a class="reference internal" href="#mciwb.CopyPaste.paste" title="mciwb.CopyPaste.paste"><code class="xref py py-meth docutils literal notranslate"><span class="pre">paste()</span></code></a>, <code class="docutils literal notranslate"><span class="pre">&quot;expand&quot;</span></code> to
+<a class="reference internal" href="#mciwb.CopyPaste.expand_to" title="mciwb.CopyPaste.expand_to"><code class="xref py py-meth docutils literal notranslate"><span class="pre">expand_to()</span></code></a> and <code class="docutils literal notranslate"><span class="pre">&quot;clear&quot;</span></code> to
+<a class="reference internal" href="#mciwb.CopyPaste.clear" title="mciwb.CopyPaste.clear"><code class="xref py py-meth docutils literal notranslate"><span class="pre">clear()</span></code></a>.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.select">
+<span class="sig-name descname"><span class="pre">select</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.select"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.select" title="Link to this definition">#</a></dt>
+<dd><p>Select a corner of the box of blocks to copy.</p>
+<p><em>pos</em> becomes the start corner, and the previous start corner
+becomes the stop corner, so the selection is always the box between
+the last two points selected. After the first call it is the single
+block at <em>pos</em>. The paste point moves to <em>pos</em> as well.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The new start corner. Its coordinates are rounded down to
+whole numbers for the start corner. On the first call the
+stop corner is <em>pos</em> as it was given, not rounded, so pass
+whole numbers to select exactly one block.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.paste">
+<span class="sig-name descname"><span class="pre">paste</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">force</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.paste"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.paste" title="Link to this definition">#</a></dt>
+<dd><p>Copy the blocks of the selection to another place.</p>
+<p>The copy is placed so that the copy of the start corner (the
+corner selected last) is at <em>pos</em>, and it extends from there in
+the same directions as the selection does. Every block is copied,
+air included, with the <code class="docutils literal notranslate"><span class="pre">clone</span></code> command. <em>pos</em> becomes the paste
+point. The server’s reply is logged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Where to put the copy of the start corner.</p></li>
+<li><p><strong>force</strong> -- If True (the default), the copy may overlap the
+selection. If False, the server refuses to make a copy
+that would overlap.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.paste_safe">
+<span class="sig-name descname"><span class="pre">paste_safe</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.paste_safe"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.paste_safe" title="Link to this definition">#</a></dt>
+<dd><p>Copy the blocks of the selection, unless the copy would overlap it.</p>
+<p>The same as <a class="reference internal" href="#mciwb.CopyPaste.paste" title="mciwb.CopyPaste.paste"><code class="xref py py-meth docutils literal notranslate"><span class="pre">paste()</span></code></a> with <code class="docutils literal notranslate"><span class="pre">force=False</span></code>:
+the server refuses to make a copy that overlaps the selection. The
+paste point still moves to <em>pos</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Where to put the copy of the start corner.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.fill">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">zero</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Item.AIR</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.fill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.fill" title="Link to this definition">#</a></dt>
+<dd><p>Fill the box at the paste point with one kind of block.</p>
+<p>The box has the size of the selection and its start corner at the
+paste point. So after a paste it is the copy just made, and after a
+select (with no paste since) it is the selection itself. The
+server’s reply is logged.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- An offset to move the filled box by, from the paste
+point. The default is no offset.</p></li>
+<li><p><strong>item</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a>) -- The block to fill with. The default is air, which
+clears the box.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.clear">
+<span class="sig-name descname"><span class="pre">clear</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">_</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">zero</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.clear"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.clear" title="Link to this definition">#</a></dt>
+<dd><p>Clear the box at the paste point, by filling it with air.</p>
+<p>This is <a class="reference internal" href="#mciwb.CopyPaste.fill" title="mciwb.CopyPaste.fill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fill()</span></code></a> with its defaults. After a
+paste it removes the copy just made, not the selection. After a
+select (with no paste since) it empties the selection itself.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>_</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- Ignored. It is there so that this method can be the
+callback of the <code class="docutils literal notranslate"><span class="pre">clear</span></code> command sign, which is called
+with a position.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.expand_to">
+<span class="sig-name descname"><span class="pre">expand_to</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.expand_to"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.expand_to" title="Link to this definition">#</a></dt>
+<dd><p>Grow the selection so that it includes a point.</p>
+<p>On each axis where <em>pos</em> is outside the selection, the nearer face
+of the selection moves outwards to <em>pos</em>. The selection never
+shrinks. The paste point moves back to the start corner.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The point to include in the selection.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.CopyPaste.expand">
+<span class="sig-name descname"><span class="pre">expand</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">x</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">y</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">z</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste.expand"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste.expand" title="Link to this definition">#</a></dt>
+<dd><p>Grow the selection by a number of blocks along each axis.</p>
+<p>The sign of each argument chooses the face that moves: a positive
+number moves the face at the higher coordinate that many blocks
+further up the axis, and a negative number moves the face at the
+lower coordinate that many blocks further down it. The paste point
+moves back to the start corner.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>x</strong> -- Blocks to grow by along x: positive to the east, negative
+to the west.</p></li>
+<li><p><strong>y</strong> -- Blocks to grow by along y: positive upwards, negative
+downwards.</p></li>
+<li><p><strong>z</strong> -- Blocks to grow by along z: positive to the south, negative
+to the north.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">copier</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">y</span><span class="o">=</span><span class="mi">3</span><span class="p">)</span>   <span class="c1"># three blocks taller</span>
+<span class="n">copier</span><span class="o">.</span><span class="n">expand</span><span class="p">(</span><span class="n">x</span><span class="o">=-</span><span class="mi">2</span><span class="p">)</span>  <span class="c1"># two blocks further west</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="walls">
+<h2>Walls<a class="headerlink" href="#walls" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.Wall">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Wall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Item.STONE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/wall.html#Wall"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Wall" title="Link to this definition">#</a></dt>
+<dd><p>Draw walls between pairs of points in the world.</p>
+<p>A wall is drawn column by column along the line from its start to its
+end. The <em>profile</em> describes the columns, and is repeated along the
+length of the wall:</p>
+<ul class="simple">
+<li><p>the profile is a list of columns</p></li>
+<li><p>each column is a list of blocks, from the top of the column down</p></li>
+<li><p>each block is an <a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> (or a block string), or a list of
+them to make the wall more than one block thick (extending to the
+right of the direction of drawing)</p></li>
+</ul>
+<p>If the column is shorter than <em>height</em> it is repeated to fill the height.</p>
+<p>A wall follows the longer of the x and z distances between its two
+ends, and steps sideways one block at a time to cover the shorter one,
+so a diagonal wall is a staircase in plan. The whole wall is drawn at
+the height of its end point. Blocks are placed one at a time through
+the client of the calling thread, replacing what is there.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>height</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em> | </em><em>None</em>) -- The height of the wall in blocks. Defaults to the length
+of each column of the profile.</p></li>
+<li><p><strong>item</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Item" title="(in mcwb main)"><em>Item</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block to build a plain wall from. Only used when no
+profile is given.</p></li>
+<li><p><strong>profile</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a><em>] </em><em>| </em><em>None</em>) -- The profile of the wall: a list of columns, as described
+above.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If neither <em>height</em> nor <em>profile</em> is given.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Wall</span>
+
+<span class="c1"># a castle wall with crenellations on top</span>
+<span class="n">battlement</span> <span class="o">=</span> <span class="p">[</span><span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">,</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE_BRICKS</span><span class="p">,</span> <span class="n">Item</span><span class="o">.</span><span class="n">STONE_BRICKS</span><span class="p">]</span>
+<span class="n">solid</span> <span class="o">=</span> <span class="p">[</span><span class="n">Item</span><span class="o">.</span><span class="n">STONE_BRICKS</span><span class="p">]</span> <span class="o">*</span> <span class="mi">3</span>
+<span class="n">wall</span> <span class="o">=</span> <span class="n">Wall</span><span class="p">(</span><span class="n">profile</span><span class="o">=</span><span class="p">[</span><span class="n">solid</span><span class="p">,</span> <span class="n">battlement</span><span class="p">])</span>
+<span class="n">wall</span><span class="o">.</span><span class="n">set_start</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">wall</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">0</span><span class="p">))</span>
+<span class="n">wall</span><span class="o">.</span><span class="n">draw</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="mi">63</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>  <span class="c1"># carries on from the first wall</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Wall.height">
+<span class="sig-name descname"><span class="pre">height</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mciwb.Wall.height" title="Link to this definition">#</a></dt>
+<dd><p>The height of the wall in blocks, or None to use the length of
+each column of the profile.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Wall.profile">
+<span class="sig-name descname"><span class="pre">profile</span></span><a class="headerlink" href="#mciwb.Wall.profile" title="Link to this definition">#</a></dt>
+<dd><p>The list of columns that is repeated along the wall.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Wall.profile_idx">
+<span class="sig-name descname"><span class="pre">profile_idx</span></span><a class="headerlink" href="#mciwb.Wall.profile_idx" title="Link to this definition">#</a></dt>
+<dd><p>The index in <a class="reference internal" href="#mciwb.Wall.profile" title="mciwb.Wall.profile"><code class="xref py py-attr docutils literal notranslate"><span class="pre">profile</span></code></a> of the next column to
+draw. It is not reset between walls, so the pattern carries on
+round the corners of a connected series of walls.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.Wall.profile_idx_limit">
+<span class="sig-name descname"><span class="pre">profile_idx_limit</span></span><a class="headerlink" href="#mciwb.Wall.profile_idx_limit" title="Link to this definition">#</a></dt>
+<dd><p>The number of columns in the profile.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Wall.set_start">
+<span class="sig-name descname"><span class="pre">set_start</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/wall.html#Wall.set_start"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Wall.set_start" title="Link to this definition">#</a></dt>
+<dd><p>Set the start point of the next wall.</p>
+<p>The wall is built on top of the block at <em>pos</em>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The block that the wall starts on.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Wall.set_end">
+<span class="sig-name descname"><span class="pre">set_end</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/wall.html#Wall.set_end"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Wall.set_end" title="Link to this definition">#</a></dt>
+<dd><p>Set the end point of the next wall without drawing it.</p>
+<p>A later call of <a class="reference internal" href="#mciwb.Wall.draw" title="mciwb.Wall.draw"><code class="xref py py-meth docutils literal notranslate"><span class="pre">draw()</span></code></a> with no argument draws
+the wall to this point.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a>) -- The block that the wall ends on.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Wall.draw">
+<span class="sig-name descname"><span class="pre">draw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">end</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/wall.html#Wall.draw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Wall.draw" title="Link to this definition">#</a></dt>
+<dd><p>Draw the wall from the start point to an end point.</p>
+<p>The end becomes the start of the next wall, so calling draw
+repeatedly draws a connected series of walls. The wall is level:
+all of it stands at the height of the end point, whatever the
+height of the start point was.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>end</strong> (<a class="reference external" href="https://gilesknap.github.io/mcwb/main/_api/mcwb.html#mcwb.Vec3" title="(in mcwb main)"><em>Vec3</em></a><em> | </em><em>None</em>) -- The block that the wall ends on. If None, the end point
+set with <a class="reference internal" href="#mciwb.Wall.set_end" title="mciwb.Wall.set_end"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_end()</span></code></a> is used.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If no start point has been set, if there is no
+    end point, or if the end is directly above or below the
+    start (a wall with no length).</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.WallMaker">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">WallMaker</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">wall</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/wall.html#WallMaker"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.WallMaker" title="Link to this definition">#</a></dt>
+<dd><p>Build walls interactively with command signs.</p>
+<p>Creating a WallMaker adds a <code class="docutils literal notranslate"><span class="pre">start_wall</span></code> sign and an <code class="docutils literal notranslate"><span class="pre">end_wall</span></code>
+sign to the <a class="reference internal" href="#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a> of the world’s player, and gives the
+signs to the player. Place <code class="docutils literal notranslate"><span class="pre">start_wall</span></code> to set the start of a wall,
+then place <code class="docutils literal notranslate"><span class="pre">end_wall</span></code> to draw the wall up to it. Keep placing
+<code class="docutils literal notranslate"><span class="pre">end_wall</span></code> signs to draw a connected series of walls.</p>
+<p>Requires a world with a player, added with
+<a class="reference internal" href="world.html#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a>: without one, creating a WallMaker fails
+with an <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AttributeError</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>wall</strong> (<a class="reference internal" href="#mciwb.Wall" title="mciwb.wall.Wall"><em>Wall</em></a><em> | </em><em>None</em>) -- The <a class="reference internal" href="#mciwb.Wall" title="mciwb.Wall"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wall</span></code></a> to draw. Defaults to a plain stone
+wall 3 blocks high.</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span><span class="p">,</span> <span class="n">Wall</span><span class="p">,</span> <span class="n">WallMaker</span>
+
+<span class="n">maker</span> <span class="o">=</span> <span class="n">WallMaker</span><span class="p">(</span><span class="n">Wall</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">5</span><span class="p">,</span> <span class="n">item</span><span class="o">=</span><span class="n">Item</span><span class="o">.</span><span class="n">BRICKS</span><span class="p">))</span>
+<span class="o">...</span>
+<span class="n">maker</span><span class="o">.</span><span class="n">remove</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.WallMaker.start">
+<span class="sig-name descname"><span class="pre">start</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'start_wall'</span></span><a class="headerlink" href="#mciwb.WallMaker.start" title="Link to this definition">#</a></dt>
+<dd><p>The text of the sign that sets the start of a wall.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.WallMaker.end">
+<span class="sig-name descname"><span class="pre">end</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'end_wall'</span></span><a class="headerlink" href="#mciwb.WallMaker.end" title="Link to this definition">#</a></dt>
+<dd><p>The text of the sign that draws the wall to where it is placed.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.WallMaker.wall">
+<span class="sig-name descname"><span class="pre">wall</span></span><a class="headerlink" href="#mciwb.WallMaker.wall" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="#mciwb.Wall" title="mciwb.Wall"><code class="xref py py-class docutils literal notranslate"><span class="pre">Wall</span></code></a> that the signs draw.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.WallMaker.remove">
+<span class="sig-name descname"><span class="pre">remove</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/wall.html#WallMaker.remove"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.WallMaker.remove" title="Link to this definition">#</a></dt>
+<dd><p>Stop responding to the wall signs.</p>
+<p>The signs that the player holds stay in their inventory.</p>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="nbt-text">
+<h2>NBT text<a class="headerlink" href="#nbt-text" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.parse_nbt">
+<span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">parse_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s_nbt_text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/nbt.html#parse_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.parse_nbt" title="Link to this definition">#</a></dt>
+<dd><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p>
+<p>SNBT is the text form of Minecraft’s NBT data: see
+<a class="reference external" href="https://minecraft.wiki/w/NBT_format">https://minecraft.wiki/w/NBT_format</a>. Any text before the first <code class="docutils literal notranslate"><span class="pre">[</span></code> or
+<code class="docutils literal notranslate"><span class="pre">{</span></code> is dropped, so the whole reply to a <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code> command can be
+passed in. Compounds become dictionaries, and lists and typed arrays
+become lists.</p>
+<p>This is a simple conversion made with regular expressions and
+<a class="reference external" href="https://docs.python.org/3/library/json.html#json.loads" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">json.loads()</span></code></a>, not a full SNBT parser. It only goes one way, since
+these details are lost:</p>
+<ul class="simple">
+<li><p>the difference between byte, short, int and long (the suffixes
+<code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code>, none and <code class="docutils literal notranslate"><span class="pre">l</span></code>): all become <code class="docutils literal notranslate"><span class="pre">int</span></code></p></li>
+<li><p>the difference between float and double (the suffixes <code class="docutils literal notranslate"><span class="pre">f</span></code> and
+<code class="docutils literal notranslate"><span class="pre">d</span></code>): both become <code class="docutils literal notranslate"><span class="pre">float</span></code></p></li>
+<li><p>the difference between SNBT and raw JSON held in a single quoted
+string: the JSON is parsed into objects too</p></li>
+</ul>
+<p>And some values are left as strings:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code> become the strings <code class="docutils literal notranslate"><span class="pre">&quot;True&quot;</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;False&quot;</span></code></p></li>
+<li><p>negative whole numbers, as in <code class="docutils literal notranslate"><span class="pre">&quot;-5&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;-1b&quot;</span></code></p></li>
+<li><p>numbers with a decimal point and no <code class="docutils literal notranslate"><span class="pre">f</span></code> or <code class="docutils literal notranslate"><span class="pre">d</span></code> suffix, as in
+<code class="docutils literal notranslate"><span class="pre">&quot;1.5&quot;</span></code></p></li>
+<li><p>numbers with an upper case suffix or an exponent, as in <code class="docutils literal notranslate"><span class="pre">&quot;10L&quot;</span></code></p></li>
+</ul>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>s_nbt_text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The SNBT text, with or without the words that the
+server puts before it.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The data as dictionaries, lists, strings, ints and floats. If the
+text can not be converted (for example an error message from the
+server with no data in it), an error is logged and the result is
+None: no exception is raised.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a></p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.nbt</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_nbt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_nbt</span><span class="p">(</span><span class="s1">'Steve has the following entity data: [0.5d, 64.0d, -3.5d]'</span><span class="p">)</span>
+<span class="go">[0.5, 64.0, -3.5]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_nbt</span><span class="p">(</span><span class="s1">'{Slot: 0b, id: "minecraft:oak_sign", count: 16}'</span><span class="p">)</span>
+<span class="go">{'Slot': 0, 'id': 'minecraft:oak_sign', 'count': 16}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="server.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Server and backups</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="../cli.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Command line</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#players">Players</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player"><code class="docutils literal notranslate"><span class="pre">Player</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.name"><code class="docutils literal notranslate"><span class="pre">Player.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.setup"><code class="docutils literal notranslate"><span class="pre">Player.setup()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.inventory"><code class="docutils literal notranslate"><span class="pre">Player.inventory</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.pos_f"><code class="docutils literal notranslate"><span class="pre">Player.pos_f</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.pos"><code class="docutils literal notranslate"><span class="pre">Player.pos</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.facing"><code class="docutils literal notranslate"><span class="pre">Player.facing</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.rotation"><code class="docutils literal notranslate"><span class="pre">Player.rotation</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.player_in"><code class="docutils literal notranslate"><span class="pre">Player.player_in()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Player.players_in"><code class="docutils literal notranslate"><span class="pre">Player.players_in()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.PlayerNotInWorldError"><code class="docutils literal notranslate"><span class="pre">PlayerNotInWorldError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#background-threads">Background threads</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor"><code class="docutils literal notranslate"><span class="pre">Monitor</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.monitors"><code class="docutils literal notranslate"><span class="pre">Monitor.monitors</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.player_missing_backoff"><code class="docutils literal notranslate"><span class="pre">Monitor.player_missing_backoff</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.pollers"><code class="docutils literal notranslate"><span class="pre">Monitor.pollers</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.name"><code class="docutils literal notranslate"><span class="pre">Monitor.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.once"><code class="docutils literal notranslate"><span class="pre">Monitor.once</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.poll_rate"><code class="docutils literal notranslate"><span class="pre">Monitor.poll_rate</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.poll_thread"><code class="docutils literal notranslate"><span class="pre">Monitor.poll_thread</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.start_poller"><code class="docutils literal notranslate"><span class="pre">Monitor.start_poller()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.add_poller_func"><code class="docutils literal notranslate"><span class="pre">Monitor.add_poller_func()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.remove_poller_func"><code class="docutils literal notranslate"><span class="pre">Monitor.remove_poller_func()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.stop_all"><code class="docutils literal notranslate"><span class="pre">Monitor.stop_all()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.stop"><code class="docutils literal notranslate"><span class="pre">Monitor.stop()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.stop_named"><code class="docutils literal notranslate"><span class="pre">Monitor.stop_named()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#switches">Switches</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch"><code class="docutils literal notranslate"><span class="pre">Switch</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.switches"><code class="docutils literal notranslate"><span class="pre">Switch.switches</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.pos"><code class="docutils literal notranslate"><span class="pre">Switch.pos</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.callback"><code class="docutils literal notranslate"><span class="pre">Switch.callback</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.id"><code class="docutils literal notranslate"><span class="pre">Switch.id</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.name"><code class="docutils literal notranslate"><span class="pre">Switch.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.powered"><code class="docutils literal notranslate"><span class="pre">Switch.powered</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.on"><code class="docutils literal notranslate"><span class="pre">Switch.on</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.off"><code class="docutils literal notranslate"><span class="pre">Switch.off</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.monitor"><code class="docutils literal notranslate"><span class="pre">Switch.monitor</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.remove_named"><code class="docutils literal notranslate"><span class="pre">Switch.remove_named()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.remove"><code class="docutils literal notranslate"><span class="pre">Switch.remove()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.stop"><code class="docutils literal notranslate"><span class="pre">Switch.stop()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Switch.check_state"><code class="docutils literal notranslate"><span class="pre">Switch.check_state()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.switch.item_types"><code class="docutils literal notranslate"><span class="pre">item_types</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signs">Signs</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs"><code class="docutils literal notranslate"><span class="pre">Signs</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.player"><code class="docutils literal notranslate"><span class="pre">Signs.player</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.copy"><code class="docutils literal notranslate"><span class="pre">Signs.copy</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.signs"><code class="docutils literal notranslate"><span class="pre">Signs.signs</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.poll"><code class="docutils literal notranslate"><span class="pre">Signs.poll()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.do_action"><code class="docutils literal notranslate"><span class="pre">Signs.do_action()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.add_sign"><code class="docutils literal notranslate"><span class="pre">Signs.add_sign()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.remove_sign"><code class="docutils literal notranslate"><span class="pre">Signs.remove_sign()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.sign_block"><code class="docutils literal notranslate"><span class="pre">Signs.sign_block()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.sign_item"><code class="docutils literal notranslate"><span class="pre">Signs.sign_item()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.give_signs"><code class="docutils literal notranslate"><span class="pre">Signs.give_signs()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#copy-and-paste">Copy and paste</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste"><code class="docutils literal notranslate"><span class="pre">CopyPaste</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.start_pos"><code class="docutils literal notranslate"><span class="pre">CopyPaste.start_pos</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.stop_pos"><code class="docutils literal notranslate"><span class="pre">CopyPaste.stop_pos</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.paste_pos"><code class="docutils literal notranslate"><span class="pre">CopyPaste.paste_pos</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.size"><code class="docutils literal notranslate"><span class="pre">CopyPaste.size</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.to_volume"><code class="docutils literal notranslate"><span class="pre">CopyPaste.to_volume()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.apply_volume"><code class="docutils literal notranslate"><span class="pre">CopyPaste.apply_volume()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.get_commands"><code class="docutils literal notranslate"><span class="pre">CopyPaste.get_commands()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.select"><code class="docutils literal notranslate"><span class="pre">CopyPaste.select()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.paste"><code class="docutils literal notranslate"><span class="pre">CopyPaste.paste()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.paste_safe"><code class="docutils literal notranslate"><span class="pre">CopyPaste.paste_safe()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.fill"><code class="docutils literal notranslate"><span class="pre">CopyPaste.fill()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.clear"><code class="docutils literal notranslate"><span class="pre">CopyPaste.clear()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.expand_to"><code class="docutils literal notranslate"><span class="pre">CopyPaste.expand_to()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.CopyPaste.expand"><code class="docutils literal notranslate"><span class="pre">CopyPaste.expand()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#walls">Walls</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall"><code class="docutils literal notranslate"><span class="pre">Wall</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall.height"><code class="docutils literal notranslate"><span class="pre">Wall.height</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall.profile"><code class="docutils literal notranslate"><span class="pre">Wall.profile</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall.profile_idx"><code class="docutils literal notranslate"><span class="pre">Wall.profile_idx</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall.profile_idx_limit"><code class="docutils literal notranslate"><span class="pre">Wall.profile_idx_limit</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall.set_start"><code class="docutils literal notranslate"><span class="pre">Wall.set_start()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall.set_end"><code class="docutils literal notranslate"><span class="pre">Wall.set_end()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Wall.draw"><code class="docutils literal notranslate"><span class="pre">Wall.draw()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.WallMaker"><code class="docutils literal notranslate"><span class="pre">WallMaker</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.WallMaker.start"><code class="docutils literal notranslate"><span class="pre">WallMaker.start</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.WallMaker.end"><code class="docutils literal notranslate"><span class="pre">WallMaker.end</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.WallMaker.wall"><code class="docutils literal notranslate"><span class="pre">WallMaker.wall</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.WallMaker.remove"><code class="docutils literal notranslate"><span class="pre">WallMaker.remove()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nbt-text">NBT text</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.parse_nbt"><code class="docutils literal notranslate"><span class="pre">parse_nbt()</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/interactive.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/api/interactive.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

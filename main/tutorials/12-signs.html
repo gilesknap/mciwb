@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Action Signs &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>Action Signs &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -30,7 +30,6 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -40,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../_static/documentation_options.js?v=903c834e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -537,12 +536,12 @@ your inventory. Place the “pagoda” sign on the ground in front of you, withi
 </section>
 <section id="building-walls-with-signs">
 <h2>Building Walls with Signs<a class="headerlink" href="#building-walls-with-signs" title="Link to this heading">#</a></h2>
-<p><a class="reference internal" href="../_api/mciwb.html#mciwb.WallMaker" title="mciwb.WallMaker"><code class="xref any py py-class docutils literal notranslate"><span class="pre">WallMaker</span></code></a> uses two action signs to build walls. Place a “start_wall” sign
+<p><a class="reference internal" href="../reference/api/interactive.html#mciwb.WallMaker" title="mciwb.WallMaker"><code class="xref any py py-class docutils literal notranslate"><span class="pre">WallMaker</span></code></a> uses two action signs to build walls. Place a “start_wall” sign
 where the wall begins, then an “end_wall” sign for each corner:</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="n">maker</span> <span class="o">=</span> <span class="n">WallMaker</span><span class="p">(</span><span class="n">Wall</span><span class="p">(</span><span class="n">height</span><span class="o">=</span><span class="mi">4</span><span class="p">,</span> <span class="n">item</span><span class="o">=</span><span class="n">Item</span><span class="o">.</span><span class="n">STONE_BRICKS</span><span class="p">))</span>
 </pre></div>
 </div>
-<p>Use <code class="docutils literal notranslate"><span class="pre">maker.remove()</span></code> to remove the signs again. See <a class="reference internal" href="../_api/mciwb.html#mciwb.Wall" title="mciwb.Wall"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Wall</span></code></a> for how to make
+<p>Use <code class="docutils literal notranslate"><span class="pre">maker.remove()</span></code> to remove the signs again. See <a class="reference internal" href="../reference/api/interactive.html#mciwb.Wall" title="mciwb.Wall"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Wall</span></code></a> for how to make
 walls with a fancy profile, such as battlements.</p>
 </section>
 </section>

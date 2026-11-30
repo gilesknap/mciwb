@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.signs &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.signs &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -460,7 +459,8 @@
                   
   <h1>Source code for mciwb.signs</h1><div class="highlight"><pre>
 <span></span><span class="sd">"""</span>
-<span class="sd">Add an interactive capability through the placing of command signs in the world</span>
+<span class="sd">Command signs: signs that a player places in the world to run a Python</span>
+<span class="sd">function at that spot.</span>
 <span class="sd">"""</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
@@ -478,22 +478,45 @@
 
 
 <div class="viewcode-block" id="Signs">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Signs</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Monitor the world for signs placed by a player. Perform an action based</span>
-<span class="sd">    on the text of the sign.</span>
+<span class="sd">    Watch for command signs placed by one player, and call a function for each.</span>
 
-<span class="sd">    Each sign object can be used to monitor the placing of signs by a single</span>
-<span class="sd">    player. The object can be hooked to functions that are to be called when</span>
-<span class="sd">    a sign is placed by the player.</span>
+<span class="sd">    A command sign is a sign whose first line of text is the name of a</span>
+<span class="sd">    command. When the player places one in front of themselves, the sign is</span>
+<span class="sd">    removed and the function registered for its text is called with the</span>
+<span class="sd">    position of the block that the sign points at: the block behind a wall</span>
+<span class="sd">    sign, or the block below a standing sign.</span>
 
-<span class="sd">    By default each Sign object is initialized with select/copy/paste</span>
-<span class="sd">    functions. Additional signs with callback functions can be added.</span>
+<span class="sd">    A new Signs object knows the four signs of its own</span>
+<span class="sd">    :class:`~mciwb.CopyPaste` (see</span>
+<span class="sd">    :meth:`~mciwb.CopyPaste.get_commands`): ``select``, ``paste``,</span>
+<span class="sd">    ``expand`` and ``clear``. Add more with :meth:`~mciwb.Signs.add_sign`.</span>
+<span class="sd">    For best results, use the bound methods of an object as the callback</span>
+<span class="sd">    functions, so that the object can keep state between signs.</span>
 
-<span class="sd">    For best results, use the bound methods of an object for the callback</span>
-<span class="sd">    functions. That way the user code can manage state within the object</span>
-<span class="sd">    providing those functions.</span>
+<span class="sd">    Nothing happens until :meth:`~mciwb.Signs.poll` is called repeatedly,</span>
+<span class="sd">    which is a job for a :class:`~mciwb.Monitor`.</span>
+<span class="sd">    :meth:`~mciwb.Iwb.add_player` does all of this: it makes the Signs</span>
+<span class="sd">    object for the player (``world.signs`` for the first player), starts a</span>
+<span class="sd">    Monitor that polls it and gives the player the signs.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        player: The player whose signs are watched for.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Vec3, get_world</span>
+
+<span class="sd">        world = get_world()  # connected with a player, see Iwb.add_player</span>
+
+<span class="sd">        def pillar(pos: Vec3) -&gt; None:</span>
+<span class="sd">            for height in range(1, 6):</span>
+<span class="sd">                world.set_block(pos + Vec3(0, height, 0), Item.QUARTZ_PILLAR)</span>
+
+<span class="sd">        world.signs.add_sign("pillar", pillar)</span>
+<span class="sd">        world.signs.give_signs()</span>
 <span class="sd">    """</span>
 
     <span class="c1"># The NBT path of the first line of text on the front of a sign</span>
@@ -518,8 +541,14 @@
     <span class="n">_wall_sign</span> <span class="o">=</span> <span class="s2">"#minecraft:wall_signs"</span>
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="n">Player</span><span class="p">):</span>
+        <span class="c1">#: The player whose signs are watched for.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">player</span> <span class="o">=</span> <span class="n">player</span>
+        <span class="c1">#: The :class:`~mciwb.CopyPaste` that the ``select``, ``paste``,</span>
+        <span class="c1">#: ``expand`` and ``clear`` signs work on.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">copy</span> <span class="o">=</span> <span class="n">CopyPaste</span><span class="p">()</span>
+        <span class="c1">#: The known command signs. Each sign's text is mapped to the</span>
+        <span class="c1">#: function that is called, with the position the sign points at,</span>
+        <span class="c1">#: when the player places it.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">signs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">CallbackPosFunction</span><span class="p">]</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">copy</span><span class="o">.</span><span class="n">get_commands</span><span class="p">()</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">_get_target_block</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">facing</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Vec3</span><span class="p">:</span>
@@ -539,11 +568,21 @@
         <span class="k">return</span> <span class="n">pos</span>
 
 <div class="viewcode-block" id="Signs.poll">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs.poll">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs.poll">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">poll</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        check if a sign has been placed in front of the player</span>
-<span class="sd">        1 to 3 blocks away and take action based on sign text</span>
+<span class="sd">        Look for a sign in front of the player and act on its text.</span>
+
+<span class="sd">        Call this repeatedly, for example from a :class:`~mciwb.Monitor`.</span>
+<span class="sd">        Each call reads twelve blocks: those 1, 2 and 3 blocks away from</span>
+<span class="sd">        the player in the compass direction that they are facing, from one</span>
+<span class="sd">        block below the player's feet to two blocks above them. For each</span>
+<span class="sd">        one that is a sign with text on the first line of its front,</span>
+<span class="sd">        :meth:`~mciwb.Signs.do_action` is called.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ~mciwb.PlayerNotInWorldError: If the player is not found in the</span>
+<span class="sd">                world.</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
 
@@ -564,16 +603,21 @@
 
 
 <div class="viewcode-block" id="Signs.do_action">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs.do_action">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs.do_action">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">do_action</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">command</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">target</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">block_pos</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Perform an action based on the text of the sign. The action is to</span>
-<span class="sd">        call the callback function that is configured for this sign text.</span>
+<span class="sd">        Call the function registered for the text of a sign.</span>
 
-<span class="sd">        :param command: the text of the sign</span>
-<span class="sd">        :param target: the target block that the sign indicates</span>
-<span class="sd">        :param block_pos: the position of the block that the sign is on - this is</span>
-<span class="sd">            cleared if the sign is used</span>
+<span class="sd">        If *command* is one of the known signs, the sign is removed from</span>
+<span class="sd">        the world (its block is set to air) and the function is called</span>
+<span class="sd">        with *target*. Any other text is taken to be an ordinary sign: it</span>
+<span class="sd">        is left alone and nothing is called.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            command: The text of the first line of the sign.</span>
+<span class="sd">            target: The position of the block that the sign points at,</span>
+<span class="sd">                which is passed to the function.</span>
+<span class="sd">            block_pos: The position of the sign itself.</span>
 <span class="sd">        """</span>
         <span class="c1"># if the command is not found then this is just an ordinary sign (I assume!)</span>
         <span class="k">if</span> <span class="n">command</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">signs</span><span class="p">:</span>
@@ -583,13 +627,21 @@
 
 
 <div class="viewcode-block" id="Signs.add_sign">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs.add_sign">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs.add_sign">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">add_sign</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">function</span><span class="p">:</span> <span class="n">CallbackPosFunction</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Add a new sign type with its action callback function</span>
+<span class="sd">        Add a new command sign and the function that it calls.</span>
 
-<span class="sd">        :param name: the text of the sign</span>
-<span class="sd">        :param function: the callback function to be called when the sign is placed</span>
+<span class="sd">        A sign that is already known by this name is replaced. The player</span>
+<span class="sd">        gets the new sign at the next call of</span>
+<span class="sd">        :meth:`~mciwb.Signs.give_signs`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The text of the sign.</span>
+<span class="sd">            function: The function to call when the player places the</span>
+<span class="sd">                sign. It is called, in the thread that polls, with one</span>
+<span class="sd">                argument: the position (a :class:`~mcwb.Vec3`) of the block</span>
+<span class="sd">                that the sign points at.</span>
 <span class="sd">        """</span>
         <span class="c1"># don't allow multiple signs with the same name</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">remove_sign</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
@@ -597,12 +649,16 @@
 
 
 <div class="viewcode-block" id="Signs.remove_sign">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs.remove_sign">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs.remove_sign">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">remove_sign</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop monitoring for a sign with the given name</span>
+<span class="sd">        Stop responding to the sign with the given name.</span>
 
-<span class="sd">        :param name: the text of the sign</span>
+<span class="sd">        Does nothing if there is no such sign. Signs that the player</span>
+<span class="sd">        already holds stay in their inventory, as ordinary signs.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The text of the sign.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">signs</span><span class="p">:</span>
             <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">signs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span></div>
@@ -612,38 +668,60 @@
     <span class="n">_sign_match</span> <span class="o">=</span> <span class="s1">'"minecraft:item_name": "</span><span class="si">{}</span><span class="s1">"'</span>
 
 <div class="viewcode-block" id="Signs.sign_block">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs.sign_block">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs.sign_block">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sign_block</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the block state and NBT for a standing oak sign with the given</span>
-<span class="sd">        text. For use with setblock, e.g. to place a command sign from code.</span>
+<span class="sd">        Make the block string for a standing oak sign with the given text.</span>
 
-<span class="sd">        :param text: the text for the first line of the sign</span>
+<span class="sd">        For use with the ``setblock`` command, for example to place a</span>
+<span class="sd">        command sign from code.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            text: The text for the first line of the sign.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The block name with the NBT data that holds the text, such as</span>
+<span class="sd">            ``minecraft:oak_sign{front_text:{messages:["select","","",""]}}``.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            from mciwb.imports import Signs, Vec3, get_client</span>
+
+<span class="sd">            get_client().setblock(Vec3(10, 64, 10), Signs.sign_block("select"))</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_sign_block</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Signs.sign_item">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs.sign_item">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs.sign_item">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">sign_item</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Return the item stack for an oak sign that is placed with the given</span>
-<span class="sd">        text already written on it. For use with the give command.</span>
+<span class="sd">        Make the item string for an oak sign with the text already on it.</span>
 
-<span class="sd">        :param text: the text for the first line of the sign</span>
+<span class="sd">        For use with the ``give`` command. The item is also named *text*,</span>
+<span class="sd">        so the player can tell their command signs apart, and a sign placed</span>
+<span class="sd">        from it has *text* as its first line.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            text: The text for the first line of the sign.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The item name with its components, for the ``give`` command.</span>
 <span class="sd">        """</span>
         <span class="k">return</span> <span class="bp">cls</span><span class="o">.</span><span class="n">_sign_item</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">text</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Signs.give_signs">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Signs.give_signs">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Signs.give_signs">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">give_signs</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Give player one of each command sign in our commands list</span>
+<span class="sd">        Give the player one of each command sign that they do not have.</span>
 
-<span class="sd">        Check first if the player has the sign already</span>
+<span class="sd">        The player's inventory is read first, and a sign is given for each</span>
+<span class="sd">        entry of :attr:`~mciwb.Signs.signs` that is not in it. Since a</span>
+<span class="sd">        placed sign is used up, call this again to hand out replacements.</span>
 <span class="sd">        """</span>
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
         <span class="n">inventory</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">inventory</span>

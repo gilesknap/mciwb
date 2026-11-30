@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Running Code in the Background &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>Running Code in the Background &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -30,7 +30,6 @@
 <link href="../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -40,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../_static/documentation_options.js?v=903c834e"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -504,7 +503,7 @@
 next one. Sometimes you want code that keeps running in the background while
 you carry on playing: a door that opens when you walk up to it, or a pyramid
 that turns to face you.</p>
-<p>MCIWB provides the <a class="reference internal" href="../_api/mciwb.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> class for this. A Monitor runs a function over
+<p>MCIWB provides the <a class="reference internal" href="../reference/api/interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref any py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> class for this. A Monitor runs a function over
 and over again, a few times a second, in its own <strong>thread</strong>. A thread is a
 separate path of execution that runs at the same time as your iPython prompt.</p>
 <section id="a-simple-monitor">
@@ -548,7 +547,7 @@ keeps going.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">Monitor.stop_all()</span></code> stops every monitor. Leaving <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> does
 this for you.</p></li>
 </ul>
-<p>The demo <a class="reference internal" href="../reference/demo.html#module-mciwb.demo.follow" title="mciwb.demo.follow"><code class="xref any py py-mod docutils literal notranslate"><span class="pre">mciwb.demo.follow</span></code></a> uses a Monitor to make a pyramid of pumpkins
+<p>The demo <code class="docutils literal notranslate"><span class="pre">mciwb.demo.follow</span></code> uses a Monitor to make a pyramid of pumpkins
 that always faces the player.</p>
 </section>
 </section>

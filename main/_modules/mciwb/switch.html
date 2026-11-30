@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.switch &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.switch &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -459,7 +458,12 @@
                 <article class="bd-article">
                   
   <h1>Source code for mciwb.switch</h1><div class="highlight"><pre>
-<span></span><span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Switches in the world (levers, buttons, pressure plates and tripwire hooks)</span>
+<span class="sd">that call a Python function when they are used.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetblockMode</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
@@ -484,29 +488,57 @@
 
 
 <div class="viewcode-block" id="Switch">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Switch">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Switch">[docs]</a>
 <span class="k">class</span><span class="w"> </span><span class="nc">Switch</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Defines a class for representing a lever, button or any other activator</span>
-<span class="sd">    in the world. Implements monitoring of the switch's state with callbacks.</span>
+<span class="sd">    A lever, button, pressure plate or tripwire hook that calls a function.</span>
 
-<span class="sd">    :param position: the position of the switch in the world</span>
-<span class="sd">    :param item: the item type of the switch (must be one of ``item_types``)</span>
-<span class="sd">    :param callback: the callback to call when the switch's state changes</span>
-<span class="sd">    :param name: the name of the switch (defaults to "switch" + id)</span>
+<span class="sd">    Creating a Switch places the block in the world, replacing whatever is</span>
+<span class="sd">    at *position*, and starts a :class:`~mciwb.Monitor` thread that reads</span>
+<span class="sd">    the block's ``powered`` state about five times a second. Each time the</span>
+<span class="sd">    state changes, *callback* is called in that thread with the Switch as</span>
+<span class="sd">    its only argument, and :attr:`~mciwb.Switch.powered` holds the new</span>
+<span class="sd">    state. A lever calls it once for on and once for off. A button or a</span>
+<span class="sd">    pressure plate calls it when pressed and again when it springs back.</span>
 
-<span class="sd">    :ivar id: the id of the switch</span>
-<span class="sd">    :ivar name: the name of the switch</span>
-<span class="sd">    :ivar pos: the position of the switch in the world</span>
-<span class="sd">    :ivar powered: the current state of the switch (True if powered)</span>
-<span class="sd">    :ivar callback: the callback to call when the switch's state changes</span>
-<span class="sd">    :ivar monitor: the `Monitor` object for the switch</span>
-<span class="sd">    :ivar switches: the list of all switches in the world</span>
-<span class="sd">    :ivar next_id: the next id to assign to a switch</span>
-<span class="sd">    :ivar on: the state to check for a powered switch</span>
-<span class="sd">    :ivar off: the state to check for an un-powered switch</span>
+<span class="sd">    The block is placed with the properties in</span>
+<span class="sd">    :data:`~mciwb.switch.item_types`: a lever or button always sits on top</span>
+<span class="sd">    of the block below it, facing north.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        position: Where to place the switch.</span>
+<span class="sd">        item: The kind of switch. Its name must contain one of the keys of</span>
+<span class="sd">            :data:`~mciwb.switch.item_types`, so ``Item.LEVER``,</span>
+<span class="sd">            ``Item.STONE_BUTTON`` and ``Item.OAK_PRESSURE_PLATE`` are all</span>
+<span class="sd">            accepted.</span>
+<span class="sd">        callback: The function to call, with this Switch, when the state</span>
+<span class="sd">            of the switch changes.</span>
+<span class="sd">        name: A name for the switch and its monitor thread, for</span>
+<span class="sd">            :meth:`~mciwb.Switch.remove_named`. Defaults to ``"switch"``</span>
+<span class="sd">            followed by :attr:`~mciwb.Switch.id`.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If *item* is not a supported kind of switch. Nothing</span>
+<span class="sd">            is placed in the world.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb.imports import Item, Switch, Vec3, get_world</span>
+
+<span class="sd">        world = get_world()</span>
+
+<span class="sd">        def lamp(switch: Switch) -&gt; None:</span>
+<span class="sd">            block = Item.GLOWSTONE if switch.powered else Item.STONE</span>
+<span class="sd">            world.set_block(switch.pos + Vec3(0, 3, 0), block)</span>
+
+<span class="sd">        Switch(Vec3(10, 64, 10), Item.LEVER, lamp, name="lamp")</span>
+<span class="sd">        ...</span>
+<span class="sd">        Switch.remove_named("lamp")</span>
 <span class="sd">    """</span>
 
+    <span class="c1">#: The switches made by this process that have not been removed, in the</span>
+    <span class="c1">#: order they were made. Switches made by another script, or in an</span>
+    <span class="c1">#: earlier run, are not in it.</span>
     <span class="n">switches</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="s2">"Switch"</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
 
     <span class="n">next_id</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span>
@@ -518,11 +550,18 @@
         <span class="n">callback</span><span class="p">:</span> <span class="n">SwitchCallback</span><span class="p">,</span>
         <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1">#: The position of the switch in the world.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="n">position</span>
+        <span class="c1">#: The function called with this Switch when its state changes.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">callback</span> <span class="o">=</span> <span class="n">callback</span>
         <span class="n">Switch</span><span class="o">.</span><span class="n">next_id</span> <span class="o">+=</span> <span class="mi">1</span>
+        <span class="c1">#: The number of the switch. It is 1 for the first one made by this</span>
+        <span class="c1">#: process, 2 for the next and so on.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">id</span> <span class="o">=</span> <span class="n">Switch</span><span class="o">.</span><span class="n">next_id</span>
+        <span class="c1">#: The name of the switch, which is also the name of its monitor.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="n">name</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"switch</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2">"</span>
+        <span class="c1">#: The state of the switch when it was last read. True if it is on</span>
+        <span class="c1">#: (powered), and False until the monitor first sees it on.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">powered</span> <span class="o">=</span> <span class="kc">False</span>
 
         <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">item_types</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
@@ -532,7 +571,12 @@
         <span class="k">else</span><span class="p">:</span>
             <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">item</span><span class="si">}</span><span class="s2"> is not a supported type of switch"</span><span class="p">)</span>
 
+        <span class="c1">#: The block state of the switch when on, such as</span>
+        <span class="c1">#: ``minecraft:lever[powered=true]``, for</span>
+        <span class="c1">#: :meth:`~mciwb.Switch.check_state`.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">on</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"[powered=true]"</span>
+        <span class="c1">#: The block state of the switch when off, such as</span>
+        <span class="c1">#: ``minecraft:lever[powered=false]``.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">off</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"[powered=false]"</span>
 
         <span class="c1"># TODO pass properties for orientation to the constructor</span>
@@ -542,15 +586,22 @@
             <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>
         <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Created switch </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">, id </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="n">position</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 
+        <span class="c1">#: The :class:`~mciwb.Monitor` whose thread reads the switch's state.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">monitor</span> <span class="o">=</span> <span class="n">Monitor</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_poll</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
         <span class="n">Switch</span><span class="o">.</span><span class="n">switches</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Switch.remove_named">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Switch.remove_named">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Switch.remove_named">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">remove_named</span><span class="p">(</span><span class="bp">cls</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Remove a switch by name.</span>
+<span class="sd">        Remove every switch with the given name from the world.</span>
+
+<span class="sd">        Does nothing if there is no such switch in</span>
+<span class="sd">        :attr:`~mciwb.Switch.switches`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name given to the switch when it was made.</span>
 <span class="sd">        """</span>
         <span class="k">for</span> <span class="n">switch</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">cls</span><span class="o">.</span><span class="n">switches</span><span class="p">):</span>
             <span class="k">if</span> <span class="n">switch</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">name</span><span class="p">:</span>
@@ -559,10 +610,13 @@
         <span class="c1"># fail silently if the switch isn't found</span>
 
 <div class="viewcode-block" id="Switch.remove">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Switch.remove">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Switch.remove">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Remove the switch from the world. Clean up the monitor.</span>
+<span class="sd">        Remove the switch from the world and stop watching it.</span>
+
+<span class="sd">        The switch is taken out of :attr:`~mciwb.Switch.switches`, its</span>
+<span class="sd">        monitor is stopped and its block is replaced with air.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">switches</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">switches</span><span class="o">.</span><span class="n">remove</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span>
@@ -572,25 +626,34 @@
 
 
 <div class="viewcode-block" id="Switch.stop">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Switch.stop">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Switch.stop">[docs]</a>
     <span class="nd">@classmethod</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">stop</span><span class="p">(</span><span class="bp">cls</span><span class="p">):</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Stop monitoring the state of all switches. The switches stay in the</span>
-<span class="sd">        world but their callbacks are no longer called.</span>
+<span class="sd">        Stop monitoring the state of all switches.</span>
+
+<span class="sd">        The switches stay in the world, and in</span>
+<span class="sd">        :attr:`~mciwb.Switch.switches`, but their callbacks are no longer</span>
+<span class="sd">        called. Monitoring can not be started again: make new switches</span>
+<span class="sd">        instead.</span>
 <span class="sd">        """</span>
         <span class="k">for</span> <span class="n">switch</span> <span class="ow">in</span> <span class="bp">cls</span><span class="o">.</span><span class="n">switches</span><span class="p">:</span>
             <span class="n">switch</span><span class="o">.</span><span class="n">monitor</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="Switch.check_state">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.Switch.check_state">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Switch.check_state">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">check_state</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">state</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Test the state of one of the switch's properties.</span>
+<span class="sd">        Test whether the switch's block is in a given state.</span>
 
-<span class="sd">        :param state: the state to test for, should be one of</span>
-<span class="sd">            *self.on* or *self.off*</span>
+<span class="sd">        Args:</span>
+<span class="sd">            state: The block and state to test for, as in the ``execute if</span>
+<span class="sd">                block`` command: normally :attr:`~mciwb.Switch.on` or</span>
+<span class="sd">                :attr:`~mciwb.Switch.off`.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            True if the block at :attr:`~mciwb.Switch.pos` matches *state*.</span>
 <span class="sd">        """</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span><span class="o">.</span><span class="n">execute</span><span class="o">.</span><span class="n">if_</span><span class="o">.</span><span class="n">block</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pos</span><span class="p">,</span> <span class="n">state</span><span class="p">)</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"seed"</span><span class="p">)</span>
         <span class="k">return</span> <span class="s2">"Seed"</span> <span class="ow">in</span> <span class="n">res</span></div>

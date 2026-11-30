@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.nbt &#8212; mciwb 0.9.2.dev147+g1e0c37435 documentation</title>
+    <title>mciwb.nbt &#8212; mciwb 0.9.2.dev154+g21633f793 documentation</title>
   
   
   
@@ -29,7 +29,6 @@
 <link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
 
     <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
-    <link rel="stylesheet" type="text/css" href="../../_static/graphviz.css?v=4ae1632d" />
     <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
     <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
   
@@ -39,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=469f3e86"></script>
+    <script src="../../_static/documentation_options.js?v=903c834e"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -459,7 +458,12 @@
                 <article class="bd-article">
                   
   <h1>Source code for mciwb.nbt</h1><div class="highlight"><pre>
-<span></span><span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span></span><span class="sd">"""</span>
+<span class="sd">Turn the SNBT text that the server prints for block and entity data into</span>
+<span class="sd">Python objects.</span>
+<span class="sd">"""</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
@@ -477,17 +481,51 @@
 
 
 <div class="viewcode-block" id="parse_nbt">
-<a class="viewcode-back" href="../../_api/mciwb.html#mciwb.parse_nbt">[docs]</a>
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.parse_nbt">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">parse_nbt</span><span class="p">(</span><span class="n">s_nbt_text</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">object</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
-<span class="sd">    Naive deserialization of an SNBT string into a object graph of Python types.</span>
+<span class="sd">    Convert SNBT text, such as the reply to ``data get``, to Python objects.</span>
 
-<span class="sd">    Note that this is one way only since the following details are lost:</span>
-<span class="sd">    - distinction between byte, short, int long, types (suffixes of b,s,none,l)</span>
-<span class="sd">    - distinction between float, double types (suffixes of f,d)</span>
-<span class="sd">    - distinction between SNBT and raw JSON (enclosed in single quotes)</span>
+<span class="sd">    SNBT is the text form of Minecraft's NBT data: see</span>
+<span class="sd">    https://minecraft.wiki/w/NBT_format. Any text before the first ``[`` or</span>
+<span class="sd">    ``{`` is dropped, so the whole reply to a ``data get`` command can be</span>
+<span class="sd">    passed in. Compounds become dictionaries, and lists and typed arrays</span>
+<span class="sd">    become lists.</span>
 
-<span class="sd">    See https://minecraft.wiki/w/NBT_format</span>
+<span class="sd">    This is a simple conversion made with regular expressions and</span>
+<span class="sd">    :func:`json.loads`, not a full SNBT parser. It only goes one way, since</span>
+<span class="sd">    these details are lost:</span>
+
+<span class="sd">    - the difference between byte, short, int and long (the suffixes</span>
+<span class="sd">      ``b``, ``s``, none and ``l``): all become ``int``</span>
+<span class="sd">    - the difference between float and double (the suffixes ``f`` and</span>
+<span class="sd">      ``d``): both become ``float``</span>
+<span class="sd">    - the difference between SNBT and raw JSON held in a single quoted</span>
+<span class="sd">      string: the JSON is parsed into objects too</span>
+
+<span class="sd">    And some values are left as strings:</span>
+
+<span class="sd">    - ``true`` and ``false`` become the strings ``"True"`` and ``"False"``</span>
+<span class="sd">    - negative whole numbers, as in ``"-5"`` or ``"-1b"``</span>
+<span class="sd">    - numbers with a decimal point and no ``f`` or ``d`` suffix, as in</span>
+<span class="sd">      ``"1.5"``</span>
+<span class="sd">    - numbers with an upper case suffix or an exponent, as in ``"10L"``</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        s_nbt_text: The SNBT text, with or without the words that the</span>
+<span class="sd">            server puts before it.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The data as dictionaries, lists, strings, ints and floats. If the</span>
+<span class="sd">        text can not be converted (for example an error message from the</span>
+<span class="sd">        server with no data in it), an error is logged and the result is</span>
+<span class="sd">        None: no exception is raised.</span>
+
+<span class="sd">    &gt;&gt;&gt; from mciwb.nbt import parse_nbt</span>
+<span class="sd">    &gt;&gt;&gt; parse_nbt('Steve has the following entity data: [0.5d, 64.0d, -3.5d]')</span>
+<span class="sd">    [0.5, 64.0, -3.5]</span>
+<span class="sd">    &gt;&gt;&gt; parse_nbt('{Slot: 0b, id: "minecraft:oak_sign", count: 16}')</span>
+<span class="sd">    {'Slot': 0, 'id': 'minecraft:oak_sign', 'count': 16}</span>
 <span class="sd">    """</span>
     <span class="k">try</span><span class="p">:</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">preamble_re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\1"</span><span class="p">,</span> <span class="n">s_nbt_text</span><span class="p">)</span>
