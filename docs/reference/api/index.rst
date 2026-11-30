@@ -16,6 +16,8 @@ API
     builders
     render
     datapack
+    commands
+    checks
     fake
     server
     interactive
@@ -26,8 +28,9 @@ Where each name is documented
 
 Import names from :mod:`mciwb.imports`. Each name is documented once, under
 the package that defines it, on the pages below. The names of
-:mod:`mciwb.datapack` and :mod:`mciwb.fake` are not in
-:mod:`mciwb.imports`: import them from their own modules.
+:mod:`mciwb.datapack`, :mod:`mciwb.commands`, :mod:`mciwb.checks` and
+:mod:`mciwb.fake` are not in :mod:`mciwb.imports`: import them from their
+own modules.
 
 .. list-table::
     :header-rows: 1
@@ -57,6 +60,13 @@ the package that defines it, on the pages below. The names of
     * - :doc:`datapack`
       - :class:`~mciwb.datapack.Pack`: a datapack built from Python, and
         :func:`~mciwb.datapack.install` to load it into a world.
+    * - :doc:`commands`
+      - Commands for a long build: sent again when the reply is garbled,
+        refused when too long for RCON, with forceloading and the game's
+        clock.
+    * - :doc:`checks`
+      - A harness for a build's checks, and the checks of a datapack's
+        functions and of the block names in commands.
     * - :doc:`fake`
       - :class:`~mciwb.fake.FakeClient`, a fake RCON client for running a
         build with no server.
