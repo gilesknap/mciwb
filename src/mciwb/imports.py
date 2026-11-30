@@ -1,11 +1,34 @@
 """
-All of the names needed to build in a Minecraft world, in one place.
+The names that a build script needs, in one place: import them from here.
 
-This exists to simplify the import process for novice users. The ``mciwb shell``
-IPython session has all of these names already imported, and user modules
-(and the modules in the demo package) can import them with::
+A script, or a module that a script uses, imports what it needs with::
 
     from mciwb.imports import Direction, Item, Vec3, get_world
+
+A script run with ``mciwb run``, and the ``mciwb shell`` session, already
+have every one of these names, plus ``world``: the :class:`~mciwb.Iwb` that
+is connected to the server. (A module that the script imports does not: it
+uses the import above, and :func:`~mciwb.get_world` for ``world``.)
+
+The names come from three places:
+
+- mciwb itself: :class:`~mciwb.Iwb`, :func:`~mciwb.get_world`,
+  :func:`~mciwb.get_client`, :func:`~mciwb.render.scan`,
+  :func:`~mciwb.render.render`, :class:`~mciwb.BlockGrid`, the interactive
+  classes, and everything in :mod:`mciwb.builders`. Note that ``render``
+  here is the function, not the :mod:`mciwb.render` module.
+- mcwb: :class:`~mcwb.Vec3`, :class:`~mcwb.Item`, :class:`~mcwb.Direction`,
+  :class:`~mcwb.Volume`, :class:`~mcwb.Anchor3`, :class:`~mcwb.Blocks`,
+  :class:`~mcwb.Planes3d`, ``Cuboid``, :func:`~mcwb.polygon`,
+  :func:`~mcwb.make_tunnel`, ``grab``, ``load_items`` and ``save_items``.
+- mcipc: :class:`~mcipc.rcon.enumerations.FillMode` and
+  :class:`~mcipc.rcon.enumerations.SetblockMode`.
+
+A few names are not here. Import :class:`~mciwb.Backup`,
+:class:`~mciwb.MinecraftServer`, :class:`~mciwb.Palette`,
+:exc:`~mciwb.PlayerNotInWorldError`, :func:`~mciwb.set_client` and
+:func:`~mciwb.new_thread` from ``mciwb``, and
+:func:`~mciwb.palette.set_colour` from ``mciwb.palette``.
 """
 
 from mcipc.rcon.enumerations import FillMode, SetblockMode

@@ -2,12 +2,18 @@
 Render a region of a Minecraft world to an image, so that you (or an AI agent)
 can see what a build looks like without joining the game.
 
-First read the blocks with `scan`, then draw them with `render`::
+First read the blocks with :func:`~mciwb.render.scan`, then draw them with
+:func:`~mciwb.render.render`::
 
-    from mciwb.render import scan, render
+    from mciwb.imports import Iwb, Vec3, Volume, get_client, render, scan
 
-    grid = scan(Volume.from_corners(a, b), world_folder, client)
+    world = Iwb()
+    vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(31, 90, 31))
+    grid = scan(vol, world.world_folder, get_client())
     render(grid, views=["top", "iso", "south"]).save("build.png")
+
+:meth:`~mciwb.Iwb.scan` and :meth:`~mciwb.Iwb.render` do the same in one
+call each: ``world.render(Vec3(0, 64, 0), Vec3(31, 90, 31), "build.png")``.
 
 The views are:
 
@@ -21,8 +27,11 @@ The views are:
   ``iso_ne``, ``iso_nw`` and ``iso_sw`` look from the other corners.
 
 Translucent blocks (glass, water, ice) and small ones (torches, flowers,
-fences) let the blocks behind them show through. Each view has axis labels
-with world coordinates, unless you ask for none.
+fences) let the blocks behind them show through. Empty space is a pale sky
+blue, unlike any common block. Each view has axis labels with world
+coordinates, unless you ask for none.
+
+Each block is drawn in one flat colour, from a :class:`~mciwb.Palette`.
 """
 
 from __future__ import annotations
@@ -47,7 +56,8 @@ BACKGROUND = (214, 230, 245)
 CANVAS = (255, 255, 255)
 INK = (0, 0, 0)
 GRID = (60, 60, 60)
-# the largest region that `scan` reads over RCON, one block at a time
+#: The largest region, in blocks, that :func:`~mciwb.render.scan` reads over
+#: RCON by default: reading is one block at a time, so this takes minutes.
 MAX_RCON_BLOCKS = 32768
 # the auto scale aims for views about this many pixels across
 TARGET_PIXELS = 512
@@ -90,7 +100,8 @@ _ORTHO_VIEWS = {
 # south east, the viewpoint that the iso renderer draws
 _ISO_VIEWS = {"iso": 0, "iso_se": 0, "iso_ne": 1, "iso_nw": 2, "iso_sw": 3}
 
-#: the names of the views that `render` can draw
+#: The names of the views that :func:`~mciwb.render.render` can draw.
+#: ``"iso_se"`` is another name for ``"iso"``.
 VIEWS = (*_ORTHO_VIEWS, *_ISO_VIEWS)
 _AXIS_NAMES = "xyz"
 
@@ -115,18 +126,43 @@ def scan(
     """
     Read the blocks in a region of the world, by the fastest means available.
 
-    If *world_folder* is a world, its region files are read directly, after
-    asking the server (if *client* is given) to save its changes to disk.
-    Otherwise the blocks are read over RCON with *client*, one at a time.
+    If *world_folder* is a world (it contains ``level.dat``), its region
+    files are read directly with :func:`~mciwb.anvil.read_world_blocks`,
+    after asking the server (if *client* is given) to save its changes to
+    disk. Otherwise the blocks are read over RCON with *client*, one at a
+    time, with :func:`~mciwb.blockgrid.grab_blocks`.
 
-    :param vol: the region to read
-    :param world_folder: the server's world folder, e.g.
-        ``~/mciwb-server/world`` for the server of ``mciwb start``
-    :param client: an RCON client for the running server
-    :param dimension: overworld, the_nether or the_end (world files only)
-    :param max_rcon_blocks: refuse to read larger regions over RCON
+    Args:
+        vol: The region to read.
+        world_folder: The server's world folder, for example
+            ``~/mciwb-server/world`` for the server of ``mciwb start``. It
+            must be on this machine.
+        client: An RCON client for the running server, see
+            :func:`~mciwb.get_client`.
+        dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``. Only
+            used when reading the world files.
+        max_rcon_blocks: Refuse to read regions of more blocks than this
+            over RCON. Defaults to :data:`~mciwb.render.MAX_RCON_BLOCKS`.
 
-    :raises ValueError: if neither source can read the region
+    Returns:
+        The blocks of the region.
+
+    Raises:
+        ValueError: If there is no world in *world_folder* and no *client*,
+            or the region is too large to read over RCON, or the world
+            files cannot be read (see
+            :func:`~mciwb.anvil.read_world_blocks`).
+
+    Example::
+
+        from pathlib import Path
+
+        from mciwb.imports import Vec3, Volume, scan
+
+        # a stopped server: read its files, with no client
+        vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(31, 90, 31))
+        grid = scan(vol, Path.home() / "mciwb-server" / "world")
+        print(grid.counts())
     """
     if world_folder is not None and (Path(world_folder) / "level.dat").exists():
         if client is not None:
@@ -165,17 +201,51 @@ def render(
     """
     Draw one or more views of a region side by side in one image.
 
-    :param grid: the blocks, from `scan`
-    :param views: the views to draw, see the module documentation, or the
-        name of one view
-    :param scale: pixels per block for every view. By default each view gets
-        its own scale, chosen to make it about 512 pixels across, or smaller
-        if needed to keep the image under 1500 pixels wide
-    :param labels: add a title, axis labels and grid lines with world
-        coordinates
-    :param palette: block colours, defaults to ``mciwb.palette.default_palette``
+    The views are:
 
-    :returns: a Pillow image: call its ``save("file.png")`` method to save it
+    - ``top``: a plan, north up, showing the highest block of each column.
+      Higher blocks are lighter, and a block higher than its northern
+      neighbour has a light edge (a lower one a dark edge).
+    - ``north``, ``south``, ``east``, ``west``: elevations, the region seen
+      from that side: ``south`` looks north at the south face. Nearer blocks
+      are lighter.
+    - ``iso``: a 3D isometric view from the south east, with shaded faces.
+      ``iso_ne``, ``iso_nw`` and ``iso_sw`` look from the other corners.
+
+    Up to three views go in one row, four make two rows of two, and more
+    make rows of three.
+
+    Args:
+        grid: The blocks, from :func:`~mciwb.render.scan` or
+            :meth:`~mciwb.Iwb.scan`.
+        views: The views to draw: names from :data:`~mciwb.render.VIEWS`,
+            or the name of one view.
+        scale: Pixels per block for every view. By default each view gets
+            its own scale (see :func:`~mciwb.render.auto_scale`), chosen to
+            make it about 512 pixels across, or smaller if needed to keep
+            the image no more than 1500 pixels wide.
+        labels: Add a header with the region's coordinates and size, and
+            give each view a title, axis labels and grid lines with world
+            coordinates.
+        palette: The block colours. Defaults to
+            :data:`~mciwb.palette.default_palette`.
+
+    Returns:
+        A Pillow image. Call its ``save("file.png")`` method to save it.
+
+    Raises:
+        ValueError: If *views* is empty or has a name that is not in
+            :data:`~mciwb.render.VIEWS`, or *scale* is less than 1.
+
+    Example::
+
+        from mciwb import Palette
+        from mciwb.imports import render
+
+        # grid is from scan. Draw gold blocks in a brighter yellow
+        palette = Palette({"gold_block": (255, 215, 0)})
+        image = render(grid, ["iso", "iso_nw"], labels=False, palette=palette)
+        image.save("build.png")
     """
     if isinstance(views, str):
         views = [views]
@@ -265,9 +335,31 @@ def render_view(
     palette: Palette | None = None,
 ) -> Image.Image:
     """
-    Draw one view of a region, see `render` for the parameters
+    Draw one view of a region.
 
-    :raises ValueError: if the view is not one of `VIEWS`
+    Args:
+        grid: The blocks, from :func:`~mciwb.render.scan`.
+        view: The name of the view, one of :data:`~mciwb.render.VIEWS`. See
+            :func:`~mciwb.render.render` for what each shows.
+        scale: Pixels per block. Defaults to
+            :func:`auto_scale(grid, view) <mciwb.render.auto_scale>`.
+        labels: Add a title, axis labels and grid lines with world
+            coordinates.
+        palette: The block colours. Defaults to
+            :data:`~mciwb.palette.default_palette`.
+
+    Returns:
+        A Pillow image of the view.
+
+    Raises:
+        ValueError: If *view* is not one of :data:`~mciwb.render.VIEWS`, or
+            *scale* is less than 1.
+
+    Example::
+
+        from mciwb.render import render_view
+
+        render_view(grid, "south", scale=8).save("south.png")
     """
     palette = palette or default_palette
     if scale is None:
@@ -285,8 +377,31 @@ def render_view(
 
 def auto_scale(grid: BlockGrid, view: str | None = None) -> int:
     """
-    The pixels per block that make *view* about 512 pixels across and no more
-    than 512 pixels high, or that do so for every view if *view* is None
+    Choose the pixels per block that make a view about 512 pixels across.
+
+    Args:
+        grid: The blocks to be drawn.
+        view: The name of the view, one of :data:`~mciwb.render.VIEWS`. If
+            None, the scale suits every view of the region.
+
+    Returns:
+        The largest whole number of pixels per block, from 1 to 16, that
+        keeps the view (without its labels) within 512 pixels in width and
+        height. A view of more than 512 blocks gets 1, so is larger.
+
+    Raises:
+        ValueError: If *view* is not one of :data:`~mciwb.render.VIEWS`.
+
+    >>> import numpy as np
+    >>> from mciwb.imports import BlockGrid, Vec3
+    >>> ids = np.zeros((32, 8, 32), dtype=int)
+    >>> grid = BlockGrid(Vec3(0, 64, 0), ids, ["minecraft:stone"])
+    >>> auto_scale(grid, "top")
+    16
+    >>> auto_scale(grid, "iso")
+    8
+    >>> auto_scale(grid)
+    8
     """
     if view is None:
         blocks = max(max(_view_size(grid, v)) for v in ("top", "south", "iso"))

@@ -1,6 +1,6 @@
 """
 The Interactive World Builder: the main entry point for building in a
-Minecraft world
+Minecraft world.
 """
 
 from collections.abc import Sequence
@@ -54,30 +54,82 @@ def _rcon_port(server_folder: Path) -> int | None:
 
 def get_world() -> "Iwb":
     """
-    Return the current `Iwb` world object, i.e. the most recently created one.
+    Return the current world object: the most recently created one.
+
+    In a script run by ``mciwb run``, and in ``mciwb shell``, this is the
+    ``world`` that is already connected. Modules that a script imports use
+    this to reach it.
+
+    Returns:
+        The most recently created :class:`~mciwb.Iwb`, or None if none has
+        been created yet in this process.
+
+    Example::
+
+        from mciwb.imports import Item, Vec3, get_world
+
+        def marker(pos: Vec3):
+            get_world().set_block(pos, Item.GOLD_BLOCK)
     """
     return Iwb.the_world
 
 
 class Iwb:
     """
-    Interactive World Builder class. Provides a very simple interface for
-    interactive functions for use in an IPython shell, or in scripts.
+    The connection to a Minecraft world, for scripts and the shell.
 
-    Connect to the server started by ``mciwb start`` with::
+    Making an ``Iwb`` connects to the server's RCON port. The new object
+    becomes the current world (see :func:`~mciwb.get_world`), and its
+    connection becomes the client of the current thread, which
+    :func:`~mciwb.get_client` returns and the builders use. ``mciwb run``
+    and ``mciwb shell`` make one for you and call it ``world``.
 
-        world = Iwb()
+    With it a script can place and read blocks
+    (:meth:`~mciwb.Iwb.set_block`, :meth:`~mciwb.Iwb.get_block`), run any
+    command (:meth:`~mciwb.Iwb.cmd`), save and load regions
+    (:meth:`~mciwb.Iwb.save`, :meth:`~mciwb.Iwb.load`), and read and draw
+    what was built (:meth:`~mciwb.Iwb.scan`, :meth:`~mciwb.Iwb.render`).
 
-    Call `stop` when finished to stop any background monitoring threads.
+    The members for interactive play are frozen: they still work, but are no
+    longer developed. They are :attr:`~mciwb.Iwb.player`,
+    :attr:`~mciwb.Iwb.copier`, :attr:`~mciwb.Iwb.signs`,
+    :meth:`~mciwb.Iwb.add_player`, :meth:`~mciwb.Iwb.get_player` and
+    :attr:`~mciwb.Iwb.players`, which follow a player in the game with the
+    :class:`~mciwb.Player`, :class:`~mciwb.CopyPaste`,
+    :class:`~mciwb.Signs` and :class:`~mciwb.Monitor` classes. Call
+    :meth:`~mciwb.Iwb.stop` when finished, to stop their monitoring threads.
 
-    :ivar player: The default `Player` object.
-    :ivar copier: `CopyPaste` object for the above player.
-    :ivar signs: The `Signs` object for the above player.
-    :ivar world_folder: The server's world folder, if it is on this machine.
-        ``scan`` and ``render`` read blocks from its files, which is much faster
-        than over RCON. Set for the server of ``mciwb start`` when it uses
-        the default ``--folder``: for another folder, set it yourself, e.g.
-        ``world.world_folder = Path("/my/server/world")``.
+    Connecting also turns off the ``send_command_feedback`` game rule, so
+    that operators in the game are not told of every RCON command.
+
+    If the server is the one that ``mciwb start`` runs in its default
+    folder, :attr:`~mciwb.Iwb.world_folder` is set and
+    :meth:`~mciwb.Iwb.backup` works.
+    That is so when *server* is ``"localhost"``, *port* is 20100 or the
+    ``rcon.port`` in ``~/mciwb-server/server.properties``, and
+    ``~/mciwb-server/world`` holds a world.
+
+    A wrong password raises ``rcon.exceptions.WrongPassword``.
+
+    Args:
+        server: The address of the server. Defaults to ``"localhost"``, for
+            the server that ``mciwb start`` runs on this machine.
+        port: The RCON port of the server (not the game port that players
+            use, which is one higher for a ``mciwb start`` server).
+        passwd: The RCON password of the server.
+
+    Raises:
+        ConnectionRefusedError: If nothing is listening on that port, for
+            example because the server is not running or is still starting.
+        OSError: For other network failures, such as an unknown host name.
+
+    Example::
+
+        from mciwb.imports import Item, Iwb, Vec3
+
+        world = Iwb("localhost", 20100, "default_pass")
+        world.set_block(Vec3(0, 70, 0), Item.GOLD_BLOCK)
+        world.stop()
     """
 
     the_world: "Iwb" = None  # type: ignore
@@ -85,17 +137,6 @@ class Iwb:
     def __init__(
         self, server: str = HOST, port: int = def_port, passwd: str = def_pass
     ) -> None:
-        """
-        Initialise the world object.
-
-        :param server: the server address, defaults to the local server
-            started by ``mciwb start``
-        :param port: the server's RCON port
-        :param passwd: the server's RCON password
-
-        :raises SessionTimeout: if the connection to the server fails
-
-        """
         Iwb.the_world = self
 
         self._server: str = server
@@ -104,8 +145,16 @@ class Iwb:
 
         self.connect()
 
+        #: The default :class:`~mciwb.Player` (frozen interactive feature).
+        #: None until :meth:`~mciwb.Iwb.add_player` is called.
         self.player: Player = None  # type: ignore
+        #: The :class:`~mciwb.CopyPaste` of the default player (frozen
+        #: interactive feature). None until a player is added. When there is
+        #: one, :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default
+        #: to its copy buffer.
         self.copier: CopyPaste = None  # type: ignore
+        #: The :class:`~mciwb.Signs` of the default player (frozen
+        #: interactive feature). None until a player is added.
         self.signs: Signs = None  # type: ignore
 
         self._players: dict[str, Player] = {}
@@ -114,6 +163,12 @@ class Iwb:
         # if we are using the server created by mciwb start (with its default
         # folder) then we know where the folders are for doing backups
         self._backup: Backup | None = None
+        #: The server's world folder, if it is on this machine, otherwise
+        #: None. :meth:`~mciwb.Iwb.scan` and :meth:`~mciwb.Iwb.render` read
+        #: blocks from its files, which is much faster than over RCON. It is
+        #: set for the server of ``mciwb start`` when that uses the default
+        #: ``--folder``. For another folder, set it yourself:
+        #: ``world.world_folder = Path("/my/server/world")``.
         self.world_folder: Path | None = None
         if server == HOST and (
             port == def_port or _rcon_port(default_server_folder) == port
@@ -131,19 +186,31 @@ class Iwb:
 
     def debug(self, enable: bool = True):
         """
-        Enable/disable debug log. Enabling this will also enable
-        full Traceback log.
+        Turn debug logging on or off.
 
-        :param enable: True to enable debug log, False to disable
+        Debug logging adds mciwb's debug messages, and the file, line and
+        function of every message. In ``mciwb shell`` it also shows the full
+        traceback of an error, in place of a one line report. See
+        :func:`~mciwb.logging.init_logging`.
+
+        Args:
+            enable: True to turn debug logging on, False to turn it off.
         """
         init_logging(debug=enable)
 
     def backup(self, name: str | None = None) -> None:
         """
-        Backup the Minecraft world to a file. If no name is given then the
-        backup will be named using the current date and time.
+        Backup the Minecraft world to a zip file in ``~/mciwb-backups``.
 
-        :param name: the name of the backup file
+        This only works for the server that ``mciwb start`` runs in its
+        default folder (see the class description). For any other server
+        it logs the warning "no backup available" and does nothing: use
+        :class:`~mciwb.Backup` with the server's own folders.
+
+        Args:
+            name: The name of the backup file, see
+                :meth:`~mciwb.Backup.backup`. Defaults to the current date
+                and time.
         """
         if self._backup is None:
             log.warning("no backup available")
@@ -152,8 +219,20 @@ class Iwb:
 
     def connect(self) -> Client:
         """
-        Makes a connection to the Minecraft Server. Can be called again
-        if the connection is lost e.g. due to server reboot.
+        Connect to the Minecraft server and make this the current thread's client.
+
+        This is called when the ``Iwb`` is made. Call it again if the
+        connection is lost, for example after the server restarts. It also
+        turns off the ``send_command_feedback`` game rule. A wrong password
+        raises ``rcon.exceptions.WrongPassword``.
+
+        Returns:
+            The new RCON client, which :func:`~mciwb.get_client` now returns
+            in this thread.
+
+        Raises:
+            ConnectionRefusedError: If nothing is listening on the port.
+            OSError: For other network failures.
         """
 
         client = Client(self._server, int(self._port), passwd=self._passwd)
@@ -170,37 +249,56 @@ class Iwb:
 
     def get_player(self, name: str) -> Player:
         """
-        Get the player object for the given player name.
+        Get the player object for a player that has been added.
 
-        :param name: the name of the player
+        Args:
+            name: The name of the player, as given to
+                :meth:`~mciwb.Iwb.add_player`.
+
+        Returns:
+            The :class:`~mciwb.Player` for that name.
+
+        Raises:
+            KeyError: If no player of that name has been added.
         """
         return self._players[name]
 
     @property
     def players(self) -> list[str]:
         """
-        Get a list of the names of players being monitored.
+        The names of the players added with :meth:`~mciwb.Iwb.add_player`.
         """
         return list(self._players.keys())
 
     def add_player(self, name: str, me: bool = True, setup: bool = True):
         """
-        Add a player to the world object. This provides monitoring of the
-        player's position and handles the player's placing of action signs.
-        The player is also given a set of the action signs.
+        Add a player to the world object, for interactive play.
 
-        If me is True then the player will be set as the current default
-        player. The default player is available using::
+        This is a frozen interactive feature. It starts a background
+        :class:`~mciwb.Monitor` thread that watches for the action signs
+        that the player places (see :class:`~mciwb.Signs`), and gives the
+        player a set of those signs.
 
-            Iwb.the_world.player
+        The default player is then available as ``world.player``, with its
+        ``world.copier`` and ``world.signs``. Every added player is
+        available by name from :meth:`~mciwb.Iwb.get_player`, and the names
+        are in :attr:`~mciwb.Iwb.players`.
 
-        All players are available using::
+        If the player is not in the world, or the server does not respond,
+        a warning is logged: the player is still added, but has not been
+        set up or given signs.
 
-            Iwb.the_world._players
+        Args:
+            name: The name of the player.
+            me: Make this player the default player. The first player
+                added becomes the default whatever this is.
+            setup: Make the player an operator in creative mode, see
+                :meth:`~mciwb.Player.setup`.
 
-        :param name: the name of the player
-        :param me: if True, set this player as the default player
-        :param setup: if True, make the player an operator in creative mode
+        Example::
+
+            world.add_player("Steve")
+            print(world.player.pos)
         """
         player = Player(name)
         self._players[name] = player
@@ -235,8 +333,12 @@ class Iwb:
 
     def stop(self):
         """
-        Stop all background monitoring threads. Call this when finished with
-        the world, e.g. at the end of a script.
+        Stop all background monitoring threads.
+
+        Call this when finished with the world, for example at the end of a
+        script that is run with plain ``python``. ``mciwb run`` and
+        ``mciwb shell`` call it for you. It stops every
+        :class:`~mciwb.Monitor`, including any that the script made itself.
         """
         Monitor.stop_all()
 
@@ -248,21 +350,41 @@ class Iwb:
         nbt: list[str] | None = None,
     ) -> bool:
         """
-        Places a block in the world
+        Place a block in the world.
 
-        :param pos: the position to place the block
-        :param block: the type of block
-        :param facing: the direction the block should face (if applicable)
-        :param nbt: a list of block states to apply to the block
+        Args:
+            pos: The position to place the block at. It is rounded down to
+                whole blocks.
+            block: The type of block.
+            facing: The direction that the block should face, for blocks
+                that have a ``facing`` state such as stairs and doors: one
+                of the horizontal :class:`~mcwb.Direction` values, for
+                example ``Direction.NORTH``.
+            nbt: A list of block states to apply to the block, each as
+                ``"name=value"``. (Despite the name these are block states,
+                not NBT data.)
 
-        nbt examples:
+        Returns:
+            True if the block is now in place, including when it was there
+            already. False if the server rejected the command, for example
+            for an unloaded position or a state that the block does not
+            have: the server's reply is logged as an error.
 
-        Placing a top half of a door, open, with hinge on the left:
+        Example::
 
-        nbt=["half=upper", "hinge=left", "open=true"]
+            from mciwb.imports import Direction, Item, Vec3
 
-        :returns: True if the block is now in place. False if the server
-            rejected the command (the server's response is logged as an error)
+            # an upside down stair that faces east
+            world.set_block(
+                Vec3(0, 70, 0), Item.OAK_STAIRS, Direction.EAST, nbt=["half=top"]
+            )
+            # the top half of an open door with its hinge on the left
+            world.set_block(
+                Vec3(2, 71, 0),
+                Item.OAK_DOOR,
+                Direction.NORTH,
+                nbt=["half=upper", "hinge=left", "open=true"],
+            )
         """
         # TODO at present the nbt are free form strings. In the spirit of mcwb
         # we should provide a set of types that represent the block states and
@@ -298,13 +420,29 @@ class Iwb:
         right_hinge: bool = False,
     ) -> None:
         """
-        Place a door in the world (doors are 2 blocks high)
+        Place a door in the world.
 
-        :param pos: the position of the bottom half of the door
-        :param door_type: the type of door to place e.g. Item.OAK_DOOR
-        :param facing: the direction the door should face
-        :param open: whether the door should be open or closed
-        :param right_hinge: True for a hinge on the right, False for the left
+        Doors are two blocks high: both halves are placed, replacing
+        whatever was there (including another door).
+
+        Args:
+            pos: The position of the bottom half of the door.
+            door_type: The type of door to place, for example
+                ``Item.OAK_DOOR``.
+            facing: The direction that the door should face. Defaults to
+                ``Direction.NORTH``.
+            open: True for an open door, False for a closed one.
+            right_hinge: True for a hinge on the right, False for the left.
+
+        Raises:
+            ValueError: If *door_type* is not a door (its name does not end
+                in ``_DOOR``).
+
+        Example::
+
+            from mciwb.imports import Direction, Item, Vec3
+
+            world.place_door(Vec3(3, 70, 0), Item.SPRUCE_DOOR, Direction.SOUTH)
         """
         if not str(door_type).upper().endswith("_DOOR"):
             raise ValueError("door_type must be a door")
@@ -325,9 +463,22 @@ class Iwb:
 
     def get_block(self, pos: Vec3) -> Item:
         """
-        Gets a block in the world
+        Get the type of the block at a position in the world.
 
-        :param pos: the position to get the block from
+        This asks the server over RCON, one block for each call. To read a
+        region, use :meth:`~mciwb.Iwb.scan`.
+
+        Args:
+            pos: The position of the block. It is rounded down to whole
+                blocks.
+
+        Returns:
+            The type of the block.
+
+        Example::
+
+            if world.get_block(Vec3(0, 70, 0)) == Item.AIR:
+                world.set_block(Vec3(0, 70, 0), Item.STONE)
         """
         client = get_client()
 
@@ -360,21 +511,31 @@ class Iwb:
 
     def save(self, filename: str | Path, vol: Volume | None = None):
         """
-        Save a Volume of blocks to a file. The volume can be specified in
-        the *vol* parameter or alternatively defaults to the current copy buffer.
+        Save the blocks of a region of the world to a file.
 
-        The file is saved in the mcwb format which is a JSON file containing
-        a 3d array of Item objects. If the filename ends in ``.schem`` it is
-        saved as a Sponge schematic instead, with the block states of stairs,
-        slabs and logs (see `mciwb.builders.Schematic.from_world`), which
-        other Minecraft tools such as WorldEdit can load.
+        The file is saved in the mcwb format, which is a JSON file
+        containing a 3D array of :class:`~mcwb.Item` names. If the filename
+        ends in ``.schem`` it is saved as a Sponge schematic instead, with
+        the block states of stairs, slabs and logs (see
+        :meth:`~mciwb.builders.Schematic.from_world`), which other Minecraft
+        tools such as WorldEdit can load.
 
-        The file can be loaded into a world using the `load` method.
+        The file can be loaded into a world with :meth:`~mciwb.Iwb.load`.
 
-        :param filename: the name of the file to save to
-        :param vol: the volume to save
+        Args:
+            filename: The name of the file to save to.
+            vol: The region to save. Defaults to the copy buffer that the
+                default player has selected (a frozen interactive feature).
 
-        :raises ValueError: if no *vol* is given and there is no copy buffer
+        Raises:
+            ValueError: If no *vol* is given and there is no copy buffer.
+
+        Example::
+
+            from mciwb.imports import Vec3, Volume
+
+            vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(9, 75, 9))
+            world.save("tower.schem", vol)
         """
         if not vol:
             if self.copier is None or self.copier.start_pos is None:
@@ -397,22 +558,34 @@ class Iwb:
         anchor: Anchor3 = Anchor3.BOTTOM_SW,
     ):
         """
-        Load a saved set of blocks into a location. The location can be
-        specified in argument *position* or alternatively defaults
-        to the copy buffer start position.
+        Load a saved set of blocks into the world.
 
-        The blocks are loaded from a file in the mcwb format which is a
-        JSON file containing a 3d array of Item objects, or from a Sponge
-        schematic if the filename ends in ``.schem`` (see
-        `mciwb.builders.Schematic`).
+        The blocks are loaded from a file in the mcwb format, which is a
+        JSON file containing a 3D array of :class:`~mcwb.Item` names, and
+        placed with :class:`~mcwb.Blocks`. If the filename ends in
+        ``.schem`` they are loaded from a Sponge schematic instead (see
+        :class:`~mciwb.builders.Schematic`).
 
-        The blocks are loaded into the world using the Blocks class.
+        If a player has been added, the copy buffer is then set to the
+        region that was loaded.
 
-        :param filename: the name of the file to load from
-        :param position: the position to load the blocks to
-        :param anchor: the anchor point for the blocks
+        Args:
+            filename: The name of the file to load from.
+            position: Where to put the blocks. Defaults to the start of the
+                copy buffer that the default player has selected (a frozen
+                interactive feature).
+            anchor: Which point of the loaded blocks goes at *position*.
+                Defaults to the bottom south west corner.
 
-        :raises ValueError: if no *position* is given and there is no copy buffer
+        Raises:
+            ValueError: If no *position* is given and there is no copy
+                buffer.
+
+        Example::
+
+            from mciwb.imports import Anchor3, Vec3
+
+            world.load("tower.schem", Vec3(20, 64, 0), Anchor3.BOTTOM_NW)
         """
         if not position:
             if self.copier is None or self.copier.start_pos is None:
@@ -437,13 +610,27 @@ class Iwb:
 
     def scan(self, start: Vec3, end: Vec3) -> BlockGrid:
         """
-        Read the blocks between two opposite corners of a region, from the
-        world's files if ``world_folder`` is set, otherwise over RCON.
+        Read the blocks between two opposite corners of a region.
 
-        :param start: a corner of the region
-        :param end: the opposite corner of the region
+        The blocks are read from the world's files if ``world_folder`` is
+        set (after asking the server to save its changes), otherwise over
+        RCON one block at a time. See :func:`mciwb.render.scan`.
 
-        :returns: the blocks, e.g. ``world.scan(a, b).counts()`` counts them
+        Args:
+            start: A corner of the region.
+            end: The opposite corner of the region.
+
+        Returns:
+            The blocks of the region, both corners included.
+
+        Raises:
+            ValueError: If the region has more than 32768 blocks and has to
+                be read over RCON, or the world's files cannot be read.
+
+        Example::
+
+            grid = world.scan(Vec3(0, 64, 0), Vec3(9, 75, 9))
+            print(grid.counts())  # {'minecraft:stone_bricks': 240, ...}
         """
         vol = Volume.from_corners(Vec3(*start), Vec3(*end))
         return scan(vol, self.world_folder, get_client())
@@ -458,18 +645,39 @@ class Iwb:
         labels: bool = True,
     ) -> BlockGrid:
         """
-        Render the region between two opposite corners to a PNG image, to
-        see what a build looks like. See `render_howto` for the views.
+        Render the region between two opposite corners to an image file.
 
-        :param start: a corner of the region
-        :param end: the opposite corner of the region
-        :param file: the image file to write
-        :param views: the views to draw: top, iso, north, south, east, west,
-            iso_ne, iso_nw or iso_sw; a list, or the name of one view
-        :param scale: pixels per block, chosen automatically by default
-        :param labels: add titles and world coordinate labels
+        This shows what a build looks like without joining the game. The
+        region is read with :meth:`~mciwb.Iwb.scan` and drawn with
+        :func:`mciwb.render.render`, which describes the views.
 
-        :returns: the blocks that were rendered, see `scan`
+        Args:
+            start: A corner of the region.
+            end: The opposite corner of the region.
+            file: The image file to write. The format follows the file
+                extension: use ``.png``.
+            views: The views to draw, side by side: a list of names from
+                :data:`mciwb.render.VIEWS` (``"top"``, ``"iso"``,
+                ``"north"``, ``"south"``, ``"east"``, ``"west"``,
+                ``"iso_ne"``, ``"iso_nw"``, ``"iso_sw"``), or the name of
+                one view.
+            scale: Pixels per block for every view. By default each view
+                gets its own scale, chosen to fit.
+            labels: Add titles, and axis labels and grid lines with world
+                coordinates.
+
+        Returns:
+            The blocks that were rendered.
+
+        Raises:
+            ValueError: If a view is unknown, *scale* is less than 1, or the
+                region cannot be read (see :meth:`~mciwb.Iwb.scan`).
+
+        Example::
+
+            world.render(
+                Vec3(0, 64, 0), Vec3(9, 75, 9), "tower.png", views=["iso", "south"]
+            )
         """
         if isinstance(views, str):
             views = [views]
@@ -501,13 +709,25 @@ class Iwb:
         ``setblock``, ``tp`` to a fixed place, ``gamerule ...``, but not
         ``give`` or ``summon``).
 
-        :param cmd: the command to run, without the leading slash
-            e.g. "time set day"
-        :param expect: a regular expression that the reply must contain,
-            e.g. ``r"Game rule \\S+ is currently set to \\S+"``
+        Args:
+            cmd: The command to run, without the leading slash, for example
+                ``"time set day"``.
+            expect: A regular expression that the reply must contain, for
+                example ``r"Game rule \\S+ is currently set to \\S+"``. See
+                :func:`~mciwb.threads.retry_command` for how the command is
+                sent again.
 
-        :returns: the server's response. With *expect*, just the part of it
-            that matched, or the whole response if it never matched
+        Returns:
+            The server's response. With *expect*, just the part of it that
+            matched, or the whole response if it never matched.
+
+        Example::
+
+            world.cmd("time set day")
+            reply = world.cmd(
+                "gamerule advance_time",
+                expect=r"Game rule \\S+ is currently set to \\S+",
+            )
         """
         client = get_client()
         if expect is None:

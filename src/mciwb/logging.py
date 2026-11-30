@@ -1,5 +1,5 @@
 """
-Logging for mciwb, with a simple format for novice users
+Logging for mciwb: one logger named ``mciwb`` that writes to stderr.
 """
 
 import logging
@@ -39,9 +39,26 @@ def exception_handler(exception_type, exception, traceback):
 
 def init_logging(debug: bool):
     """
-    Set up the mciwb log. Can be called again to change the level.
+    Set up the mciwb log, which writes to stderr.
 
-    :param debug: True for debug messages with source locations
+    ``mciwb run`` and ``mciwb shell`` call this for you (with *debug* set by
+    their ``--debug`` option). A script that is run with plain ``python``
+    calls it itself: until it does, only mciwb's warnings and errors are
+    shown, in Python's default format. It can be called again to change the
+    level, as :meth:`~mciwb.Iwb.debug` does.
+
+    Args:
+        debug: False for messages of level INFO and above, as
+            ``INFO:<tab>message``. True for DEBUG messages too, each with
+            the file, line number and function that logged it.
+
+    Example::
+
+        from mciwb.imports import Iwb
+        from mciwb.logging import init_logging
+
+        init_logging(debug=False)
+        world = Iwb()  # logs "INFO:   Connected to localhost on 20100"
     """
     if debug:
         log.setLevel(logging.DEBUG)

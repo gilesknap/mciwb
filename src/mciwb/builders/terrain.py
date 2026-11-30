@@ -1,10 +1,19 @@
 """
 Read the height of the ground, and build foundations that follow it.
 
+:func:`~mciwb.builders.ground_height` and
+:func:`~mciwb.builders.ground_heights` give the y of the top ground block
+of a column, and :func:`~mciwb.builders.foundation` fills from the ground
+up to a level platform to build on. :func:`~mciwb.builders.road` reads the
+ground in the same way.
+
 The ground height comes from the server's heightmaps, with
 ``execute positioned over <heightmap>``: one RCON command per column, which
-is much cheaper than reading blocks one at a time. The columns must be in
-loaded chunks (near a player, or ``forceload``-ed).
+is much cheaper than reading blocks one at a time. A
+:class:`~mciwb.builders.Heightmap` chooses what counts as the ground, for
+example whether water or leaves do. The columns must be in loaded chunks
+(near a player, or loaded with the ``forceload`` command): otherwise
+:exc:`~mciwb.builders.BuildError` is raised.
 """
 
 from __future__ import annotations
@@ -27,15 +36,20 @@ __all__ = ["Heightmap", "foundation", "ground_height", "ground_heights"]
 class Heightmap(str, Enum):  # noqa: UP042 - str, like mcwb.Item
     """
     The Minecraft heightmaps: what counts as the ground.
+
+    Each value is the name that Minecraft uses for the heightmap, and the
+    functions that take a heightmap accept that name as a plain string too,
+    for example ``"ocean_floor"``.
     """
 
-    #: the highest block that is not air (includes plants, snow layers ...)
+    #: The highest block that is not air (includes plants and snow layers).
     WORLD_SURFACE = "world_surface"
-    #: the highest block that blocks movement, or holds water or lava
+    #: The highest block that blocks movement, or holds water or lava.
     MOTION_BLOCKING = "motion_blocking"
-    #: as MOTION_BLOCKING, but ignoring leaves
+    #: As ``MOTION_BLOCKING``, but ignoring leaves.
     MOTION_BLOCKING_NO_LEAVES = "motion_blocking_no_leaves"
-    #: the highest block that blocks movement, e.g. the bed of a lake or the sea
+    #: The highest block that blocks movement, ignoring water and lava. This
+    #: is the bed of a lake or the sea.
     OCEAN_FLOOR = "ocean_floor"
 
 
@@ -49,18 +63,38 @@ def ground_heights(
     heightmap: Heightmap | str = Heightmap.MOTION_BLOCKING_NO_LEAVES,
 ) -> dict[tuple[int, int], int]:
     """
-    The y of the top ground block of each of a set of columns.
+    Find the y of the top ground block of each of a set of columns.
 
     Teleports a temporary marker entity to the top of each column, which
     costs one RCON command per column (plus two to make and remove the
-    marker).
+    marker). Uses the RCON client of the current thread, from
+    :func:`~mciwb.get_client`. No blocks are changed.
 
-    :param columns: ``(x, z)`` pairs
-    :param heightmap: what counts as the ground, see `Heightmap`
-    :returns: the y of the top ground block, keyed by ``(x, z)``. In a column
-        with no ground at all (e.g. the void in the End) this is one below
-        the bottom of the world
-    :raises BuildError: if a column is not in a loaded chunk
+    Args:
+        columns: The columns, as ``(x, z)`` pairs. Coordinates are rounded
+            down to whole blocks.
+        heightmap: What counts as the ground: a
+            :class:`~mciwb.builders.Heightmap` or its name. The default
+            ignores leaves, and counts the surface of water as the ground.
+
+    Returns:
+        The y of the top ground block of each column, keyed by its
+        ``(x, z)`` as whole numbers. In a column with no ground at all,
+        such as the void in the End, this is one below the bottom of the
+        world. No columns give an empty dictionary.
+
+    Raises:
+        ValueError: If *heightmap* is not the name of a heightmap.
+        ~mciwb.builders.BuildError: If a column is not in a loaded chunk,
+            or the server's reply cannot be understood.
+
+    Example::
+
+        from mciwb.imports import Heightmap, ground_heights
+
+        corners = [(0, 0), (8, 0), (0, 6), (8, 6)]
+        heights = ground_heights(corners, Heightmap.OCEAN_FLOOR)
+        top = max(heights.values())
     """
     columns = [(floor(x), floor(z)) for x, z in columns]
     if not columns:
@@ -122,7 +156,36 @@ def ground_height(
     x: float, z: float, heightmap: Heightmap | str = Heightmap.MOTION_BLOCKING_NO_LEAVES
 ) -> int:
     """
-    The y of the top ground block at ``(x, z)``, see `ground_heights`.
+    Find the y of the top ground block of one column.
+
+    This is :func:`~mciwb.builders.ground_heights` for a single column. For
+    many columns, call that once: it is quicker than calling this for each
+    one.
+
+    Args:
+        x: The x of the column. Rounded down to a whole block.
+        z: The z of the column. Rounded down to a whole block.
+        heightmap: What counts as the ground: a
+            :class:`~mciwb.builders.Heightmap` or its name. The default
+            ignores leaves, and counts the surface of water as the ground.
+
+    Returns:
+        The y of the top ground block. In a column with no ground at all,
+        such as the void in the End, this is one below the bottom of the
+        world.
+
+    Raises:
+        ValueError: If *heightmap* is not the name of a heightmap.
+        ~mciwb.builders.BuildError: If the column is not in a loaded chunk,
+            or the server's reply cannot be understood.
+
+    Example::
+
+        from mciwb.imports import Item, Vec3, get_world, ground_height
+
+        # put a gold block on the ground at x = 10, z = 20
+        y = ground_height(10, 20)
+        get_world().set_block(Vec3(10, y + 1, 20), Item.GOLD_BLOCK)
     """
     return ground_heights([(x, z)], heightmap)[(floor(x), floor(z))]
 
@@ -136,25 +199,52 @@ def foundation(
     max_depth: int = 64,
 ) -> Volume:
     """
-    A foundation that follows the terrain: fill each column of a rectangular
-    footprint from the ground up to ``start.y``, giving a level platform at
-    ``start.y`` to build on (at ``start.y + 1``).
+    Build a foundation that follows the terrain, with a level top.
+
+    Fills each column of a rectangular footprint from the ground up to
+    ``start.y``, giving a level platform at ``start.y`` to build on (at
+    ``start.y + 1``).
 
     Build the foundation before anything above it: the ground height is the
     top of the highest block in each column, so a building already standing
-    there would count as the ground. Columns where the ground is higher than
-    ``start.y`` just get the top layer (replacing the ground there).
+    there would count as the ground. Columns where the ground is at or
+    above ``start.y`` just get the top layer (replacing the ground there):
+    higher ground is not dug away.
 
-    :param start: a corner of the footprint, at the height of the top of the
-        foundation
-    :param end: the opposite corner of the footprint (only x and z are used)
-    :param block: the block to build the foundation from
-    :param heightmap: what counts as the ground. The default ignores water,
-        so the foundation goes down to the bed of a lake or the sea
-    :param max_depth: the deepest any column may go, in blocks below
-        ``start.y`` (a guard against building down into a ravine or the
-        void). 0 gives just the top layer
-    :returns: the bounding box of the foundation
+    The ground is read with :func:`~mciwb.builders.ground_heights`, so
+    every column of the footprint must be in a loaded chunk.
+
+    Args:
+        start: A corner of the footprint, at the height of the top of the
+            foundation.
+        end: The opposite corner of the footprint. Only x and z are used.
+        block: The block to build the foundation from.
+        heightmap: What counts as the ground: a
+            :class:`~mciwb.builders.Heightmap` or its name. The default
+            ignores water, so the foundation goes down to the bed of a lake
+            or the sea.
+        max_depth: The deepest any column may go, in blocks below
+            ``start.y`` (a guard against building down into a ravine or the
+            void). 0 gives just the top layer.
+
+    Returns:
+        The bounding box of the foundation.
+
+    Raises:
+        ValueError: If *max_depth* is negative, or *heightmap* is not the
+            name of a heightmap.
+        ~mciwb.builders.BuildError: If a column of the footprint is not in
+            a loaded chunk, or the server rejects a command, for example
+            for an unknown block.
+
+    Example::
+
+        from mciwb.imports import Item, Vec3, foundation, ground_height
+
+        # a platform 9 by 7, one block above the ground at its first corner
+        top = ground_height(0, 0) + 1
+        base = foundation(Vec3(0, top, 0), Vec3(8, top, 6), Item.STONE_BRICKS)
+        floor_y = base.end.y + 1    # the first layer of the building
     """
     if max_depth < 0:
         raise ValueError(f"max_depth must not be negative, not {max_depth}")

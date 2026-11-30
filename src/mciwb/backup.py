@@ -1,5 +1,5 @@
 """
-Backup and restore the world folder of a Minecraft server as zip files
+Backup and restore the world folder of a Minecraft server as zip files.
 """
 
 import os
@@ -16,10 +16,29 @@ from mciwb.threads import get_client
 
 class Backup:
     """
-    Backup and restore a Minecraft world folder.
+    Backup and restore a Minecraft world folder, as zip files.
 
-    :param world_folder: the world folder of the server (containing level.dat)
-    :param backup_folder: the folder to save backup zip files in
+    The world folder must be on this machine. Making a ``Backup`` creates
+    the backup folder if it does not exist.
+
+    Args:
+        world_folder: The world folder of the server (the folder that
+            contains ``level.dat``). Defaults to ``~/mciwb-server/world``,
+            the world of the server that ``mciwb start`` runs.
+        backup_folder: The folder to save backup zip files in. Defaults to
+            ``~/mciwb-backups``.
+
+    Example::
+
+        from mciwb import Backup
+
+        backup = Backup()
+        # with the server running, and connected to it (for example in a
+        # script run by mciwb run)
+        file = backup.backup("before-the-castle")
+
+        # later, with the server stopped
+        backup.restore("before-the-castle")
     """
 
     re_valid_filename = re.compile(r"[^-a-zA-Z0-9_.]+")
@@ -29,7 +48,9 @@ class Backup:
         world_folder: Path = default_server_folder / "world",
         backup_folder: Path = backup_folder_default,
     ):
+        #: The world folder that is backed up and restored.
         self.world_folder = Path(world_folder)
+        #: The folder that holds the backup zip files.
         self.backup_folder = Path(backup_folder)
         self.backup_folder.mkdir(parents=True, exist_ok=True)
 
@@ -37,15 +58,26 @@ class Backup:
         """
         Backup the world folder to a zip file in the backup folder.
 
-        :param name: the name of the backup file, defaults to the current
-            date and time
-        :param running: True if the server is running. The server is then
-            told to save everything to disk and pause saving during the backup.
-            This needs an RCON client for the current thread (see `get_client`)
+        A backup with the same name is replaced. The world's ``.lock`` files
+        are left out.
 
-        :returns: the path of the backup file
+        Args:
+            name: The name of the backup file. ``.zip`` is added if it is
+                missing, and any character other than a letter, a digit,
+                ``-``, ``_`` or ``.`` becomes ``_``. Defaults to the current
+                date and time, as ``yy-mm-dd.HH.MM.SS.zip``.
+            running: True if the server is running. The server is then told
+                to save everything to disk and to pause saving during the
+                backup, and the players are told about it in chat. This
+                needs an RCON client for the current thread (see
+                :func:`~mciwb.get_client`). Pass False for a stopped server.
 
-        :raises ValueError: if the world folder is not a Minecraft world
+        Returns:
+            The path of the backup file.
+
+        Raises:
+            ValueError: If the world folder has no ``level.dat``, so is not
+                a Minecraft world.
         """
         if not (self.world_folder / "level.dat").exists():
             raise ValueError(
@@ -96,13 +128,18 @@ class Backup:
 
     def find(self, name: str | None = None) -> Path:
         """
-        Find a backup file
+        Find a backup file in the backup folder.
 
-        :param name: the name of the backup file, defaults to the latest backup
+        Args:
+            name: The name of the backup file, with or without ``.zip``.
+                Defaults to the most recently modified backup.
 
-        :returns: the path of the backup file
+        Returns:
+            The path of the backup file.
 
-        :raises ValueError: if the backup file does not exist
+        Raises:
+            ValueError: If there is no backup with that name, or the backup
+                folder has no backups at all.
         """
         if not name:
             return self._get_latest_zip()
@@ -118,12 +155,17 @@ class Backup:
         Restore the world folder from a backup. The server must be stopped.
 
         The current world folder is replaced. It is kept as a sibling folder
-        with the suffix '-old' if *backup* is True, and deleted otherwise.
+        with the suffix ``-old`` if *backup* is True, and deleted otherwise.
 
-        :param name: the name of the backup file, defaults to the latest backup
-        :param backup: keep the current world folder as '<world>-old'
+        Args:
+            name: The name of the backup file, with or without ``.zip``.
+                Defaults to the most recently modified backup.
+            backup: Keep the current world folder as ``<world>-old``,
+                replacing any ``<world>-old`` that is already there.
 
-        :raises ValueError: if the backup file does not exist
+        Raises:
+            ValueError: If the backup file does not exist. The current
+                world is then left as it is.
         """
 
         rfile = self.find(name)

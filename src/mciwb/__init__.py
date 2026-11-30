@@ -1,15 +1,23 @@
 """
 Minecraft Interactive World Builder: build in a Minecraft world from Python.
 
-The main entry point is `Iwb`, which connects to a Minecraft server. The
-building blocks (``Vec3``, ``Item``, ``Direction``, ``Volume``, ``polygon``
-etc.) come from the mcwb library. These and the classes below can all be
-imported from ``mciwb.imports``. :py:mod:`mciwb.builders` has higher level building
-blocks: roofs, arches, stairways, foundations and schematic files.
+The main entry point is :class:`~mciwb.Iwb`, which connects to a Minecraft
+server. The building blocks (:class:`~mcwb.Vec3`, :class:`~mcwb.Item`,
+:class:`~mcwb.Direction`, :class:`~mcwb.Volume`, :func:`~mcwb.polygon` and
+so on) come from the mcwb library. :mod:`mciwb.builders` has higher level
+building blocks: roofs, arches, stairways, foundations and schematic files.
 
-Read and draw regions with ``scan`` and ``render`` from the :py:mod:`mciwb.render`
-module (or ``mciwb.imports``). They are not imported here, where a function
-called ``render`` would hide the ``mciwb.render`` module.
+Scripts import all of these, and most of the names below, from
+:mod:`mciwb.imports`. Six of the names below are not in ``mciwb.imports``
+and are imported from ``mciwb`` itself: :class:`~mciwb.Backup`,
+:class:`~mciwb.MinecraftServer`, :class:`~mciwb.Palette`,
+:exc:`~mciwb.PlayerNotInWorldError`, :func:`~mciwb.set_client` and
+:func:`~mciwb.new_thread`.
+
+Read and draw regions with :func:`~mciwb.render.scan` and
+:func:`~mciwb.render.render` from the :mod:`mciwb.render` module (or from
+``mciwb.imports``). They are not imported here, where a function called
+``render`` would hide the ``mciwb.render`` module.
 
 .. data:: __version__
     :type: str

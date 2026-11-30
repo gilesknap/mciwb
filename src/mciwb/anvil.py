@@ -2,10 +2,10 @@
 Read blocks straight from the region (.mca) files of a Minecraft world.
 
 This is much faster than asking the server for one block at a time over RCON
-(see `mciwb.blockgrid.grab_blocks`): it needs the world folder to be on this
-machine, as it is for the server that ``mciwb start`` runs. A running server
-keeps recent changes in memory, so ask it to write them out first with
-``save-all flush`` (`mciwb.render.scan` does this for you).
+(see :func:`~mciwb.blockgrid.grab_blocks`): it needs the world folder to be
+on this machine, as it is for the server that ``mciwb start`` runs. A running
+server keeps recent changes in memory, so ask it to write them out first with
+``save-all flush`` (:func:`mciwb.render.scan` does this for you).
 
 The readers here are small, read-only and use numpy for the bulky parts. They
 support the chunk format of Minecraft 1.18 and later, including the
@@ -114,8 +114,27 @@ class _NbtReader:
 
 def read_nbt(data: bytes) -> dict[str, Any]:
     """
-    Decode binary NBT (uncompressed) into Python objects: compounds become
-    dicts, lists become lists and arrays become numpy arrays.
+    Decode uncompressed binary NBT into Python objects.
+
+    Compounds become dicts, lists become lists, byte, int and long arrays
+    become numpy arrays, and numbers and strings become ``int``, ``float``
+    and ``str``.
+
+    This is the small reader that chunks are read with. It differs from
+    :func:`mciwb.builders.nbtfile.read_nbt`, which also reads gzip compressed
+    data, keeps the NBT type of each value so that the data can be written
+    back, and returns ``(name, value)``: this one drops the name of the root
+    tag and returns the value alone.
+
+    Args:
+        data: The NBT document, not compressed. Its root must be a compound.
+
+    Returns:
+        The value of the root compound.
+
+    Raises:
+        ValueError: If the root is not a compound, or the data has an
+            unknown tag type.
     """
     return _NbtReader(data).read()
 
@@ -128,19 +147,49 @@ class RegionFile:
     """
     One region (.mca) file: the chunks of a 32 x 32 chunk area.
 
-    :param path: the path of the file, ``r.<region x>.<region z>.mca``
+    The whole file is read into memory when the object is made. A file that
+    does not exist is treated as a region with no chunks.
+
+    Args:
+        path: The path of the file, ``r.<region x>.<region z>.mca``, where
+            the region coordinates are the chunk coordinates divided by 32,
+            rounded down.
+
+    Example::
+
+        from pathlib import Path
+
+        from mciwb.anvil import RegionFile, region_folder
+
+        folder = region_folder(Path.home() / "mciwb-server" / "world")
+        # the chunk that holds the block at x=40, z=-20
+        chunk = RegionFile(folder / "r.0.-1.mca").chunk(40 // 16, -20 // 16)
     """
 
     def __init__(self, path: Path):
+        #: The path of the region file.
         self.path = path
+        #: The bytes of the file, empty if the file does not exist.
         self.data = path.read_bytes() if path.exists() else b""
 
     def chunk(self, cx: int, cz: int) -> dict[str, Any] | None:
         """
-        Read a chunk's NBT, or None if the chunk has not been generated
+        Read the NBT data of one chunk.
 
-        :param cx: the chunk's x coordinate (block x // 16)
-        :param cz: the chunk's z coordinate (block z // 16)
+        Args:
+            cx: The chunk's x coordinate in the world (block x // 16). It
+                must be a chunk of this region: only its position within
+                the region is used.
+            cz: The chunk's z coordinate in the world (block z // 16).
+
+        Returns:
+            The chunk's NBT as decoded by :func:`~mciwb.anvil.read_nbt`, or
+            None if the chunk has not been generated.
+
+        Raises:
+            ValueError: If the chunk is compressed with LZ4 (the
+                ``region-file-compression=lz4`` server property), which is
+                not supported.
         """
         if len(self.data) < 2 * SECTOR:
             return None
@@ -178,12 +227,22 @@ def _decompress(payload: bytes, compression: int, path: Path) -> bytes:
 
 def region_folder(world_folder: Path, dimension: str = "overworld") -> Path:
     """
-    Find the folder of a dimension's region files in a world folder
+    Find the folder of a dimension's region files in a world folder.
 
-    :param world_folder: the world folder (containing level.dat)
-    :param dimension: overworld, the_nether or the_end
+    The layout of Minecraft 26.1 and later
+    (``dimensions/minecraft/<dimension>/region``) is tried first, then the
+    older one (``region``, ``DIM-1/region`` and ``DIM1/region``).
 
-    :raises ValueError: if there is no such folder
+    Args:
+        world_folder: The world folder (containing ``level.dat``).
+        dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``.
+
+    Returns:
+        The folder that holds the dimension's ``.mca`` files.
+
+    Raises:
+        ValueError: If *dimension* is not one of those three, or the world
+            folder has no region folder for it.
     """
     world_folder = Path(world_folder)
     try:
@@ -243,15 +302,35 @@ def read_world_blocks(
     """
     Read a region of a world from its region files.
 
-    Chunks that have not been generated read as air. Block states (e.g. which
-    way stairs face) are not read, just the block names.
+    Chunks that have not been generated read as air, with a warning in the
+    log. Block states (such as which way stairs face) are not read, just the
+    block names.
 
-    :param world_folder: the world folder (containing level.dat)
-    :param vol: the region to read
-    :param dimension: overworld, the_nether or the_end
+    The files hold what the server last saved: for a running server, use
+    :func:`mciwb.render.scan`, which asks it to save first.
 
-    :raises ValueError: if the world folder has no region files, or they are
-        in a format that this reader does not support
+    Args:
+        world_folder: The world folder (containing ``level.dat``).
+        vol: The region to read.
+        dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``.
+
+    Returns:
+        The blocks of the region, with *vol*'s start as the origin.
+
+    Raises:
+        ValueError: If the world folder has no region files for
+            *dimension*, or they are in a format that this reader does not
+            support: chunks from before Minecraft 1.18, or LZ4 compression.
+
+    Example::
+
+        from pathlib import Path
+
+        from mciwb.anvil import read_world_blocks
+        from mciwb.imports import Vec3, Volume
+
+        vol = Volume.from_corners(Vec3(0, 64, 0), Vec3(31, 90, 31))
+        grid = read_world_blocks(Path.home() / "mciwb-server" / "world", vol)
     """
     begin = monotonic()
     folder = region_folder(world_folder, dimension)

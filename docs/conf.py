@@ -5,13 +5,24 @@ list see the documentation:
 https://www.sphinx-doc.org/en/master/usage/configuration.html
 """
 
+import importlib
+import inspect
+import pkgutil
+import re
 import sys
 from pathlib import Path
 from subprocess import check_output
+from typing import get_type_hints
 
 import requests
+import typer
+from sphinx.application import Sphinx
+from sphinx.errors import ExtensionError
+from typer.cli import get_docs_for_click
 
 import mciwb
+import mciwb.imports
+from mciwb.__main__ import cli
 
 # -- General configuration ------------------------------------------------
 
@@ -41,8 +52,6 @@ extensions = [
     "sphinx.ext.intersphinx",
     # Add links to source code in API docs
     "sphinx.ext.viewcode",
-    # Adds the inheritance-diagram generation directive
-    "sphinx.ext.inheritance_diagram",
     # Add a copy button to each code block
     "sphinx_copybutton",
     # For the card element
@@ -58,36 +67,8 @@ myst_enable_extensions = ["colon_fence"]
 # be found.
 nitpicky = True
 
-# A list of (type, target) tuples (by default empty) that should be ignored when
-# generating warnings in "nitpicky mode". Note that type should include the
-# domain name if present. Example entries would be ('py:func', 'int') or
-# ('envvar', 'LD_LIBRARY_PATH').
-nitpick_ignore = [
-    ("py:class", "NoneType"),
-    ("py:class", "'str'"),
-    ("py:class", "'float'"),
-    ("py:class", "'int'"),
-    ("py:class", "'bool'"),
-    ("py:class", "'object'"),
-    ("py:class", "'id'"),
-    ("py:class", "typing_extensions.Literal"),
-    ("py:class", "mcwb.types.Vec3"),
-    ("py:class", "mcwb.item.Item"),
-    # types from libraries that do not publish Sphinx inventories
-    ("py:class", "mcwb.volume.Volume"),
-    ("py:class", "mcwb.types.Anchor3"),
-    ("py:class", "mcipc.rcon.je.client.Client"),
-    ("py:class", "mcipc.rcon.enumerations.FillMode"),
-    ("py:class", "numpy.ndarray"),
-    # how Sphinx renders the Mapping[str, str] type of a dataclass field
-    ("py:class", "collections.abc.Mapping[str"),
-    ("py:exc", "SessionTimeout"),
-    ("py:class", "PIL.Image.Image"),
-]
-
-# Both the class’ and the __init__ method’s docstring are concatenated and
-# inserted into the main body of the autoclass directive
-autoclass_content = "both"
+# The class docstring documents the constructor: __init__ has no docstring
+autoclass_content = "class"
 
 # Order the members by the order they appear in the source code
 autodoc_member_order = "bysource"
@@ -95,18 +76,25 @@ autodoc_member_order = "bysource"
 # Don't inherit docstrings from baseclasses
 autodoc_inherit_docstrings = False
 
-# Document only what is in __all__
-autosummary_ignore_module_all = False
+# Keep signatures short: types go in the parameter list below the signature
+# (taken from the annotations, for the parameters that the docstring
+# describes), and defaults are shown as they are written in the source
+autodoc_typehints = "description"
+autodoc_typehints_description_target = "documented_params"
+autodoc_preserve_defaults = True
 
-# Add any paths that contain templates here, relative to this directory.
-templates_path = ["_templates"]
+# Show Vec3, not mcwb.types.Vec3, for the types in signatures and fields
+python_use_unqualified_type_names = True
 
-# Output graphviz directive produced images in a scalable format
-graphviz_output_format = "svg"
+# Google style docstrings: the return type comes from the annotation
+napoleon_use_rtype = False
 
 # The name of a reST role (builtin or Sphinx extension) to use as the default
 # role, that is, for text marked up `like this`
 default_role = "any"
+
+# Curly quotes and ellipses, but leave -- alone: it starts command options
+smartquotes_action = "qe"
 
 # The master toctree document.
 master_doc = "index"
@@ -114,17 +102,25 @@ master_doc = "index"
 # List of patterns, relative to source directory, that match files and
 # directories to ignore when looking for source files.
 # These patterns also affect html_static_path and html_extra_path
-exclude_patterns = ["_build"]
+# reference/_cli.md is generated below and included by reference/cli.md
+exclude_patterns = ["_build", "reference/_cli.md"]
 
 # The name of the Pygments (syntax highlighting) style to use.
 pygments_style = "sphinx"
 
 # This means you can link things like `str` and `asyncio` to the relevant
 # docs in the python documentation.
-intersphinx_mapping = {"python": ("https://docs.python.org/3/", None)}
-
-# A dictionary of graphviz graph attributes for inheritance diagrams.
-inheritance_graph_attrs = {"rankdir": "TB"}
+intersphinx_mapping = {
+    "python": ("https://docs.python.org/3/", None),
+    # Vec3, Item, Direction, Volume, polygon ... are documented by mcwb
+    "mcwb": ("https://gilesknap.github.io/mcwb/main/", None),
+    # the RCON client, FillMode and SetblockMode
+    "mcipc": ("https://mcipc.readthedocs.io/en/latest/", None),
+    # the types of mciwb.server
+    "podman": ("https://podman-py.readthedocs.io/en/latest/", None),
+    "numpy": ("https://numpy.org/doc/stable/", None),
+    "PIL": ("https://pillow.readthedocs.io/en/stable/", None),
+}
 
 # Ignore localhost links for periodic check that links in docs are valid
 linkcheck_ignore = [r"http://localhost:\d+/"]
@@ -201,3 +197,61 @@ html_show_copyright = False
 # Logo
 html_logo = "images/logo.png"
 html_favicon = html_logo
+
+
+# -- Generated reference pages -----------------------------------------------
+
+
+def write_cli_reference(app: Sphinx) -> None:
+    """Write reference/_cli.md, the Markdown that Typer makes from the CLI.
+
+    This is what ``typer mciwb.__main__ utils docs`` writes, without its title:
+    reference/cli.md has the title and includes this file.
+    """
+    command = typer.main.get_command(cli)
+    docs = get_docs_for_click(obj=command, ctx=typer.Context(command), name="mciwb")
+    # drop the first line, the title
+    docs = docs.split("\n", 1)[1].strip()
+    # default folders are shown under the home directory of whoever builds
+    docs = docs.replace(str(Path.home()), "~")
+    target = Path(app.srcdir) / "reference" / "_cli.md"
+    text = docs + "\n"
+    if not target.exists() or target.read_text() != text:
+        target.write_text(text)
+
+
+def check_imports_page(app: Sphinx) -> None:
+    """Fail the build if reference/api/imports.rst has no entry for a name.
+
+    An entry is a line of a summary table, a ``py:`` directive, or a
+    ``:data:`` link (for the two names that a summary table cannot show).
+    """
+    page = (Path(app.srcdir) / "reference" / "api" / "imports.rst").read_text()
+    entry = r"^    ~?[\w.]+\.(\w+)$|^\.\. py:\w+:: (\w+)|:data:`~[\w.]+\.(\w+)`"
+    listed = {name for found in re.findall(entry, page, re.M) for name in found}
+    missing = sorted(set(mciwb.imports.__all__) - listed)
+    if missing:
+        raise ExtensionError(f"reference/api/imports.rst does not list {missing}")
+
+
+def resolve_init_annotations(app: Sphinx) -> None:
+    """Turn the string annotations of constructors into the types they name.
+
+    In a module with ``from __future__ import annotations``, Sphinx lists the
+    types of a class's constructor arguments as the text in the source
+    (``Path``), which does not link. This gives it the types themselves.
+    """
+    for info in pkgutil.walk_packages(mciwb.__path__, "mciwb."):
+        if info.name.startswith("mciwb.demo"):
+            continue
+        module = importlib.import_module(info.name)
+        for cls in vars(module).values():
+            init = vars(cls).get("__init__") if inspect.isclass(cls) else None
+            if inspect.isfunction(init) and cls.__module__ == module.__name__:
+                init.__annotations__ = get_type_hints(init)
+
+
+def setup(app: Sphinx) -> None:
+    app.connect("builder-inited", resolve_init_annotations)
+    app.connect("builder-inited", write_cli_reference)
+    app.connect("builder-inited", check_imports_page)

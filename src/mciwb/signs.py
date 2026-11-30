@@ -1,5 +1,6 @@
 """
-Add an interactive capability through the placing of command signs in the world
+Command signs: signs that a player places in the world to run a Python
+function at that spot.
 """
 
 import re
@@ -18,19 +19,42 @@ CallbackPosFunction = Callable[[Vec3], None]
 
 class Signs:
     """
-    Monitor the world for signs placed by a player. Perform an action based
-    on the text of the sign.
+    Watch for command signs placed by one player, and call a function for each.
 
-    Each sign object can be used to monitor the placing of signs by a single
-    player. The object can be hooked to functions that are to be called when
-    a sign is placed by the player.
+    A command sign is a sign whose first line of text is the name of a
+    command. When the player places one in front of themselves, the sign is
+    removed and the function registered for its text is called with the
+    position of the block that the sign points at: the block behind a wall
+    sign, or the block below a standing sign.
 
-    By default each Sign object is initialized with select/copy/paste
-    functions. Additional signs with callback functions can be added.
+    A new Signs object knows the four signs of its own
+    :class:`~mciwb.CopyPaste` (see
+    :meth:`~mciwb.CopyPaste.get_commands`): ``select``, ``paste``,
+    ``expand`` and ``clear``. Add more with :meth:`~mciwb.Signs.add_sign`.
+    For best results, use the bound methods of an object as the callback
+    functions, so that the object can keep state between signs.
 
-    For best results, use the bound methods of an object for the callback
-    functions. That way the user code can manage state within the object
-    providing those functions.
+    Nothing happens until :meth:`~mciwb.Signs.poll` is called repeatedly,
+    which is a job for a :class:`~mciwb.Monitor`.
+    :meth:`~mciwb.Iwb.add_player` does all of this: it makes the Signs
+    object for the player (``world.signs`` for the first player), starts a
+    Monitor that polls it and gives the player the signs.
+
+    Args:
+        player: The player whose signs are watched for.
+
+    Example::
+
+        from mciwb.imports import Item, Vec3, get_world
+
+        world = get_world()  # connected with a player, see Iwb.add_player
+
+        def pillar(pos: Vec3) -> None:
+            for height in range(1, 6):
+                world.set_block(pos + Vec3(0, height, 0), Item.QUARTZ_PILLAR)
+
+        world.signs.add_sign("pillar", pillar)
+        world.signs.give_signs()
     """
 
     # The NBT path of the first line of text on the front of a sign
@@ -55,8 +79,14 @@ class Signs:
     _wall_sign = "#minecraft:wall_signs"
 
     def __init__(self, player: Player):
+        #: The player whose signs are watched for.
         self.player = player
+        #: The :class:`~mciwb.CopyPaste` that the ``select``, ``paste``,
+        #: ``expand`` and ``clear`` signs work on.
         self.copy = CopyPaste()
+        #: The known command signs. Each sign's text is mapped to the
+        #: function that is called, with the position the sign points at,
+        #: when the player places it.
         self.signs: dict[str, CallbackPosFunction] = self.copy.get_commands()
 
     def _get_target_block(self, pos: Vec3, facing: Vec3) -> Vec3:
@@ -77,8 +107,18 @@ class Signs:
 
     def poll(self):
         """
-        check if a sign has been placed in front of the player
-        1 to 3 blocks away and take action based on sign text
+        Look for a sign in front of the player and act on its text.
+
+        Call this repeatedly, for example from a :class:`~mciwb.Monitor`.
+        Each call reads twelve blocks: those 1, 2 and 3 blocks away from
+        the player in the compass direction that they are facing, from one
+        block below the player's feet to two blocks above them. For each
+        one that is a sign with text on the first line of its front,
+        :meth:`~mciwb.Signs.do_action` is called.
+
+        Raises:
+            ~mciwb.PlayerNotInWorldError: If the player is not found in the
+                world.
         """
         client = get_client()
 
@@ -99,13 +139,18 @@ class Signs:
 
     def do_action(self, command: str, target: Vec3, block_pos: Vec3):
         """
-        Perform an action based on the text of the sign. The action is to
-        call the callback function that is configured for this sign text.
+        Call the function registered for the text of a sign.
 
-        :param command: the text of the sign
-        :param target: the target block that the sign indicates
-        :param block_pos: the position of the block that the sign is on - this is
-            cleared if the sign is used
+        If *command* is one of the known signs, the sign is removed from
+        the world (its block is set to air) and the function is called
+        with *target*. Any other text is taken to be an ordinary sign: it
+        is left alone and nothing is called.
+
+        Args:
+            command: The text of the first line of the sign.
+            target: The position of the block that the sign points at,
+                which is passed to the function.
+            block_pos: The position of the sign itself.
         """
         # if the command is not found then this is just an ordinary sign (I assume!)
         if command in self.signs:
@@ -115,10 +160,18 @@ class Signs:
 
     def add_sign(self, name: str, function: CallbackPosFunction):
         """
-        Add a new sign type with its action callback function
+        Add a new command sign and the function that it calls.
 
-        :param name: the text of the sign
-        :param function: the callback function to be called when the sign is placed
+        A sign that is already known by this name is replaced. The player
+        gets the new sign at the next call of
+        :meth:`~mciwb.Signs.give_signs`.
+
+        Args:
+            name: The text of the sign.
+            function: The function to call when the player places the
+                sign. It is called, in the thread that polls, with one
+                argument: the position (a :class:`~mcwb.Vec3`) of the block
+                that the sign points at.
         """
         # don't allow multiple signs with the same name
         self.remove_sign(name)
@@ -126,9 +179,13 @@ class Signs:
 
     def remove_sign(self, name: str):
         """
-        Stop monitoring for a sign with the given name
+        Stop responding to the sign with the given name.
 
-        :param name: the text of the sign
+        Does nothing if there is no such sign. Signs that the player
+        already holds stay in their inventory, as ordinary signs.
+
+        Args:
+            name: The text of the sign.
         """
         if name in self.signs:
             del self.signs[name]
@@ -139,28 +196,50 @@ class Signs:
     @classmethod
     def sign_block(cls, text: str) -> str:
         """
-        Return the block state and NBT for a standing oak sign with the given
-        text. For use with setblock, e.g. to place a command sign from code.
+        Make the block string for a standing oak sign with the given text.
 
-        :param text: the text for the first line of the sign
+        For use with the ``setblock`` command, for example to place a
+        command sign from code.
+
+        Args:
+            text: The text for the first line of the sign.
+
+        Returns:
+            The block name with the NBT data that holds the text, such as
+            ``minecraft:oak_sign{front_text:{messages:["select","","",""]}}``.
+
+        Example::
+
+            from mciwb.imports import Signs, Vec3, get_client
+
+            get_client().setblock(Vec3(10, 64, 10), Signs.sign_block("select"))
         """
         return cls._sign_block.format(text)
 
     @classmethod
     def sign_item(cls, text: str) -> str:
         """
-        Return the item stack for an oak sign that is placed with the given
-        text already written on it. For use with the give command.
+        Make the item string for an oak sign with the text already on it.
 
-        :param text: the text for the first line of the sign
+        For use with the ``give`` command. The item is also named *text*,
+        so the player can tell their command signs apart, and a sign placed
+        from it has *text* as its first line.
+
+        Args:
+            text: The text for the first line of the sign.
+
+        Returns:
+            The item name with its components, for the ``give`` command.
         """
         return cls._sign_item.format(text)
 
     def give_signs(self):
         """
-        Give player one of each command sign in our commands list
+        Give the player one of each command sign that they do not have.
 
-        Check first if the player has the sign already
+        The player's inventory is read first, and a sign is given for each
+        entry of :attr:`~mciwb.Signs.signs` that is not in it. Since a
+        placed sign is used up, call this again to hand out replacements.
         """
         client = get_client()
         inventory = self.player.inventory

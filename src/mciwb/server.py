@@ -1,8 +1,12 @@
 """
-Functions for launching and controlling a Minecraft server in a Podman container.
+Launch and control a Minecraft server in a Podman container.
+
+This is what ``mciwb start`` and ``mciwb stop`` use:
+:class:`~mciwb.MinecraftServer` creates, starts, stops and removes the
+container, and the constants here are the defaults of those commands.
 
 mciwb talks to the Podman service over its REST API socket, see
-`podman_client` for how the socket is found.
+:func:`~mciwb.server.container_host` for how the socket is found.
 """
 
 import os
@@ -19,18 +23,24 @@ from rcon.exceptions import WrongPassword
 from mciwb.logging import log
 from mciwb.threads import Client
 
+#: The address of a server that runs on this machine, and the default server
+#: of :class:`~mciwb.Iwb`.
 HOST = "localhost"
 
-# the default folder for backups of the server's world
+#: The default folder for backups of the server's world, ``~/mciwb-backups``.
 backup_folder_default = Path.home() / "mciwb-backups"
+#: The default name of the server's container.
 server_name = "mciwb-server"
+#: The default folder for the server's files, ``~/mciwb-server``. The world
+#: is in its ``world`` subfolder.
 default_server_folder = Path.home() / server_name
 
-# The Minecraft Java Edition release that mciwb servers run. Keep this in step
-# with mcwb.MINECRAFT_VERSION, the release that mcwb.Item is generated from.
+#: The Minecraft Java Edition release that mciwb servers run. Keep this in
+#: step with ``mcwb.MINECRAFT_VERSION``, the release that ``mcwb.Item`` is
+#: generated from.
 MINECRAFT_VERSION = "26.3"
-# itzg/minecraft-server image, pinned for reproducibility. Minecraft 26.x
-# needs Java 25, hence the java25 variant.
+#: The itzg/minecraft-server image, pinned for reproducibility. Minecraft 26.x
+#: needs Java 25, hence the java25 variant.
 SERVER_IMAGE = "docker.io/itzg/minecraft-server:2026.10.0-java25"
 
 # the socket of a rootful podman service, used when there is no rootless one
@@ -41,8 +51,13 @@ IMAGE_UID = 1000
 # container states that mean the server may still come up
 STARTING_STATES = ("configured", "created", "initialized", "running", "restarting")
 
+#: The default RCON password. Anyone who can reach the RCON port can run
+#: commands with it, so choose another for a server that others can reach.
 def_pass = "default_pass"
+#: The default RCON port. The game port, which players connect to, is one
+#: higher: 20101.
 def_port = 20100
+#: The default world preset, which gives Minecraft's normal terrain.
 def_world_type = "normal"
 # seconds to wait for a server to save and shut down before it is killed
 stop_timeout = 60
@@ -50,19 +65,34 @@ stop_timeout = 60
 
 class PodmanNotAvailableError(RuntimeError):
     """
-    No Podman service is reachable to run the Minecraft server in
+    No Podman service is reachable to run the Minecraft server in.
+
+    Raised by :func:`~mciwb.server.container_host` and
+    :func:`~mciwb.server.podman_client`, and so by
+    :meth:`~mciwb.MinecraftServer.create` and
+    :meth:`~mciwb.MinecraftServer.stop_named`. The message says where the
+    socket was looked for and how to start the service
+    (``systemctl --user enable --now podman.socket``).
     """
 
 
 def container_host() -> str:
     """
-    Find the URL of the Podman service socket. In order of preference:
+    Find the URL of the Podman service socket.
 
-    - the ``CONTAINER_HOST`` environment variable
+    In order of preference:
+
+    - the ``CONTAINER_HOST`` environment variable, used as it is
     - the rootless socket ``$XDG_RUNTIME_DIR/podman/podman.sock``
     - the rootful socket ``/run/podman/podman.sock``
 
-    :raises PodmanNotAvailableError: if no socket is found
+    Returns:
+        The URL, for example ``unix:///run/user/1000/podman/podman.sock``.
+        Nothing is connected to yet, so the service may still not respond.
+
+    Raises:
+        ~mciwb.server.PodmanNotAvailableError: If ``CONTAINER_HOST`` is not
+            set and neither socket exists.
     """
     host = os.environ.get("CONTAINER_HOST")
     if host:
@@ -88,9 +118,24 @@ def container_host() -> str:
 
 def podman_client() -> PodmanClient:
     """
-    Connect to the Podman service, see `container_host`
+    Connect to the Podman service and check that it responds.
 
-    :raises PodmanNotAvailableError: if the service does not respond
+    The service is found with :func:`~mciwb.server.container_host`.
+
+    Returns:
+        A connected ``podman.PodmanClient``. Close it when finished, most
+        easily by using it as a context manager.
+
+    Raises:
+        ~mciwb.server.PodmanNotAvailableError: If no socket is found, or
+            the service does not respond.
+
+    Example::
+
+        from mciwb.server import podman_client
+
+        with podman_client() as client:
+            print([c.name for c in client.containers.list(all=True)])
     """
     url = container_host()
     client = PodmanClient(base_url=url)
@@ -112,21 +157,52 @@ def _is_rootless(client: PodmanClient) -> bool:
 
 class MinecraftServer:
     """
-    Create and monitor Minecraft servers on the local machine using Podman
+    A Minecraft server in a Podman container on this machine.
 
-    :param name: the name of the server
-    :param rcon: the rcon port for the server
-    :param password: the rcon password for the server
-    :param server_folder: the folder to store the server files in
-    :param world_type: the type of world to create (a world preset such as
-        "normal" or "flat")
-    :param keep: keep the server running: the container has the "always"
-        restart policy, so podman-restart.service restarts it after a reboot,
-        and `remove` does nothing unless forced
-    :param test: run the server in test mode (a flat world without structures
-        or mobs, regenerated by each `create`)
-    :param version: the Minecraft Java Edition release to run. Note that
-        an existing world is upgraded if it is opened with a newer release
+    Making a ``MinecraftServer`` only records the settings. Call
+    :meth:`~mciwb.MinecraftServer.create` to start the container (or to
+    adopt one of the same name that already exists). This is what
+    ``mciwb start`` does.
+
+    The server runs the image :data:`~mciwb.server.SERVER_IMAGE` in creative
+    mode with seed 0 and no spawn protection, and keeps ticking when no
+    players are online. Its
+    files, including the world, are in *server_folder* and belong to the
+    current user.
+
+    Args:
+        name: The name of the server's container.
+        rcon: The RCON port of the server. The game port, which players
+            connect to, is ``rcon + 1``.
+        password: The RCON password of the server.
+        server_folder: The folder to store the server's files in. It is
+            created if it does not exist.
+        world_type: The type of world to create: a world preset such as
+            ``"normal"`` or ``"flat"``. Only used when the folder has no
+            world yet.
+        keep: Keep the server running: the container has the ``always``
+            restart policy, so ``podman-restart.service`` restarts it after
+            a reboot, and :meth:`~mciwb.MinecraftServer.remove` does nothing
+            unless forced.
+        test: Run the server in test mode: a flat world without structures
+            or mobs. *server_folder* is deleted, and so the world is made
+            afresh, each time :meth:`~mciwb.MinecraftServer.create` makes a
+            new container.
+        version: The Minecraft Java Edition release to run. Note that an
+            existing world is upgraded if it is opened with a newer release.
+
+    Example::
+
+        from pathlib import Path
+
+        from mciwb import MinecraftServer
+
+        folder = Path.home() / "flat-server"
+        server = MinecraftServer("flat-server", 20200, "secret", folder, "flat")
+        server.create()  # players join on port 20201
+
+        # later, from any process: stop the server and remove its container
+        MinecraftServer.stop_named("flat-server")
     """
 
     def __init__(
@@ -140,20 +216,30 @@ class MinecraftServer:
         test: bool = False,
         version: str = MINECRAFT_VERSION,
     ) -> None:
-        """
-        Create a `MinecraftServer` object only. Use `create` to
-        spin up the container.
-        """
+        #: The RCON port. If ``create`` adopts an existing container, this
+        #: and ``port``, ``password``, ``version`` and ``server_folder``
+        #: change to that container's settings.
         self.rcon = rcon
+        #: The game port that players connect to, which is ``rcon + 1``.
         self.port = rcon + 1
+        #: The name of the server's container.
         self.name = name
+        #: The RCON password.
         self.password = password
+        #: The folder that holds the server's files.
         self.server_folder = server_folder
+        #: The world folder, which is ``server_folder / "world"``.
         self.world = self.server_folder / "world"
+        #: The world preset for a new world.
         self.world_type = world_type
+        #: The Podman container, or None until ``create`` has run.
         self.container: Container | None = None
+        #: True if the container restarts by itself and ``remove`` needs
+        #: *force*.
         self.keep = keep
+        #: True for a test mode server.
         self.test = test
+        #: The Minecraft Java Edition release that the server runs.
         self.version = version
 
     # how long to wait for a server to start: a new world or a world upgrade
@@ -170,11 +256,18 @@ class MinecraftServer:
 
     def wait_server(self):
         """
-        Wait until the server is ready to accept rcon connections
+        Wait until the server is ready to accept RCON connections.
 
-        :raises RuntimeError: if the container stops, or the server does not
-            accept connections within ``start_timeout`` seconds. The error
-            includes the end of the server log.
+        RCON is the last part of the server to come up, so the server is
+        then ready for players too. A wrong RCON password raises
+        ``rcon.exceptions.WrongPassword`` at once. The container must exist
+        (see :meth:`~mciwb.MinecraftServer.create`).
+
+        Raises:
+            RuntimeError: If the container stops, or the server does not
+                accept connections within 300 seconds (the class attribute
+                ``start_timeout``: a new world, or a world upgrade, can take
+                minutes). The error includes the end of the server log.
         """
         assert isinstance(self.container, Container)
 
@@ -212,7 +305,12 @@ class MinecraftServer:
 
     def stop(self):
         """
-        Stop the minecraft server
+        Stop the Minecraft server, leaving its container in place.
+
+        The server gets 60 seconds to save the world and shut down before
+        it is killed. A server that is already stopped is left alone. Start
+        it again with :meth:`~mciwb.MinecraftServer.start`. The container
+        must exist (see :meth:`~mciwb.MinecraftServer.create`).
         """
         assert isinstance(self.container, Container)
         log.info(f"Stopping Minecraft Server {self.name} ...")
@@ -225,7 +323,14 @@ class MinecraftServer:
 
     def start(self):
         """
-        Start the minecraft server
+        Start the stopped container of the server and wait until it is ready.
+
+        The container must exist: use
+        :meth:`~mciwb.MinecraftServer.create` to make it.
+
+        Raises:
+            RuntimeError: If the server fails to start, see
+                :meth:`~mciwb.MinecraftServer.wait_server`.
         """
         assert isinstance(self.container, Container)
         log.info(f"Starting Minecraft Server {self.name} on port {self.port}...")
@@ -235,9 +340,15 @@ class MinecraftServer:
 
     def remove(self, force=False):
         """
-        Remove a minecraft server container
+        Stop the server and remove its container.
 
-        :param force: force the removal of the container
+        This does nothing for a server made with *keep* set, unless *force*
+        is True, and nothing if there is no container. The server folder,
+        with the world, is never deleted.
+
+        Args:
+            force: Remove the container even if the server was made with
+                *keep* set.
         """
         if self.container and (not self.keep or force):
             log.info(f"Removing Minecraft Server {self.name} ...")
@@ -246,14 +357,31 @@ class MinecraftServer:
 
     def create(self, force: bool = False) -> None:
         """
-        Spin up a minecraft server in a container, creating a new world if
-        the server folder has none.
+        Spin up a Minecraft server in a container, and wait until it is ready.
 
-        If the container already exists it is reused (and started if it is
-        stopped) with the settings that it was created with. Use *force*, or
-        ``mciwb stop``, to recreate it with new settings.
+        A new world is created if the server folder has none. A new server
+        also gets a few settings over RCON: the chunk at the world origin is
+        kept loaded, and the world spawn is set to (632, 73, -1658), a good
+        place to start in the seed 0 world. A test mode server gets
+        different ones: the blocks from -48 to 47 in x and z are kept loaded
+        and mobs do not spawn, and its world spawn is not set.
 
-        :param force: force the server to be removed if it already exists
+        If a container of this name already exists it is reused (and started
+        if it is stopped) with the settings that it was created with: this
+        object's port, password, version and folder change to match, with a
+        warning. Use *force*, or ``mciwb stop``, to recreate it with new
+        settings.
+
+        Args:
+            force: Remove a container of this name that already exists, and
+                make a new one. The world in the server folder is kept
+                (except in test mode).
+
+        Raises:
+            ~mciwb.server.PodmanNotAvailableError: If no Podman service is
+                reachable.
+            RuntimeError: If the server fails to start, see
+                :meth:`~mciwb.MinecraftServer.wait_server`.
         """
         with podman_client() as client:
             if client.containers.exists(self.name):
@@ -417,9 +545,21 @@ class MinecraftServer:
     @classmethod
     def stop_named(cls, name: str):
         """
-        Stop a minecraft server by name
+        Stop a Minecraft server by name, and remove its container.
 
-        :param name: the name of the server to stop
+        This is what ``mciwb stop`` does. The container is removed whether
+        or not the server was made with *keep* set. The server folder, with
+        the world, is not touched, so ``mciwb start`` (or
+        :meth:`~mciwb.MinecraftServer.create`) with the same folder brings
+        the same world back. If there is no such container, a warning is
+        logged and nothing else happens.
+
+        Args:
+            name: The name of the server's container.
+
+        Raises:
+            ~mciwb.server.PodmanNotAvailableError: If no Podman service is
+                reachable.
         """
         with podman_client() as client:
             if not client.containers.exists(name):

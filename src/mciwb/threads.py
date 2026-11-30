@@ -1,9 +1,30 @@
 """
-Functions to manage threads.
+The RCON client that mciwb talks to the server with, and one client for
+each thread.
 
-Each thread maintains its own Client object for parallel execution of Minecraft
-Server functions. The 1st Client object is created on the main thread and then
-passed to new_thread.
+**One client per thread.** A :class:`~mciwb.Client` is one RCON connection
+to the server, and each thread that sends commands needs its own. The
+client of a thread is kept in thread local storage:
+:func:`~mciwb.get_client` returns the client of the thread that calls it,
+and everything in mciwb that sends a command gets its client that way. The
+first client is made on the main thread, by :class:`~mciwb.Iwb` (or by
+hand, and stored with :func:`~mciwb.set_client`). A thread started with
+:func:`~mciwb.new_thread`, as :class:`~mciwb.Monitor` does, opens its own
+connection to the same server. A plain :class:`threading.Thread` has no
+client until it calls :func:`~mciwb.set_client`.
+
+**Replies are checked and commands retried.** The Minecraft server
+collects the output of all its RCON connections in one buffer, so two
+connections that run commands at the same moment can get each other's
+output, or none. Within one process, mciwb sends one command at a time,
+whatever the thread, which prevents that. It can not stop another process
+(a second script, or a dashboard that polls the server) from running a
+command at the same moment. So the client checks the replies of
+``setblock``, ``fill`` and ``loot``, which are safe to send twice, and
+sends the command again, up to :data:`~mciwb.threads.RCON_ATTEMPTS` times
+in all, until the reply is the command's own. Every other command is sent
+once: for one that is safe to repeat, pass *expect* to
+:meth:`~mciwb.Iwb.cmd`, or use :func:`~mciwb.threads.retry_command`.
 """
 
 import re
@@ -29,19 +50,38 @@ thread_local = threading.local()
 # are safe to send twice are retried, see retry_command.
 _rcon_lock = threading.RLock()
 
-#: how many times to send an idempotent command whose reply is lost or
-#: garbled by another RCON client, before giving up and returning the reply
+#: The most times that a command which is safe to repeat is sent when its
+#: reply is lost or garbled by another RCON client. After that the last
+#: reply is returned as it is.
 RCON_ATTEMPTS = 5
 
-#: a check of a command's reply: returns the command's own output, without
-#: any other client's output around it, or None if it is not in the reply
+#: The type of a check of a command's reply. It is a function that takes the
+#: reply and returns the command's own output, without any other client's
+#: output around it, or None if the command's output is not in the reply. See
+#: :func:`~mciwb.threads.reply_matches`.
 ReplyCheck = Callable[[str], str | None]
 
 
 def reply_matches(pattern: str | re.Pattern[str]) -> ReplyCheck:
     """
-    A `ReplyCheck` that accepts a reply containing *pattern*, and returns the
-    text that matched it
+    Make a reply check that looks for a regular expression in the reply.
+
+    Args:
+        pattern: The regular expression that a command's own output
+            matches. It is searched for anywhere in the reply.
+
+    Returns:
+        A :data:`~mciwb.threads.ReplyCheck` for
+        :func:`~mciwb.threads.retry_command`: given a reply, it returns
+        the first text in it that matches *pattern*, or None if nothing
+        matches.
+
+    >>> from mciwb.threads import reply_matches
+    >>> check = reply_matches("The time is [0-9]+")
+    >>> check("There are 0 of a max of 20 players online: The time is 1000")
+    'The time is 1000'
+    >>> check("") is None
+    True
     """
     regex = re.compile(pattern)
 
@@ -59,23 +99,46 @@ def retry_command(
     attempts: int = RCON_ATTEMPTS,
 ) -> str:
     """
-    Send a command until its reply passes *check*, for when another RCON
-    client may have emptied or added to the reply (see ``_rcon_lock``).
+    Send a command again until its reply is the command's own.
 
-    Only use this for commands that do the same thing when sent twice, e.g.
-    ``setblock`` or ``tp`` to a fixed place, but not ``give`` or ``summon``:
-    a garbled reply does not mean that the command failed.
+    This is for when another RCON client of the server may have emptied
+    the reply or added its own output to it (see :mod:`mciwb.threads`).
+    The command is sent until its reply passes *check*, or it has been
+    sent *attempts* times. Each failed reply is logged as a warning.
 
-    A non-empty reply that fails *check* twice in a row is the server's real
-    reply (e.g. an error such as "That position is not loaded"): garbled
-    replies are random, so it is returned at once rather than retried.
+    Only use this for commands that do the same thing when sent twice,
+    such as ``setblock`` or ``tp`` to a fixed place, but not ``give`` or
+    ``summon``: a garbled reply does not mean that the command failed.
 
-    :param send: sends the command and returns the reply
-    :param check: returns the command's own output from a reply, or None
-    :param description: the command, for log messages
-    :param attempts: the most times to send the command
-    :returns: the command's own output, as returned by *check*, or the last
-        reply if no reply passed the check
+    A non-empty reply that fails *check* twice in a row, word for word,
+    is taken to be the server's real reply (for example an error such as
+    "That position is not loaded"): garbled replies are random, so it is
+    returned at once and the command is not sent again.
+
+    Args:
+        send: A function that sends the command and returns the reply.
+        check: A function that returns the command's own output from a
+            reply, or None if it is not there. See
+            :func:`~mciwb.threads.reply_matches`.
+        description: The command, for the log messages.
+        attempts: The most times to send the command.
+
+    Returns:
+        The command's own output, as returned by *check*, or the last
+        reply as it is if no reply passed the check.
+
+    Example::
+
+        from mciwb.imports import get_client
+        from mciwb.threads import reply_matches, retry_command
+
+        client = get_client()
+        command = "tp Steve 0 70 0"
+        reply = retry_command(
+            lambda: client.run_raw(command),
+            reply_matches(r"Teleported Steve to "),
+            command,
+        )
     """
     previous = None
     reply = ""
@@ -157,8 +220,15 @@ def _reply_check(command: str) -> ReplyCheck | None:
 
 class Client(_McipcClient):
     """
-    An RCON client for Minecraft Java Edition that copes with the other RCON
-    clients of the server.
+    An RCON client for Minecraft Java Edition that copes with the server's
+    other RCON clients.
+
+    This is :class:`mcipc.rcon.je.client.Client` with a different way of
+    sending commands, so it has a method for each Minecraft command
+    (``client.setblock(...)``, ``client.fill(...)``, ``client.data.get(...)``
+    and so on) and is created in the same way. Most code does not create
+    one: :class:`~mciwb.Iwb` connects the first client, and
+    :func:`~mciwb.get_client` returns the client of the current thread.
 
     Each command waits for any command running on another connection of this
     process to complete, so that the server returns the output of this
@@ -170,21 +240,65 @@ class Client(_McipcClient):
     ``fill`` (except in ``destroy`` mode) and ``loot`` (as used by
     ``mcwb.get_block``) are checked, the command is sent again if the reply
     is lost, and only the command's own output is returned. Other commands,
-    including ``clone``, are sent once: use ``retry_command``, or
-    ``Iwb.cmd(..., expect=...)``, for those that are safe to send again.
+    including ``clone``, are sent once: use
+    :func:`~mciwb.threads.retry_command`, or the *expect* argument of
+    :meth:`~mciwb.Iwb.cmd`, for those that are safe to send again.
+
+    Example::
+
+        from mciwb import Client, set_client
+
+        with Client("localhost", 25575, passwd="secret") as client:
+            set_client(client)
+            print(client.run("time", "query", "day"))
     """
 
     def run(self, command: str, *arguments: str) -> str:
         """
-        Run a command, raising mcipc's exceptions (e.g. ``InvalidArgument``)
-        for the errors that mcipc recognises
+        Run a command and raise an exception for an error that mcipc knows.
+
+        Every command method of the client goes through here, so this is
+        where the reply is checked and the command sent again (for the
+        commands described in the class).
+
+        If the reply is one of the error messages that mcipc recognises,
+        such as ``Unknown or incomplete command`` or ``Incorrect argument
+        for command``, the matching exception from ``mcipc.rcon.exceptions``
+        is raised (``UnknownCommand``, ``InvalidArgument`` and so on, all
+        of them a ``CommandError``). Any other error message is returned
+        as the reply.
+
+        Args:
+            command: The command, or its first word, with no leading
+                slash.
+            *arguments: More words of the command. They are joined to
+                *command* with spaces, and the first None ends the
+                command.
+
+        Returns:
+            The server's reply, or just the command's own output for the
+            commands whose replies are checked.
         """
         return self._run(command, arguments, raw=False)
 
     def run_raw(self, command: str, *arguments: str) -> str:
         """
-        Run a command and return the server's reply as it is, including any
-        error message, rather than raising mcipc's exceptions
+        Run a command and return the server's reply, whatever it says.
+
+        Like :meth:`~mciwb.Client.run`, with the same checks and retries,
+        but an error message from the server is returned as text and no
+        mcipc exception is raised. :meth:`~mciwb.Iwb.cmd` uses this.
+
+        Args:
+            command: The command, or its first word, with no leading
+                slash.
+            *arguments: More words of the command. They are joined to
+                *command* with spaces, and the first None ends the
+                command.
+
+        Returns:
+            The server's reply, or just the command's own output for the
+            commands whose replies are checked.
         """
         return self._run(command, arguments, raw=True)
 
@@ -220,15 +334,42 @@ def new_thread(
     client: Client, target: Callable[[], None], name: str
 ) -> threading.Thread:
     """
-    Create a thread with its own RCON Client connection stored in thread local
-    storage.
+    Start a thread that has its own RCON connection to the server.
+
+    The new thread first opens a connection to the same server as *client*
+    and logs in, makes that its client (see :func:`~mciwb.get_client`),
+    then calls *target*. If the connection fails, the exception ends the
+    thread and *target* is not called.
 
     The thread is a daemon thread so that it can never keep the Python
-    interpreter alive on exit. Use `Monitor.stop_all` to stop threads cleanly.
+    interpreter alive on exit. :class:`~mciwb.Monitor` starts its threads
+    with this function: use :meth:`~mciwb.Monitor.stop_all` to stop those
+    cleanly.
 
-    :param client: the client whose connection details the new thread copies
-    :param target: the function to run in the new thread
-    :param name: the name of the new thread
+    Args:
+        client: The client whose host, port and password the new thread
+            uses for its own connection.
+        target: The function to run in the new thread, called with no
+            arguments.
+        name: The name of the new thread, as returned by
+            :func:`~mciwb.threads.get_thread_name`.
+
+    Returns:
+        The thread, which has already been started.
+
+    Example::
+
+        from mciwb import new_thread
+        from mciwb.imports import Item, Vec3, get_client, get_world
+
+        world = get_world()
+
+        def build() -> None:
+            for x in range(100):
+                world.set_block(Vec3(x, 70, 0), Item.STONE)
+
+        thread = new_thread(get_client(), build, "builder")
+        thread.join()
     """
     # Start a new thread and use _enter_thread to set it up with a new RCON client
     thread = threading.Thread(
@@ -241,8 +382,15 @@ def new_thread(
 
 def set_client(client: Client) -> None:
     """
-    Set the client for this thread. Use this when the client object has been
-    created outside of `new_thread`.
+    Set the client for the current thread.
+
+    Use this when the client has been created by hand, not by
+    :class:`~mciwb.Iwb` or :func:`~mciwb.new_thread`. A client is one
+    connection, so do not give the same client to two threads.
+
+    Args:
+        client: The connected client that this thread sends its commands
+            through from now on.
     """
     # save our new client in the thread local storage
     thread_local.client = client
@@ -250,17 +398,36 @@ def set_client(client: Client) -> None:
 
 def get_client() -> Client:
     """
-    Retrieve the client for the current thread.
+    Get the RCON client of the current thread.
 
-    Every thread needs its own RCON connection. Threads created with
-    `new_thread` (e.g. by `Monitor`) get one automatically.
+    Every thread needs its own RCON connection. The thread that creates an
+    :class:`~mciwb.Iwb` gets one from it, and threads created with
+    :func:`~mciwb.new_thread` (as :class:`~mciwb.Monitor` does) get one
+    automatically.
+
+    Returns:
+        The client that was set for the calling thread.
+
+    Raises:
+        AttributeError: If no client has been set for this thread: no
+            world has been connected, or this is a plain
+            :class:`threading.Thread`.
+
+    Example::
+
+        from mciwb.imports import Item, Vec3, get_client
+
+        reply = get_client().setblock(Vec3(0, 70, 0), Item.STONE)
     """
     return thread_local.client
 
 
 def get_thread_name() -> str:
     """
-    Retrieve the name of the current thread. This is the name that was passed
-    to `new_thread`, or the Python thread name for other threads.
+    Get the name of the current thread.
+
+    Returns:
+        The name that was passed to :func:`~mciwb.new_thread`, or the
+        Python thread name for any other thread.
     """
     return getattr(thread_local, "name", threading.current_thread().name)

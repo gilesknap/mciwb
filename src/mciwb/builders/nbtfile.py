@@ -1,26 +1,38 @@
 """
-Read and write binary NBT, the format of Minecraft's data files (and of
-schematics). See https://minecraft.wiki/w/NBT_format
+Read and write binary NBT files, the format of Sponge schematics.
 
-Tags map to Python types as follows. Reading always gives the typed wrappers,
-so that a file that is read and written again keeps its tag types.
+NBT is the format of Minecraft's data files, described at
+https://minecraft.wiki/w/NBT_format. This module reads and writes whole
+files in Java Edition's big-endian form, gzip compressed or not, and is
+what :class:`~mciwb.builders.Schematic` loads and saves with. Its names are
+not in :mod:`mciwb.imports`: import them from ``mciwb.builders.nbtfile``.
 
-=============  ===============================================
-NBT tag        Python
-=============  ===============================================
-Byte           `Byte` (an int)
-Short          `Short` (an int)
-Int            `Int`, or a plain int when writing
-Long           `Long` (an int)
-Float          `Float` (a float)
-Double         `Double`, or a plain float when writing
-Byte Array     `ByteArray`, or bytes when writing
-String         str
-List           `TagList` (a list), or a plain list when writing
-Compound       dict
-Int Array      `IntArray` (a list of int)
-Long Array     `LongArray` (a list of int)
-=============  ===============================================
+Tags map to Python types as follows. Reading always gives the typed
+wrappers, so that a file that is read and written again keeps its tag
+types. Writing also accepts the plain Python types in the last column.
+
+===========  ==========================================  ============
+NBT tag      Read as                                     Also written
+===========  ==========================================  ============
+Byte         :class:`~mciwb.builders.nbtfile.Byte`
+Short        :class:`~mciwb.builders.nbtfile.Short`
+Int          :class:`~mciwb.builders.nbtfile.Int`        int, bool
+Long         :class:`~mciwb.builders.nbtfile.Long`
+Float        :class:`~mciwb.builders.nbtfile.Float`
+Double       :class:`~mciwb.builders.nbtfile.Double`     float
+Byte Array   :class:`~mciwb.builders.nbtfile.ByteArray`  bytes
+String       str
+List         :class:`~mciwb.builders.nbtfile.TagList`    list
+Compound     dict
+Int Array    :class:`~mciwb.builders.nbtfile.IntArray`
+Long Array   :class:`~mciwb.builders.nbtfile.LongArray`
+===========  ==========================================  ============
+
+:func:`mciwb.anvil.read_nbt` is a different function with the same name: it
+decodes uncompressed NBT from a world's region files into a plain
+dictionary, with arrays as numpy arrays, for reading only.
+:func:`~mciwb.builders.nbtfile.read_nbt` here also returns the name of the
+root tag, and keeps the tag types so that the data can be written back.
 """
 
 from __future__ import annotations
@@ -50,49 +62,60 @@ __all__ = [
 
 
 class Byte(int):
-    """An NBT Byte"""
+    """An NBT Byte: a whole number from -128 to 127 (tag type 1)."""
 
 
 class Short(int):
-    """An NBT Short"""
+    """An NBT Short: a whole number from -32768 to 32767 (tag type 2)."""
 
 
 class Int(int):
-    """An NBT Int"""
+    """An NBT Int: a 32 bit signed whole number (tag type 3)."""
 
 
 class Long(int):
-    """An NBT Long"""
+    """An NBT Long: a 64 bit signed whole number (tag type 4)."""
 
 
 class Float(float):
-    """An NBT Float"""
+    """An NBT Float: a 32 bit floating point number (tag type 5)."""
 
 
 class Double(float):
-    """An NBT Double"""
+    """An NBT Double: a 64 bit floating point number (tag type 6)."""
 
 
 class ByteArray(bytes):
-    """An NBT Byte Array"""
+    """An NBT Byte Array, as ``bytes`` (tag type 7)."""
 
 
 class IntArray(list):
-    """An NBT Int Array"""
+    """An NBT Int Array: a list of 32 bit signed whole numbers (tag type 11)."""
 
 
 class LongArray(list):
-    """An NBT Long Array"""
+    """An NBT Long Array: a list of 64 bit signed whole numbers (tag type 12)."""
 
 
 class TagList(list):
     """
-    An NBT List. *tag_type* is the type id of the items, kept so that an
-    empty list is written back with the type it was read with
+    An NBT List: a list whose items all have the same tag type (tag type 9).
+
+    When a list is written, its items are all written with the tag type of
+    its first item. A plain ``list`` is written in the same way.
+
+    Args:
+        items: The items of the list.
+        tag_type: The tag type number of the items. It only matters for an
+            empty list, which is written with this type (or with type 0,
+            End, if it is ``None``), so that an empty list that was read is
+            written back with the type it had.
     """
 
     def __init__(self, items=(), tag_type: int | None = None):
         super().__init__(items)
+        #: The tag type number of the items as read from a file, or
+        #: ``None``. Only used when writing an empty list.
         self.tag_type = tag_type
 
 
@@ -245,9 +268,27 @@ class _Writer:
 
 def read_nbt(data: bytes) -> tuple[str, dict]:
     """
-    Read NBT data (gzip compressed or not) holding a root compound tag.
+    Decode NBT data that holds a root compound tag.
 
-    :returns: (name, value): the name of the root tag, and its value
+    This is not :func:`mciwb.anvil.read_nbt`, which returns only a
+    dictionary (with numpy arrays) and does not accept compressed data.
+
+    Args:
+        data: The whole contents of an NBT file, gzip compressed or not.
+
+    Returns:
+        A tuple ``(name, value)``: the name of the root tag (usually
+        ``""``), and its value as a dictionary of the typed wrappers of
+        this module. Anything after the root tag is ignored.
+
+    Raises:
+        ValueError: If the data does not start with a compound tag, ends
+            too soon, or holds an unknown tag type.
+
+    Example:
+        >>> data = write_nbt({"Version": Int(3), "Name": "house"})
+        >>> read_nbt(data)
+        ('', {'Version': 3, 'Name': 'house'})
     """
     if data[:2] == b"\x1f\x8b":
         data = gzip.decompress(data)
@@ -260,7 +301,30 @@ def read_nbt(data: bytes) -> tuple[str, dict]:
 
 def write_nbt(value: dict, name: str = "", compress: bool = True) -> bytes:
     """
-    Write a root compound tag as NBT data, gzip compressed by default.
+    Encode a root compound tag as NBT data.
+
+    Args:
+        value: The contents of the root tag. The values may be the typed
+            wrappers of this module, ``str``, ``dict``, or the plain types
+            that have a default tag: ``int`` and ``bool`` (written as Int),
+            ``float`` (Double), ``bytes`` (Byte Array) and ``list`` (List).
+        name: The name of the root tag.
+        compress: Whether to gzip compress the data, as Minecraft and
+            schematic files are.
+
+    Returns:
+        The NBT data. The same *value* always gives the same bytes.
+
+    Raises:
+        TypeError: If a value has a type that cannot be written, such as
+            ``None`` or a tuple.
+        struct.error: If a number does not fit in its tag, or an item of a
+            list does not suit the tag type of the first item.
+
+    Example:
+        >>> data = write_nbt({"Width": Short(5), "Tags": ["a", "b"]}, compress=False)
+        >>> read_nbt(data)
+        ('', {'Width': 5, 'Tags': ['a', 'b']})
     """
     stream = BytesIO()
     writer = _Writer(stream)
@@ -272,10 +336,49 @@ def write_nbt(value: dict, name: str = "", compress: bool = True) -> bytes:
 
 
 def load_nbt(filename: Path | str) -> tuple[str, dict]:
-    """Read an NBT file, see `read_nbt`"""
+    """
+    Read an NBT file.
+
+    Args:
+        filename: The file to read, gzip compressed or not.
+
+    Returns:
+        A tuple ``(name, value)``: the name of the root tag and its value,
+        as from :func:`~mciwb.builders.nbtfile.read_nbt`.
+
+    Raises:
+        ValueError: If the file is not NBT with a root compound tag.
+        OSError: If the file cannot be read.
+
+    Example::
+
+        from mciwb.builders.nbtfile import load_nbt
+
+        name, root = load_nbt("house.schem")
+        print(root["Schematic"]["Version"])
+    """
     return read_nbt(Path(filename).read_bytes())
 
 
 def save_nbt(filename: Path | str, value: dict, name: str = "") -> None:
-    """Write a gzip compressed NBT file, see `write_nbt`"""
+    """
+    Write a gzip compressed NBT file.
+
+    Args:
+        filename: The file to write. An existing file is replaced.
+        value: The contents of the root tag, as for
+            :func:`~mciwb.builders.nbtfile.write_nbt`.
+        name: The name of the root tag.
+
+    Raises:
+        TypeError: If a value has a type that cannot be written.
+        struct.error: If a number does not fit in its tag.
+        OSError: If the file cannot be written.
+
+    Example::
+
+        from mciwb.builders.nbtfile import Byte, save_nbt
+
+        save_nbt("data.nbt", {"Count": Byte(3), "Name": "apple"})
+    """
     Path(filename).write_bytes(write_nbt(value, name))

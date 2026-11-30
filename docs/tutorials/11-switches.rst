@@ -34,5 +34,5 @@ To remove the switch from the world type:
 
     Switch.remove_named("light")
 
-The castle gate in `mciwb.demo.gate` uses a lever to open and close a
+The castle gate in ``mciwb.demo.gate`` uses a lever to open and close a
 portcullis.
