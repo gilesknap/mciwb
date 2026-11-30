@@ -1,5 +1,6 @@
-"""Tests for mciwb.geometry: Volume and Direction."""
+"""Tests for mciwb.geometry: Vec3, Volume and Direction."""
 
+import math
 from itertools import product
 from unittest import TestCase
 
@@ -225,3 +226,184 @@ class TestDirection(TestCase):
         assert len(Direction.all()) == 6
         assert Direction.values()[4] == Direction.UP
         assert Direction.name(Direction.NORTH) == "north"
+
+
+class Point(Vec3):
+    """A subclass, to check that arithmetic keeps the class of its receiver."""
+
+
+def test_vec3_defaults_to_zero_and_is_a_tuple():
+    assert Vec3() == (0, 0, 0)
+    assert Vec3(7) == Vec3(7, 0, 0)
+    x, y, z = Vec3(4, 5, 6)
+    assert (x, y, z) == (4, 5, 6)
+
+
+def test_vec3_arithmetic_with_a_vec3_pairs_the_coordinates():
+    a, b = Vec3(9, 8, 6), Vec3(2, 4, -3)
+    assert a + b == Vec3(11, 12, 3)
+    assert a - b == Vec3(7, 4, 9)
+    assert a * b == Vec3(18, 32, -18)
+    assert a @ b == Vec3(18, 32, -18)
+    assert a / b == Vec3(4.5, 2.0, -2.0)
+    assert a // b == Vec3(4, 2, -2)
+
+
+def test_vec3_arithmetic_with_a_number_applies_to_every_coordinate():
+    v = Vec3(9, -8, 6.5)
+    assert v + 1 == Vec3(10, -7, 7.5)
+    assert v - 1 == Vec3(8, -9, 5.5)
+    assert v * 2 == Vec3(18, -16, 13.0)
+    assert v / 2 == Vec3(4.5, -4.0, 3.25)
+    assert v // 2 == Vec3(4, -4, 3.0)
+
+
+def test_vec3_arithmetic_keeps_the_subclass():
+    p = Point(1, -2, 3)
+    results = [p + 1, p - Vec3(1, 1, 1), p * 2, p @ p, p // 2, -p, abs(p), round(p)]
+    assert all(type(result) is Point for result in results)
+
+
+def test_vec3_has_no_reflected_operators():
+    v = Vec3(1, 2, 3)
+    with pytest.raises(TypeError):
+        1 + v  # type: ignore
+    # this is the tuple's own multiply, which repeats it
+    result = 2 * v
+    assert type(result) is tuple
+    assert result == (1, 2, 3, 1, 2, 3)
+
+
+def test_vec3_treats_a_plain_tuple_as_a_scalar():
+    with pytest.raises(TypeError, match="'int' and 'tuple'"):
+        _ = Vec3(4, 4, 4) - (1, 1, 1)
+    with pytest.raises(TypeError, match="'int' and 'tuple'"):
+        _ = Vec3(4, 4, 4) // (1, 1, 1)
+
+
+def test_vec3_matmul_reads_the_other_coordinates_by_name():
+    with pytest.raises(AttributeError, match="'int' object has no attribute 'x'"):
+        Vec3(1, 2, 3) @ 2  # type: ignore
+
+
+def test_vec3_multiply_by_a_vec3_goes_through_matmul():
+    class Marked(Vec3):
+        def __matmul__(self, other):  # type: ignore
+            return "matmul"
+
+    assert Marked(1, 2, 3) * Vec3(1, 1, 1) == "matmul"
+    assert Marked(1, 2, 3) * 2 == Vec3(2, 4, 6)
+
+
+def test_vec3_unary_operators_and_rounding():
+    v = Vec3(-1.5, 2.25, -3)
+    assert -v == Vec3(1.5, -2.25, 3)
+    assert +v is v
+    assert abs(v) == Vec3(1.5, 2.25, 3)
+    assert math.floor(v) == Vec3(-2, 2, -3)
+    assert math.ceil(v) == Vec3(-1, 3, -3)
+    assert v.with_ints() == Vec3(-2, 2, -3)
+    assert (v.dx, v.dy, v.dz) == (1.5, 2.25, 3)
+
+
+def test_vec3_lookup_by_index_and_by_name():
+    v = Vec3(7, 8, 9)
+    assert (v[0], v[-1]) == (7, 9)
+    assert (v["x"], v["y"], v["z"]) == (7, 8, 9)
+    assert v[1:] == (8, 9)
+    assert v.keys() is Vec3._fields
+    assert dict(v) == {"x": 7, "y": 8, "z": 9}
+    with pytest.raises(TypeError, match="tuple indices must be integers"):
+        v["w"]
+    with pytest.raises(IndexError):
+        v[3]  # type: ignore
+
+
+@pytest.mark.parametrize(
+    "vector, expected",
+    [
+        (Vec3(0, -4, 0), True),
+        (Vec3(0, 0, 0), False),
+        (Vec3(2, 0, 2), False),
+        # NaN is not equal to zero
+        (Vec3(0, 0, float("nan")), True),
+    ],
+)
+def test_vec3_is_direction(vector, expected):
+    assert vector.is_direction is expected
+
+
+def test_vec3_length():
+    assert Vec3(2, -3, 6).length == 7.0
+    assert Vec3(0, 0, 0).length == 0.0
+    assert isinstance(Vec3(3, 4, 0).length, float)
+    # the squares are powers, which overflow with an error and not to infinity
+    with pytest.raises(OverflowError):
+        _ = Vec3(1e200, 0, 0).length
+
+
+@pytest.mark.parametrize(
+    "vector, names",
+    [
+        (Vec3(-2, 0, 0), {"west"}),
+        (Vec3(2, 0, 0), {"east"}),
+        (Vec3(0, 0, -2), {"north"}),
+        (Vec3(0, 0, 2), {"south"}),
+        (Vec3(0, -2, 0), {"down"}),
+        (Vec3(0, 2, 0), {"up"}),
+        (Vec3(0, 0, 0), set()),
+        (Vec3(3, 1, -4), {"east", "up", "north"}),
+        (Vec3(float("nan"), 0, 0), set()),
+    ],
+)
+def test_vec3_compass_properties(vector, names):
+    compass = ["west", "east", "north", "south", "down", "up"]
+    assert {name for name in compass if getattr(vector, name)} == names
+
+
+def test_direction_all_lists_the_six_in_order():
+    assert Direction.all() == Direction.values()
+    assert Direction.all() == [
+        (0, 0, 1),
+        (-1, 0, 0),
+        (0, 0, -1),
+        (1, 0, 0),
+        (0, 1, 0),
+        (0, -1, 0),
+    ]
+    # a new list each time
+    Direction.cardinals().clear()
+    assert len(Direction.cardinals()) == 4
+
+
+def test_direction_all_reads_only_the_class_itself():
+    class Bare(Direction):
+        pass
+
+    class Three(Direction):
+        A = Vec3(5, 5, 5)
+        B = Vec3(1, 0, 0)
+        C = Vec3(0, 0, 9)
+
+    assert Bare.all() == []
+    assert Bare.cardinals() == []
+    assert Three.all() == [Three.A, Three.B, Three.C]
+    assert Three.cardinals() == [Three.A]
+
+
+def test_direction_name():
+    names = [Direction.name(direction) for direction in Direction.values()]
+    assert names == ["south", "west", "north", "east", "up", "down"]
+    # anything equal to a direction will do
+    assert Direction.name((0, 0, -1)) == "north"  # type: ignore
+    assert Direction.name(Vec3(1.0, 0, 0)) == "east"
+    with pytest.raises(ValueError, match="is not in list"):
+        Direction.name(Vec3(1, 1, 0))
+
+
+def test_direction_facing_returns_the_constants():
+    here = Vec3(0, 64, 0)
+    assert Direction.facing(here, Vec3(9, 70, 2)) is Direction.EAST
+    assert Direction.facing(here, Vec3(-1, 64, -1)) is Direction.NORTH
+    assert Direction.facing(here, Vec3(1, 64, 1)) is Direction.SOUTH
+    assert Direction.facing(here, Vec3(-9, 64, 2)) is Direction.WEST
