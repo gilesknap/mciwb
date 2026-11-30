@@ -62,8 +62,9 @@ own password, put it in a file that only you can read, or set
 mciwb never prints or logs the password, even with ``--debug``.
 
 A script that makes its own connection, rather than using the ``world`` of
-``mciwb run``, passes the password itself:
-``Iwb(passwd=os.environ["MCIWB_PASSWORD"])``.
+``mciwb run``, gets the same default: ``Iwb()`` uses ``MCIWB_PASSWORD`` if it
+is set, otherwise ``default_pass``. It does not read a password file, so pass
+any other password yourself: ``Iwb(passwd=my_password)``.
 
 .. _minecraft_version:
 

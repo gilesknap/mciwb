@@ -23,8 +23,8 @@ from mciwb.render import render, scan
 from mciwb.server import (
     HOST,
     backup_folder_default,
-    def_pass,
     def_port,
+    default_password,
     default_server_folder,
 )
 from mciwb.signs import Signs
@@ -117,7 +117,10 @@ class Iwb:
             the server that ``mciwb start`` runs on this machine.
         port: The RCON port of the server (not the game port that players
             use, which is one higher for a ``mciwb start`` server).
-        passwd: The RCON password of the server.
+        passwd: The RCON password of the server. Defaults to the
+            ``MCIWB_PASSWORD`` environment variable, or to ``default_pass``
+            if that is not set, as the ``mciwb`` commands do. It is never
+            logged.
 
     Raises:
         ConnectionRefusedError: If nothing is listening on that port, for
@@ -128,7 +131,7 @@ class Iwb:
 
         from mciwb.imports import Item, Iwb, Vec3
 
-        world = Iwb("localhost", 20100, "default_pass")
+        world = Iwb()  # or Iwb("localhost", 20100, "my_password")
         world.set_block(Vec3(0, 70, 0), Item.GOLD_BLOCK)
         world.stop()
     """
@@ -136,19 +139,17 @@ class Iwb:
     the_world: "Iwb" = None  # type: ignore
 
     def __init__(
-        self, server: str = HOST, port: int = def_port, passwd: str = def_pass
+        self, server: str = HOST, port: int = def_port, passwd: str | None = None
     ) -> None:
         Iwb.the_world = self
 
         self._server: str = server
         self._port: int = port
-        self._passwd: str = passwd
+        self._passwd: str = default_password() if passwd is None else passwd
 
         self.connect()
 
-        #: The default :class:`~mciwb.Player` (frozen interactive feature).
-        #: None until :meth:`~mciwb.Iwb.add_player` is called.
-        self.player: Player = None  # type: ignore
+        self._player: Player | None = None
         #: The :class:`~mciwb.CopyPaste` of the default player (frozen
         #: interactive feature). None until a player is added. When there is
         #: one, :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default
@@ -265,6 +266,29 @@ class Iwb:
         return self._players[name]
 
     @property
+    def player(self) -> Player:
+        """
+        The default :class:`~mciwb.Player` (frozen interactive feature).
+
+        There is none until :meth:`~mciwb.Iwb.add_player` is called, which
+        ``mciwb run`` and ``mciwb shell`` do when given ``--player``. Check
+        :attr:`~mciwb.Iwb.players` to see whether any player has been added.
+
+        Raises:
+            AttributeError: If no player has been added.
+        """
+        if self._player is None:
+            raise AttributeError(
+                "no player has been added: call world.add_player(name) first, "
+                "or give --player NAME to mciwb shell or mciwb run"
+            )
+        return self._player
+
+    @player.setter
+    def player(self, player: Player) -> None:
+        self._player = player
+
+    @property
     def players(self) -> list[str]:
         """
         The names of the players added with :meth:`~mciwb.Iwb.add_player`.
@@ -307,7 +331,7 @@ class Iwb:
         Monitor(signs.poll, name=name)
         self._copiers[name] = signs.copy
 
-        if me or self.player is None:
+        if me or self._player is None:
             self.player = player
             self.copier = signs.copy
             self.signs = signs

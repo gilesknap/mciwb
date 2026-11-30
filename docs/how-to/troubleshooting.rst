@@ -92,6 +92,11 @@ mciwb cannot find a player
     them the action signs with ``world.signs.give_signs()`` (see
     `interactive_shell`).
 
+``no player has been added``
+    The script or shell used ``world.player`` (or ``world.player.pos``)
+    before any player was added. Start with ``--player NAME``, or call
+    ``world.add_player("NAME")`` once the player has joined the game.
+
 Something else
 --------------
 
