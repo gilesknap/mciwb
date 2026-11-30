@@ -27,7 +27,7 @@ Or give its centre and size::
     mciwb render --centre 632 73 -1658 --size 24 20 24
 
 Either way the image is written to ``render.png``. These options change what
-is drawn:
+is drawn (:doc:`/reference/cli` has them all):
 
 ``--view``
     The view to draw. Repeat it for several views side by side. The default

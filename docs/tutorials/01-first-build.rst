@@ -193,5 +193,6 @@ back with ``mciwb restore`` if the experiment goes wrong (see `backups`).
 
 When you have finished, ``mciwb stop`` stops the server. The world is kept
 in ``~/mciwb-server``, and ``mciwb start`` starts it again.
+:doc:`/reference/cli` lists every ``mciwb`` command and its options.
 
 Next: :doc:`02-builders`.

@@ -49,7 +49,7 @@ What mciwb is for, and how coordinates and the server work.
 reference
 ```
 +++
-The Python API, the index and the release notes.
+The Python API, the `mciwb` command line and the release notes.
 :::
 
 ::::

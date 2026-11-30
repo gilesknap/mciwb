@@ -20,7 +20,8 @@ listens for RCON on port 20100, and for Minecraft clients on the next port,
 20101. ``mciwb stop`` stops the server and removes its container. The world
 stays in its folder, and the next ``mciwb start`` opens it again.
 
-Useful options (``mciwb start --help`` lists them all):
+Useful options (``mciwb start --help`` and :doc:`/reference/cli` list them
+all):
 
 ``--world-type flat``
     A flat world, with the ground at y = -61. It only affects a new world,

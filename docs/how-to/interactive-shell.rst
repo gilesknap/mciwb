@@ -46,6 +46,6 @@ interactive classes come from then: ``Player``, ``Signs`` (action signs),
 function polled in a background thread), ``CopyPaste``, ``Wall`` and
 ``WallMaker``, and the examples in `src/mciwb/demo
 <https://github.com/gilesknap/mciwb/tree/main/src/mciwb/demo>`_. They still
-work and are tested, and the :doc:`reference </reference>` describes them,
+work and are tested, and the :doc:`reference </reference/api/interactive>` describes them,
 but they are no longer being developed. New work goes into scripts run with
 ``mciwb run`` (see :doc:`../tutorials/01-first-build`).

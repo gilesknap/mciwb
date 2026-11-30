@@ -158,8 +158,8 @@ row of the roof.
 Where next
 ----------
 
-- The :doc:`reference </reference>` has every builder and its options, and
-  the others that this tutorial left out: reading the height of the ground,
+- The :doc:`reference </reference/api/builders>` has every builder and its
+  options, and the others that this tutorial left out: reading the height of the ground,
   and saving, turning and pasting copies of a build with
   :py:class:`~mciwb.builders.Schematic`.
 - :doc:`../how-to/claude-skill` has an AI agent write scripts like this one
