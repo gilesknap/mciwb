@@ -101,6 +101,8 @@ from typing import TYPE_CHECKING, Any
 import datapack as dp
 import station_layout as layout
 
+from mciwb import commands
+
 if TYPE_CHECKING:
     from station_layout import Dome, Tunnel
 
@@ -391,49 +393,9 @@ def light_probes(dome: Dome) -> list[Cell]:
     return [(x + dx, y + 2, z + dz) for dx, dz in offsets]
 
 
-def runs(cells) -> list[tuple[Cell, Cell]]:
-    """cells as rows along x: (first, last) of each unbroken row"""
-    out = []
-    rows: dict[tuple[int, int], list[int]] = {}
-    for x, y, z in cells:
-        rows.setdefault((y, z), []).append(x)
-    for (y, z), xs in sorted(rows.items()):
-        xs.sort()
-        start = prev = xs[0]
-        for x in xs[1:]:
-            if x != prev + 1:
-                out.append(((start, y, z), (prev, y, z)))
-                start = x
-            prev = x
-        out.append(((start, y, z), (prev, y, z)))
-    return out
-
-
-def boxes(cells) -> list[tuple[Cell, Cell]]:
-    """cells as boxes (low corner, high corner): rows along x, joined
-    across z and then up y where they match, none bigger than a ``fill``
-    takes. Far fewer than the rows for anything box-like"""
-    merged: list[tuple[Cell, Cell]] = []
-    for axis in (2, 1):
-        flat = merged if axis == 1 else runs(cells)
-        merged = []
-        open_: dict[tuple, tuple[Cell, Cell]] = {}
-        for a, b in sorted(flat, key=lambda r: (r[0][axis], r[0])):
-            # the part of a box that must match for two to join along axis
-            key = tuple(v for i, v in enumerate(a + b) if i % 3 != axis)
-            last = open_.get(key)
-            if (
-                last
-                and last[1][axis] == a[axis] - 1
-                and dp.fill_volume(last[0], b) <= dp.MAX_FILL
-            ):
-                open_[key] = (last[0], b)
-            else:
-                if last:
-                    merged.append(last)
-                open_[key] = (a, b)
-        merged += open_.values()
-    return sorted(merged)
+# cells as rows along x, and as boxes, each for one ``fill``: mciwb's
+runs = commands.runs
+boxes = commands.boxes
 
 
 # ----------------------------------------------------------------------- build
