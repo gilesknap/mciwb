@@ -78,6 +78,8 @@ class Backup:
         Raises:
             ValueError: If the world folder has no ``level.dat``, so is not
                 a Minecraft world.
+            AttributeError: If *running* is True and the current thread has
+                no RCON client. Nothing is backed up.
         """
         if not (self.world_folder / "level.dat").exists():
             raise ValueError(
@@ -90,9 +92,9 @@ class Backup:
             fname += ".zip"
 
         file = self.backup_folder / fname
+        client = get_client() if running else None
         try:
-            if running:
-                client = get_client()
+            if client is not None:
                 client.say(f"Preparing to backup to {fname}")
                 result = client.save_off()
                 log.debug("save_off: " + result)
@@ -110,8 +112,7 @@ class Backup:
                     zip_file.write(wf, arcname=wf.relative_to(self.world_folder))
             log.debug("ZipFile complete")
         finally:
-            if running:
-                client = get_client()
+            if client is not None:
                 result = client.save_on()
                 log.debug("save_on: " + result)
                 client.say("Backup Complete.")
