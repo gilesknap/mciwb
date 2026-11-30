@@ -25,12 +25,12 @@ def is_block(pos: Vec3, block: Item | str) -> bool:
     return "Seed" in get_client().execute.if_.block(pos, str(block)).run("seed")
 
 
+# the options that connect ``mciwb run`` to the test server
+SERVER = ["--server", HOST, "--port", str(RCON_PORT), "--password", RCON_P]
+
+
 def run_script(script: Path) -> str:
     """Run a script against the test server with ``mciwb run``: its output"""
-    result = CliRunner().invoke(
-        cli,
-        ["run", str(script), "--server", HOST, "--port", str(RCON_PORT)]
-        + ["--password", RCON_P],
-    )
+    result = CliRunner().invoke(cli, ["run", str(script), *SERVER])
     assert result.exit_code == 0, (result.output, result.exception)
     return result.output
