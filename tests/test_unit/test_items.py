@@ -1,14 +1,39 @@
-"""Unit tests for the mcwb dependency surface that mciwb relies on."""
+"""Unit tests for Item, Direction and the names that mciwb exports."""
+
+import pytest
+from mcipc.rcon.enumerations import Item as McipcItem
 
 from mciwb.imports import Direction, Item
 from mciwb.wall import Wall
 
 
 def test_modern_items():
-    # mcwb.Item covers blocks added after mcipc's enum (Minecraft 1.16)
+    # Item covers blocks added after mcipc's enum (Minecraft 1.16)
     assert Item("deepslate") is Item.DEEPSLATE
     assert Item.PALE_OAK_LOG == "minecraft:pale_oak_log"
     assert str(Item.CHERRY_PLANKS) == "minecraft:cherry_planks"
+
+
+@pytest.mark.parametrize(
+    "name",
+    ["deepslate", "cherry_planks", "mangrove_log", "pale_oak_log", "resin_block"],
+)
+def test_modern_blocks(name: str):
+    assert Item(name) == f"minecraft:{name}"
+    assert Item(f"minecraft:{name}") is Item(name)
+
+
+def test_mcipc_compatibility():
+    # members are interchangeable with mcipc's enum and plain strings
+    assert Item.STONE == McipcItem.STONE
+    assert hash(Item.STONE) == hash(McipcItem.STONE)  # usable as dict keys
+    assert Item.STONE == "minecraft:stone"
+    assert str(Item.STONE) == "minecraft:stone"
+
+
+def test_unknown_item():
+    with pytest.raises(ValueError):
+        Item("not_a_real_block")
 
 
 def test_wall_rotation():
