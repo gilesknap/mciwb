@@ -125,7 +125,8 @@ def cmd(command: str, expect: str | None = None, raw: bool = False) -> str:
 
         from mciwb import commands
 
-        reply = commands.cmd("time query daytime", r"The time is \\d+")
+        # "The game time is 3758542 tick(s)"
+        reply = commands.cmd("time query gametime", r"\\d+ tick")
     """
     size = len(command.encode())
     if size > MAX_RCON_COMMAND:
@@ -231,7 +232,8 @@ def test(command: str) -> bool:
     return "Test passed" in cmd(command, "Test (passed|failed)|not loaded")
 
 
-# (pytest must not take this for a test when it collects the doctests here)
+# stops pytest collecting ``commands.test`` as a test when this file is
+# named on its command line
 test.__test__ = False  # type: ignore[attr-defined]
 
 

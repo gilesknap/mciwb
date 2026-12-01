@@ -70,19 +70,19 @@ def test_cmd_refuses_a_long_command(fake: FakeClient):
 
 
 def test_cmd_expect_sends_again_and_returns_the_whole_reply():
-    whole = "[other client] noise\nThe time is 6000\nmore noise"
-    client = scripted({"time query daytime": ["", "garbled", whole]})
+    whole = "[other client] noise\nThe game time is 6000 tick(s)\nmore noise"
+    client = scripted({"time query gametime": ["", "garbled", whole]})
     with offline(client):
-        reply = commands.cmd("time query daytime", r"The time is \d+")
+        reply = commands.cmd("time query gametime", r"\d+ tick")
     # everything the server sent, across lines, not only the match
     assert reply == whole
-    assert client.commands == ["time query daytime"] * 3
+    assert client.commands == ["time query gametime"] * 3
 
 
 def test_cmd_expect_gives_up_with_the_last_reply():
-    client = scripted({"time query daytime": ["a", "b", "c", "d", "e", "f"]})
+    client = scripted({"time query gametime": ["a", "b", "c", "d", "e", "f"]})
     with offline(client):
-        assert commands.cmd("time query daytime", "The time") == "e"
+        assert commands.cmd("time query gametime", "tick") == "e"
     assert len(client.commands) == 5
 
 

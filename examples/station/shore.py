@@ -259,13 +259,6 @@ def shore_chunks() -> set[tuple[int, int]]:
     }
 
 
-def forceloaded(ctx: Any) -> set[tuple[int, int]]:
-    """the forceloaded chunks. Asked twice, and a chunk in either reply
-    counts: one missed (another RCON client can spoil a reply) would be
-    released by `loaded` as if this module had added it"""
-    return commands.forceloaded(asks=2)
-
-
 def loaded(ctx: Any, chunks: set[tuple[int, int]]) -> AbstractContextManager[None]:
     """forceload chunks for as long as the block runs, and release those
     (and only those) that were not forceloaded before
