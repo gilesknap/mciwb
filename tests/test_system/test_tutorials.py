@@ -92,16 +92,8 @@ def test_snowballs(site: Vec3, minecraft_client: Client):
         # second, and the script looks for snowballs 10 times a second
         reply = minecraft_client.summon("snowball", centre + Vec3(0.5, 8, 0.5))
         assert "Summoned" in reply
-
-        def crater() -> bool:
-            # the test server keeps ticking with no players online. In case
-            # one ever pauses, move the game on a tick: the snowball only
-            # falls, and the TNT only explodes, when the game ticks
-            minecraft_client.run_raw("tick sprint 1")
-            return is_block(ground, Item.AIR)
-
         # the explosion where it lands breaks the ground under it
-        assert wait_until(crater, timeout=30)
+        assert wait_until(lambda: is_block(ground, Item.AIR), timeout=30)
         out = live.stop()
 
     assert "boom at" in out
