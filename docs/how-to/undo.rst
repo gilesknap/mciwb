@@ -69,12 +69,13 @@ From the world's files
     on the size of the region.
 
 Over RCON
-    The blocks, with the states of stairs, slabs, and logs and other
-    pillars only. Every other block comes back in its default state: both
-    halves of a door as closed lower halves that face north, and a wall
-    torch or a wall sign as a standing one. One command is sent for each block, so a region of
-    more than 32768 blocks is refused. This is used for a server on another
-    machine.
+    The blocks, with the states of stairs, slabs, doors, beds, and logs and
+    other pillars only: a door comes back whole, facing the way it did, open
+    or closed. Every other block comes back in its default state: a lever,
+    a trapdoor or a sign does not face the way it did, and a wall torch or
+    a wall sign comes back as a standing one, which may then fall off. One
+    command is sent for each block, so a region of more than 32768 blocks
+    is refused. This is used for a server on another machine.
 
 The line that ``mciwb snapshots`` prints for a snapshot ends with how it was
 read.

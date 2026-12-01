@@ -781,7 +781,7 @@ class Iwb:
         If ``world_folder`` is set the blocks are read from the world's
         files, with every block state. Otherwise they are read over RCON,
         which is slow, limited to 32768 blocks, and reads only the states of
-        stairs, slabs and logs. No snapshot holds block entity data (the
+        stairs, slabs, doors, beds and logs. No snapshot holds block entity data (the
         contents of a chest, the text of a sign) or entities: use
         :meth:`~mciwb.Iwb.backup` for those. See :mod:`mciwb.undo`.
 

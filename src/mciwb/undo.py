@@ -20,12 +20,14 @@ How much a snapshot holds depends on how the blocks are read:
   or a furnace faces, whether a trapdoor is open, how full a cauldron is).
   A region of any size is read in well under a second.
 - Over RCON, otherwise: the block names, plus the ``facing``, ``half`` and
-  ``shape`` of stairs, the ``type`` of slabs and the ``axis`` of logs and
-  pillars (see :meth:`Schematic.from_world
+  ``shape`` of stairs, the ``type`` of slabs, the ``axis`` of logs and
+  pillars, the ``half``, ``facing``, ``hinge`` and ``open`` of doors, and
+  the ``part`` and ``facing`` of beds (see :meth:`Schematic.from_world
   <mciwb.builders.Schematic.from_world>`). Every other block is restored
-  in its default state, and a wall torch or wall sign comes back as a
-  standing one. One command is sent for each block, so regions of more
-  than :data:`~mciwb.render.MAX_RCON_BLOCKS` blocks are refused.
+  in its default state, whichever way it faced, and a wall torch or wall
+  sign comes back as a standing one. One command is sent for each block,
+  so regions of more than :data:`~mciwb.render.MAX_RCON_BLOCKS` blocks are
+  refused.
 
 Neither way saves block entity data (the contents of a chest, the text of
 a sign, the command of a command block) or entities (mobs, item frames,
@@ -90,7 +92,7 @@ class Snapshot:
     #: When the snapshot was made.
     time: datetime
     #: How the blocks were read, which is ``"world files"`` (every block
-    #: state) or ``"RCON"`` (the states of stairs, slabs and logs only).
+    #: state) or ``"RCON"`` (the states of stairs, slabs, doors, beds and logs only).
     source: str
 
     @property

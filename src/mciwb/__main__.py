@@ -197,6 +197,17 @@ def run(
             show_default=False,
         ),
     ] = None,
+    folder: Annotated[
+        Path | None,
+        typer.Option(
+            help=(
+                "the server folder, as for mciwb start, for --snapshot to "
+                "read the world files (default: ~/mciwb-server, if that is "
+                "where the server is)"
+            ),
+            show_default=False,
+        ),
+    ] = None,
 ):
     """
     Run a Python build script against your Minecraft server, then exit.
@@ -218,6 +229,8 @@ def run(
     namespace = {name: getattr(imports, name) for name in imports.__all__}
     namespace["world"] = world
     try:
+        if folder is not None:
+            world.world_folder = folder / "world"
         if snapshot:
             _snapshot(world, list(snapshot), "")
         runpy.run_path(str(script), init_globals=namespace, run_name="__main__")
@@ -581,7 +594,7 @@ def snapshot_cmd(
     Do this before a build that could spoil the region. With the world files
     on this machine (see --folder) every block state is saved; otherwise the
     blocks are read over RCON, at most 32768 of them, with the states of
-    stairs, slabs and logs only. The contents of chests, the text of signs
+    stairs, slabs, doors, beds and logs only. The contents of chests, the text of signs
     and entities are never saved: use `mciwb backup` for an exact copy.
     """
     init_logging(debug)

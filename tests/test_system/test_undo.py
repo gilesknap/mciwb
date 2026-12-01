@@ -24,6 +24,7 @@ FLOOR = LOW + Vec3(0, 1, 0)
 STAIRS = "minecraft:oak_stairs[facing=east,half=top]"
 LOG = "minecraft:oak_log[axis=x]"
 DOOR = "minecraft:oak_door[facing=east,hinge=right,open=true,half={}]"
+BED = "minecraft:red_bed[facing=east,part={}]"
 TORCH = "minecraft:wall_torch[facing=south]"
 LEVER = "minecraft:lever[face=wall,facing=north,powered=true]"
 CHEST = FLOOR + Vec3(7, 0, 7)
@@ -53,6 +54,8 @@ def build(client: Client, all_states: bool) -> None:
     client.setblock(FLOOR + Vec3(2, 4, 0), LOG)
     client.setblock(FLOOR + Vec3(3, 0, 2), DOOR.format("lower"))
     client.setblock(FLOOR + Vec3(3, 1, 2), DOOR.format("upper"))
+    client.setblock(FLOOR + Vec3(1, 0, 4), BED.format("foot"))
+    client.setblock(FLOOR + Vec3(2, 0, 4), BED.format("head"))
     if all_states:
         client.setblock(FLOOR + Vec3(4, 2, 1), TORCH)
     client.setblock(FLOOR + Vec3(5, 2, 6), Item.STONE_BRICKS)
@@ -95,16 +98,18 @@ def test_snapshot_undo(
     # every block is back, and the air and the ground
     after = grab_blocks(client, SITE)
     assert (after.to_names() == before.to_names()).all()
-    # stairs and logs keep their states either way
+    # stairs, logs, doors and beds keep their states either way
     assert is_block(FLOOR + Vec3(1, 4, 0), STAIRS)
     assert is_block(FLOOR + Vec3(2, 4, 0), LOG)
+    assert is_block(FLOOR + Vec3(3, 0, 2), DOOR.format("lower"))
+    assert is_block(FLOOR + Vec3(3, 1, 2), DOOR.format("upper"))
+    assert is_block(FLOOR + Vec3(1, 0, 4), BED.format("foot"))
+    assert is_block(FLOOR + Vec3(2, 0, 4), BED.format("head"))
     # the chest was not wrecked, so it was not placed again: it is still full
     assert "apple" in client.data.get(block=CHEST)
 
     if source == FROM_FILES:
         # every other block state is back too
-        assert is_block(FLOOR + Vec3(3, 0, 2), DOOR.format("lower"))
-        assert is_block(FLOOR + Vec3(3, 1, 2), DOOR.format("upper"))
         assert is_block(FLOOR + Vec3(4, 2, 1), TORCH)
         assert is_block(FLOOR + Vec3(5, 2, 5), LEVER)
         # and a second undo finds nothing to do

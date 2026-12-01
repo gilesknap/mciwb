@@ -24,6 +24,8 @@ START, END = Vec3(2, 3, 4), Vec3(6, 6, 8)
 SITE = Volume.from_corners(START, END)
 STAIRS = "minecraft:oak_stairs[facing=east,half=top,shape=straight]"
 CHEST = START + Vec3(4, 0, 4)
+DOOR = "minecraft:oak_door[facing=south,half=lower,hinge=right,open=true]"
+BED = "minecraft:red_bed[facing=east,part={}]"
 
 
 def build(client: MockClient):
@@ -31,6 +33,10 @@ def build(client: MockClient):
     client.fill(START, Vec3(END.x, START.y, END.z), Item.STONE)
     client.setblock(START + Vec3(1, 1, 1), STAIRS)
     client.setblock(START + Vec3(2, 1, 1), "minecraft:oak_log[axis=x]")
+    for i, half in enumerate(("lower", "upper")):
+        client.setblock(START + Vec3(3, 1 + i, 3), DOOR.replace("lower", half))
+    for i, part in enumerate(("foot", "head")):
+        client.setblock(START + Vec3(1 + i, 1, 3), BED.format(part))
     client.setblock(CHEST, 'minecraft:chest{Items:[{Slot:0b,id:"apple"}]}')
 
 
@@ -91,6 +97,11 @@ def test_snapshot_undo(mock_client: MockClient, folder: Path):
     # the stairs face the way they did, and the air is back
     assert mock_client.state_at(START + Vec3(1, 1, 1)) == STAIRS
     assert mock_client.getblock(END) == Item.AIR
+    # both halves of the door, and of the bed: two lower halves, or two
+    # feet, would break each other
+    upper = DOOR.replace("lower", "upper")
+    assert mock_client.state_at(START + Vec3(3, 2, 3)) == upper
+    assert mock_client.state_at(START + Vec3(2, 1, 3)) == BED.format("head")
     # the chest was not touched by the wreck, so it is not placed again
     # and keeps its contents
     assert "chest" not in " ".join(mock_client.block_commands)
@@ -161,7 +172,6 @@ def test_names_and_errors(mock_client: MockClient, folder: Path):
 
 # from world files ############################################################
 
-DOOR = "minecraft:oak_door[facing=south,half=lower,hinge=right,open=true]"
 BEFORE = {
     (2, 3, 4): "minecraft:stone",
     (3, 3, 4): DOOR,
@@ -319,5 +329,20 @@ def test_cli_run_snapshot(
 
     (info,) = snapshots()
     assert corners(info.volume) == (Vec3(-2, 0, -4), Vec3(1, 3, 0))
+    assert info.source == FROM_RCON
     undo()
     assert mock_client.getblock(Vec3(-1, 2, -3)) == Item.GOLD_BLOCK
+
+    # --folder gives --snapshot the world files
+    server = tmp_path / "server"
+    write_world(server / "world", {(-1, 2, -3): "minecraft:lever[powered=true]"})
+    result = runner.invoke(cli, [*args, "--folder", str(server)])
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert snapshots()[-1].source == FROM_FILES
+
+    # a region that cannot be read stops the run before the script
+    script.write_text("world.set_block(Vec3(0, 9, 0), Item.TNT)\n")
+    args[2:8] = ["0", "0", "0", "40", "40", "40"]
+    result = runner.invoke(cli, args)
+    assert result.exit_code == 1
+    assert mock_client.getblock(Vec3(0, 9, 0)) == Item.AIR

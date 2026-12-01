@@ -215,7 +215,7 @@ Schematic.from_world(vol).blocks[x, y, z]  # a BlockState, from vol.start
   doors, logs, fences). `paste(pos, air=False)` leaves the world alone where
   the schematic has air; `air=True` clears the box.
 - Reading the world is slow (a few RCON commands per block) and only reads
-  the states of stairs, slabs and log-like blocks; other blocks come back
+  the states of stairs, slabs, doors, beds and log-like blocks; other blocks come back
   in their default state.
 - Checking stairs: renders draw stairs as full blocks, so read a small
   region back and look at `state.name` and `state.props` (`facing`, `half`,
@@ -423,7 +423,7 @@ Snapshots (`world.snapshot(a, b, name)`, `world.undo(name)`,
 `world.snapshots()` in a script) hold the blocks of one region. With the
 world files on this machine (the default folder, else `--folder` or
 `world.world_folder`) they hold every block state, for a region of any size;
-over RCON only the states of stairs, slabs and logs, for at most 32768
+over RCON only the states of stairs, slabs, doors, beds and logs, for at most 32768
 blocks. They never hold block entity data (chest contents, sign text,
 command block commands) or entities, and undo needs the region's chunks
 loaded. A snapshot name cannot be reused. Use a backup as well when the

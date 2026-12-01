@@ -226,6 +226,35 @@ def test_schematic_mirror():
         schematic.mirror("y")
 
 
+def test_schematic_world_doors_and_beds(mock_client: MockClient):
+    """
+    The halves of a door and the parts of a bed are read back: placed as
+    two lower halves, or two feet, they would break each other
+    """
+    door = "minecraft:oak_door[facing=east,half={},hinge=right,open=true]"
+    bed = "minecraft:red_bed[facing=south,part={}]"
+    mock_client.setblock(Vec3(0, 0, 0), door.format("lower"))
+    mock_client.setblock(Vec3(0, 1, 0), door.format("upper"))
+    mock_client.setblock(Vec3(0, 0, 1), bed.format("foot"))
+    mock_client.setblock(Vec3(0, 0, 2), bed.format("head"))
+    # a closed door with a left hinge: the mock reads unset states as false
+    mock_client.setblock(Vec3(0, 1, 2), "minecraft:iron_door[half=upper,facing=north]")
+    mock_client.setblock(Vec3(0, 1, 1), Item.OAK_TRAPDOOR)  # not a door
+
+    schematic = Schematic.from_world(Volume.from_corners(Vec3(0, 0, 0), Vec3(0, 1, 2)))
+    assert [str(b) for b in schematic.blocks.ravel()] == [
+        door.format("lower"),
+        bed.format("foot"),
+        bed.format("head"),
+        door.format("upper"),
+        "minecraft:oak_trapdoor",
+        "minecraft:iron_door[facing=north,half=upper,hinge=right,open=false]",
+    ]
+    schematic.paste(Vec3(10, 0, 0))
+    assert mock_client.state_at(Vec3(10, 1, 0)) == door.format("upper")
+    assert mock_client.state_at(Vec3(10, 0, 2)) == bed.format("head")
+
+
 def test_schematic_world(mock_client: MockClient):
     mock_client.setblock(Vec3(0, 0, 0), STAIRS.replace("north", "west"))
     mock_client.setblock(Vec3(1, 0, 0), "minecraft:oak_slab[type=top]")
