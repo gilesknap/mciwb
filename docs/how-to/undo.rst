@@ -69,8 +69,8 @@ From the world's files
     on the size of the region.
 
 Over RCON
-    The blocks, with the states of stairs, slabs, doors, beds, and logs and
-    other pillars only: a door comes back whole, facing the way it did, open
+    The blocks, with the states of stairs, slabs, doors, beds, two block
+    high plants, and logs and other pillars only: a door comes back whole, facing the way it did, open
     or closed. Every other block comes back in its default state: a lever,
     a trapdoor or a sign does not face the way it did, and a wall torch or
     a wall sign comes back as a standing one, which may then fall off. One

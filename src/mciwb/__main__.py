@@ -202,8 +202,9 @@ def run(
         typer.Option(
             help=(
                 "the server folder, as for mciwb start, for --snapshot to "
-                "read the world files (default: ~/mciwb-server, if that is "
-                "where the server is)"
+                "read the world files; it also sets world.world_folder for "
+                "the script (default: ~/mciwb-server, if that is where the "
+                "server is)"
             ),
             show_default=False,
         ),

@@ -22,7 +22,8 @@ How much a snapshot holds depends on how the blocks are read:
 - Over RCON, otherwise: the block names, plus the ``facing``, ``half`` and
   ``shape`` of stairs, the ``type`` of slabs, the ``axis`` of logs and
   pillars, the ``half``, ``facing``, ``hinge`` and ``open`` of doors, and
-  the ``part`` and ``facing`` of beds (see :meth:`Schematic.from_world
+  the ``part`` and ``facing`` of beds and the ``half`` of two block high
+  plants (see :meth:`Schematic.from_world
   <mciwb.builders.Schematic.from_world>`). Every other block is restored
   in its default state, whichever way it faced, and a wall torch or wall
   sign comes back as a standing one. One command is sent for each block,

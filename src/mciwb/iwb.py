@@ -545,7 +545,7 @@ class Iwb:
         :func:`~mciwb.cuboids.save_items`, which is a JSON file containing a
         3D array of :class:`~mciwb.item.Item` names. If the filename ends in
         ``.schem`` it is saved as a Sponge schematic instead, with
-        the block states of stairs, slabs and logs (see
+        the block states of stairs, slabs, doors, beds and logs (see
         :meth:`~mciwb.builders.Schematic.from_world`), which other Minecraft
         tools such as WorldEdit can load.
 
