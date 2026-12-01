@@ -12,7 +12,9 @@ from IPython.terminal.embed import InteractiveShellEmbed
 from rcon.exceptions import WrongPassword
 
 from mciwb import __version__, imports
+from mciwb import undo as undo_module
 from mciwb.backup import Backup
+from mciwb.builders import BuildError
 from mciwb.geometry import Vec3, Volume
 
 # these are imported only for use in iPython without needing a manual import
@@ -188,6 +190,13 @@ def run(
     password_file: PasswordFileOption = None,
     player: str = "",
     debug: bool = False,
+    snapshot: Annotated[
+        tuple[int, int, int, int, int, int] | None,
+        typer.Option(
+            help="snapshot the region X1 Y1 Z1 X2 Y2 Z2 first, for mciwb undo",
+            show_default=False,
+        ),
+    ] = None,
 ):
     """
     Run a Python build script against your Minecraft server, then exit.
@@ -209,6 +218,8 @@ def run(
     namespace = {name: getattr(imports, name) for name in imports.__all__}
     namespace["world"] = world
     try:
+        if snapshot:
+            _snapshot(world, list(snapshot), "")
         runpy.run_path(str(script), init_globals=namespace, run_name="__main__")
     finally:
         world.stop()
@@ -508,6 +519,114 @@ def _region(
         raise ValueError(f"--size must be at least 1 in each direction, not {size}")
     start = Vec3(*centre) - Vec3(*size) // 2
     return Volume.from_corners(start, start + Vec3(*size) - 1)
+
+
+def _snapshot(world: Iwb, corners: list[int], name: str) -> None:
+    """Snapshot the region between two corners, or exit with the error"""
+    try:
+        if len(corners) != 6:
+            raise ValueError("give two corners X1 Y1 Z1 X2 Y2 Z2")
+        world.snapshot(Vec3(*corners[:3]), Vec3(*corners[3:]), name or None)
+    except ValueError as e:
+        log.error(e)
+        raise typer.Exit(1) from None
+
+
+FolderOption = Annotated[
+    Path | None,
+    typer.Option(
+        help=(
+            "the server folder, as for mciwb start, to read the world files "
+            "(default: ~/mciwb-server, if that is where the server is)"
+        ),
+        show_default=False,
+    ),
+]
+
+
+def _connect_world(server: str, port: int, passwd: str, folder: Path | None) -> Iwb:
+    """Connect for a snapshot or an undo, with the world files of --folder"""
+    world = _connect(server, port, passwd, "")
+    if folder is not None:
+        world.world_folder = folder / "world"
+    return world
+
+
+@cli.command(
+    "snapshot",
+    # let corners have negative coordinates, e.g. 632 73 -1658
+    context_settings={"ignore_unknown_options": True},
+)
+def snapshot_cmd(
+    corners: Annotated[
+        list[int],
+        typer.Argument(
+            help="two opposite corners of the region: X1 Y1 Z1 X2 Y2 Z2",
+            show_default=False,
+        ),
+    ],
+    name: Annotated[
+        str, typer.Option(help="a name for the snapshot (default: the date and time)")
+    ] = "",
+    folder: FolderOption = None,
+    server: str = HOST,
+    port: int = def_port,
+    password: PasswordOption = None,
+    password_file: PasswordFileOption = None,
+    debug: bool = False,
+):
+    """
+    Save a region of the world to ~/mciwb-snapshots, for `mciwb undo`.
+
+    Do this before a build that could spoil the region. With the world files
+    on this machine (see --folder) every block state is saved; otherwise the
+    blocks are read over RCON, at most 32768 of them, with the states of
+    stairs, slabs and logs only. The contents of chests, the text of signs
+    and entities are never saved: use `mciwb backup` for an exact copy.
+    """
+    init_logging(debug)
+    world = _connect_world(server, port, _password(password, password_file), folder)
+    try:
+        _snapshot(world, corners, name)
+    finally:
+        world.stop()
+
+
+@cli.command("undo")
+def undo_cmd(
+    name: str = typer.Argument("", help="defaults to the newest snapshot"),
+    folder: FolderOption = None,
+    server: str = HOST,
+    port: int = def_port,
+    password: PasswordOption = None,
+    password_file: PasswordFileOption = None,
+    debug: bool = False,
+):
+    """
+    Put back the blocks of a snapshot made by `mciwb snapshot`.
+
+    Only the blocks that differ from the snapshot are placed. The contents
+    of chests, the text of signs and entities are not restored: for those,
+    use `mciwb restore` with a backup.
+    """
+    init_logging(debug)
+    world = _connect_world(server, port, _password(password, password_file), folder)
+    try:
+        world.undo(name or None)
+    except (ValueError, BuildError) as e:
+        log.error(e)
+        raise typer.Exit(1) from None
+    finally:
+        world.stop()
+
+
+@cli.command("snapshots")
+def snapshots_cmd():
+    """
+    List the snapshots in ~/mciwb-snapshots, oldest first.
+    """
+    for snap in undo_module.snapshots():
+        typer.echo(snap)
 
 
 if __name__ == "__main__":
