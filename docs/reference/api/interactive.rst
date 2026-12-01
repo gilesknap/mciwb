@@ -14,6 +14,7 @@ tool, and the :doc:`tutorials </tutorials>` for worked examples.
     ~mciwb.Player
     ~mciwb.Monitor
     ~mciwb.Switch
+    ~mciwb.Wall
     ~mciwb.parse_nbt
 
 The classes for building by hand are here too. They are frozen:
@@ -23,7 +24,6 @@ The classes for building by hand are here too. They are frozen:
 
     ~mciwb.Signs
     ~mciwb.CopyPaste
-    ~mciwb.Wall
     ~mciwb.WallMaker
 
 Players
