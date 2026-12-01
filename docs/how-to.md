@@ -7,6 +7,7 @@ Short guides to one task each.
 
 how-to/run-server
 how-to/backup
+how-to/undo
 how-to/render
 how-to/claude-skill
 how-to/interactive-worlds

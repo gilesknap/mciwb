@@ -1,6 +1,6 @@
 ---
 name: minecraft-build
-description: Build in a Minecraft Java Edition world with mciwb (Minecraft Interactive World Builder) - start the podman server, back up the world, survey the site, write a Python build script and run it with `mciwb run`, render the result to PNG to check it, and restore a backup if it went wrong. Use when the user asks to build, place, generate, clear or change anything in a Minecraft world (houses, towers, villages, terrain), or mentions mciwb, `mciwb start` or building over RCON.
+description: Build in a Minecraft Java Edition world with mciwb (Minecraft Interactive World Builder) - start the podman server, back up the world, snapshot the site, survey it, write a Python build script and run it with `mciwb run`, render the result to PNG to check it, and restore a backup if it went wrong. Use when the user asks to build, place, generate, clear or change anything in a Minecraft world (houses, towers, villages, terrain), or mentions mciwb, `mciwb start` or building over RCON.
 ---
 
 # Building in Minecraft with mciwb
@@ -19,7 +19,11 @@ the image to check every step.
    password as `--password-file FILE` or `$MCIWB_PASSWORD`, not
    `--password` (visible in `ps`).
 2. **Backup** before any big or risky change:
-   `mciwb backup --backup-name before-<what>`.
+   `mciwb backup --backup-name before-<what>`. Before any build near
+   something worth keeping, also **snapshot** the region it could touch,
+   with a margin: `mciwb snapshot X1 Y1 Z1 X2 Y2 Z2 --name before-<what>`
+   (or `mciwb run --snapshot X1 Y1 Z1 X2 Y2 Z2 build.py`). It is quick, and
+   `mciwb undo` puts the region back without a restart.
 3. **Survey** the site, around a point (`X Z RADIUS`) or a player:
 
    ```bash
@@ -49,9 +53,12 @@ the image to check every step.
    first, so re-running is safe for blocks, but not for entities: tag what
    you `summon` and kill the tagged ones before summoning again (see
    [reference.md](reference.md#entities)).
-8. **Undo** if it went badly wrong: `mciwb restore before-<what>` (it stops
-   the server, restores the world and starts it again; give the same options
-   as `mciwb start`). Tell the user before you restore.
+8. **Undo** if it went wrong: `mciwb undo before-<what>` puts the
+   snapshot's blocks back (only those that differ). It does not restore
+   chest contents, sign text or entities, or anything outside the region:
+   for those, `mciwb restore before-<what>` (it stops the server, restores
+   the whole world and starts it again; give the same options as
+   `mciwb start`). Tell the user before you restore.
 
 ## Rules
 

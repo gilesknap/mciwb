@@ -406,7 +406,10 @@ by a separate verify script. Its lessons:
 | `mciwb stop` | stop it |
 | `mciwb backup [--backup-name NAME]` | zip the world to `~/mciwb-backups` (flushes it first) |
 | `mciwb restore [NAME]` | stop, restore the backup (default: the latest), start |
-| `mciwb run SCRIPT [--player NAME]` | run a build script; `--player` makes NAME an operator in creative mode |
+| `mciwb snapshot X1 Y1 Z1 X2 Y2 Z2 [--name NAME]` | save a region to `~/mciwb-snapshots/NAME.schem` (default name: date and time) |
+| `mciwb undo [NAME]` | put a snapshot's blocks back (default: the newest), placing only those that differ |
+| `mciwb snapshots` | list the snapshots, oldest first, with their regions |
+| `mciwb run SCRIPT [--player NAME] [--snapshot X1 Y1 Z1 X2 Y2 Z2]` | run a build script; `--player` makes NAME an operator in creative mode; `--snapshot` saves the region first |
 | `mciwb render ...` | render a region to PNG |
 
 The server's files are in `~/mciwb-server` (`--folder`). Pass the
@@ -415,6 +418,16 @@ The server's files are in `~/mciwb-server` (`--folder`). Pass the
 (`--password` also works, but shows in `ps`). `mciwb restore` takes all the options
 of `mciwb start`, as it starts the server again. Existing backups:
 `ls ~/mciwb-backups`.
+
+Snapshots (`world.snapshot(a, b, name)`, `world.undo(name)`,
+`world.snapshots()` in a script) hold the blocks of one region. With the
+world files on this machine (the default folder, else `--folder` or
+`world.world_folder`) they hold every block state, for a region of any size;
+over RCON only the states of stairs, slabs and logs, for at most 32768
+blocks. They never hold block entity data (chest contents, sign text,
+command block commands) or entities, and undo needs the region's chunks
+loaded. A snapshot name cannot be reused. Use a backup as well when the
+site has chests, signs or mechanisms that matter.
 
 ## Performance
 

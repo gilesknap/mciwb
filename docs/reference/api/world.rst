@@ -10,6 +10,9 @@ standalone script makes its own.
 
     ~mciwb.Iwb
     ~mciwb.get_world
+    mciwb.undo.snapshot
+    mciwb.undo.undo
+    mciwb.undo.snapshots
     ~mciwb.Client
     ~mciwb.get_client
     ~mciwb.set_client
@@ -23,6 +26,26 @@ The world
     :members:
 
 .. autofunction:: mciwb.get_world
+
+Snapshots and undo
+------------------
+
+.. automodule:: mciwb.undo
+    :no-members:
+
+.. autofunction:: mciwb.undo.snapshot
+
+.. autofunction:: mciwb.undo.undo
+
+.. autofunction:: mciwb.undo.snapshots
+
+.. autofunction:: mciwb.undo.find
+
+.. autoclass:: mciwb.undo.Snapshot
+    :members:
+
+.. autodata:: mciwb.undo.snapshot_folder_default
+    :no-value:
 
 RCON clients and threads
 ------------------------
