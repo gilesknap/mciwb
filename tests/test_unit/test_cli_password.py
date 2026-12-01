@@ -15,7 +15,7 @@ from mciwb.server import def_pass
 
 runner = CliRunner()
 
-COMMANDS = ["run", "shell", "start", "backup", "restore", "render"]
+COMMANDS = ["run", "cmd", "shell", "start", "backup", "restore", "render"]
 SECRET = "s3cret-Pa55"
 
 
@@ -40,6 +40,10 @@ def seen(monkeypatch: pytest.MonkeyPatch) -> list[str]:
         mciwb.__main__, "_connect", lambda server, port, pw, player: record(pw)
     )
     monkeypatch.setattr(mciwb.__main__, "_rcon_client", lambda port, pw: record(pw))
+    # cmd makes its own client
+    monkeypatch.setattr(
+        mciwb.__main__, "Client", lambda server, port, passwd: record(passwd)
+    )
     monkeypatch.setattr(
         mciwb.__main__, "MinecraftServer", lambda name, port, pw, *a, **k: record(pw)
     )
@@ -59,6 +63,7 @@ def command_args(command: str, tmp_path: Path) -> list[str]:
     script.write_text("")
     return {
         "run": ["run", str(script)],
+        "cmd": ["cmd", "time set day"],
         "shell": ["shell"],
         "start": ["start", *folder],
         "backup": ["backup", *folder],

@@ -10,9 +10,12 @@ from typer.testing import CliRunner
 
 import mciwb.__main__
 from mciwb import __version__
-from mciwb.__main__ import cli
+from mciwb.__main__ import LOCK_ENV, cli
+from mciwb.commands import MAX_RCON_COMMAND
 from mciwb.imports import Item, Vec3
+from mciwb.lock import run_lock
 from mciwb.palette import BLOCK_COLOURS
+from mciwb.threads import set_client
 from tests.anvil_writer import write_world
 from tests.mockclient import MockClient
 
@@ -42,6 +45,133 @@ def test_run(mock_iwb: MockClient, tmp_path: Path):
 
     assert result.exit_code == 0, (result.output, result.exception)
     assert mock_iwb.getblock(Vec3(1, 2, 3)) == Item.GOLD_BLOCK
+
+
+def test_run_lock(mock_iwb: MockClient, tmp_path: Path):
+    """--lock holds the lock file while the script runs, and no longer"""
+    lock = tmp_path / "world.lock"
+    seen = tmp_path / "seen"
+    script = tmp_path / "build.py"
+    # the script reports whether it could take the lock itself
+    script.write_text(
+        "from pathlib import Path\n"
+        "from mciwb.lock import LockError, run_lock\n"
+        "try:\n"
+        f"    with run_lock({str(lock)!r}, wait=False):\n"
+        "        state = 'free'\n"
+        "except LockError:\n"
+        "    state = 'held'\n"
+        f"Path({str(seen)!r}).write_text(state)\n"
+    )
+    args = ["run", str(script), "--port", "20400"]
+    result = runner.invoke(cli, [*args, "--lock", str(lock)])
+
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert seen.read_text() == "held"
+    # the lock is free again after the run
+    with run_lock(lock, wait=False):
+        pass
+
+    # without --lock or $MCIWB_LOCK, the run holds no lock
+    result = runner.invoke(cli, args)
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert seen.read_text() == "free"
+
+
+def test_run_lock_env(mock_iwb: MockClient, tmp_path: Path):
+    """$MCIWB_LOCK names the lock file, and --lock overrides it"""
+    script = tmp_path / "build.py"
+    script.write_text("")
+    args = ["run", str(script), "--port", "20400"]
+    env_lock, option_lock = tmp_path / "env.lock", tmp_path / "option.lock"
+    env = {LOCK_ENV: str(env_lock)}
+
+    result = runner.invoke(cli, [*args, "--lock", str(option_lock)], env=env)
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert option_lock.exists() and not env_lock.exists()
+
+    result = runner.invoke(cli, args, env=env)
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert env_lock.exists()
+
+
+@pytest.mark.parametrize("command", ["run", "cmd"])
+def test_lock_error(command: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """a lock file that cannot be locked is one error line, before connecting"""
+    monkeypatch.setattr(mciwb.__main__, "_connect", None)
+    monkeypatch.setattr(mciwb.__main__, "Client", None)
+    script = tmp_path / "build.py"
+    script.write_text("")
+    args = [command, str(script) if command == "run" else "seed"]
+    lock = tmp_path / "missing" / "world.lock"
+    result = runner.invoke(cli, [*args, "--lock", str(lock)])
+
+    assert result.exit_code == 1, (result.output, result.exception)
+    assert f"cannot open the lock file {lock}" in result.output
+
+
+@pytest.fixture()
+def mock_cmd(mock_client: MockClient, monkeypatch: pytest.MonkeyPatch):
+    """mciwb cmd connects a MockClient, and the test's client is kept"""
+    monkeypatch.setattr(mciwb.__main__, "Client", MockClient)
+    yield mock_client
+    set_client(mock_client)  # type: ignore
+
+
+def test_cmd(mock_cmd: MockClient, tmp_path: Path):
+    """each argument is sent as one command, and each reply is printed"""
+    args = ["cmd", "time set day", "gamerule keep_inventory true"]
+    result = runner.invoke(cli, [*args, "--port", "20400"])
+
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert mock_cmd.commands == ["time set day", "gamerule keep_inventory true"]
+    assert result.output.splitlines() == [
+        "ran time set day",
+        "Game rule keep_inventory is now set to true",
+    ]
+
+    # an error message from the server is printed like any other reply
+    result = runner.invoke(cli, ["cmd", "gamerule keepInventory", "--port", "20400"])
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert "Incorrect argument for command" in result.output
+
+    # --lock takes the lock file
+    lock = tmp_path / "world.lock"
+    result = runner.invoke(cli, ["cmd", "seed", "--port", "20400", "--lock", str(lock)])
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert lock.exists()
+
+
+def test_cmd_too_long(mock_cmd: MockClient):
+    """a command too long for RCON is not sent, nor are those after it"""
+    long = "say " + "x" * MAX_RCON_COMMAND
+    result = runner.invoke(cli, ["cmd", "seed", long, "seed", "--port", "20400"])
+
+    assert result.exit_code == 1, (result.output, result.exception)
+    assert "RCON takes" in result.output
+    assert mock_cmd.commands == ["seed"]
+
+
+def test_cmd_no_server(monkeypatch: pytest.MonkeyPatch):
+    class NoServer(MockClient):
+        def connect(self, retry=True):
+            raise ConnectionRefusedError()
+
+    monkeypatch.setattr(mciwb.__main__, "Client", NoServer)
+    result = runner.invoke(cli, ["cmd", "seed", "--port", "20400"])
+    assert result.exit_code == 1, (result.output, result.exception)
+    assert "Could not connect to server localhost:20400" in result.output
+
+
+def test_cmd_wrong_password(monkeypatch: pytest.MonkeyPatch):
+    class Refuses(MockClient):
+        def connect(self, retry=True):
+            raise WrongPassword()
+
+    monkeypatch.setattr(mciwb.__main__, "Client", Refuses)
+    result = runner.invoke(cli, ["cmd", "seed", "--port", "20400"])
+    assert result.exit_code == 1, (result.output, result.exception)
+    assert "Wrong RCON password for server localhost:20400" in result.output
 
 
 @pytest.mark.parametrize("command", ["run", "shell"])

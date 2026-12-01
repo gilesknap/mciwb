@@ -4,6 +4,7 @@ The mciwb command line interface
 
 import runpy
 import sys
+from contextlib import ExitStack
 from pathlib import Path
 from typing import Annotated
 
@@ -11,7 +12,7 @@ import typer
 from IPython.terminal.embed import InteractiveShellEmbed
 from rcon.exceptions import WrongPassword
 
-from mciwb import __version__, imports
+from mciwb import __version__, commands, imports
 from mciwb import undo as undo_module
 from mciwb.backup import Backup
 from mciwb.builders import BuildError
@@ -21,6 +22,7 @@ from mciwb.geometry import Vec3, Volume
 # so I allow import * here to avoid repetition of imports.py
 from mciwb.imports import *  # noqa: F401, F403
 from mciwb.iwb import Iwb
+from mciwb.lock import LockError, run_lock
 from mciwb.logging import exception_handler, init_logging, log
 from mciwb.render import VIEWS, render, scan
 from mciwb.server import (
@@ -68,6 +70,37 @@ PasswordFileOption = Annotated[
         readable=False,
     ),
 ]
+
+#: the environment variable that holds the default of --lock
+LOCK_ENV = "MCIWB_LOCK"
+
+LockOption = Annotated[
+    Path | None,
+    typer.Option(
+        "--lock",
+        envvar=LOCK_ENV,
+        help=(
+            "a lock file to hold for the whole command, waiting until it is "
+            "free, so that one run at a time changes the world. It only "
+            "serialises runs from this machine"
+        ),
+        show_default=False,
+    ),
+]
+
+
+def _hold_lock(stack: ExitStack, lock: Path | None) -> None:
+    """
+    Hold the lock file, if one was given, until *stack* closes: wait for
+    another run that holds it, or exit with an error if it cannot be locked
+    """
+    if lock is None:
+        return
+    try:
+        stack.enter_context(run_lock(lock))
+    except LockError as e:
+        log.error(e)
+        raise typer.Exit(1) from None
 
 
 def _password(password: str | None, password_file: Path | None) -> str:
@@ -189,6 +222,7 @@ def run(
     password: PasswordOption = None,
     password_file: PasswordFileOption = None,
     player: str = "",
+    lock: LockOption = None,
     debug: bool = False,
     snapshot: Annotated[
         tuple[int, int, int, int, int, int] | None,
@@ -217,6 +251,9 @@ def run(
     `world` object connected to the server, plus everything in mciwb.imports
     (Item, Vec3, Direction, polygon ...). Background monitors are stopped
     when the script ends.
+
+    With --lock, the run waits for any other run that holds the same lock
+    file, and holds it until the script ends.
     """
     init_logging(debug)
 
@@ -226,17 +263,70 @@ def run(
     # let the script import modules that sit beside it
     sys.path.insert(0, str(script.resolve().parent))
 
-    world = _connect(server, port, _password(password, password_file), player)
-    namespace = {name: getattr(imports, name) for name in imports.__all__}
-    namespace["world"] = world
-    try:
-        if folder is not None:
-            world.world_folder = folder / "world"
-        if snapshot:
-            _snapshot(world, list(snapshot), "")
-        runpy.run_path(str(script), init_globals=namespace, run_name="__main__")
-    finally:
-        world.stop()
+    passwd = _password(password, password_file)
+    with ExitStack() as stack:
+        # wait for the lock before connecting, not with a connection open
+        _hold_lock(stack, lock)
+        world = _connect(server, port, passwd, player)
+        namespace = {name: getattr(imports, name) for name in imports.__all__}
+        namespace["world"] = world
+        try:
+            if folder is not None:
+                world.world_folder = folder / "world"
+            if snapshot:
+                _snapshot(world, list(snapshot), "")
+            runpy.run_path(str(script), init_globals=namespace, run_name="__main__")
+        finally:
+            world.stop()
+
+
+@cli.command("cmd")
+def cmd(
+    command: Annotated[
+        list[str],
+        typer.Argument(
+            help="a console command with no leading slash; quote each one",
+            show_default=False,
+        ),
+    ],
+    server: str = HOST,
+    port: int = def_port,
+    password: PasswordOption = None,
+    password_file: PasswordFileOption = None,
+    lock: LockOption = None,
+    debug: bool = False,
+):
+    """
+    Send console commands to your Minecraft server and print each reply.
+
+    Each argument is one command, sent in order over RCON, e.g.
+    `mciwb cmd "time set day" "say hello"`. A reply is printed as the server
+    sent it, also when it is an error message. A command that is too long
+    for RCON is not sent, and stops the rest.
+    """
+    init_logging(debug)
+
+    passwd = _password(password, password_file)
+    with ExitStack() as stack:
+        _hold_lock(stack, lock)
+        client = Client(server, port, passwd=passwd)
+        try:
+            client.connect(True)
+        except OSError:
+            log.error(f"Could not connect to server {server}:{port}")
+            raise typer.Exit(1) from None
+        except WrongPassword:
+            client.close()
+            log.error(f"Wrong RCON password for server {server}:{port}")
+            raise typer.Exit(1) from None
+        stack.callback(client.close)
+        set_client(client)
+        try:
+            for one in command:
+                typer.echo(commands.cmd(one, raw=True))
+        except ValueError as e:
+            log.error(e)
+            raise typer.Exit(1) from None
 
 
 @cli.command()
