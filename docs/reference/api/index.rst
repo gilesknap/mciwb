@@ -19,6 +19,7 @@ API
     commands
     checks
     fake
+    lock
     server
     interactive
     cuboids
@@ -28,9 +29,9 @@ Where each name is documented
 
 Import names from :mod:`mciwb.imports`. Each name is documented once, under
 the package that defines it, on the pages below. The names of
-:mod:`mciwb.datapack`, :mod:`mciwb.commands`, :mod:`mciwb.checks` and
-:mod:`mciwb.fake` are not in :mod:`mciwb.imports`: import them from their
-own modules.
+:mod:`mciwb.datapack`, :mod:`mciwb.commands`, :mod:`mciwb.checks`,
+:mod:`mciwb.fake` and :mod:`mciwb.lock` are not in :mod:`mciwb.imports`:
+import them from their own modules.
 
 .. list-table::
     :header-rows: 1
@@ -70,6 +71,9 @@ own modules.
     * - :doc:`fake`
       - :class:`~mciwb.fake.FakeClient`, a fake RCON client for running a
         build with no server.
+    * - :doc:`lock`
+      - :func:`~mciwb.lock.run_lock`, a lock file so that one run at a
+        time changes a world. It is what ``mciwb run --lock`` holds.
     * - :doc:`server`
       - Running a Minecraft server in a container, and world backups.
     * - :doc:`interactive`
