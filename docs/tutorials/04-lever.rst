@@ -55,8 +55,8 @@ Run it
     INFO:   Created switch tower, id 1 at Vec3(x=635, y=74, z=-1651)
     Flick the lever. Ctrl-C stops it.
 
-The lever is on a stone block at the south side of the site. Flick it a few
-times::
+The lever is on a block of stone bricks at the south side of the site.
+Flick it a few times::
 
     lever on: ring 1 is minecraft:lime_concrete
     lever off: ring 2 is minecraft:red_concrete

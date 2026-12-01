@@ -205,8 +205,11 @@ as ``arrows.py``::
     from mciwb.demo.arrows import enable_explosions
 
     enable_explosions()
-    while True:
-        sleep(1)
+    try:
+        while True:
+            sleep(1)
+    except KeyboardInterrupt:
+        pass
 
 and run it with ``mciwb run arrows.py``. Ctrl-C stops it.
 

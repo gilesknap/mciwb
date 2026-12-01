@@ -99,7 +99,7 @@ Change it
 - Summon something else: ``"lightning_bolt"``, or ``"chicken"``, with no
   third argument.
 - A snowball is last seen up to a tenth of a second before it lands, so a
-  fast one explodes a block or two short. A smaller ``poll_rate`` looks
+  fast one explodes 3 or 4 blocks short. A smaller ``poll_rate`` looks
   more often, and sends more commands to the server.
 - Make arrows explode too: they do not vanish when they land, so see how
   `the arrows demo
