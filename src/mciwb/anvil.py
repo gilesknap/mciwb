@@ -296,15 +296,46 @@ def _palette_name(entry: Any) -> str:
     raise ValueError(f"unexpected block palette entry {entry!r}")
 
 
+def _palette_state(entry: Any) -> str:
+    """
+    The block state string of a palette entry (see ``_palette_name``), with
+    its properties in alphabetical order: ``minecraft:oak_stairs[facing=east]``.
+    An entry with no properties is the block's default state
+    """
+    props: dict[str, Any] = {}
+    if isinstance(entry, dict):
+        props = entry.get("properties") or entry.get("Properties") or {}
+        entry = next(
+            (
+                entry[key]
+                for key in ("id", "Name", "")
+                if isinstance(entry.get(key), str)
+            ),
+            entry,
+        )
+    if not isinstance(entry, str):
+        raise ValueError(f"unexpected block palette entry {entry!r}")
+    name, bracket, rest = entry.partition("[")
+    name = block_name(name)
+    if props:
+        pairs = ",".join(f"{key}={value}" for key, value in sorted(props.items()))
+        return f"{name}[{pairs}]"
+    return f"{name}{bracket}{rest}"
+
+
 def read_world_blocks(
-    world_folder: Path, vol: Volume, dimension: str = "overworld"
+    world_folder: Path,
+    vol: Volume,
+    dimension: str = "overworld",
+    states: bool = False,
 ) -> BlockGrid:
     """
     Read a region of a world from its region files.
 
     Chunks that have not been generated read as air, with a warning in the
     log. Block states (such as which way stairs face) are not read, just the
-    block names.
+    block names, unless *states* is True. Block entity data (the contents of
+    a chest, the text of a sign) is never read.
 
     The files hold what the server last saved: for a running server, use
     :func:`mciwb.render.scan`, which asks it to save first.
@@ -313,6 +344,12 @@ def read_world_blocks(
         world_folder: The world folder (containing ``level.dat``).
         vol: The region to read.
         dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``.
+        states: Read every block state property too. The
+            :attr:`~mciwb.BlockGrid.names` of the grid are then block state
+            strings, such as ``minecraft:oak_stairs[facing=east,half=top]``,
+            with the properties in alphabetical order. A block in its
+            default state has no properties listed. :func:`mciwb.undo.snapshot`
+            uses this; such a grid cannot be rendered.
 
     Returns:
         The blocks of the region, with *vol*'s start as the origin.
@@ -337,6 +374,7 @@ def read_world_blocks(
     lx, ly, lz = vol.start.i_tuple
     hx, hy, hz = vol.end.i_tuple
 
+    entry_name = _palette_state if states else _palette_name
     index = {AIR: 0}
     # 2 bytes per block: there are far fewer than 65536 kinds of block
     ids = np.zeros(vol.size.i_tuple, dtype=np.uint16)
@@ -361,16 +399,16 @@ def read_world_blocks(
             x0, x1 = max(lx, cx * 16), min(hx, cx * 16 + 15)
             z0, z1 = max(lz, cz * 16), min(hz, cz * 16 + 15)
             for section in chunk["sections"]:
-                states = section.get("block_states")
+                block_states = section.get("block_states")
                 sy = section["Y"]
                 y0, y1 = max(ly, sy * 16), min(hy, sy * 16 + 15)
-                if states is None or y0 > y1:
+                if block_states is None or y0 > y1:
                     continue
                 palette = [
-                    index.setdefault(_palette_name(entry), len(index))
-                    for entry in states["palette"]
+                    index.setdefault(entry_name(entry), len(index))
+                    for entry in block_states["palette"]
                 ]
-                local = _unpack_indices(states.get("data"), len(palette))
+                local = _unpack_indices(block_states.get("data"), len(palette))
                 # [y][z][x] -> [x][y][z]
                 blocks = np.asarray(palette)[local].reshape(16, 16, 16)
                 blocks = blocks.transpose(2, 0, 1)
