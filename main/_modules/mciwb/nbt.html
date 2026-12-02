@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.nbt &#8212; mciwb 0.9.2.dev205+gd929bf74f documentation</title>
+    <title>mciwb.nbt &#8212; mciwb 0.9.2.dev220+g0d44a2365 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=73077767"></script>
+    <script src="../../_static/documentation_options.js?v=64ea062a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -475,9 +475,10 @@
 <span class="c1"># regex to extract all unquoted items</span>
 <span class="n">unquoted_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'([-.A-Za-z0-9]+)(?=([^"]*"[^"]*")*[^"]*$)'</span><span class="p">)</span>
 <span class="c1"># regex to extract numeric values</span>
-<span class="n">integers_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(\d+)[bsl]?"'</span><span class="p">)</span>
+<span class="n">integers_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(-?\d+)[bsl]?"'</span><span class="p">)</span>
 <span class="n">no_decimal_floats_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(-?[0-9]+)[fd]"'</span><span class="p">)</span>
-<span class="n">floats_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(-?\d+.\d+)[fd]"'</span><span class="p">)</span>
+<span class="n">floats_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(-?\d+\.\d+)[fd]?"'</span><span class="p">)</span>
+<span class="n">booleans_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(true|false)"'</span><span class="p">)</span>
 
 
 <div class="viewcode-block" id="parse_nbt">
@@ -502,24 +503,21 @@
 <span class="sd">      ``d``): both become ``float``</span>
 <span class="sd">    - the difference between SNBT and raw JSON held in a single quoted</span>
 <span class="sd">      string: the JSON is parsed into objects too</span>
+<span class="sd">    - the difference between a number or a boolean and a string that</span>
+<span class="sd">      holds one: ``"5"`` becomes ``5`` and ``"true"`` becomes ``True``</span>
 
-<span class="sd">    And some values are left as strings:</span>
-
-<span class="sd">    - ``true`` and ``false`` become the strings ``"True"`` and ``"False"``</span>
-<span class="sd">    - negative whole numbers, as in ``"-5"`` or ``"-1b"``</span>
-<span class="sd">    - numbers with a decimal point and no ``f`` or ``d`` suffix, as in</span>
-<span class="sd">      ``"1.5"``</span>
-<span class="sd">    - numbers with an upper case suffix or an exponent, as in ``"10L"``</span>
+<span class="sd">    ``true`` and ``false`` become ``True`` and ``False``. Numbers with an</span>
+<span class="sd">    upper case suffix or an exponent are left as strings, as in ``"10L"``.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        s_nbt_text: The SNBT text, with or without the words that the</span>
 <span class="sd">            server puts before it.</span>
 
 <span class="sd">    Returns:</span>
-<span class="sd">        The data as dictionaries, lists, strings, ints and floats. If the</span>
-<span class="sd">        text can not be converted (for example an error message from the</span>
-<span class="sd">        server with no data in it), an error is logged and the result is</span>
-<span class="sd">        None: no exception is raised.</span>
+<span class="sd">        The data as dictionaries, lists, strings, ints, floats and</span>
+<span class="sd">        booleans. If the text can not be converted (for example an error</span>
+<span class="sd">        message from the server with no data in it), an error is logged</span>
+<span class="sd">        and the result is None: no exception is raised.</span>
 
 <span class="sd">    &gt;&gt;&gt; from mciwb.nbt import parse_nbt</span>
 <span class="sd">    &gt;&gt;&gt; parse_nbt('Steve has the following entity data: [0.5d, 64.0d, -3.5d]')</span>
@@ -534,7 +532,7 @@
         <span class="n">text</span> <span class="o">=</span> <span class="n">no_decimal_floats_re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\1.0"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">floats_re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\1"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
         <span class="n">text</span> <span class="o">=</span> <span class="n">integers_re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\1"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
-        <span class="n">text</span> <span class="o">=</span> <span class="n">text</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'"true"'</span><span class="p">,</span> <span class="s1">'"True"'</span><span class="p">)</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s1">'"false"'</span><span class="p">,</span> <span class="s1">'"False"'</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">booleans_re</span><span class="o">.</span><span class="n">sub</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\1"</span><span class="p">,</span> <span class="n">text</span><span class="p">)</span>
 
         <span class="k">return</span> <span class="n">json</span><span class="o">.</span><span class="n">loads</span><span class="p">(</span><span class="n">text</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>

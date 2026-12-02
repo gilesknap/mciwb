@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.cuboids &#8212; mciwb 0.9.2.dev205+gd929bf74f documentation</title>
+    <title>mciwb.cuboids &#8212; mciwb 0.9.2.dev220+g0d44a2365 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=73077767"></script>
+    <script src="../../_static/documentation_options.js?v=64ea062a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -585,7 +585,7 @@
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="nb">list</span><span class="p">):</span>
         <span class="k">return</span> <span class="p">[</span><span class="n">_from_json</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="k">for</span> <span class="n">item</span> <span class="ow">in</span> <span class="n">items</span><span class="p">]</span>
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
-        <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="n">items</span><span class="p">[</span><span class="n">ITEM_KEY</span><span class="p">])</span>
+        <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="n">items</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">ITEM_KEY</span><span class="p">))</span>
     <span class="k">return</span> <span class="n">Item</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
 
 
@@ -602,7 +602,7 @@
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If *items* is not a regular 1D, 2D or 3D array of</span>
-<span class="sd">            items.</span>
+<span class="sd">            items. The file is then not written.</span>
 <span class="sd">    """</span>
 
     <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">items</span><span class="p">,</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span><span class="p">):</span>
@@ -611,8 +611,10 @@
     <span class="k">if</span> <span class="n">validate</span><span class="p">(</span><span class="n">items</span><span class="p">)</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
         <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="s2">"items is not a valid Row, Profile or Cuboid"</span><span class="p">)</span>
 
+    <span class="c1"># convert before opening the file, so that a bad item leaves it as it was</span>
+    <span class="n">converted</span> <span class="o">=</span> <span class="n">_to_json</span><span class="p">(</span><span class="n">items</span><span class="p">)</span>
     <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">filename</span><span class="p">,</span> <span class="s2">"w"</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">)</span> <span class="k">as</span> <span class="n">file</span><span class="p">:</span>
-        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">_to_json</span><span class="p">(</span><span class="n">items</span><span class="p">),</span> <span class="n">file</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span></div>
+        <span class="n">json</span><span class="o">.</span><span class="n">dump</span><span class="p">(</span><span class="n">converted</span><span class="p">,</span> <span class="n">file</span><span class="p">,</span> <span class="n">separators</span><span class="o">=</span><span class="p">(</span><span class="s2">","</span><span class="p">,</span> <span class="s2">":"</span><span class="p">),</span> <span class="n">indent</span><span class="o">=</span><span class="mi">4</span><span class="p">)</span></div>
 
 
 
@@ -692,24 +694,19 @@
     <span class="c1"># this is the fastest approach in python, see 1d Benchmark at</span>
     <span class="c1"># https://stackoverflow.com/questions/30399534/shift-elements-in-a-numpy-array</span>
     <span class="n">result</span><span class="p">:</span> <span class="n">np</span><span class="o">.</span><span class="n">ndarray</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">full_like</span><span class="p">(</span><span class="n">arr</span><span class="p">,</span> <span class="n">fill</span><span class="p">),</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Item</span><span class="p">)</span>
-    <span class="k">if</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="p">:</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="p">:]</span>
-    <span class="k">elif</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">y</span> <span class="p">:,</span> <span class="p">:]</span>
-    <span class="k">if</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[:</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
-        <span class="n">result</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span>
-    <span class="k">elif</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
-        <span class="n">result</span><span class="p">[:</span> <span class="n">vec</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="p">:,</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span> <span class="p">:,</span> <span class="p">:,</span> <span class="p">:]</span>
-    <span class="k">if</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">z</span><span class="p">]</span>
-    <span class="k">elif</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span> <span class="o">=</span> <span class="n">fill</span>
-        <span class="n">result</span><span class="p">[:,</span> <span class="p">:,</span> <span class="p">:</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span><span class="p">]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[:,</span> <span class="p">:,</span> <span class="o">-</span><span class="n">vec</span><span class="o">.</span><span class="n">z</span> <span class="p">:]</span>
+    <span class="c1"># the cells that stay in the array: where they come from and go to</span>
+    <span class="n">source</span><span class="p">,</span> <span class="n">target</span> <span class="o">=</span> <span class="p">[],</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">distance</span> <span class="ow">in</span> <span class="p">(</span><span class="n">vec</span><span class="o">.</span><span class="n">x</span><span class="p">,</span> <span class="n">vec</span><span class="o">.</span><span class="n">y</span><span class="p">,</span> <span class="n">vec</span><span class="o">.</span><span class="n">z</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">distance</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">source</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="o">-</span><span class="n">distance</span><span class="p">))</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="n">distance</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+        <span class="k">elif</span> <span class="n">distance</span> <span class="o">&lt;</span> <span class="mi">0</span><span class="p">:</span>
+            <span class="n">source</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="o">-</span><span class="n">distance</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">,</span> <span class="n">distance</span><span class="p">))</span>
+        <span class="k">else</span><span class="p">:</span>
+            <span class="n">source</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">))</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="nb">slice</span><span class="p">(</span><span class="kc">None</span><span class="p">))</span>
+    <span class="n">result</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">target</span><span class="p">)]</span> <span class="o">=</span> <span class="n">arr</span><span class="p">[</span><span class="nb">tuple</span><span class="p">(</span><span class="n">source</span><span class="p">)]</span>
 
     <span class="k">return</span> <span class="n">result</span>
 
@@ -867,17 +864,15 @@
 
 <span class="sd">        Args:</span>
 <span class="sd">            position: The new position of the anchor point.</span>
-<span class="sd">            clear: Afterwards, fill the region that the blocks were in</span>
-<span class="sd">                with air. That also removes the blocks just placed</span>
-<span class="sd">                wherever the new region overlaps the old one.</span>
+<span class="sd">            clear: Fill the region that the blocks were in with air</span>
+<span class="sd">                first.</span>
 <span class="sd">        """</span>
-        <span class="n">old_volume</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">volume</span>
+        <span class="k">if</span> <span class="n">clear</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">)</span>
+
         <span class="bp">self</span><span class="o">.</span><span class="n">volume</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_anchor</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">ncube</span><span class="o">.</span><span class="n">shape</span><span class="p">),</span> <span class="bp">self</span><span class="o">.</span><span class="n">anchor</span><span class="p">)</span>
 
-        <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span>
-
-        <span class="k">if</span> <span class="n">clear</span><span class="p">:</span>
-            <span class="n">old_volume</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_client</span><span class="p">)</span></div>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span></div>
 
 
 <div class="viewcode-block" id="Blocks.to_cuboid">
@@ -906,8 +901,9 @@
 <a class="viewcode-back" href="../../reference/api/cuboids.html#mciwb.cuboids.Blocks.load_blocks">[docs]</a>
     <span class="k">def</span><span class="w"> </span><span class="nf">load_blocks</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">file</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">        </span><span class="sd">"""</span>
-<span class="sd">        Replace the blocks with those in a JSON file, and place them at the</span>
-<span class="sd">        same position. The blocks that were there before are not cleared.</span>
+<span class="sd">        Replace the blocks with those in a JSON file, and place them where</span>
+<span class="sd">        the blocks are now. The blocks that were there before are not</span>
+<span class="sd">        cleared.</span>
 
 <span class="sd">        Args:</span>
 <span class="sd">            file: The file to read, as saved by :func:`save_items`.</span>
@@ -917,6 +913,9 @@
 <span class="sd">        """</span>
         <span class="n">cube</span> <span class="o">=</span> <span class="n">load_items</span><span class="p">(</span><span class="n">file</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">ncube</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">array</span><span class="p">(</span><span class="n">cube</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Item</span><span class="p">)</span>
+        <span class="c1"># where the blocks are now, which is not where they were made if</span>
+        <span class="c1"># they have been moved</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">position</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">volume</span><span class="o">.</span><span class="n">position</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_create</span><span class="p">()</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_render</span><span class="p">()</span></div>
 </div>

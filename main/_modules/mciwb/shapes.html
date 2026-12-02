@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.shapes &#8212; mciwb 0.9.2.dev205+gd929bf74f documentation</title>
+    <title>mciwb.shapes &#8212; mciwb 0.9.2.dev220+g0d44a2365 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=73077767"></script>
+    <script src="../../_static/documentation_options.js?v=64ea062a"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -585,7 +585,9 @@
     <span class="n">vertices</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="nb">zip</span><span class="p">(</span><span class="n">x_points</span><span class="p">,</span> <span class="n">z_points</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
 
     <span class="n">profile</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">full</span><span class="p">(</span><span class="n">shape</span><span class="o">=</span><span class="p">(</span><span class="n">x_size</span><span class="p">,</span> <span class="n">z_size</span><span class="p">),</span> <span class="n">fill_value</span><span class="o">=</span><span class="n">Item</span><span class="o">.</span><span class="n">AIR</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">Item</span><span class="p">)</span>
-    <span class="n">center</span> <span class="o">=</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">x_size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">),</span> <span class="n">math</span><span class="o">.</span><span class="n">floor</span><span class="p">(</span><span class="n">z_size</span> <span class="o">/</span> <span class="mi">2</span><span class="p">)</span>
+    <span class="c1"># the cell of (0, 0), which is not the middle if the corners are not</span>
+    <span class="c1"># symmetrical about it: a triangle's are not</span>
+    <span class="n">center</span> <span class="o">=</span> <span class="o">-</span><span class="nb">min</span><span class="p">(</span><span class="n">x_points</span><span class="p">),</span> <span class="o">-</span><span class="nb">min</span><span class="p">(</span><span class="n">z_points</span><span class="p">)</span>
 
     <span class="k">return</span> <span class="n">poly_draw</span><span class="p">(</span><span class="n">profile</span><span class="p">,</span> <span class="n">vertices</span><span class="p">,</span> <span class="n">center</span><span class="p">,</span> <span class="n">item</span><span class="p">,</span> <span class="n">fill_item</span><span class="o">=</span><span class="n">fill_item</span><span class="p">)</span></div>
 
