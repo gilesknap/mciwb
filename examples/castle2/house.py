@@ -12,9 +12,9 @@ south, then turned to face its street and placed in the world. The frame
   ``4 * i + 3``. Each upper storey overhangs the one below (a jetty) on the
   street side, and also on the sides or all round if asked.
 
-The walls are white (calcite) panels in a frame of black beams (stripped
-dark oak): posts every few blocks, a beam along each jettied floor and
-under the eaves. The stairs climb along the back wall, from the back left
+The walls are plaster panels (white calcite, or one of `INFILLS`) in a
+frame of beams (stripped dark oak, or one of `WOODS`): posts every few
+blocks, a beam along each jettied floor and under the eaves. The stairs climb along the back wall, from the back left
 corner, in flights of four steps with a floor opening above each that
 leaves the 3 blocks of headroom a player needs to walk up them; narrow
 houses have a ladder. The fireplace is three bricks wide with a mantel,
@@ -43,8 +43,8 @@ from mciwb.imports import Item, Vec3, Volume
 from mciwb.threads import get_client, set_client
 
 AIR = "minecraft:air"
-BEAM = "minecraft:stripped_dark_oak_log"
-INFILL = "minecraft:calcite"
+BEAM = "minecraft:stripped_dark_oak_log"  # (the default frame: see WOODS)
+INFILL = "minecraft:calcite"  # (the default plaster: see INFILLS)
 FLOOR = "minecraft:spruce_planks"
 STONE = "minecraft:cobblestone"
 QUOIN = "minecraft:stone_bricks"
@@ -59,6 +59,22 @@ RAIL = "minecraft:spruce_fence"
 CAMPFIRE = "minecraft:campfire[lit=true,signal_fire=false]"
 
 STOREY = 4  # standing levels are 4 apart: 3 of wall, 1 of beams and floor
+# the looks of a house: the plaster between its beams (limewash, a cream
+# wash, pink daub, bare daub: full blocks that neither fall nor burn), the
+# wood of its frame, joists and door, and the masonry of its chimney
+INFILLS = {
+    "calcite": "minecraft:calcite",
+    "cream": "minecraft:smooth_sandstone",
+    "pink": "minecraft:white_terracotta",
+    "daub": "minecraft:packed_mud",
+}
+WOODS = ("dark_oak", "spruce", "oak")
+CHIMNEYS = {  # the chimney's block and the mantel's stairs
+    "bricks": ("minecraft:bricks", "minecraft:brick_stairs"),
+    "stone_bricks": ("minecraft:stone_bricks", "minecraft:stone_brick_stairs"),
+    "cobblestone": ("minecraft:cobblestone", "minecraft:cobblestone_stairs"),
+    "mud_bricks": ("minecraft:mud_bricks", "minecraft:mud_brick_stairs"),
+}
 FRAMES = ("square_panel", "close_studding", "braced")
 
 # the contents presets: what each furnishes, and the villager profession of
@@ -147,8 +163,24 @@ class Canvas:
     client, so that mciwb's builders (roofs) can draw on it.
     """
 
-    def __init__(self) -> None:
+    def __init__(
+        self,
+        infill: str = "calcite",
+        wood: str = "dark_oak",
+        door: str | None = None,
+        chimney: str = "bricks",
+    ) -> None:
         self.blocks: dict[tuple[int, int, int], str] = {}
+        # the looks of the house drawn on it (see INFILLS, WOODS, CHIMNEYS)
+        self.infill = INFILLS[infill]
+        self.beam = f"minecraft:stripped_{wood}_log"
+        self.joist = f"minecraft:{wood}_stairs"
+        self.door = f"minecraft:{door or wood}_door"
+        self.brick, self.brick_stairs = CHIMNEYS[chimney]
+
+    def log(self, axis: str) -> str:
+        """a beam of the frame, lying along an axis"""
+        return f"{self.beam}[axis={axis}]"
 
     def set(self, x: float, y: float, z: float, state: str) -> None:
         self.blocks[(int(x), int(y), int(z))] = str(state)
@@ -213,6 +245,10 @@ class House:
     contents: str = "home"
     facing: str = "south"
     ground: str = "stone"  # the ground storey: stone or timber
+    infill: str = INFILL  # the plaster's block
+    beam: str = BEAM  # the frame's block (a stripped log)
+    wood: str = "dark_oak"  # the frame's wood (its joists are its stairs)
+    door_block: str = DOOR
     footprint: set[tuple[int, int]] = field(default_factory=set)  # (x, z) cells
     blocks: dict[tuple[int, int, int], str] = field(default_factory=dict)
     frames: list[tuple[Vec3, int, str]] = field(default_factory=list)  # item frames
@@ -308,10 +344,6 @@ def _ring(x1: int, z1: int, x2: int, z2: int) -> list[tuple[int, int, str, int]]
     return cells
 
 
-def _log(axis: str) -> str:
-    return f"{BEAM}[axis={axis}]"
-
-
 def _along(side: str) -> str:
     """the axis that runs along a wall side"""
     return "x" if side in ("front", "back") else "z"
@@ -364,14 +396,14 @@ def _braces(length: int, frame: str) -> dict[tuple[int, int], str]:
     return out
 
 
-def _wall_cell(side: str, t: int, h: int, length: int, frame: str) -> str:
+def _wall_cell(c: Canvas, side: str, t: int, h: int, length: int, frame: str) -> str:
     """the block of a timber wall at t along its side (0..length) and h above
-    its floor: a post, a brace (front and back only) or white infill"""
+    its floor: a post, a brace (front and back only) or infill"""
     if side == "corner" or t in _posts(length, frame):
-        return _log("y")
+        return c.log("y")
     if side in ("front", "back") and (t, h) in _braces(length, frame):
-        return _log(_along(side))
-    return INFILL
+        return c.log(_along(side))
+    return c.infill
 
 
 def _side_length(plan: _Plan, i: int, side: str) -> int:
@@ -395,15 +427,15 @@ def _shell(c: Canvas, plan: _Plan, ground: str, frame: str, rng: random.Random) 
                     z,
                     QUOIN
                     if ground == "stone" or side == "corner"
-                    else _log(_along(side)),
+                    else c.log(_along(side)),
                 )
             elif side == "corner":
-                c.set(x, b, z, _log("y"))
+                c.set(x, b, z, c.log("y"))
             elif side == "front" and plan.jettied(i, side):
-                c.set(x, b, z, _log(_along(side)))  # the bressumer of the jetty
+                c.set(x, b, z, c.log(_along(side)))  # the bressumer of the jetty
             else:
                 length = _side_length(plan, i, side)
-                c.set(x, b, z, _log("y") if t in _posts(length, frame) else INFILL)
+                c.set(x, b, z, c.log("y") if t in _posts(length, frame) else c.infill)
         stone = i == 0 and ground == "stone"
         for x, z, side, t in _ring(x1, z1, x2, z2):
             length = 0 if side == "corner" else _side_length(plan, i, side)
@@ -417,7 +449,7 @@ def _shell(c: Canvas, plan: _Plan, ground: str, frame: str, rng: random.Random) 
                         )
                     )
                 else:
-                    state = _wall_cell(side, t, h, length, frame)
+                    state = _wall_cell(c, side, t, h, length, frame)
                 c.set(x, s + h, z, state)
     # the row under the roof: the posts carried up, white between them
     # (the eaves shade it)
@@ -425,10 +457,10 @@ def _shell(c: Canvas, plan: _Plan, ground: str, frame: str, rng: random.Random) 
     top = plan.beam(plan.n)
     for x, z, side, t in _ring(x1, z1, x2, z2):
         if side == "corner":
-            c.set(x, top, z, _log("y"))
+            c.set(x, top, z, c.log("y"))
         else:
             length = _side_length(plan, plan.n - 1, side)
-            c.set(x, top, z, _log("y") if t in _posts(length, frame) else INFILL)
+            c.set(x, top, z, c.log("y") if t in _posts(length, frame) else c.infill)
     c.box(x1 + 1, top, z1 + 1, x2 - 1, top, z2 - 1, FLOOR)
 
 
@@ -549,7 +581,7 @@ def _hanging_sign(c: Canvas, plan: _Plan, door_x: int, text: str) -> None:
     x = next((x for x in near if 0 < x < plan.w - 1 and x % 2 == 1), door_x - 1)
     z = z2 + 1
     if c.get(x, 3, z) == AIR:
-        c.set(x, 3, z, _log("z"))  # a bracket out of the wall
+        c.set(x, 3, z, c.log("z"))  # a bracket out of the wall
     words = text.split(" ", 1) if len(text) > 12 else [text]
     lines = ",".join(_snbt(w) for w in (*words, "", "", "")[:4])
     msgs = f"{{messages:[{lines}]}}"
@@ -564,9 +596,9 @@ def _hanging_sign(c: Canvas, plan: _Plan, door_x: int, text: str) -> None:
 
 def _door(c: Canvas, plan: _Plan, door_x: int) -> None:
     z = plan.rect(0)[3]
-    c.set(door_x, 0, z, f"{DOOR}[facing=north,half=lower,hinge=left]")
-    c.set(door_x, 1, z, f"{DOOR}[facing=north,half=upper,hinge=left]")
-    c.set(door_x, 2, z, _log("x"))  # the lintel
+    c.set(door_x, 0, z, f"{c.door}[facing=north,half=lower,hinge=left]")
+    c.set(door_x, 1, z, f"{c.door}[facing=north,half=upper,hinge=left]")
+    c.set(door_x, 2, z, c.log("x"))  # the lintel
     c.set(door_x, -1, z, QUOIN)  # the threshold
 
 
@@ -585,17 +617,17 @@ def _floors(c: Canvas, plan: _Plan) -> None:
         for x in range(lx1, lx2 + 1, 2):
             if z2 > lz2:
                 for z in range(lz2 + 1, z2 + 1):
-                    c.set(x, b - 1, z, f"{JOIST}[facing=north,half=top]")
+                    c.set(x, b - 1, z, f"{c.joist}[facing=north,half=top]")
             if z1 < lz1:
                 for z in range(z1, lz1):
-                    c.set(x, b - 1, z, f"{JOIST}[facing=south,half=top]")
+                    c.set(x, b - 1, z, f"{c.joist}[facing=south,half=top]")
         for z in range(lz1, lz2 + 1, 2):
             if x1 < lx1:
                 for x in range(x1, lx1):
-                    c.set(x, b - 1, z, f"{JOIST}[facing=east,half=top]")
+                    c.set(x, b - 1, z, f"{c.joist}[facing=east,half=top]")
             if x2 > lx2:
                 for x in range(lx2 + 1, x2 + 1):
-                    c.set(x, b - 1, z, f"{JOIST}[facing=west,half=top]")
+                    c.set(x, b - 1, z, f"{c.joist}[facing=west,half=top]")
 
 
 def flights(plan: _Plan) -> list[dict]:
@@ -744,17 +776,17 @@ def _fireplace(c: Canvas, plan: _Plan, info: dict) -> None:
     facing = hc["wall"]  # the mantel's stairs face the wall they stand on
     for x, z in hc["breast"]:
         fire = (x, z) == hc["fire"]
-        c.set(x, -1, z, BRICK)
-        c.set(x, 0, z, CAMPFIRE if fire else BRICK)
-        c.set(x, 1, z, AIR if fire else BRICK)
-        c.set(x, 2, z, BRICK)
+        c.set(x, -1, z, c.brick)
+        c.set(x, 0, z, CAMPFIRE if fire else c.brick)
+        c.set(x, 1, z, AIR if fire else c.brick)
+        c.set(x, 2, z, c.brick)
     for x, z in hc["front"]:
-        c.set(x, 2, z, f"minecraft:brick_stairs[facing={facing},half=top]")
+        c.set(x, 2, z, f"{c.brick_stairs}[facing={facing},half=top]")
     fx, fz = hc["front"][1]
-    c.set(fx, -1, fz, BRICK)  # the hearthstone
+    c.set(fx, -1, fz, c.brick)  # the hearthstone
     # the stack, up through every floor to the roof plate
     sx, sz = hc["stack"]
-    c.box(sx, 3, sz, sx, plan.beam(plan.n), sz, BRICK)
+    c.box(sx, 3, sz, sx, plan.beam(plan.n), sz, c.brick)
     info["stands"]["hearth"] = (fx, 0, fz)
     info["core"][0] |= set(hc["breast"]) | set(hc["front"])
     for i in range(1, plan.n):
@@ -768,9 +800,9 @@ def _chimney_top(c: Canvas, plan: _Plan) -> None:
     x1, z1, x2, z2 = plan.rect(plan.n - 1)
     ridge = plan.beam(plan.n) + (z2 - z1) // 2 + 2  # one above the ridge
     while y < ridge or c.get(x, y, z) != AIR or c.get(x, y + 1, z) != AIR:
-        c.set(x, y, z, BRICK)
+        c.set(x, y, z, c.brick)
         y += 1
-    c.set(x, y, z, BRICK)
+    c.set(x, y, z, c.brick)
     c.set(x, y + 1, z, CAMPFIRE)
 
 
@@ -784,18 +816,18 @@ def _roof(c: Canvas, plan: _Plan, roof: str, stairs: str) -> None:
     if roof == "hip":
         c.draw(lambda: hip_roof(a, b, stairs, overhang=1))
     else:
-        c.draw(lambda: gable_roof(a, b, stairs, gable=INFILL, axis="x", overhang=1))
+        c.draw(lambda: gable_roof(a, b, stairs, gable=c.infill, axis="x", overhang=1))
         _king_posts(c, x1, x2, z1, z2, y)
     if roof == "gable_cross":
         # a gable to the street over the middle of the front, half the depth
         half = max(1, (x2 - x1) // 4)
         mid = (x1 + x2) // 2
         a2, b2 = Vec3(mid - half, y, (z1 + z2) // 2), Vec3(mid + half, y, z2)
-        c.draw(lambda: gable_roof(a2, b2, stairs, gable=INFILL, axis="z", overhang=1))
+        c.draw(lambda: gable_roof(a2, b2, stairs, gable=c.infill, axis="z", overhang=1))
         # its gable: a small window over a beam
         for h in range(1, half + 1):
-            if c.get(mid, y + h, z2) == INFILL:
-                c.set(mid, y + h, z2, PANE if h == 1 else _log("y"))
+            if c.get(mid, y + h, z2) == c.infill:
+                c.set(mid, y + h, z2, PANE if h == 1 else c.log("y"))
     # the attic is a dark room under the roof: light it
     c.set((x1 + x2) // 2, y + 1, (z1 + z2) // 2, f"{LANTERN}[hanging=false]")
 
@@ -805,8 +837,8 @@ def _king_posts(c: Canvas, x1: int, x2: int, z1: int, z2: int, y: int) -> None:
     mid = (z1 + z2) // 2
     for x in (x1, x2):
         for h in range(1, (z2 - z1) // 2 + 1):
-            if c.get(x, y + h, mid) == INFILL:
-                c.set(x, y + h, mid, _log("y"))
+            if c.get(x, y + h, mid) == c.infill:
+                c.set(x, y + h, mid, c.log("y"))
 
 
 # ---------------------------------------------------------------- the house
@@ -829,11 +861,21 @@ def house_blocks(
     window_boxes: bool = False,
     contents: str = "home",
     seed: int | None = None,
+    infill: str = "calcite",
+    wood: str = "dark_oak",
+    door: str | None = None,
+    chimney_block: str = "bricks",
 ) -> House:
     """
     The blocks of a house, in world coordinates, without placing them: see
     `medieval_house` for the arguments.
     """
+    if infill not in INFILLS:
+        raise ValueError(f"infill is one of {list(INFILLS)}, not {infill}")
+    if wood not in WOODS or (door or wood) not in WOODS:
+        raise ValueError(f"wood and door are of {WOODS}, not {wood}, {door}")
+    if chimney_block not in CHIMNEYS:
+        raise ValueError(f"chimney_block is one of {list(CHIMNEYS)}")
     if ground not in ("stone", "timber"):
         raise ValueError(f"ground is stone or timber, not {ground}")
     if frame not in FRAMES:
@@ -846,7 +888,7 @@ def house_blocks(
         raise ValueError(f"contents is one of {list(KEEPERS)}, not {contents}")
     plan = _Plan(width, depth, floors, jetty, jetty_sides)
     rng = random.Random(seed if seed is not None else hash((width, depth, floors)))
-    c = Canvas()
+    c = Canvas(infill, wood, door, chimney_block)
     info: dict = {"stands": {}, "seats": [], "frames": [], "clue": None}
     door_x = _door_x(plan, contents, windows)
     shop = windows == "shop" or KEEPERS[contents] not in (None, "nitwit")
@@ -865,9 +907,16 @@ def house_blocks(
     furnish(c, plan, contents, door_x, info, rng)
     if info.get("sign"):
         _hanging_sign(c, plan, door_x, SIGN_TEXT[info["sign"]])
-    return _to_world(
+    house = _to_world(
         c, plan, corner, _facing_name(facing), door_x, contents, ground, info
     )
+    house.infill, house.beam, house.wood, house.door_block = (
+        c.infill,
+        c.beam,
+        wood,
+        c.door,
+    )
+    return house
 
 
 def _facing_name(facing: Vec3 | str) -> str:
@@ -1012,9 +1061,13 @@ def medieval_house(
     contents: str = "home",
     seed: int | None = None,
     summon: Callable[[str, Vec3, str], None] | None = None,
+    infill: str = "calcite",
+    wood: str = "dark_oak",
+    door: str | None = None,
+    chimney_block: str = "bricks",
 ) -> House:
     """
-    Build a timber-framed house: white panels in a frame of black beams, a
+    Build a timber-framed house: plaster panels in a frame of beams, a
     beam along each jetty, each upper storey jettied out over the street on
     upside-down stair joists, a steep roof, a brick fireplace with a mantel
     and its chimney (a campfire on top for smoke), plank floors, stairs
@@ -1044,6 +1097,12 @@ def medieval_house(
     :param seed: varies the small things (stone, flowers ...) repeatably
     :param summon: ``summon(kind, pos, nbt)`` for the item frames (none if
         not given), e.g. castle_lib.summon to tag them
+    :param infill: the plaster between the beams, one of `INFILLS`:
+        "calcite" (limewash), "cream", "pink" or "daub" (bare)
+    :param wood: the frame's wood, one of `WOODS` (its beams are stripped
+        logs, its joists stairs)
+    :param door: the door's wood, one of `WOODS` (default: the frame's)
+    :param chimney_block: the fireplace and chimney, one of `CHIMNEYS`
     :returns: a `House`: its volume, door, the stands of its people, seats
     """
     house = house_blocks(
@@ -1063,6 +1122,10 @@ def medieval_house(
         window_boxes,
         contents,
         seed,
+        infill=infill,
+        wood=wood,
+        door=door,
+        chimney_block=chimney_block,
     )
     place(house, summon)
     return house
@@ -1202,7 +1265,7 @@ def _cell(p: Vec3) -> tuple[int, int, int]:
 
 
 def wall_share(h: House) -> float | None:
-    """the white share of the timber walls: calcite / (calcite + beams),
+    """the plaster's share of the timber walls: infill / (infill + beams),
     over the timber storeys (above a stone ground storey) and the gables;
     None for a cottage of stone"""
     if h.ground == "stone" and len(h.floors) == 1:
@@ -1213,9 +1276,9 @@ def wall_share(h: House) -> float | None:
         if y < lowest:
             continue
         name = _name(s)
-        if name == INFILL:
+        if name == h.infill:
             white += 1
-        elif name == BEAM:
+        elif name == h.beam:
             dark += 1
     return white / max(1, white + dark)
 
@@ -1232,7 +1295,11 @@ def furnished(h: House) -> list[int]:
         for (x, by, z), s in h.blocks.items():
             if not (y <= by <= y + 2 and x1 < x < x2 and z1 < z < z2):
                 continue
-            if (x, by, z) in steps or s.startswith(DOOR) or s.startswith(BEAM):
+            if (
+                (x, by, z) in steps
+                or s.startswith(h.door_block)
+                or s.startswith(h.beam)
+            ):
                 continue
             if any(k in _name(s) for k in FURNITURE) and not _outer(h, x, by, z):
                 n += 1
@@ -1250,8 +1317,8 @@ def _outer(h: House, x: int, y: int, z: int) -> bool:
             if s is None:
                 return True
             if _name(s) in (
-                INFILL,
-                BEAM,
+                h.infill,
+                h.beam,
                 STONE,
                 QUOIN,
                 PANE,
@@ -1328,7 +1395,7 @@ def house_problems(h: House) -> list[str]:
         out.append("no clue spot")
     share = wall_share(h)
     if share is not None and share < 0.6:
-        out.append(f"the walls are only {share:.0%} white (want 60%+)")
+        out.append(f"the walls are only {share:.0%} plaster (want 60%+)")
     for k, n in enumerate(furnished(h)):
         if n < 5:
             out.append(f"storey {k} has only {n} pieces of furniture")

@@ -34,7 +34,14 @@ from mciwb.imports import Vec3  # noqa: E402
 
 # the options of each house in the rig: every option value appears at least once
 VARIANTS: list[dict] = [
-    {"width": 7, "depth": 8, "floors": 2, "contents": "cobbler"},
+    {
+        "width": 7,
+        "depth": 8,
+        "floors": 2,
+        "contents": "cobbler",
+        "infill": "cream",
+        "wood": "spruce",
+    },
     {
         "width": 9,
         "depth": 10,
@@ -42,6 +49,8 @@ VARIANTS: list[dict] = [
         "jetty_sides": "front+sides",
         "frame": "square_panel",
         "contents": "baker",
+        "infill": "pink",
+        "door": "oak",
     },
     {
         "width": 5,
@@ -50,6 +59,9 @@ VARIANTS: list[dict] = [
         "ground": "timber",
         "frame": "braced",
         "windows": "shuttered",
+        "infill": "daub",
+        "wood": "oak",
+        "chimney_block": "mud_bricks",
     },
     {
         "width": 11,
@@ -58,6 +70,7 @@ VARIANTS: list[dict] = [
         "roof": "gable_cross",
         "contents": "tavern",
         "window_boxes": True,
+        "chimney_block": "stone_bricks",
     },
     {
         "width": 8,
@@ -67,6 +80,8 @@ VARIANTS: list[dict] = [
         "roof": "hip",
         "roof_block": "minecraft:deepslate_tile_stairs",
         "contents": "apothecary",
+        "wood": "spruce",
+        "door": "dark_oak",
     },
     {
         "width": 6,
@@ -84,6 +99,7 @@ VARIANTS: list[dict] = [
         "windows": "shop",
         "contents": "butcher",
         "facing": "east",
+        "chimney_block": "cobblestone",
     },
     {
         "width": 8,
@@ -158,7 +174,7 @@ def joist_problems(h: House, opts: dict) -> list[str]:
         joists = [
             p
             for p, s in h.blocks.items()
-            if p[1] == y - 2 and "dark_oak_stairs" in s and "half=top" in s
+            if p[1] == y - 2 and f"{h.wood}_stairs" in s and "half=top" in s
         ]
         if len(joists) < (width + 1) // 2:
             out.append(
@@ -197,7 +213,7 @@ def report(houses: list[tuple[int, House]], options: list[dict]) -> bool:
         text = ", ".join(f"{a}={b}" for a, b in opts.items())
         print(
             f"{'PASS' if not found else 'FAIL'} house {k} ({text}) at"
-            f" {h.volume.start}..{h.volume.end}: walls {_share(h)} white"
+            f" {h.volume.start}..{h.volume.end}: walls {_share(h)} plaster"
         )
         for f in found:
             print(f"     {f}")
@@ -279,8 +295,15 @@ def in_world() -> None:
         ok = report(houses, [VARIANTS[k] for k in which])
         bad = []
         for _k, h in houses:  # read some blocks back: doors, seats, stands
-            if not L.is_block(h.door, "#minecraft:doors"):
-                bad.append(f"no door at {h.door}")
+            if not L.is_block(h.door, h.door_block):
+                bad.append(f"no {h.door_block} at {h.door}")
+            # its looks: a panel of its plaster and a beam of its frame
+            for block in (h.infill, h.beam):
+                cell = next(
+                    (k for k, s in h.blocks.items() if s.startswith(block)), None
+                )
+                if cell is None or not L.is_block(Vec3(*cell), block):
+                    bad.append(f"no {block} at {cell}")
             for p, looks in h.seats:
                 back = {
                     "north": "south",

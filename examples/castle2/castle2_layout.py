@@ -386,6 +386,52 @@ HOUSES: list[tuple[str, int, int, int, int, str, dict]] = [
     ("house es3", 99, 162, 9, 9, "west", {"roof": "hip", "roof_block": DARK_OAK}),
 ]
 
+# the looks of each house (house.INFILLS, WOODS, CHIMNEYS): its plaster,
+# the wood of its frame, of its door (None: the frame's), its chimney, and
+# whether it has window boxes. A village of limewash, cream and pink
+# washes and bare daub in frames of dark oak, spruce and oak: neighbours
+# differ, the shops keep to limewash and cream (the tavern and the smarter
+# ones with stone chimneys), bare daub is for the plainer homes, and about
+# half the houses have flowers under their windows
+LOOKS: dict[str, tuple[str, str, str | None, str, bool]] = {
+    "cottage n1": ("daub", "oak", None, "cobblestone", True),
+    "house n2": ("calcite", "spruce", None, "bricks", False),
+    "baker": ("cream", "dark_oak", None, "bricks", True),
+    "butcher": ("calcite", "dark_oak", "spruce", "stone_bricks", False),
+    "tailor": ("pink", "dark_oak", None, "bricks", True),
+    "house n6": ("cream", "spruce", None, "bricks", True),
+    "candlemaker": ("calcite", "spruce", None, "bricks", True),
+    "house n8": ("daub", "oak", None, "stone_bricks", False),
+    "house c1": ("pink", "oak", None, "bricks", True),
+    "apothecary": ("calcite", "dark_oak", None, "stone_bricks", False),
+    "cartographer": ("cream", "dark_oak", "oak", "bricks", True),
+    "house c4": ("calcite", "spruce", None, "bricks", False),
+    "tavern": ("cream", "dark_oak", None, "stone_bricks", True),
+    "house w2": ("pink", "spruce", None, "bricks", False),
+    "cobbler": ("calcite", "oak", None, "bricks", False),
+    "weaver": ("pink", "dark_oak", None, "bricks", True),
+    "fletcher": ("cream", "spruce", None, "cobblestone", False),
+    "carpenter": ("calcite", "oak", None, "bricks", True),
+    "house l1": ("pink", "dark_oak", None, "bricks", True),
+    "house l2": ("calcite", "spruce", None, "bricks", False),
+    "house l3": ("daub", "oak", None, "mud_bricks", True),
+    "house l4": ("cream", "spruce", None, "cobblestone", False),
+    "house l5": ("calcite", "dark_oak", "spruce", "bricks", False),
+    "house l6": ("pink", "spruce", None, "bricks", True),
+    "house l7": ("cream", "dark_oak", None, "bricks", False),
+    "house l8": ("daub", "oak", None, "mud_bricks", False),
+    "house ws1": ("cream", "dark_oak", None, "bricks", True),
+    "house ws2": ("calcite", "spruce", None, "bricks", True),
+    "house ws3": ("pink", "dark_oak", None, "bricks", False),
+    "house es1": ("calcite", "dark_oak", None, "stone_bricks", False),
+    "house es2": ("daub", "oak", None, "mud_bricks", False),
+    "house es3": ("cream", "spruce", None, "bricks", True),
+}
+for _house in HOUSES:
+    _infill, _wood, _door, _chimney, _boxes = LOOKS[_house[0]]
+    _house[6].update(infill=_infill, wood=_wood, door=_door, chimney_block=_chimney)
+    _house[6]["window_boxes"] = _boxes or _house[6].get("window_boxes", False)
+
 
 # ---- the south of the bailey: pens and paddocks along the walls, the
 # kitchen garden and allotments, a frog pond (x1, z1, x2, z2: the fence
