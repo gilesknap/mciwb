@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
+    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
+    <script src="../../_static/documentation_options.js?v=7f755af7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -479,7 +479,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging</span><span class="p">,</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.monitor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Monitor</span>
-<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.player</span><span class="w"> </span><span class="kn">import</span> <span class="n">Player</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.player</span><span class="w"> </span><span class="kn">import</span> <span class="n">Player</span><span class="p">,</span> <span class="n">PlayerNotInWorldError</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.render</span><span class="w"> </span><span class="kn">import</span> <span class="n">render</span><span class="p">,</span> <span class="n">scan</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.server</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span>
     <span class="n">HOST</span><span class="p">,</span>
@@ -495,6 +495,11 @@
     <span class="n">reply_matches</span><span class="p">,</span>
     <span class="n">retry_command</span><span class="p">,</span>
     <span class="n">set_client</span><span class="p">,</span>
+<span class="p">)</span>
+
+<span class="n">_NO_PLAYER</span> <span class="o">=</span> <span class="p">(</span>
+    <span class="s2">"no player has been added: call world.add_player(name) first, "</span>
+    <span class="s2">"or give --player NAME to mciwb shell or mciwb run"</span>
 <span class="p">)</span>
 
 
@@ -617,14 +622,8 @@
         <span class="n">Iwb</span><span class="o">.</span><span class="n">the_world</span> <span class="o">=</span> <span class="bp">self</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_player</span><span class="p">:</span> <span class="n">Player</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
-        <span class="c1">#: The :class:`~mciwb.CopyPaste` of the default player (frozen</span>
-        <span class="c1">#: interactive feature). None until a player is added. When there is</span>
-        <span class="c1">#: one, :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default</span>
-        <span class="c1">#: to its copy buffer.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="p">:</span> <span class="n">CopyPaste</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
-        <span class="c1">#: The :class:`~mciwb.Signs` of the default player (frozen</span>
-        <span class="c1">#: interactive feature). None until a player is added.</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">signs</span><span class="p">:</span> <span class="n">Signs</span> <span class="o">=</span> <span class="kc">None</span>  <span class="c1"># type: ignore</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span><span class="p">:</span> <span class="n">CopyPaste</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_signs</span><span class="p">:</span> <span class="n">Signs</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Player</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_copiers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">CopyPaste</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
@@ -757,15 +756,40 @@
 <span class="sd">            AttributeError: If no player has been added.</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
-            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span>
-                <span class="s2">"no player has been added: call world.add_player(name) first, "</span>
-                <span class="s2">"or give --player NAME to mciwb shell or mciwb run"</span>
-            <span class="p">)</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">_NO_PLAYER</span><span class="p">)</span>
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span>
 
     <span class="nd">@player</span><span class="o">.</span><span class="n">setter</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">player</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">player</span><span class="p">:</span> <span class="n">Player</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="o">=</span> <span class="n">player</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">copier</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">CopyPaste</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        The :class:`~mciwb.CopyPaste` of the default player (frozen</span>
+<span class="sd">        interactive feature). When a player has been added,</span>
+<span class="sd">        :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default to its</span>
+<span class="sd">        copy buffer.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            AttributeError: If no player has been added.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">_NO_PLAYER</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span>
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">signs</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Signs</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        The :class:`~mciwb.Signs` of the default player (frozen interactive</span>
+<span class="sd">        feature).</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            AttributeError: If no player has been added.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signs</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">AttributeError</span><span class="p">(</span><span class="n">_NO_PLAYER</span><span class="p">)</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_signs</span>
 
     <span class="nd">@property</span>
     <span class="k">def</span><span class="w"> </span><span class="nf">players</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
@@ -814,8 +838,8 @@
 
         <span class="k">if</span> <span class="n">me</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">player</span> <span class="o">=</span> <span class="n">player</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">copier</span> <span class="o">=</span> <span class="n">signs</span><span class="o">.</span><span class="n">copy</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">signs</span> <span class="o">=</span> <span class="n">signs</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="o">=</span> <span class="n">signs</span><span class="o">.</span><span class="n">copy</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_signs</span> <span class="o">=</span> <span class="n">signs</span>
 
         <span class="k">try</span><span class="p">:</span>
             <span class="k">if</span> <span class="n">setup</span><span class="p">:</span>
@@ -1011,7 +1035,7 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">report</span> <span class="o">=</span> <span class="s2">"Minecraft Interactive World Builder status:</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">report</span> <span class="o">+=</span> <span class="p">(</span>
                 <span class="s2">"  copy buffer start: </span><span class="si">{o.copier.start_pos}</span><span class="se">\n</span><span class="s2">"</span>
                 <span class="s2">"  copy buffer stop: </span><span class="si">{o.copier.stop_pos}</span><span class="se">\n</span><span class="s2">"</span>
@@ -1019,11 +1043,12 @@
                 <span class="s2">"  paste point: </span><span class="si">{o.copier.paste_pos}</span><span class="se">\n</span><span class="s2">"</span>
             <span class="p">)</span>
         <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">player</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
-            <span class="n">report</span> <span class="o">+=</span> <span class="p">(</span>
-                <span class="sa">f</span><span class="s2">"  player: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-                <span class="sa">f</span><span class="s2">"    position: </span><span class="si">{</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-                <span class="sa">f</span><span class="s2">"    facing: </span><span class="si">{</span><span class="n">player</span><span class="o">.</span><span class="n">facing</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
-            <span class="p">)</span>
+            <span class="n">report</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"  player: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="k">try</span><span class="p">:</span>
+                <span class="n">report</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"    position: </span><span class="si">{</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span><span class="si">}</span><span class="se">\n</span><span class="s2">    facing: </span><span class="si">{</span><span class="n">player</span><span class="o">.</span><span class="n">facing</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="k">except</span> <span class="n">PlayerNotInWorldError</span><span class="p">:</span>
+                <span class="c1"># e.g. the player has left the game</span>
+                <span class="n">report</span> <span class="o">+=</span> <span class="s2">"    not in the world</span><span class="se">\n</span><span class="s2">"</span>
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">report</span> <span class="o">+=</span> <span class="s2">"  no players</span><span class="se">\n</span><span class="s2">"</span>
 
@@ -1061,7 +1086,7 @@
 <span class="sd">            world.save("tower.schem", vol)</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">vol</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="o">.</span><span class="n">start_pos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span><span class="o">.</span><span class="n">start_pos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="s2">"no vol given and no copy buffer selected "</span>
                     <span class="s2">"(add a player and use the select sign, or pass vol)"</span>
@@ -1115,7 +1140,7 @@
 <span class="sd">            world.load("tower.schem", Vec3(20, 64, 0), Anchor3.BOTTOM_NW)</span>
 <span class="sd">        """</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">position</span><span class="p">:</span>
-            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="o">.</span><span class="n">start_pos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span><span class="o">.</span><span class="n">start_pos</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
                     <span class="s2">"no position given and no copy buffer selected "</span>
                     <span class="s2">"(add a player and use the select sign, or pass position)"</span>
@@ -1132,8 +1157,8 @@
             <span class="c1"># convert the items into a Blocks object which renders them</span>
             <span class="n">volume</span> <span class="o">=</span> <span class="n">Blocks</span><span class="p">(</span><span class="n">get_client</span><span class="p">(),</span> <span class="n">position</span><span class="p">,</span> <span class="n">items</span><span class="p">,</span> <span class="n">anchor</span><span class="o">=</span><span class="n">anchor</span><span class="p">)</span><span class="o">.</span><span class="n">volume</span>
 
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="p">:</span>
-            <span class="bp">self</span><span class="o">.</span><span class="n">copier</span><span class="o">.</span><span class="n">apply_volume</span><span class="p">(</span><span class="n">volume</span><span class="p">)</span></div>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span><span class="o">.</span><span class="n">apply_volume</span><span class="p">(</span><span class="n">volume</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Iwb.scan">

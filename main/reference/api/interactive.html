@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Interactive &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
+    <title>Interactive &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
+    <script src="../../_static/documentation_options.js?v=7f755af7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -572,7 +572,8 @@ an operator in creative mode (<a class="reference internal" href="world.html#mci
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the player, or the <code class="docutils literal notranslate"><span class="pre">CustomName</span></code> of any other
 entity, such as an armour stand. If several entities have the
-name, the server picks one.</p>
+name, the server picks one. A name that contains a double
+quote or a backslash is not supported.</p>
 </dd>
 </dl>
 <p>Example:</p>
@@ -766,8 +767,8 @@ before the next round, as the player may come back</p></li>
 <li><p>a timeout of the connection is logged as a warning</p></li>
 <li><p>anything else is logged as an error with its traceback</p></li>
 </ul>
-<p>Only a lost connection to the server (a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#BrokenPipeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BrokenPipeError</span></code></a>) stops
-the monitor.</p>
+<p>Only a lost connection to the server (a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ConnectionError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">ConnectionError</span></code></a>, such as
+a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#BrokenPipeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">BrokenPipeError</span></code></a>) stops the monitor.</p>
 <p>The threads are daemon threads, so they do not keep a script running:
 a script that only starts monitors exits at once, and must wait for as
 long as it wants them to run, for example with <code class="docutils literal notranslate"><span class="pre">while</span>
@@ -922,6 +923,25 @@ it is in (and its sleep), then exits, empties
 <a class="reference internal" href="#mciwb.Monitor.monitors" title="mciwb.Monitor.monitors"><code class="xref py py-attr docutils literal notranslate"><span class="pre">monitors</span></code></a>. Calling it from one of the
 monitor’s own functions is fine. Use
 <a class="reference internal" href="#mciwb.Monitor.stop_all" title="mciwb.Monitor.stop_all"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop_all()</span></code></a> to wait for threads to finish.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Monitor.join">
+<span class="sig-name descname"><span class="pre">join</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/monitor.html#Monitor.join"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Monitor.join" title="Link to this definition">#</a></dt>
+<dd><p>Wait until this monitor stops, or until Ctrl-C is pressed.</p>
+<p>A script that only starts monitors ends at once, which stops them
+(see the class description). Call this last in such a script to
+keep it running. It returns when the monitor has stopped, or
+straight away if it is not running. Ctrl-C makes it return too,
+with no <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyboardInterrupt" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">KeyboardInterrupt</span></code></a>: the monitor is still running then,
+so stop it, or let <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> do so as the script ends.</p>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">monitor</span> <span class="o">=</span> <span class="n">Monitor</span><span class="p">(</span><span class="n">flash</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),),</span> <span class="n">poll_rate</span><span class="o">=</span><span class="mi">1</span><span class="p">)</span>
+<span class="n">monitor</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</pre></div>
+</div>
+<dl class="field-list simple">
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1887,6 +1907,7 @@ wall 3 blocks high.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.remove_poller_func"><code class="docutils literal notranslate"><span class="pre">Monitor.remove_poller_func()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.stop_all"><code class="docutils literal notranslate"><span class="pre">Monitor.stop_all()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.stop"><code class="docutils literal notranslate"><span class="pre">Monitor.stop()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.join"><code class="docutils literal notranslate"><span class="pre">Monitor.join()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Monitor.stop_named"><code class="docutils literal notranslate"><span class="pre">Monitor.stop_named()</span></code></a></li>
 </ul>
 </li>

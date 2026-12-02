@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Connect and world &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
+    <title>Connect and world &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
+    <script src="../../_static/documentation_options.js?v=7f755af7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -617,22 +617,6 @@ logged.</p></li>
 </pre></div>
 </div>
 <dl class="py attribute">
-<dt class="sig sig-object py" id="mciwb.Iwb.copier">
-<span class="sig-name descname"><span class="pre">copier</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.copier.CopyPaste"><span class="pre">CopyPaste</span></a></span><a class="headerlink" href="#mciwb.Iwb.copier" title="Link to this definition">#</a></dt>
-<dd><p>The <a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-class docutils literal notranslate"><span class="pre">CopyPaste</span></code></a> of the default player (frozen
-interactive feature). None until a player is added. When there is
-one, <a class="reference internal" href="#mciwb.Iwb.save" title="mciwb.Iwb.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> and <a class="reference internal" href="#mciwb.Iwb.load" title="mciwb.Iwb.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a> default
-to its copy buffer.</p>
-</dd></dl>
-
-<dl class="py attribute">
-<dt class="sig sig-object py" id="mciwb.Iwb.signs">
-<span class="sig-name descname"><span class="pre">signs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.signs.Signs"><span class="pre">Signs</span></a></span><a class="headerlink" href="#mciwb.Iwb.signs" title="Link to this definition">#</a></dt>
-<dd><p>The <a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a> of the default player (frozen
-interactive feature). None until a player is added.</p>
-</dd></dl>
-
-<dl class="py attribute">
 <dt class="sig sig-object py" id="mciwb.Iwb.world_folder">
 <span class="sig-name descname"><span class="pre">world_folder</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a><span class="w"> </span><span class="p"><span class="pre">|</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/constants.html#None" title="(in Python v3.15)"><span class="pre">None</span></a></span><a class="headerlink" href="#mciwb.Iwb.world_folder" title="Link to this definition">#</a></dt>
 <dd><p>The server’s world folder, if it is on this machine, otherwise
@@ -728,6 +712,32 @@ in this thread.</p>
 <p>There is none until <a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a> is called, which
 <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> do when given <code class="docutils literal notranslate"><span class="pre">--player</span></code>. Check
 <a class="reference internal" href="#mciwb.Iwb.players" title="mciwb.Iwb.players"><code class="xref py py-attr docutils literal notranslate"><span class="pre">players</span></code></a> to see whether any player has been added.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><strong>AttributeError</strong></a> -- If no player has been added.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Iwb.copier">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">copier</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.copier.CopyPaste"><span class="pre">CopyPaste</span></a></span><a class="headerlink" href="#mciwb.Iwb.copier" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="interactive.html#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-class docutils literal notranslate"><span class="pre">CopyPaste</span></code></a> of the default player (frozen
+interactive feature). When a player has been added,
+<a class="reference internal" href="#mciwb.Iwb.save" title="mciwb.Iwb.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a> and <a class="reference internal" href="#mciwb.Iwb.load" title="mciwb.Iwb.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a> default to its
+copy buffer.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><strong>AttributeError</strong></a> -- If no player has been added.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.Iwb.signs">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">signs</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.signs.Signs"><span class="pre">Signs</span></a></span><a class="headerlink" href="#mciwb.Iwb.signs" title="Link to this definition">#</a></dt>
+<dd><p>The <a class="reference internal" href="interactive.html#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-class docutils literal notranslate"><span class="pre">Signs</span></code></a> of the default player (frozen interactive
+feature).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><strong>AttributeError</strong></a> -- If no player has been added.</p>
@@ -1850,14 +1860,14 @@ the file, line number and function that logged it.</p>
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-world">The world</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb"><code class="docutils literal notranslate"><span class="pre">Iwb</span></code></a><ul class="nav section-nav flex-column">
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.copier"><code class="docutils literal notranslate"><span class="pre">Iwb.copier</span></code></a></li>
-<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.signs"><code class="docutils literal notranslate"><span class="pre">Iwb.signs</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.world_folder"><code class="docutils literal notranslate"><span class="pre">Iwb.world_folder</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.debug"><code class="docutils literal notranslate"><span class="pre">Iwb.debug()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.backup"><code class="docutils literal notranslate"><span class="pre">Iwb.backup()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.connect"><code class="docutils literal notranslate"><span class="pre">Iwb.connect()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.get_player"><code class="docutils literal notranslate"><span class="pre">Iwb.get_player()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.player"><code class="docutils literal notranslate"><span class="pre">Iwb.player</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.copier"><code class="docutils literal notranslate"><span class="pre">Iwb.copier</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.signs"><code class="docutils literal notranslate"><span class="pre">Iwb.signs</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.players"><code class="docutils literal notranslate"><span class="pre">Iwb.players</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.add_player"><code class="docutils literal notranslate"><span class="pre">Iwb.add_player()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.stop"><code class="docutils literal notranslate"><span class="pre">Iwb.stop()</span></code></a></li>

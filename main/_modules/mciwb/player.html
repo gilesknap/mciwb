@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.player &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
+    <title>mciwb.player &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
+    <script src="../../_static/documentation_options.js?v=7f755af7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -513,7 +513,8 @@
 <span class="sd">    Args:</span>
 <span class="sd">        name: The name of the player, or the ``CustomName`` of any other</span>
 <span class="sd">            entity, such as an armour stand. If several entities have the</span>
-<span class="sd">            name, the server picks one.</span>
+<span class="sd">            name, the server picks one. A name that contains a double</span>
+<span class="sd">            quote or a backslash is not supported.</span>
 
 <span class="sd">    Example::</span>
 
@@ -550,7 +551,9 @@
         <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
         <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">5</span><span class="p">):</span>
             <span class="c1"># entity=self.name would not work for the dummy stand used for testing</span>
-            <span class="n">data</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">entity</span><span class="o">=</span><span class="sa">f</span><span class="s2">"@e[name=</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">,limit=1]"</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
+            <span class="c1"># quoted, as an entity's name may be more than one word</span>
+            <span class="n">selector</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'@e[name="</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">",limit=1]'</span>
+            <span class="n">data</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">entity</span><span class="o">=</span><span class="n">selector</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="n">path</span><span class="p">)</span>
             <span class="n">match</span> <span class="o">=</span> <span class="n">regex</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">match</span><span class="p">:</span>
                 <span class="k">return</span> <span class="n">match</span>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.monitor &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
+    <title>mciwb.monitor &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
+    <script src="../../_static/documentation_options.js?v=7f755af7"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -501,8 +501,8 @@
 <span class="sd">    - a timeout of the connection is logged as a warning</span>
 <span class="sd">    - anything else is logged as an error with its traceback</span>
 
-<span class="sd">    Only a lost connection to the server (a :exc:`BrokenPipeError`) stops</span>
-<span class="sd">    the monitor.</span>
+<span class="sd">    Only a lost connection to the server (a :exc:`ConnectionError`, such as</span>
+<span class="sd">    a :exc:`BrokenPipeError`) stops the monitor.</span>
 
 <span class="sd">    The threads are daemon threads, so they do not keep a script running:</span>
 <span class="sd">    a script that only starts monitors exits at once, and must wait for as</span>
@@ -623,7 +623,7 @@
                 <span class="k">for</span> <span class="n">func</span><span class="p">,</span> <span class="n">params</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">pollers</span><span class="p">):</span>
                     <span class="n">func</span><span class="p">(</span><span class="o">*</span><span class="n">params</span><span class="p">)</span>
                 <span class="n">sleep</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">poll_rate</span><span class="p">)</span>
-            <span class="k">except</span> <span class="ne">BrokenPipeError</span><span class="p">:</span>
+            <span class="k">except</span> <span class="ne">ConnectionError</span><span class="p">:</span>
                 <span class="n">log</span><span class="o">.</span><span class="n">error</span><span class="p">(</span>
                     <span class="sa">f</span><span class="s2">"Connection to Minecraft Server lost, "</span>
                     <span class="sa">f</span><span class="s2">"polling terminated in </span><span class="si">{</span><span class="n">get_thread_name</span><span class="p">()</span><span class="si">}</span><span class="s2">"</span>
@@ -732,6 +732,32 @@
 <span class="sd">        :meth:`~mciwb.Monitor.stop_all` to wait for threads to finish.</span>
 <span class="sd">        """</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_polling</span> <span class="o">=</span> <span class="kc">False</span></div>
+
+
+<div class="viewcode-block" id="Monitor.join">
+<a class="viewcode-back" href="../../reference/api/interactive.html#mciwb.Monitor.join">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">join</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Wait until this monitor stops, or until Ctrl-C is pressed.</span>
+
+<span class="sd">        A script that only starts monitors ends at once, which stops them</span>
+<span class="sd">        (see the class description). Call this last in such a script to</span>
+<span class="sd">        keep it running. It returns when the monitor has stopped, or</span>
+<span class="sd">        straight away if it is not running. Ctrl-C makes it return too,</span>
+<span class="sd">        with no :exc:`KeyboardInterrupt`: the monitor is still running then,</span>
+<span class="sd">        so stop it, or let ``mciwb run`` do so as the script ends.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            monitor = Monitor(flash, params=(Vec3(0, 70, 0),), poll_rate=1)</span>
+<span class="sd">            monitor.join()</span>
+<span class="sd">        """</span>
+        <span class="n">thread</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">poll_thread</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="k">while</span> <span class="n">thread</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="ow">and</span> <span class="n">thread</span><span class="o">.</span><span class="n">is_alive</span><span class="p">():</span>
+                <span class="n">sleep</span><span class="p">(</span><span class="mf">0.2</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
+            <span class="k">pass</span></div>
 
 
 <div class="viewcode-block" id="Monitor.stop_named">
