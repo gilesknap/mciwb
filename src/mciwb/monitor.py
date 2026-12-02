@@ -39,8 +39,8 @@ class Monitor:
     - a timeout of the connection is logged as a warning
     - anything else is logged as an error with its traceback
 
-    Only a lost connection to the server (a :exc:`BrokenPipeError`) stops
-    the monitor.
+    Only a lost connection to the server (a :exc:`ConnectionError`, such as
+    a :exc:`BrokenPipeError`) stops the monitor.
 
     The threads are daemon threads, so they do not keep a script running:
     a script that only starts monitors exits at once, and must wait for as
@@ -158,7 +158,7 @@ class Monitor:
                 for func, params in list(self.pollers):
                     func(*params)
                 sleep(self.poll_rate)
-            except BrokenPipeError:
+            except ConnectionError:
                 log.error(
                     f"Connection to Minecraft Server lost, "
                     f"polling terminated in {get_thread_name()}"
@@ -256,6 +256,29 @@ class Monitor:
         :meth:`~mciwb.Monitor.stop_all` to wait for threads to finish.
         """
         self._polling = False
+
+    def join(self) -> None:
+        """
+        Wait until this monitor stops, or until Ctrl-C is pressed.
+
+        A script that only starts monitors ends at once, which stops them
+        (see the class description). Call this last in such a script to
+        keep it running. It returns when the monitor has stopped, or
+        straight away if it is not running. Ctrl-C makes it return too,
+        with no :exc:`KeyboardInterrupt`: the monitor is still running then,
+        so stop it, or let ``mciwb run`` do so as the script ends.
+
+        Example::
+
+            monitor = Monitor(flash, params=(Vec3(0, 70, 0),), poll_rate=1)
+            monitor.join()
+        """
+        thread = self.poll_thread
+        try:
+            while thread is not None and thread.is_alive():
+                sleep(0.2)
+        except KeyboardInterrupt:
+            pass
 
     @classmethod
     def stop_named(cls, name: str):

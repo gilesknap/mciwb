@@ -30,6 +30,8 @@ once: for one that is safe to repeat, pass *expect* to
 import re
 import threading
 from collections.abc import Callable
+from decimal import Decimal
+from typing import Any
 
 from mcipc.rcon.client import Client as _RawClient
 from mcipc.rcon.functions import str_until_none
@@ -218,6 +220,18 @@ def _reply_check(command: str) -> ReplyCheck | None:
     return setblock_check
 
 
+def _no_exponent(value: Any) -> Any:
+    """
+    Write a very small or large float, alone or in a tuple such as a Vec3,
+    in full: Minecraft does not accept 1e-05 as a coordinate.
+    """
+    if isinstance(value, tuple):
+        return tuple(map(_no_exponent, value))
+    if isinstance(value, float) and "e" in repr(float(value)):
+        return format(Decimal(repr(float(value))), "f")
+    return value
+
+
 class Client(_McipcClient):
     """
     An RCON client for Minecraft Java Edition that copes with the server's
@@ -303,7 +317,7 @@ class Client(_McipcClient):
         return self._run(command, arguments, raw=True)
 
     def _run(self, command: str, arguments: tuple[str, ...], raw: bool) -> str:
-        text = " ".join(str_until_none(command, *arguments))
+        text = " ".join(str_until_none(command, *map(_no_exponent, arguments)))
 
         def send() -> str:
             with _rcon_lock:

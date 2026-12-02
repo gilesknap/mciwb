@@ -20,6 +20,7 @@ from mciwb.imports import (
     get_world,
 )
 from mciwb.monitor import Monitor
+from mciwb.player import Player, PlayerNotInWorldError
 from mciwb.server import PASSWORD_ENV, def_pass
 from tests.anvil_writer import write_world
 from tests.conftest import ENTITY_NAME
@@ -186,6 +187,26 @@ def test_add_player(world: Iwb, mock_client: MockClient):
     assert "position: Vec3(x=0, y=-60, z=0)" in repr(world)
 
 
+def test_no_player_copier_and_signs(world: Iwb):
+    """gilesknap/mciwb#205: these say what to do too, like world.player"""
+    with pytest.raises(AttributeError, match=r"no player has been added.*add_player"):
+        _ = world.copier.start_pos
+    with pytest.raises(AttributeError, match=r"no player has been added.*add_player"):
+        world.signs.give_signs()
+
+
+def test_repr_after_a_player_left(world: Iwb, monkeypatch: pytest.MonkeyPatch):
+    """gilesknap/mciwb#205: a player who left does not stop repr(world)"""
+    world.add_player(ENTITY_NAME)
+
+    def left(self, path, regex):
+        raise PlayerNotInWorldError(f"player {self.name} left")
+
+    monkeypatch.setattr(Player, "_get_entity_data", left)
+
+    assert f"player: {ENTITY_NAME}\n    not in the world\n" in repr(world)
+
+
 def test_add_player_not_a_real_player(
     world: Iwb, mock_client: MockClient, monkeypatch: pytest.MonkeyPatch
 ):
@@ -280,6 +301,17 @@ def test_save_load(world: Iwb, mock_client: MockClient, tmp_path: Path):
     assert vol.start == Vec3(10, 0, 0)
     assert vol.end == Vec3(11, 1, 1)
     assert world.copier.paste_pos == Vec3(10, 0, 0)
+
+
+def test_load_with_no_player(world: Iwb, mock_client: MockClient, tmp_path: Path):
+    """loading at a given position needs no player, as the demos do"""
+    file = tmp_path / "blocks.json"
+    mock_client.setblock(Vec3(0, 0, 0), Item.STONE)
+    world.save(file, Volume.from_corners(Vec3(0, 0, 0), Vec3(1, 1, 1)))
+
+    world.load(file, Vec3(10, 0, 0), Anchor3.BOTTOM_NW)
+
+    assert mock_client.getblock(Vec3(10, 0, 0)) == Item.STONE
 
 
 def test_save_load_need_copy_buffer(world: Iwb, tmp_path: Path):

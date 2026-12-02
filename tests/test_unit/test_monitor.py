@@ -86,6 +86,50 @@ def test_keeps_polling_after_errors(
     assert mon._polling
 
 
+@pytest.mark.parametrize("error", [BrokenPipeError, ConnectionResetError])
+def test_stops_when_the_connection_is_lost(mock_client, error: type[Exception]):
+    count = 0
+
+    def failing():
+        nonlocal count
+        count += 1
+        raise error("the server went away")
+
+    mon = Monitor(failing, poll_rate=0.001)
+
+    assert wait_until(lambda: not mon._polling), "monitor kept polling"
+    assert count == 1
+
+
+def test_join_waits_for_the_monitor_to_stop(mock_client):
+    count = 0
+
+    def three_times():
+        nonlocal count
+        count += 1
+        if count == 3:
+            mon.stop()
+
+    mon = Monitor(three_times, poll_rate=0.001, start=False)
+    mon.start_poller()
+    mon.join()
+
+    assert count == 3
+    assert not mon._polling
+
+
+def test_join_returns_on_ctrl_c(mock_client, monkeypatch: pytest.MonkeyPatch):
+    def ctrl_c(seconds: float):
+        raise KeyboardInterrupt
+
+    mon = Monitor(lambda: None, poll_rate=0.001)
+    monkeypatch.setattr("mciwb.monitor.sleep", ctrl_c)
+
+    mon.join()  # returns, leaving the monitor for the caller to stop
+
+    assert mon._polling
+
+
 def test_stop_all_stops_everything(mock_client):
     monitors = [Monitor(lambda: None, poll_rate=0.001) for _ in range(10)]
     threads = [m.poll_thread for m in monitors]

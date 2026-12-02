@@ -80,6 +80,24 @@ class TestPoly(TestCase):
         assert client.compare(corner, expected)
 
 
+def test_polygon_with_an_odd_number_of_sides_is_centred(mock_client: MockClient):
+    """
+    A triangle's corners are not symmetrical about its centre, so the
+    centre is not the middle cell of its profile.
+    """
+    center = Vec3(20, 0, 20)
+
+    polygon(mock_client, center, height=1, diameter=15, sides=3)  # type: ignore
+
+    # poly_points gives corners at (4, 7), (-8, 0) and (4, -7) from the centre
+    for corner in (Vec3(7, 0, -4), Vec3(0, 0, 8), Vec3(-7, 0, -4)):
+        assert mock_client.getblock(center + corner) == Item.STONE
+    # and the whole triangle is inside them
+    stone = np.argwhere(mock_client.world == Item.STONE)
+    assert stone.min(axis=0).tolist() == [13, 0, 16]
+    assert stone.max(axis=0).tolist() == [27, 0, 28]
+
+
 class FillRecorder:
     """A stand-in client that only notes the fill calls it is sent."""
 

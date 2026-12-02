@@ -48,7 +48,8 @@ class Player:
     Args:
         name: The name of the player, or the ``CustomName`` of any other
             entity, such as an armour stand. If several entities have the
-            name, the server picks one.
+            name, the server picks one. A name that contains a double
+            quote or a backslash is not supported.
 
     Example::
 
@@ -82,7 +83,9 @@ class Player:
         client = get_client()
         for _ in range(5):
             # entity=self.name would not work for the dummy stand used for testing
-            data = client.data.get(entity=f"@e[name={self.name},limit=1]", path=path)
+            # quoted, as an entity's name may be more than one word
+            selector = f'@e[name="{self.name}",limit=1]'
+            data = client.data.get(entity=selector, path=path)
             match = regex.search(data)
             if match:
                 return match

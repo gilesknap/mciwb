@@ -17,6 +17,22 @@ def test_players_in(mock_client):
     assert len(players) == 0
 
 
+def test_name_of_more_than_one_word(mock_client, monkeypatch):
+    """gilesknap/mciwb#207: the name is quoted in the entity selector"""
+    asked = []
+    data = mock_client.data
+
+    class Data:
+        def get(self, entity=None, path=None):
+            asked.append(entity)
+            return data.get(entity=entity, path=path)
+
+    monkeypatch.setattr(type(mock_client), "data", Data())
+
+    assert Player("Old Bob").pos == Vec3(0, -60, 0)
+    assert asked == ['@e[name="Old Bob",limit=1]']
+
+
 def test_player_in(mock_client, minecraft_player: Player):
     """
     verify that the player_in function returns True if the player is in the volume

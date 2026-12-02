@@ -19,7 +19,7 @@ from mciwb.geometry import Anchor3, Direction, Vec3, Volume
 from mciwb.item import Item
 from mciwb.logging import init_logging, log
 from mciwb.monitor import Monitor
-from mciwb.player import Player
+from mciwb.player import Player, PlayerNotInWorldError
 from mciwb.render import render, scan
 from mciwb.server import (
     HOST,
@@ -35,6 +35,11 @@ from mciwb.threads import (
     reply_matches,
     retry_command,
     set_client,
+)
+
+_NO_PLAYER = (
+    "no player has been added: call world.add_player(name) first, "
+    "or give --player NAME to mciwb shell or mciwb run"
 )
 
 
@@ -152,14 +157,8 @@ class Iwb:
         Iwb.the_world = self
 
         self._player: Player | None = None
-        #: The :class:`~mciwb.CopyPaste` of the default player (frozen
-        #: interactive feature). None until a player is added. When there is
-        #: one, :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default
-        #: to its copy buffer.
-        self.copier: CopyPaste = None  # type: ignore
-        #: The :class:`~mciwb.Signs` of the default player (frozen
-        #: interactive feature). None until a player is added.
-        self.signs: Signs = None  # type: ignore
+        self._copier: CopyPaste | None = None
+        self._signs: Signs | None = None
 
         self._players: dict[str, Player] = {}
         self._copiers: dict[str, CopyPaste] = {}
@@ -280,15 +279,40 @@ class Iwb:
             AttributeError: If no player has been added.
         """
         if self._player is None:
-            raise AttributeError(
-                "no player has been added: call world.add_player(name) first, "
-                "or give --player NAME to mciwb shell or mciwb run"
-            )
+            raise AttributeError(_NO_PLAYER)
         return self._player
 
     @player.setter
     def player(self, player: Player) -> None:
         self._player = player
+
+    @property
+    def copier(self) -> CopyPaste:
+        """
+        The :class:`~mciwb.CopyPaste` of the default player (frozen
+        interactive feature). When a player has been added,
+        :meth:`~mciwb.Iwb.save` and :meth:`~mciwb.Iwb.load` default to its
+        copy buffer.
+
+        Raises:
+            AttributeError: If no player has been added.
+        """
+        if self._copier is None:
+            raise AttributeError(_NO_PLAYER)
+        return self._copier
+
+    @property
+    def signs(self) -> Signs:
+        """
+        The :class:`~mciwb.Signs` of the default player (frozen interactive
+        feature).
+
+        Raises:
+            AttributeError: If no player has been added.
+        """
+        if self._signs is None:
+            raise AttributeError(_NO_PLAYER)
+        return self._signs
 
     @property
     def players(self) -> list[str]:
@@ -335,8 +359,8 @@ class Iwb:
 
         if me or self._player is None:
             self.player = player
-            self.copier = signs.copy
-            self.signs = signs
+            self._copier = signs.copy
+            self._signs = signs
 
         try:
             if setup:
@@ -519,7 +543,7 @@ class Iwb:
 
     def __repr__(self) -> str:
         report = "Minecraft Interactive World Builder status:\n"
-        if self.copier is not None:
+        if self._copier is not None:
             report += (
                 "  copy buffer start: {o.copier.start_pos}\n"
                 "  copy buffer stop: {o.copier.stop_pos}\n"
@@ -527,11 +551,12 @@ class Iwb:
                 "  paste point: {o.copier.paste_pos}\n"
             )
         for name, player in self._players.items():
-            report += (
-                f"  player: {name}\n"
-                f"    position: {player.pos}\n"
-                f"    facing: {player.facing}\n"
-            )
+            report += f"  player: {name}\n"
+            try:
+                report += f"    position: {player.pos}\n    facing: {player.facing}\n"
+            except PlayerNotInWorldError:
+                # e.g. the player has left the game
+                report += "    not in the world\n"
         if len(self._players.items()) == 0:
             report += "  no players\n"
 
@@ -567,7 +592,7 @@ class Iwb:
             world.save("tower.schem", vol)
         """
         if not vol:
-            if self.copier is None or self.copier.start_pos is None:
+            if self._copier is None or self._copier.start_pos is None:
                 raise ValueError(
                     "no vol given and no copy buffer selected "
                     "(add a player and use the select sign, or pass vol)"
@@ -618,7 +643,7 @@ class Iwb:
             world.load("tower.schem", Vec3(20, 64, 0), Anchor3.BOTTOM_NW)
         """
         if not position:
-            if self.copier is None or self.copier.start_pos is None:
+            if self._copier is None or self._copier.start_pos is None:
                 raise ValueError(
                     "no position given and no copy buffer selected "
                     "(add a player and use the select sign, or pass position)"
@@ -635,8 +660,8 @@ class Iwb:
             # convert the items into a Blocks object which renders them
             volume = Blocks(get_client(), position, items, anchor=anchor).volume
 
-        if self.copier:
-            self.copier.apply_volume(volume)
+        if self._copier is not None:
+            self._copier.apply_volume(volume)
 
     def scan(self, start: Vec3, end: Vec3) -> BlockGrid:
         """
