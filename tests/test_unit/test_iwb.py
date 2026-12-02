@@ -20,6 +20,7 @@ from mciwb.imports import (
     get_world,
 )
 from mciwb.monitor import Monitor
+from mciwb.player import Player, PlayerNotInWorldError
 from mciwb.server import PASSWORD_ENV, def_pass
 from tests.anvil_writer import write_world
 from tests.conftest import ENTITY_NAME
@@ -184,6 +185,18 @@ def test_add_player(world: Iwb, mock_client: MockClient):
     assert {target for target, _ in mock_client.given} == {ENTITY_NAME}
     assert f"player: {ENTITY_NAME}" in repr(world)
     assert "position: Vec3(x=0, y=-60, z=0)" in repr(world)
+
+
+def test_repr_after_a_player_left(world: Iwb, monkeypatch: pytest.MonkeyPatch):
+    """gilesknap/mciwb#205: a player who left does not stop repr(world)"""
+    world.add_player(ENTITY_NAME)
+
+    def left(self, path, regex):
+        raise PlayerNotInWorldError(f"player {self.name} left")
+
+    monkeypatch.setattr(Player, "_get_entity_data", left)
+
+    assert f"player: {ENTITY_NAME}\n    not in the world\n" in repr(world)
 
 
 def test_add_player_not_a_real_player(

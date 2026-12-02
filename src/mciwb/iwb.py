@@ -18,7 +18,7 @@ from mciwb.geometry import Anchor3, Direction, Vec3, Volume
 from mciwb.item import Item
 from mciwb.logging import init_logging, log
 from mciwb.monitor import Monitor
-from mciwb.player import Player
+from mciwb.player import Player, PlayerNotInWorldError
 from mciwb.render import render, scan
 from mciwb.server import (
     HOST,
@@ -524,11 +524,12 @@ class Iwb:
                 "  paste point: {o.copier.paste_pos}\n"
             )
         for name, player in self._players.items():
-            report += (
-                f"  player: {name}\n"
-                f"    position: {player.pos}\n"
-                f"    facing: {player.facing}\n"
-            )
+            report += f"  player: {name}\n"
+            try:
+                report += f"    position: {player.pos}\n    facing: {player.facing}\n"
+            except PlayerNotInWorldError:
+                # e.g. the player has left the game
+                report += "    not in the world\n"
         if len(self._players.items()) == 0:
             report += "  no players\n"
 
