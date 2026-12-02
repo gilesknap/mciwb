@@ -1055,6 +1055,9 @@ NOTICE_BOARD = (GATE_X2 + 2, 0, GATEHOUSE[1] - 5)
 PURSE_BOX = (GATEHOUSE[0] + 7, -1, GATEHOUSE[1] - 7, GATE_X2 + 5, 3, GATEHOUSE[3])
 PURSE = 5
 PURSE_TAG = f"{TAG}.purse"
+# the crier greets once for each visit: the tag is put on at the gate and
+# taken off when the player is out of the zone's box (zone_selector)
+VISIT_TAG = f"{TAG}.visit"
 # the restless dead: a chamber south of the ossuary (its inside, x1, y1, z1,
 # x2, y2, z2), its iron door in its north wall (the lower cell; the cell
 # north of it is the way through the ossuary's wall)
