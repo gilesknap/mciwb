@@ -80,7 +80,7 @@ furniture in castle's rooms (`rooms.py`) and these of its own:
   weak walls and the main vault's lesser hoard, and plans the command
   blocks that run them. Rebuild it after castle's `vault`, `gatehouse` or
   `dungeons`, or `bailey_machines`.
-- `protect` (last, `protect.py`): what keeps the castle as built while
+- `protect` (after `play`, `protect.py`): what keeps the castle as built while
   visitors play in it. Hidden command blocks (in the command bank, a box
   of stone bricks buried under the upper ward) put survival players in
   adventure mode while they are in the site, and back in survival when
@@ -88,6 +88,66 @@ furniture in castle's rooms (`rooms.py`) and these of its own:
   three clue lecterns when one is taken. It locks the Engine's hoppers,
   and places every row of the bank, play's included. Rebuild it after
   `machines`, `clues`, `play` or castle's `alchemist`.
+- `dressing` (after `play`, before `protect`, `dressing.py`): what makes
+  the castle look lived in. **Lights**: a lantern hanging under each
+  house's jetty by its door (or on a bracket), lanterns on chains under
+  some upper jetties, torches on the stone by the towers' doors and the
+  gates, braziers (a campfire on a stone post or in an iron cradle, out
+  of anyone's way; soul fire by the chapel and the dungeon's hut) on the
+  six wall towers under slate or tile, by the bridge and by the keep's
+  door, candles on sills outside ten upper windows; castle's lantern
+  posts (one kind, on a 16-block grid) are moved up to 3 blocks off the
+  grid and made of four kinds, or taken away where the ground stays lit
+  without them. **Planting**: an orchard north-east of the grand stair,
+  single trees (oak, birch, spruce, cherry; logs and persistent leaves),
+  hedges, a herb garden by the chapel, beds by the doors, along the
+  grand stair and the way to the keep, reeds, lily pads and seagrass in
+  the moat, ferns on its banks. **Ground**: patches of cobbles and bare
+  earth on the lanes, trodden earth by the doors, the well, the pen lane
+  and the gate, stepping stones, kerbs, the square's cobbles worn in
+  patches. **The moat and the ditch**: a bed of mud, clay and stones, a
+  jetty with a moored boat, a culvert's grille, sunken timbers, 12 fish
+  (cod and salmon, `FromBucket`: they stay); in the ditch brambles,
+  dead bushes, stakes, rubble and a puddle.
+  It plans offline like the weathering (a dry run of the stages before
+  it, seeded with the castle's tag), keeps out of the same excluded
+  volume, and works the block light out from every source over the dry
+  build's blocks: no cell that can be walked on out of doors inside the
+  walls and was lit is left dark (`dressing.problems`, run by the unit
+  tests). Nothing it plants spreads, nothing falls, nothing burns its
+  neighbours; no ground block is lowered. Rebuild it after any stage
+  that builds the ground, the houses or castle's lantern posts again
+  (`earthworks`, `bailey_buildings`, `village`, `pens`, `details`: the
+  posts come back on their grid), and then `weathering`. A full build
+  does not rebuild the moat's bed and banks or the ditch's floor: before
+  changing the plan, take the old one off with the old code,
+  `DRESSING=clear STAGES=dressing`. `DRESSING=off` skips the stage (and
+  makes the weathering plan without it).
+- `weathering` (after `protect`, `weathering.py`): breaks up the big plain
+  stone faces (the curtain walls and their towers, the gatehouse, the
+  cliff under the upper ward, the keep, the chapel, the alchemist's
+  tower, the banks of the moat and the ditch) with patches, about one
+  face block in nine: moss low down, by the water, on north faces and
+  under eaves; cracked bricks round the crenellations, the corners and
+  the gates; a few square repairs in andesite, stone, cobblestone or tuff
+  bricks; a little glow lichen by the moat and moss carpet on ledges
+  nobody walks on. No vines: they spread, and can be climbed. The patches
+  come from a random number generator seeded with the castle's tag, so
+  every build of a layout gives the same ones. It plans them from a dry
+  run of every other stage against a fake client, and leaves alone any
+  face block that has a fitting beside it (a lever, button, torch, sign,
+  banner, ladder, lantern, door) or is within 3 blocks of a machine, a
+  container, a cache or a hanging entity; each swap is a full block for a
+  full block, sent as `fill ... replace` of the plain block only, and
+  never cracked deepslate bricks (the prospector's block). It also puts
+  castle's own scatter of single mossy and cracked bricks on the curtain
+  walls back to plain bricks. Any stage that builds masonry again leaves
+  it plain: run `weathering` again after any stage but `people`, `clues`
+  and `protect` (it changes only what is still plain, so running it
+  twice is harmless).
+  `WEATHERING=clear STAGES=weathering` takes the patches off. Its dry
+  run includes the dressing: to take off patches planned before the
+  dressing changed, clear with the code that placed them.
 
 Protection that is built where it belongs: every armour stand, item
 frame, painting, person, cat, hound, horse and golem is summoned
@@ -108,8 +168,11 @@ farm or mine. What the castle gives them to do (`play.py`, with
 - **A start.** Hal the Crier stands inside the gate, with a notice board
   across the street: welcome, nothing here can be broken, begin at the
   tavern, buy Mercator's chart. A player's first time through the gate
-  brings a word from Hal and a purse of 5 emeralds (once each: the tag
-  `castle_560_-190.purse`).
+  brings Hal's welcome and then, on a green line of its own with a
+  sound, a purse of 5 emeralds (once each: the tag
+  `castle_560_-190.purse`). On every later visit he says a shorter
+  welcome back, once: a visit lasts until the player leaves the castle
+  (the adventure zone's box; the tag `castle_560_-190.visit`).
 - **Emeralds.** The keepers buy what such a visitor can come by
   (`people.BUYS`): white wool (the tailor and the weaver; the tailor
   sells shears), eggs and milk (the baker; the smith sells a bucket), cod
@@ -172,11 +235,14 @@ under a house's eaves or between the chapel's pews).
 
 `house.medieval_house(corner, width, depth, floors, facing, jetty,
 jetty_sides, ground, frame, roof, roof_block, chimney, windows,
-window_boxes, contents, seed)` builds a timber-framed house: stripped dark
-oak beams with calcite infill (close studding, square panels or braced),
-a stone or timber ground storey, upper storeys jettied over the street on
-upside-down stair joists, a gable, cross-gable or hip roof, a brick
-chimney with a fireplace and a campfire for smoke, plank floors, a stair
+window_boxes, contents, seed, infill, wood, door, chimney_block)` builds a
+timber-framed house: beams of stripped `wood` (dark oak, spruce or oak)
+with plaster `infill` (calcite limewash, cream, pink or bare daub: close
+studding, square panels or braced), a door of the frame's wood or
+another, a stone or timber ground storey, upper storeys jettied over the street on
+upside-down stair joists, a gable, cross-gable or hip roof, a chimney
+(`chimney_block`: bricks, stone bricks, cobblestone or mud bricks) with a
+fireplace and a campfire for smoke, plank floors, a stair
 (a ladder in a narrow house), lanterns, and the furniture of `contents`
 (`house_contents.py`): a home, eleven shops (a counter window, shelves of
 goods, item frames and a hanging sign) or the tavern. It is drawn on a
@@ -184,10 +250,50 @@ canvas in its own frame and turned to face its street, so `house_blocks`
 gives the blocks without placing them. It returns a `House`: its volume,
 door, the stands of its people (counter, bedside, hearth) and its seats.
 
+`castle2_layout.LOOKS` gives each of the village's houses its plaster, its
+woods, its chimney and whether it has window boxes (half of them do), so
+that neighbours differ.
+
 `house_rig.py` builds every variant in `VARIANTS` (every option value at
 least once) and checks each: nothing outside its volume, the door clear
 on both sides, every storey reachable on foot from the street, joists
 under every jetty, the seats facing their tables, the stands free floor.
+
+## Towers and heraldry
+
+castle's `castle_lib.round_tower` takes, besides its conical `roof`: a
+`canopy` (a cone standing on a battlemented tower's merlons, so the top
+stays a walk), a `hoarding` (a timber gallery hung outside the parapet),
+a `band` (a string course under the parapet or eaves), a `plinth_block`,
+and `arms` and `pennant` for the banner its roof flies (1 to 3, one over
+the other on a mast). Their defaults are castle as it was, and castle's
+layout leaves `castle_layout.TOWER_STYLE` (tower name -> those arguments)
+and `castle_layout.ARMS` (banner colour -> its patterns) empty; castle2
+fills them in `castle2_layout`:
+
+| Towers | Top | Flag |
+| --- | --- | --- |
+| the bailey's two south corners | battlements under a slate canopy, a slate band | the arms, 2 long |
+| the upper ward's two north corners | castle's slate cones, a slate band | blue, 2 long |
+| the two junction towers (bailey meets cliff) | a spruce hoarding under a slate canopy | blue, 2 long |
+| the six mid-wall towers | battlements under a canopy of spruce shingles | none |
+| the gate's two drum towers | battlements under a red tile (terracotta) canopy, a chiseled band, a polished deepslate plinth | the arms, 2 long |
+| the middle gate's two square towers | hipped slate roofs over their merlons (`heraldry.gate_roofs`) | castle's blue banner |
+| the keep's four turrets | castle's slate cones, a chiseled band | the arms, 2 long |
+| the keep's lantern tower | 6 taller, a cone of waxed weathered copper, a chiseled band | the arms, 3 long |
+| the alchemist's tower | castle's: oxidized copper | purple |
+
+The only copper that can still age is castle's: the lightning rod on
+every cone. The roof terrace of the keep is as castle builds it.
+
+The arms are a golden lozenge on the castle's colour
+(`castle2_layout.ARMS_PATTERNS`): every banner of that colour bears them
+(the gatehouse's, the walls', the great hall's, the pennants), and
+`heraldry.py` hangs two more by the keep's great door. The second colour,
+blue, stays plain. Six guilds' banners (`castle2_layout.GUILDS`) hang
+from the market cross's arms and from a post in each corner of the
+square. `keep` and `stair` are castle's stages with heraldry's additions;
+the guilds' banners are the village stage's.
 
 ## Checks
 
@@ -204,8 +310,8 @@ then castle2's:
 - gate: the fence gates, and the postern: its door, the way through and
   both buttons;
 - machines: each machine worked in place, and each secret's button inside;
-- play: what the play stage builds, the buying trades, the purse's
-  selector, the organ's signs, the range's lamps, the lectern's wait, the
+- play: what the play stage builds, the buying trades, the crier's
+  selectors, the organ's signs, the range's lamps, the lectern's wait, the
   fight (wave by wave, with an armour stand for the player), the books
   put back in their chests, and the reset: the castle scrambled, the
   Steward's bell rung, everything read back;
@@ -213,6 +319,19 @@ then castle2's:
   when taken, the locks, every protected entity's flags, and the bank's
   chunk the only one forceloaded. The change of game mode itself needs a
   player and is not tested.
+- heraldry: every banner on the gatehouse, the keep's front and the
+  towers' roofs with its patterns, the guilds' banners, and the middle
+  gate's roofs;
+- dressing: samples of the swapped ground and of the added blocks read
+  back (a sweet berry bush at any age, the puddle as water or ice), all
+  the lights, castle's moved posts gone, the fish counted in the moat,
+  and nothing that falls or spreads in the plan;
+- weathering: a sample of the planned patches and every plant read back
+  (a planned cell of a bank that is the hill's own earth here, not the
+  build's stone, is left by the stage and counted apart),
+  and cracked deepslate bricks counted over the whole site (by cloning
+  each column of chunks, filtered to that block, into the air above it):
+  only the caches' four.
 
 castle's entity check counts what every stage summoned, castle2's
 included (`castle_layout.SUMMONED`). The restless dead are not the
@@ -233,7 +352,7 @@ castle's own, and none are left when a check ends.
 
 Clearing the site's blocks and entities does not remove everything: the
 protect and play stages also leave a forceloaded chunk, a scoreboard
-objective and two tags on players. At the default site (the names follow
+objective and three tags on players. At the default site (the names follow
 `ORIGIN`: `castle_<x>_<z>`):
 
 ```
@@ -241,6 +360,7 @@ forceload remove 593 -143                       # the command bank's chunk
 scoreboard objectives remove castle_560_-190    # the bank's numbers (#wave)
 tag @a remove castle_560_-190.zone              # the adventure zone's tag
 tag @a remove castle_560_-190.purse             # "has had the purse"
+tag @a remove castle_560_-190.visit             # "greeted on this visit"
 ```
 
 Run them once the command bank's blocks are gone: while it stands in a
@@ -267,6 +387,11 @@ went is still in adventure mode: `gamemode survival NAME`.
 - `clues.py`: the clue trail's books, notes and plaque.
 - `main_gate.py`: the fence gates across the gate passage and the postern.
 - `protect.py`: the protect stage and its checks.
+- `dressing.py`: the dressing stage, its plan, its light model and its
+  checks.
+- `weathering.py`: the weathering stage, its plan and its checks.
+- `heraldry.py`: the arms by the keep's door, the guilds' banners, the
+  middle gate's roofs, and the heraldry check.
 - `cmdblocks.py`: the command bank, for any stage that needs hidden
   command blocks (a row of repeating and chain blocks per feature, master
   copies of blocks to clone, numbers and timers, read back by verify).

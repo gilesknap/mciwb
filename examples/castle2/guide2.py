@@ -79,7 +79,25 @@ and a sign hanging over the door, and a shopkeeper who trades:
 
 The tavern has tables with drinkers at them. The houses' upper storeys
 overhang the street on carved joists; climb the stairs (a ladder in the
-narrow ones) to the bedrooms.
+narrow ones) to the bedrooms. Neighbours differ: limewash,
+cream or pink plaster or bare daub, in frames of dark oak, spruce or oak.
+The guilds' banners hang from the market cross and from a post in each
+corner of the square: {", ".join(C.GUILDS)}.
+
+The castle's arms are a golden lozenge on {C.BANNER}: over the gate, by
+the keep's great door, in the great hall and as pennants on the towers.
+The corner towers and the keep's turrets are roofed in slate, the
+mid-wall towers in timber shingles, the gate's two in red tile; the two
+tall towers where the bailey meets the cliff carry timber hoardings, and
+the keep's lantern tower a copper spire.
+
+By night the village is lit by lanterns hanging under the jetties, the
+gates and the towers' doors by torches, and braziers burn on the corner
+towers, by the bridge and by the keep's door (blue soul fire by the
+chapel and the dungeon's hut): keep off them. There is an orchard
+north-east of the grand stair, a herb garden by the chapel, and a jetty
+with a boat west of the bridge; cod and salmon swim in the moat. The
+brambles in the dry ditch scratch.
 
 ## The pens and the allotments
 
@@ -173,8 +191,10 @@ use have not yet been tried by a player (PROGRESS.md lists what to try).
   transmuter's store of stars are locked: they work, but do not open.
 - **A purse at the gate.** Hal the Crier stands just inside the gate at
   {xyz(*C.CRIER)}, his notice board across the street. The first time you
-  come through the gate he gives you {C.PURSE} emeralds (once for each
-  player: the tag `{C.PURSE_TAG}`).
+  come through the gate he welcomes you and hands you a purse of {C.PURSE}
+  emeralds, on a green line with a sound (once for each player: the tag
+  `{C.PURSE_TAG}`). Each time you come back after leaving the castle he
+  says a short welcome back.
 - **Earning emeralds.** Nothing can be harvested or mined here, but the
   keepers buy what you can come by:
 
