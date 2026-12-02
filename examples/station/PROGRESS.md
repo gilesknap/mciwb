@@ -2694,6 +2694,72 @@ check:
   charges right?
 - Two players: does MAN BOTH DESKS read, and is the split fun?
 
+## The Master leaps when stuck (2 Dec 2026)
+
+Issue #187, from the two-player play-test: with the players on the
+gallery or the high level the Master, on Old Grinder, could stop under
+them and stand, and the fight was too easy. All of it is in the datapack
+(`dome_boss.py`, `leap/`): no build stage is needed, only `datapack`.
+
+- **Stuck:** every 2 s his place is looked at (Old Grinder's while he
+  rides). Not a block from where he was for 4 s, with players in the
+  arena and none on his level: he is stuck.
+- **The leap:** a roar and smoke where he stands, and he is teleported
+  to a landing pad on the level of the nearest player: the nearest pad
+  to them that is not within 4 blocks of them, facing them, with a thump
+  and dust. Four pads on the floor, five on the gallery, five on the high
+  level (`LEAP_PADS`); `leap_problems` proves each clear (3 by 3 and 5
+  high where Old Grinder lands, one cell and 3 high on the high level),
+  on a floor, in no wall or rail, out of the pavilion, the Engine's
+  doorway and the mains' decks, walked to, and shutting nobody in.
+- **Old Grinder:** to the floor and the gallery he leaps with the Master
+  up. To the high level the Master leaps off him and fights on on foot;
+  Old Grinder stays where he is. The Master does not mount again.
+- **Limits:** 10 s between leaps. Nobody in the pavilion is leapt at and
+  no pad is in it. A Master on foot is put out of the pavilion as Old
+  Grinder is.
+
+A mob cannot be glided as a display can: the leap is a teleport, which a
+client draws as a dash of a few ticks.
+
+### What the live check showed (`boss`, on a test world)
+
+The pair held still on the floor with no AI, and a stand-in moved: no
+leap with nobody in the arena; with the stand-in on main B's deck Old
+Grinder on the gallery's pad for it, the Master still up; no leap inside
+the cooldown, then to the floor's pad that is not on top of the stand-in;
+with it on main C's deck the Master on the high level's pad, off Old
+Grinder, which is left where it was; no leap while the stand-in is on
+his level; the Master on foot put out of the pavilion. Found live: a
+Master taken off his mount by the teleport is 0.8 of a block over the
+pad with no AI to fall by.
+
+### Not proven live
+
+- That a real Master who has lost his way stands within a block for 4 s
+  (the check takes his AI away to hold him still). If he paces under a
+  player he is never "stuck".
+- Not handled: stuck with a player on his own level (out of sight round
+  the Engine); a player on a ramp or the stair to main C, between two
+  levels; Old Grinder stuck by himself after the Master has leapt off.
+- How it looks and sounds, that he goes for the player once landed, that
+  Old Grinder left below fights on, and whether it is fair.
+
+### For the owner's play-test (the leap)
+
+- On the gallery (over the way out, by main B's lever, is where Old
+  Grinder stuck before): once the pair stands still under you, within
+  about 6 s they should land on the gallery some blocks from you. Is the
+  warning (roar, smoke) enough?
+- On main C's platform: the Master alone should land on the catwalk to
+  it, and Old Grinder stay below. Does he fight well on foot up there,
+  with the steam?
+- Go down a level at once after a leap: he should not follow by a leap
+  for 10 s. Is 10 s right?
+- Stand in the pavilion: he must never leap at you there.
+- Does he ever leap while he is plainly on his way to you (he should
+  not), or never leap when he is stuck (he paces)?
+
 ## Known problems / notes
 
 - The station's box stays forceloaded by design (see "Forceload").
