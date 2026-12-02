@@ -1,0 +1,1303 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mciwb.commands &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/mciwb/commands';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">mciwb.commands</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for mciwb.commands</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Server commands sent over RCON so that a long build can rely on them.</span>
+
+<span class="sd">Each function here sends a command with the RCON client of the calling</span>
+<span class="sd">thread (:func:`~mciwb.get_client`), so they work inside ``mciwb run``,</span>
+<span class="sd">after :class:`~mciwb.Iwb` has connected, and with no server inside</span>
+<span class="sd">:func:`~mciwb.fake.offline`. Import the module by name, as none of it is</span>
+<span class="sd">in :mod:`mciwb.imports`::</span>
+
+<span class="sd">    from mciwb import commands</span>
+
+<span class="sd">    commands.forceload(0, 0, 47, 47)            # load the site and wait for it</span>
+<span class="sd">    commands.fill((0, 64, 0), (47, 64, 47), "minecraft:stone")</span>
+<span class="sd">    if commands.is_block((0, 64, 0), "minecraft:stone"):</span>
+<span class="sd">        commands.set_score("#built", 1, "demo")</span>
+<span class="sd">    commands.advance(40)                        # let the game run two seconds</span>
+
+<span class="sd">They are for the build that sends tens of thousands of commands and must</span>
+<span class="sd">not be thrown by one bad reply:</span>
+
+<span class="sd">- A command longer than :data:`~mciwb.commands.MAX_RCON_COMMAND` bytes is</span>
+<span class="sd">  refused before it is sent. The server drops the connection on one, and</span>
+<span class="sd">  what the build had forceloaded stays loaded.</span>
+<span class="sd">- Another RCON client of the server can empty a reply or add its own</span>
+<span class="sd">  output to it (see :mod:`mciwb.threads`). Every function that reads</span>
+<span class="sd">  something sends its command again until the reply is that command's</span>
+<span class="sd">  own. So does :func:`~mciwb.commands.cmd` when it is given the pattern to</span>
+<span class="sd">  expect.</span>
+<span class="sd">- A block command does nothing in a chunk that is not loaded, and a server</span>
+<span class="sd">  with nobody online does not tick. :func:`~mciwb.commands.forceload`</span>
+<span class="sd">  waits until the chunks have their blocks, and</span>
+<span class="sd">  :func:`~mciwb.commands.advance` sprints the game's clock and checks that</span>
+<span class="sd">  it moved.</span>
+
+<span class="sd">A position is a tuple of three whole numbers, (x, y, z). A block is the</span>
+<span class="sd">text of a command, such as ``"minecraft:oak_stairs[facing=east]"``.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span><span class="p">,</span> <span class="n">Iterator</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">contextlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">contextmanager</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.placer</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAX_FILL</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.datapack</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill</span> <span class="k">as</span> <span class="n">_fill_command</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.datapack</span><span class="w"> </span><span class="kn">import</span> <span class="n">fill_volume</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.threads</span><span class="w"> </span><span class="kn">import</span> <span class="n">get_client</span><span class="p">,</span> <span class="n">reply_matches</span><span class="p">,</span> <span class="n">retry_command</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"FORCELOAD_LIMIT"</span><span class="p">,</span>
+    <span class="s2">"MAX_RCON_COMMAND"</span><span class="p">,</span>
+    <span class="s2">"advance"</span><span class="p">,</span>
+    <span class="s2">"boxes"</span><span class="p">,</span>
+    <span class="s2">"chunk_pieces"</span><span class="p">,</span>
+    <span class="s2">"cmd"</span><span class="p">,</span>
+    <span class="s2">"count"</span><span class="p">,</span>
+    <span class="s2">"data"</span><span class="p">,</span>
+    <span class="s2">"fill"</span><span class="p">,</span>
+    <span class="s2">"fill_boxes"</span><span class="p">,</span>
+    <span class="s2">"fill_cells"</span><span class="p">,</span>
+    <span class="s2">"forceload"</span><span class="p">,</span>
+    <span class="s2">"forceloaded"</span><span class="p">,</span>
+    <span class="s2">"forceloaded_while"</span><span class="p">,</span>
+    <span class="s2">"gametime"</span><span class="p">,</span>
+    <span class="s2">"is_block"</span><span class="p">,</span>
+    <span class="s2">"players_online"</span><span class="p">,</span>
+    <span class="s2">"runs"</span><span class="p">,</span>
+    <span class="s2">"score"</span><span class="p">,</span>
+    <span class="s2">"set_score"</span><span class="p">,</span>
+    <span class="s2">"setblock"</span><span class="p">,</span>
+    <span class="s2">"test"</span><span class="p">,</span>
+    <span class="s2">"tick"</span><span class="p">,</span>
+    <span class="s2">"unforceload"</span><span class="p">,</span>
+    <span class="s2">"unloaded"</span><span class="p">,</span>
+    <span class="s2">"world_seed"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1">#: The longest command, in bytes, that RCON takes. The server drops the</span>
+<span class="c1">#: connection on a longer one. It was found by experiment against Minecraft</span>
+<span class="c1">#: 26.3.</span>
+<span class="n">MAX_RCON_COMMAND</span> <span class="o">=</span> <span class="mi">1446</span>
+
+<span class="c1">#: The most chunks that one ``forceload`` command may name: the server's</span>
+<span class="c1">#: limit.</span>
+<span class="n">FORCELOAD_LIMIT</span> <span class="o">=</span> <span class="mi">256</span>
+
+<span class="n">Cell</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+<span class="n">Box</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="n">Cell</span><span class="p">,</span> <span class="n">Cell</span><span class="p">]</span>
+<span class="n">Pause</span> <span class="o">=</span> <span class="n">Callable</span><span class="p">[[</span><span class="nb">float</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span>
+
+<span class="n">_AIR</span> <span class="o">=</span> <span class="s2">"minecraft:air"</span>
+
+
+<span class="c1"># ------------------------------------------------------------------ commands</span>
+
+
+<div class="viewcode-block" id="cmd">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.cmd">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">cmd</span><span class="p">(</span><span class="n">command</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">expect</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">raw</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Send a command with the client of this thread, and return its reply.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        command: The command, with no leading slash.</span>
+<span class="sd">        expect: A regular expression that the command's own reply</span>
+<span class="sd">            contains. If the reply does not contain it, the command is</span>
+<span class="sd">            sent again, a few times (see</span>
+<span class="sd">            :func:`~mciwb.threads.retry_command`). Only give it for a</span>
+<span class="sd">            command that does the same thing when sent twice.</span>
+<span class="sd">        raw: Send the command with :meth:`~mciwb.Client.run_raw`, which</span>
+<span class="sd">            returns an error message from the server as the reply. The</span>
+<span class="sd">            default is :meth:`~mciwb.Client.run`, which raises an mcipc</span>
+<span class="sd">            exception for the errors that mcipc knows.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The whole reply. With *expect* that is still everything the</span>
+<span class="sd">        server sent, not only the text that matched.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        ValueError: If the command is longer than</span>
+<span class="sd">            :data:`~mciwb.commands.MAX_RCON_COMMAND` bytes. It is not</span>
+<span class="sd">            sent.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import commands</span>
+
+<span class="sd">        # "The game time is 3758542 tick(s)"</span>
+<span class="sd">        reply = commands.cmd("time query gametime", r"\\d+ tick")</span>
+<span class="sd">    """</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">command</span><span class="o">.</span><span class="n">encode</span><span class="p">())</span>
+    <span class="k">if</span> <span class="n">size</span> <span class="o">&gt;</span> <span class="n">MAX_RCON_COMMAND</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"command of </span><span class="si">{</span><span class="n">size</span><span class="si">}</span><span class="s2"> bytes (RCON takes </span><span class="si">{</span><span class="n">MAX_RCON_COMMAND</span><span class="si">}</span><span class="s2">): "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">command</span><span class="p">[:</span><span class="mi">60</span><span class="p">]</span><span class="si">}</span><span class="s2">..."</span>
+        <span class="p">)</span>
+    <span class="n">client</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span>
+    <span class="n">send</span> <span class="o">=</span> <span class="n">client</span><span class="o">.</span><span class="n">run_raw</span> <span class="k">if</span> <span class="n">raw</span> <span class="k">else</span> <span class="n">client</span><span class="o">.</span><span class="n">run</span>
+    <span class="k">if</span> <span class="n">expect</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">send</span><span class="p">(</span><span class="n">command</span><span class="p">)</span>
+    <span class="c1"># the whole reply, not the match: callers parse what is round it</span>
+    <span class="n">whole</span> <span class="o">=</span> <span class="n">reply_matches</span><span class="p">(</span><span class="sa">f</span><span class="s2">"(?s).*(?:</span><span class="si">{</span><span class="n">expect</span><span class="si">}</span><span class="s2">).*"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">retry_command</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">send</span><span class="p">(</span><span class="n">command</span><span class="p">),</span> <span class="n">whole</span><span class="p">,</span> <span class="n">command</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fill">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.fill">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill a box with a block.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        a: One corner of the box, as (x, y, z).</span>
+<span class="sd">        b: The opposite corner. Both corners are in the box.</span>
+<span class="sd">        block: The block to fill with, with any states and NBT.</span>
+<span class="sd">        how: The rest of the command, for example</span>
+<span class="sd">            ``"replace minecraft:water"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The server's reply. It says ``not loaded`` if the box is not all</span>
+<span class="sd">        in loaded chunks: nothing was filled then.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If the box holds more than</span>
+<span class="sd">            :data:`~mciwb.datapack.MAX_FILL` blocks, which the game</span>
+<span class="sd">            refuses.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">cmd</span><span class="p">(</span><span class="n">_fill_command</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">how</span><span class="p">),</span> <span class="s2">"filled|No blocks|not loaded|Too many"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fill_cells">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.fill_cells">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_cells</span><span class="p">(</span><span class="n">cells</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Cell</span><span class="p">],</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill a set of cells with a block, one command for each row along x.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cells: The cells, each as (x, y, z).</span>
+<span class="sd">        block: The block to fill with.</span>
+<span class="sd">        how: The rest of each ``fill`` command.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">runs</span><span class="p">(</span><span class="n">cells</span><span class="p">):</span>
+        <span class="n">fill</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">how</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fill_boxes">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.fill_boxes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_boxes</span><span class="p">(</span><span class="n">cells</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Cell</span><span class="p">],</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Fill a set of cells with a block, one command for each box of them.</span>
+
+<span class="sd">    This sends far fewer commands than :func:`~mciwb.commands.fill_cells`</span>
+<span class="sd">    where the cells make boxes (see :func:`~mciwb.commands.boxes`).</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cells: The cells, each as (x, y, z).</span>
+<span class="sd">        block: The block to fill with.</span>
+<span class="sd">        how: The rest of each ``fill`` command.</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="n">boxes</span><span class="p">(</span><span class="n">cells</span><span class="p">):</span>
+        <span class="n">fill</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">block</span><span class="p">,</span> <span class="n">how</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="setblock">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.setblock">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">setblock</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Set one block.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        pos: The position, as (x, y, z).</span>
+<span class="sd">        block: The block, with any states and NBT.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The server's reply. It says ``Could not set the block`` if the</span>
+<span class="sd">        block was already there, and ``not loaded`` if the chunk is not</span>
+<span class="sd">        loaded.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">cmd</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"setblock </span><span class="si">{</span><span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">block</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="s2">"Changed the block|Could not set|not loaded"</span><span class="p">,</span>
+    <span class="p">)</span></div>
+
+
+
+<span class="c1"># ------------------------------------------------------------------- reading</span>
+
+
+<div class="viewcode-block" id="test">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.test">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">test</span><span class="p">(</span><span class="n">command</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Ask whether an ``execute if ...`` or ``execute unless ...`` passes.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        command: The whole command, with no ``run`` part, for example</span>
+<span class="sd">            ``"execute if block 0 64 0 minecraft:stone"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        True if the server replied ``Test passed``. A test in a chunk that</span>
+<span class="sd">        is not loaded is False.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="s2">"Test passed"</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">(</span><span class="n">command</span><span class="p">,</span> <span class="s2">"Test (passed|failed)|not loaded"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># stops pytest collecting ``commands.test`` as a test when this file is</span>
+<span class="c1"># named on its command line</span>
+<span class="n">test</span><span class="o">.</span><span class="n">__test__</span> <span class="o">=</span> <span class="kc">False</span>  <span class="c1"># type: ignore[attr-defined]</span>
+
+
+<div class="viewcode-block" id="is_block">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.is_block">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">is_block</span><span class="p">(</span><span class="n">pos</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Ask whether a position holds a block.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        pos: The position, as (x, y, z).</span>
+<span class="sd">        block: The block. With no states, any state of it passes; a block</span>
+<span class="sd">            tag such as ``#minecraft:stairs`` is allowed too.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        True if the block is there. False if it is not, or its chunk is</span>
+<span class="sd">        not loaded.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="n">test</span><span class="p">(</span><span class="sa">f</span><span class="s2">"execute if block </span><span class="si">{</span><span class="n">pos</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pos</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pos</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">block</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="count">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.count">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">count</span><span class="p">(</span><span class="n">selector</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Count the entities that a selector finds.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        selector: The selector, for example</span>
+<span class="sd">            ``"@e[type=minecraft:armor_stand,tag=mine]"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The number of entities, in loaded chunks, that it matches.</span>
+<span class="sd">    """</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"execute if entity </span><span class="si">{</span><span class="n">selector</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Test (passed|failed)"</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Count: (\d+)"</span><span class="p">,</span> <span class="n">reply</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="nb">int</span><span class="p">(</span><span class="s2">"passed"</span> <span class="ow">in</span> <span class="n">reply</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="score">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.score">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">score</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">objective</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read a score.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: The score holder: a fake player such as ``#ticks``, a</span>
+<span class="sd">            player's name, or a selector that finds one entity.</span>
+<span class="sd">        objective: The scoreboard objective.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The score, or None if the holder has none in that objective.</span>
+<span class="sd">    """</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">cmd</span><span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players get </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">objective</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">r</span><span class="s2">"has -?\d+|Can't get|Unknown|none is set"</span><span class="p">,</span>
+    <span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"has (-?\d+)"</span><span class="p">,</span> <span class="n">reply</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="set_score">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.set_score">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">set_score</span><span class="p">(</span><span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">value</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">objective</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Set a score.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: The score holder, as for :func:`~mciwb.commands.score`.</span>
+<span class="sd">        value: The new score.</span>
+<span class="sd">        objective: The scoreboard objective.</span>
+<span class="sd">    """</span>
+    <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"scoreboard players set </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">objective</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"Set "</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="data">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.data">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">data</span><span class="p">(</span><span class="n">what</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read NBT data with ``data get``.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        what: The rest of the command: the target and the path, for</span>
+<span class="sd">            example ``"storage demo:state door.open"`` or</span>
+<span class="sd">            ``"entity @e[tag=mine,limit=1] Pos"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The value as the game prints it (SNBT), or ``""`` if there is</span>
+<span class="sd">        nothing at that path.</span>
+<span class="sd">    """</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"data get </span><span class="si">{</span><span class="n">what</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span> <span class="s2">"following|Found no|has the"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">reply</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">": "</span><span class="p">)[</span><span class="mi">2</span><span class="p">]</span> <span class="k">if</span> <span class="s2">"following"</span> <span class="ow">in</span> <span class="n">reply</span> <span class="k">else</span> <span class="s2">""</span></div>
+
+
+
+<span class="n">_LIST</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"There are (\d+) of a max of \d+ players online:([^\n]*)"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="players_online">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.players_online">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">players_online</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    List the players who are online.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Their names. If the server says that players are online and</span>
+<span class="sd">        names none, the list is ``["?"]``.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        RuntimeError: If no reply to ``list`` could be read, after several</span>
+<span class="sd">            tries. That is not the same as nobody being online.</span>
+<span class="sd">    """</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">retry_command</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">cmd</span><span class="p">(</span><span class="s2">"list"</span><span class="p">),</span> <span class="n">reply_matches</span><span class="p">(</span><span class="n">_LIST</span><span class="p">),</span> <span class="s2">"list"</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">_LIST</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">reply</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot tell who is online from </span><span class="si">{</span><span class="n">reply</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">return</span> <span class="p">[]</span>
+    <span class="k">return</span> <span class="p">[</span><span class="n">n</span><span class="o">.</span><span class="n">strip</span><span class="p">()</span> <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">","</span><span class="p">)</span> <span class="k">if</span> <span class="n">n</span><span class="o">.</span><span class="n">strip</span><span class="p">()]</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"?"</span><span class="p">]</span></div>
+
+
+
+<span class="n">_SEED</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Seed: \[(-?\d+)\]"</span><span class="p">)</span>
+
+
+<div class="viewcode-block" id="world_seed">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.world_seed">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">world_seed</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read the seed of the world.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The seed that the world was generated from.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        RuntimeError: If no reply to ``seed`` could be read, after several</span>
+<span class="sd">            tries.</span>
+<span class="sd">    """</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">retry_command</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">cmd</span><span class="p">(</span><span class="s2">"seed"</span><span class="p">),</span> <span class="n">reply_matches</span><span class="p">(</span><span class="n">_SEED</span><span class="p">),</span> <span class="s2">"seed"</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">_SEED</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">reply</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">m</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot read the world's seed from </span><span class="si">{</span><span class="n">reply</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span></div>
+
+
+
+<span class="c1"># ---------------------------------------------------------------------- time</span>
+
+
+<div class="viewcode-block" id="gametime">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.gametime">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">gametime</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">int</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Read the game's clock.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The number of ticks that the world has run, or None if the reply</span>
+<span class="sd">        could not be read.</span>
+<span class="sd">    """</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">cmd</span><span class="p">(</span><span class="s2">"time query gametime"</span><span class="p">,</span> <span class="sa">r</span><span class="s2">"\d+ tick"</span><span class="p">)</span>
+    <span class="n">m</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="sa">r</span><span class="s2">"(\d+) tick"</span><span class="p">,</span> <span class="n">reply</span><span class="p">)</span>
+    <span class="k">return</span> <span class="nb">int</span><span class="p">(</span><span class="n">m</span><span class="o">.</span><span class="n">group</span><span class="p">(</span><span class="mi">1</span><span class="p">))</span> <span class="k">if</span> <span class="n">m</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="tick">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.tick">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">tick</span><span class="p">(</span><span class="n">ticks</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">pause</span><span class="p">:</span> <span class="n">Pause</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Let the game run about a number of ticks.</span>
+
+<span class="sd">    With nobody online the server does not tick, so the ticks are sprinted</span>
+<span class="sd">    (``tick sprint``). With a player online the server is ticking for</span>
+<span class="sd">    them, and a sprint would wreck their game, so this waits that long</span>
+<span class="sd">    instead. Use :func:`~mciwb.commands.advance` when the ticks must</span>
+<span class="sd">    really have passed.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ticks: The number of ticks: 20 make a second.</span>
+<span class="sd">        pause: The function that waits a number of seconds. Pass</span>
+<span class="sd">            ``lambda seconds: None`` with a fake client.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">players_online</span><span class="p">():</span>
+        <span class="n">pause</span><span class="p">(</span><span class="n">ticks</span> <span class="o">/</span> <span class="mi">20</span> <span class="o">+</span> <span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tick sprint </span><span class="si">{</span><span class="n">ticks</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">pause</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="mf">0.15</span> <span class="o">+</span> <span class="n">ticks</span> <span class="o">/</span> <span class="mi">100</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span></div>
+
+
+
+<div class="viewcode-block" id="advance">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.advance">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">advance</span><span class="p">(</span><span class="n">ticks</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">pause</span><span class="p">:</span> <span class="n">Pause</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Let the game run at least a number of ticks, and check that it did.</span>
+
+<span class="sd">    The check is by the game's own clock. A ``tick sprint`` returns before</span>
+<span class="sd">    it is done, and a second one sent too soon cuts the first short, so</span>
+<span class="sd">    this sprints at most 150 ticks at a time and waits for each sprint to</span>
+<span class="sd">    end. With a player online, or a clock that cannot be read, it does</span>
+<span class="sd">    what :func:`~mciwb.commands.tick` does.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        ticks: The number of ticks: 20 make a second.</span>
+<span class="sd">        pause: The function that waits a number of seconds. Pass</span>
+<span class="sd">            ``lambda seconds: None`` with a fake client.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        RuntimeError: If the clock has not moved that far after 30</span>
+<span class="sd">            seconds and a tenth of a second for each tick.</span>
+<span class="sd">    """</span>
+    <span class="n">start</span> <span class="o">=</span> <span class="n">gametime</span><span class="p">()</span>
+    <span class="k">if</span> <span class="n">start</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">players_online</span><span class="p">():</span>
+        <span class="n">tick</span><span class="p">(</span><span class="n">ticks</span><span class="p">,</span> <span class="n">pause</span><span class="p">)</span>
+        <span class="k">return</span>
+    <span class="n">deadline</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">+</span> <span class="mi">30</span> <span class="o">+</span> <span class="n">ticks</span> <span class="o">/</span> <span class="mi">10</span>
+    <span class="k">while</span> <span class="p">(</span><span class="n">left</span> <span class="o">:=</span> <span class="n">start</span> <span class="o">+</span> <span class="n">ticks</span> <span class="o">-</span> <span class="p">(</span><span class="n">gametime</span><span class="p">()</span> <span class="ow">or</span> <span class="mi">0</span><span class="p">))</span> <span class="o">&gt;</span> <span class="mi">0</span><span class="p">:</span>
+        <span class="k">if</span> <span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span> <span class="o">&gt;</span> <span class="n">deadline</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"the game did not advance </span><span class="si">{</span><span class="n">ticks</span><span class="si">}</span><span class="s2"> ticks"</span><span class="p">)</span>
+        <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"tick sprint </span><span class="si">{</span><span class="nb">min</span><span class="p">(</span><span class="n">left</span><span class="p">,</span><span class="w"> </span><span class="mi">150</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">200</span><span class="p">):</span>
+            <span class="n">pause</span><span class="p">(</span><span class="mf">0.05</span><span class="p">)</span>
+            <span class="k">if</span> <span class="s2">"sprinting"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">(</span><span class="s2">"tick query"</span><span class="p">,</span> <span class="s2">"game is|The game"</span><span class="p">):</span>
+                <span class="k">break</span></div>
+
+
+
+<span class="c1"># ----------------------------------------------------------------- forceload</span>
+
+
+<div class="viewcode-block" id="chunk_pieces">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.chunk_pieces">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">chunk_pieces</span><span class="p">(</span>
+    <span class="n">x1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">limit</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="n">FORCELOAD_LIMIT</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Split a box of blocks into boxes of whole chunks, each small enough</span>
+<span class="sd">    for one ``forceload`` command.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x1: The lowest x of the box.</span>
+<span class="sd">        z1: The lowest z of the box.</span>
+<span class="sd">        x2: The highest x of the box.</span>
+<span class="sd">        z2: The highest z of the box.</span>
+<span class="sd">        limit: The most chunks in a piece.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The pieces, each as (x1, z1, x2, z2) in blocks, on chunk</span>
+<span class="sd">        boundaries. Together they cover every chunk that the box touches.</span>
+
+<span class="sd">    &gt;&gt;&gt; from mciwb.commands import chunk_pieces</span>
+<span class="sd">    &gt;&gt;&gt; chunk_pieces(0, 0, 40, 20)</span>
+<span class="sd">    [(0, 0, 47, 31)]</span>
+<span class="sd">    &gt;&gt;&gt; chunk_pieces(0, 0, 40, 20, limit=4)</span>
+<span class="sd">    [(0, 0, 47, 15), (0, 16, 47, 31)]</span>
+<span class="sd">    """</span>
+    <span class="n">cx1</span><span class="p">,</span> <span class="n">cx2</span><span class="p">,</span> <span class="n">cz1</span><span class="p">,</span> <span class="n">cz2</span> <span class="o">=</span> <span class="n">x1</span> <span class="o">//</span> <span class="mi">16</span><span class="p">,</span> <span class="n">x2</span> <span class="o">//</span> <span class="mi">16</span><span class="p">,</span> <span class="n">z1</span> <span class="o">//</span> <span class="mi">16</span><span class="p">,</span> <span class="n">z2</span> <span class="o">//</span> <span class="mi">16</span>
+    <span class="n">columns</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">cx2</span> <span class="o">-</span> <span class="n">cx1</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">limit</span><span class="p">)</span>
+    <span class="n">rows</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">limit</span> <span class="o">//</span> <span class="n">columns</span><span class="p">)</span>
+    <span class="n">pieces</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">cx</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cx1</span><span class="p">,</span> <span class="n">cx2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">columns</span><span class="p">):</span>
+        <span class="k">for</span> <span class="n">cz</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">cz1</span><span class="p">,</span> <span class="n">cz2</span> <span class="o">+</span> <span class="mi">1</span><span class="p">,</span> <span class="n">rows</span><span class="p">):</span>
+            <span class="n">ex</span><span class="p">,</span> <span class="n">ez</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">cx</span> <span class="o">+</span> <span class="n">columns</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cx2</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">cz</span> <span class="o">+</span> <span class="n">rows</span> <span class="o">-</span> <span class="mi">1</span><span class="p">,</span> <span class="n">cz2</span><span class="p">)</span>
+            <span class="n">pieces</span><span class="o">.</span><span class="n">append</span><span class="p">((</span><span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span><span class="p">,</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span><span class="p">,</span> <span class="n">ex</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">,</span> <span class="n">ez</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">))</span>
+    <span class="k">return</span> <span class="n">pieces</span></div>
+
+
+
+<div class="viewcode-block" id="unloaded">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.unloaded">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">unloaded</span><span class="p">(</span><span class="n">points</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Find which of some places are in chunks that are not loaded.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        points: The places, each as (x, z).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        Those of *points* whose chunk has no blocks loaded, so that a</span>
+<span class="sd">        block command there would do nothing.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">points</span>
+        <span class="k">if</span> <span class="s2">"not loaded"</span> <span class="ow">in</span> <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"execute if block </span><span class="si">{</span><span class="n">x</span><span class="si">}</span><span class="s2"> 0 </span><span class="si">{</span><span class="n">z</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">_AIR</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="forceload">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.forceload">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">forceload</span><span class="p">(</span>
+    <span class="n">x1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">pause</span><span class="p">:</span> <span class="n">Pause</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">sleep</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Forceload a box of blocks, and wait until its chunks have their blocks.</span>
+
+<span class="sd">    ``forceload add`` only asks for the chunks, and a build is faster than</span>
+<span class="sd">    the loading: a block command sent too soon does nothing. So this</span>
+<span class="sd">    looks at the corners, the middle of each edge and the centre of the</span>
+<span class="sd">    box until all are loaded, then lets the game run a second so that the</span>
+<span class="sd">    chunks' entities are in too. (``execute if loaded`` does not serve</span>
+<span class="sd">    for this: a server with nobody online does not tick, and never calls</span>
+<span class="sd">    a chunk fully loaded.)</span>
+
+<span class="sd">    The chunks stay loaded until :func:`~mciwb.commands.unforceload`, or</span>
+<span class="sd">    ``forceload remove``, releases them.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x1: The lowest x of the box.</span>
+<span class="sd">        z1: The lowest z of the box.</span>
+<span class="sd">        x2: The highest x of the box.</span>
+<span class="sd">        z2: The highest z of the box.</span>
+<span class="sd">        pause: The function that waits a number of seconds. Pass</span>
+<span class="sd">            ``lambda seconds: None`` with a fake client.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The server's reply to each ``forceload add`` command: one for</span>
+<span class="sd">        each of the box's :func:`~mciwb.commands.chunk_pieces`.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        RuntimeError: If the box is still not loaded after a minute.</span>
+<span class="sd">    """</span>
+    <span class="n">replies</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forceload add </span><span class="si">{</span><span class="n">px1</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pz1</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">px2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pz2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">px1</span><span class="p">,</span> <span class="n">pz1</span><span class="p">,</span> <span class="n">px2</span><span class="p">,</span> <span class="n">pz2</span> <span class="ow">in</span> <span class="n">chunk_pieces</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">z2</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="n">probes</span> <span class="o">=</span> <span class="p">[</span>
+        <span class="p">(</span><span class="n">x</span><span class="p">,</span> <span class="n">z</span><span class="p">)</span> <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="p">(</span><span class="n">x1</span> <span class="o">+</span> <span class="n">x2</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">x2</span><span class="p">)</span> <span class="k">for</span> <span class="n">z</span> <span class="ow">in</span> <span class="p">(</span><span class="n">z1</span><span class="p">,</span> <span class="p">(</span><span class="n">z1</span> <span class="o">+</span> <span class="n">z2</span><span class="p">)</span> <span class="o">//</span> <span class="mi">2</span><span class="p">,</span> <span class="n">z2</span><span class="p">)</span>
+    <span class="p">]</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">120</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">unloaded</span><span class="p">(</span><span class="n">probes</span><span class="p">):</span>
+            <span class="k">break</span>
+        <span class="n">pause</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+    <span class="k">else</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"the box </span><span class="si">{</span><span class="n">x1</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">z1</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">x2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">z2</span><span class="si">}</span><span class="s2"> is still not loaded after a minute: "</span>
+            <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">replies</span><span class="si">}</span><span class="s2">"</span>
+        <span class="p">)</span>
+    <span class="n">tick</span><span class="p">(</span><span class="mi">20</span><span class="p">,</span> <span class="n">pause</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">replies</span></div>
+
+
+
+<div class="viewcode-block" id="unforceload">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.unforceload">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">unforceload</span><span class="p">(</span><span class="n">x1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z1</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">x2</span><span class="p">:</span> <span class="nb">int</span><span class="p">,</span> <span class="n">z2</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Release the forceloaded chunks of a box of blocks.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        x1: The lowest x of the box.</span>
+<span class="sd">        z1: The lowest z of the box.</span>
+<span class="sd">        x2: The highest x of the box.</span>
+<span class="sd">        z2: The highest z of the box.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The server's reply to each ``forceload remove`` command.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forceload remove </span><span class="si">{</span><span class="n">px1</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pz1</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">px2</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">pz2</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">px1</span><span class="p">,</span> <span class="n">pz1</span><span class="p">,</span> <span class="n">px2</span><span class="p">,</span> <span class="n">pz2</span> <span class="ow">in</span> <span class="n">chunk_pieces</span><span class="p">(</span><span class="n">x1</span><span class="p">,</span> <span class="n">z1</span><span class="p">,</span> <span class="n">x2</span><span class="p">,</span> <span class="n">z2</span><span class="p">)</span>
+    <span class="p">]</span></div>
+
+
+
+<span class="n">_FORCELOADED</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span>
+    <span class="sa">r</span><span class="s2">"(No|A|\d+) force loaded chunks? (was|were) found in minecraft:overworld"</span>
+    <span class="sa">r</span><span class="s2">"( at: [-\d\[\], ]+)?"</span>
+<span class="p">)</span>
+
+
+<div class="viewcode-block" id="forceloaded">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.forceloaded">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">forceloaded</span><span class="p">(</span><span class="n">asks</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">1</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    List the forceloaded chunks of the overworld.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        asks: How many times to ask. A chunk in any of the replies</span>
+<span class="sd">            counts. Ask twice where a chunk that is missed would be</span>
+<span class="sd">            costly, as another RCON client can spoil a reply.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The chunks, each as (chunk x, chunk z): a block's chunk is its x</span>
+<span class="sd">        and z divided by 16, rounded down.</span>
+<span class="sd">    """</span>
+    <span class="n">found</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
+    <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">asks</span><span class="p">):</span>
+        <span class="n">reply</span> <span class="o">=</span> <span class="n">retry_command</span><span class="p">(</span>
+            <span class="k">lambda</span><span class="p">:</span> <span class="n">cmd</span><span class="p">(</span><span class="s2">"forceload query"</span><span class="p">),</span>
+            <span class="n">reply_matches</span><span class="p">(</span><span class="n">_FORCELOADED</span><span class="p">),</span>
+            <span class="s2">"forceload query"</span><span class="p">,</span>
+        <span class="p">)</span>
+        <span class="n">found</span> <span class="o">|=</span> <span class="p">{</span>
+            <span class="p">(</span><span class="nb">int</span><span class="p">(</span><span class="n">x</span><span class="p">),</span> <span class="nb">int</span><span class="p">(</span><span class="n">z</span><span class="p">))</span> <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[(-?\d+), (-?\d+)\]"</span><span class="p">,</span> <span class="n">reply</span><span class="p">)</span>
+        <span class="p">}</span>
+    <span class="k">return</span> <span class="n">found</span></div>
+
+
+
+<div class="viewcode-block" id="forceloaded_while">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.forceloaded_while">[docs]</a>
+<span class="nd">@contextmanager</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">forceloaded_while</span><span class="p">(</span>
+    <span class="n">chunks</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]],</span> <span class="n">pause</span><span class="p">:</span> <span class="n">Pause</span> <span class="o">=</span> <span class="n">time</span><span class="o">.</span><span class="n">sleep</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Iterator</span><span class="p">[</span><span class="kc">None</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Forceload some chunks for as long as a ``with`` block runs.</span>
+
+<span class="sd">    On the way in, the chunks are forceloaded and waited for, as</span>
+<span class="sd">    :func:`~mciwb.commands.forceload` does. On the way out, those that</span>
+<span class="sd">    were not forceloaded before are released, and only those, even if the</span>
+<span class="sd">    block raised an exception.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        chunks: The chunks, each as (chunk x, chunk z).</span>
+<span class="sd">        pause: The function that waits a number of seconds. Pass</span>
+<span class="sd">            ``lambda seconds: None`` with a fake client.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        RuntimeError: If a chunk has not loaded after a minute.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import commands</span>
+
+<span class="sd">        with commands.forceloaded_while({(10, 4), (10, 5)}):</span>
+<span class="sd">            commands.setblock((165, 70, 70), "minecraft:lantern")</span>
+<span class="sd">    """</span>
+    <span class="n">chunks</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="n">chunks</span><span class="p">)</span>
+    <span class="c1"># asked twice: a chunk missed in a spoiled reply would be released</span>
+    <span class="c1"># below as if it had been added here</span>
+    <span class="n">added</span> <span class="o">=</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">chunks</span> <span class="o">-</span> <span class="n">forceloaded</span><span class="p">(</span><span class="n">asks</span><span class="o">=</span><span class="mi">2</span><span class="p">))</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cz</span> <span class="ow">in</span> <span class="n">added</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forceload add </span><span class="si">{</span><span class="n">cx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">cz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cz</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">chunks</span><span class="p">):</span>
+            <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="mi">120</span><span class="p">):</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">unloaded</span><span class="p">([(</span><span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span><span class="p">,</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span><span class="p">)]):</span>
+                    <span class="k">break</span>
+                <span class="n">pause</span><span class="p">(</span><span class="mf">0.5</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="ne">RuntimeError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"chunk </span><span class="si">{</span><span class="n">cx</span><span class="si">}</span><span class="s2">, </span><span class="si">{</span><span class="n">cz</span><span class="si">}</span><span class="s2"> did not load"</span><span class="p">)</span>
+        <span class="n">advance</span><span class="p">(</span><span class="mi">10</span><span class="p">,</span> <span class="n">pause</span><span class="p">)</span>  <span class="c1"># their entities too</span>
+        <span class="k">yield</span>
+    <span class="k">finally</span><span class="p">:</span>
+        <span class="k">for</span> <span class="n">cx</span><span class="p">,</span> <span class="n">cz</span> <span class="ow">in</span> <span class="n">added</span><span class="p">:</span>
+            <span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"forceload remove </span><span class="si">{</span><span class="n">cx</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">cz</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="mi">16</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span></div>
+
+
+
+<span class="c1"># --------------------------------------------------------------------- cells</span>
+
+
+<div class="viewcode-block" id="runs">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.runs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">runs</span><span class="p">(</span><span class="n">cells</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Cell</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Box</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Turn a set of cells into rows along x.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cells: The cells, each as (x, y, z).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The (first cell, last cell) of each unbroken row, sorted by y,</span>
+<span class="sd">        then z, then x. Each is a box for one ``fill`` command.</span>
+
+<span class="sd">    &gt;&gt;&gt; from mciwb.commands import runs</span>
+<span class="sd">    &gt;&gt;&gt; runs({(0, 0, 0), (1, 0, 0), (3, 0, 0)})</span>
+<span class="sd">    [((0, 0, 0), (1, 0, 0)), ((3, 0, 0), (3, 0, 0))]</span>
+<span class="sd">    """</span>
+    <span class="n">out</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="n">rows</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">for</span> <span class="n">x</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span> <span class="ow">in</span> <span class="n">cells</span><span class="p">:</span>
+        <span class="n">rows</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="p">[])</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">x</span><span class="p">)</span>
+    <span class="k">for</span> <span class="p">(</span><span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="n">xs</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">rows</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
+        <span class="n">xs</span><span class="o">.</span><span class="n">sort</span><span class="p">()</span>
+        <span class="n">start</span> <span class="o">=</span> <span class="n">prev</span> <span class="o">=</span> <span class="n">xs</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span>
+        <span class="k">for</span> <span class="n">x</span> <span class="ow">in</span> <span class="n">xs</span><span class="p">[</span><span class="mi">1</span><span class="p">:]:</span>
+            <span class="k">if</span> <span class="n">x</span> <span class="o">!=</span> <span class="n">prev</span> <span class="o">+</span> <span class="mi">1</span><span class="p">:</span>
+                <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(((</span><span class="n">start</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="p">(</span><span class="n">prev</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)))</span>
+                <span class="n">start</span> <span class="o">=</span> <span class="n">x</span>
+            <span class="n">prev</span> <span class="o">=</span> <span class="n">x</span>
+        <span class="n">out</span><span class="o">.</span><span class="n">append</span><span class="p">(((</span><span class="n">start</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">),</span> <span class="p">(</span><span class="n">prev</span><span class="p">,</span> <span class="n">y</span><span class="p">,</span> <span class="n">z</span><span class="p">)))</span>
+    <span class="k">return</span> <span class="n">out</span></div>
+
+
+
+<div class="viewcode-block" id="boxes">
+<a class="viewcode-back" href="../../reference/api/commands.html#mciwb.commands.boxes">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">boxes</span><span class="p">(</span><span class="n">cells</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="n">Cell</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Box</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Turn a set of cells into boxes.</span>
+
+<span class="sd">    The rows of :func:`~mciwb.commands.runs` are joined across z and then</span>
+<span class="sd">    up y where they match. No box holds more than</span>
+<span class="sd">    :data:`~mciwb.datapack.MAX_FILL` blocks, so each is a box for one</span>
+<span class="sd">    ``fill`` command. For anything box-like there are far fewer boxes</span>
+<span class="sd">    than rows.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        cells: The cells, each as (x, y, z).</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The (low corner, high corner) of each box, sorted.</span>
+
+<span class="sd">    &gt;&gt;&gt; from mciwb.commands import boxes</span>
+<span class="sd">    &gt;&gt;&gt; boxes({(x, y, z) for x in range(4) for y in range(2) for z in range(3)})</span>
+<span class="sd">    [((0, 0, 0), (3, 1, 2))]</span>
+<span class="sd">    """</span>
+    <span class="n">merged</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="n">Box</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">for</span> <span class="n">axis</span> <span class="ow">in</span> <span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+        <span class="n">flat</span> <span class="o">=</span> <span class="n">merged</span> <span class="k">if</span> <span class="n">axis</span> <span class="o">==</span> <span class="mi">1</span> <span class="k">else</span> <span class="n">runs</span><span class="p">(</span><span class="n">cells</span><span class="p">)</span>
+        <span class="n">merged</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="n">open_</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">,</span> <span class="n">Box</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="k">for</span> <span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">flat</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">r</span><span class="p">:</span> <span class="p">(</span><span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">][</span><span class="n">axis</span><span class="p">],</span> <span class="n">r</span><span class="p">[</span><span class="mi">0</span><span class="p">])):</span>
+            <span class="c1"># the part of a box that must match for two to join along axis</span>
+            <span class="n">key</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="n">v</span> <span class="k">for</span> <span class="n">i</span><span class="p">,</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">a</span> <span class="o">+</span> <span class="n">b</span><span class="p">)</span> <span class="k">if</span> <span class="n">i</span> <span class="o">%</span> <span class="mi">3</span> <span class="o">!=</span> <span class="n">axis</span><span class="p">)</span>
+            <span class="n">last</span> <span class="o">=</span> <span class="n">open_</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">)</span>
+            <span class="k">if</span> <span class="p">(</span>
+                <span class="n">last</span>
+                <span class="ow">and</span> <span class="n">last</span><span class="p">[</span><span class="mi">1</span><span class="p">][</span><span class="n">axis</span><span class="p">]</span> <span class="o">==</span> <span class="n">a</span><span class="p">[</span><span class="n">axis</span><span class="p">]</span> <span class="o">-</span> <span class="mi">1</span>
+                <span class="ow">and</span> <span class="n">fill_volume</span><span class="p">(</span><span class="n">last</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">)</span> <span class="o">&lt;=</span> <span class="n">MAX_FILL</span>
+            <span class="p">):</span>
+                <span class="n">open_</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">last</span><span class="p">[</span><span class="mi">0</span><span class="p">],</span> <span class="n">b</span><span class="p">)</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">last</span><span class="p">:</span>
+                    <span class="n">merged</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">last</span><span class="p">)</span>
+                <span class="n">open_</span><span class="p">[</span><span class="n">key</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+        <span class="n">merged</span> <span class="o">+=</span> <span class="n">open_</span><span class="o">.</span><span class="n">values</span><span class="p">()</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">merged</span><span class="p">)</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
