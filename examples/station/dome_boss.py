@@ -83,6 +83,17 @@ with three blocks between them, the plates land on open floor).
   pavilion) the pair cannot be hurt, and after ``mend`` they mend about
   two points a second. The high level, where the ravager cannot follow,
   is steamed seven seconds in fourteen once a player has been up for five.
+- *No hiding from him on another level* (``leap/``). Every two seconds
+  his place is looked at (Old Grinder's while he rides). If he has not
+  moved a block in four seconds while there are players in the arena and
+  none on his level, he is stuck: a roar, a burst of smoke, and he lands
+  (a teleport) on the level of the nearest player, at the nearest landing
+  pad to them that is not within four blocks of them (``LEAP_PADS``:
+  a few on each level, proved by ``leap_problems``), facing them. To the
+  floor and the gallery Old Grinder leaps under him. The high level is
+  not for a ravager: he leaps off its back and fights on on foot, and
+  Old Grinder stays below. Ten seconds pass before he leaps again. No pad
+  is in the pavilion, and nobody there is leapt at.
 - *The dead respawn in the antechamber*: the core's respawn point for
   this dome is its entrance spot, in the pavilion, which no mob stays in
   (``fence``: the ravager is put back at ``back``, carrying its rider).
@@ -172,7 +183,9 @@ shut, phase 1 still); ``live`` 1
 once the room is set up; ``out`` the lamps of the way out lit; ``lmp<x>``
 and ``was<x>`` the lamps of a gauge now and a step ago; ``an`` the ticks
 of the breach, ``open`` the casing (above), ``mus`` the steps of the
-music, ``fin`` the steps of the ending. From the
+music, ``fin`` the steps of the ending; ``still`` the looks the Master
+has not moved for, ``cool`` the looks before he may leap again, ``foot``
+1 once he has leapt off Old Grinder. From the
 level in force when an untouched room is first entered (``scaled``):
 ``rate``, ``drain``, ``cnt``, ``hp``, ``mend``, ``steam``.
 
@@ -230,8 +243,9 @@ needs clear at foot and head height with the firebox shut and open, the
 gauges and telltales in sight from where they are needed, the casing
 as it opens in no block of the room, each hatch a place an automaton can
 stand in and walk from to its level's main and no gap in a rail
-(``hatch_problems``), and the fire door's lever, which is no block of the
-room as built, fit to stand where it comes up (``fire_problems``). The
+(``hatch_problems``), the fire door's lever, which is no block of the
+room as built, fit to stand where it comes up (``fire_problems``), and
+the Master's landing pads (``leap_problems``). The
 pavilion stands between the entrance spot and the outgoing door's window
 on purpose (``domes.allow``, below): it is the antechamber.
 """
@@ -292,7 +306,10 @@ OBJ = game.OBJ
 # 6. ``effect give`` of Resistance 5 and of Regeneration takes on both, and
 #    a teleport of the ravager carries its rider (the pavilion's fence);
 # 7. the steam's ``damage`` and the Darkness effect on a player;
-# 8. the pair passes the firebox's doorway (5 wide, 5 high).
+# 8. the pair passes the firebox's doorway (5 wide, 5 high);
+# 9. (the leap) ``execute on vehicle`` finds the ravager under the Master,
+#    a teleport of the ravager to a pad carries him, and a teleport of the
+#    Master by himself takes him off it: the check reads all three.
 #
 # Should the ravager stop biting under the husk, ``RIDER_MOB`` (below) set to
 # the vindicator is the pair the rig proved, at the cost of the armour.
@@ -383,6 +400,15 @@ PLATE_LANDS = (
 MUSIC, MUSIC_STEPS = "minecraft:music.dragon", 700
 VENT_AFTER, VENT_CYCLE, VENT_WARN, VENT_BLOW = 10, 28, 6, 14  # steps
 ESCORT_FROM = 110  # ``#diff.health`` from which the Master has an escort
+#: the Master's leap: the steps between looks at where he is, the looks he
+#: has not moved (by ``LEAP_MOVED`` blocks) before he is stuck, the looks
+#: before he may leap again, and how near a player a pad is not used
+LEAP_EVERY, LEAP_STILL, LEAP_COOL = 4, 2, 5
+LEAP_MOVED, LEAP_CLEAR = 1, 4
+#: what must be clear at a pad, by level: cells each way from its middle,
+#: and cells up. On the floor and the gallery it is Old Grinder who lands,
+#: the Master on his back; on the high level the Master alone
+LEAP_ROOM = ((1, 5), (1, 5), (0, 3))
 DARK = 4  # seconds of the Darkness effect when the mains shut: gone by the blow
 #: what the floor's lanterns become while the Master is about: a dim lamp
 #: (light 8, where a sea lantern gives 15)
@@ -442,6 +468,10 @@ LEVEL_TAG = "st.b7.lv"  # and the level they are on: ``st.b7.lv0`` the floor, ..
 AIM_TAG = "st.b7.aim"  # an automaton to be re-aimed, while ``pour/aim`` runs
 FIRE_TAG = "st.b7.fire"  # the label of the fire door's lever
 BOSS, RAVAGER, RIDER = "st.b7.boss", "st.b7.rav", "st.b7.rider"
+LEAP_TAG = "st.b7.leap"  # the leap's markers: the pads, and where he last was
+PAD_TAG, WAS_TAG = "st.b7.pad", "st.b7.was"  # (``st.b7.pad0``: a pad of the floor)
+LEAD_TAG = "st.b7.lead"  # who is watched and leaps: Old Grinder while ridden
+MARK_TAG = "st.b7.mark"  # the player he leaps at
 #: the governor's turn a tick, in degrees: the speeds the pack uses
 SPEEDS = (2, 4, 6, 9, 12, 16, 24)
 
@@ -472,6 +502,13 @@ UPPER_HATCHES = ((13, -17, 1), (5, 5, 2))
 #: the hatches' round, by their place in ``Room.hatches``: the upper ones
 #: come up twice in it, the floor's once
 HATCH_ROUND = (0, 4, 1, 5, 2, 4, 3, 5)
+#: where the Master lands when he leaps, by level: forward, right
+#: (``leap_problems``)
+LEAP_PADS = (
+    ((-13, 0), (0, -16), (16, 0), (10, 16)),
+    ((-16, 15), (-16, -15), (-6, 21), (21, 0), (10, -19)),
+    ((-6, 0), (-15, 0), (5, 14), (5, -14), (11, 0)),
+)
 FIRE_POST_F = -17  # the fire door's lever: its post, on the centre line
 FIRE_SIGN = ("FIRE DOOR", "Pull to vent", "the firebox.")
 FIRE_SIGN_R = 1  # its sign, standing on the floor beside the lever
@@ -568,6 +605,7 @@ class Room:
     hatches: tuple[Cell, ...]
     hatch_levels: tuple[int, ...]
     levels: tuple[tuple[Cell, Cell], ...]
+    pads: tuple[tuple[Cell, ...], ...]  # the Master's landing pads, by level
     #: the fire door's lever (there from the third main shut until it is
     #: pulled): its post, its sign, where a player stands to pull it
     fire_post: fittings.Post
@@ -873,6 +911,10 @@ def room(dome: Dome) -> Room:
         levels=tuple(
             (fr.at(-reach, -reach, lo), fr.at(reach, reach, hi or reach))
             for lo, hi in LEVELS
+        ),
+        pads=tuple(
+            tuple(fr.at(f, r, max(1, LEVELS[level][0])) for f, r in pads)
+            for level, pads in enumerate(LEAP_PADS)
         ),
         fire_post=(post := _fire_post(fr)),
         fire_sign=next(c for c, b in post.attached.items() if "sign" in b),
@@ -1468,6 +1510,80 @@ def hatch_problems(dome: Dome) -> list[str]:
     return problems
 
 
+def pad_cells(cell: Cell, level: int) -> tuple[set[Cell], set[Cell]]:
+    """what a landing pad takes: the cells of its floor (feet), and all the
+    cells that must be clear over them (``LEAP_ROOM``)"""
+    x, y, z = cell
+    half, tall = LEAP_ROOM[level]
+    span = range(-half, half + 1)
+    feet = {(x + dx, y, z + dz) for dx in span for dz in span}
+    return feet, {_up(c, h) for c in feet for h in range(tall)}
+
+
+def leap_pad(dome: Dome, level: int, at: tuple[float, float, float]) -> Cell:
+    """the pad the Master leaps to for a player at ``at`` on a level, as
+    the function ``leap/try`` picks it: the nearest that is not within
+    ``LEAP_CLEAR`` of them"""
+
+    def far(pad: Cell) -> float:
+        return math.dist(at, (pad[0] + 0.5, pad[1], pad[2] + 0.5))
+
+    return min((p for p in room(dome).pads[level] if far(p) >= LEAP_CLEAR), key=far)
+
+
+def leap_problems(dome: Dome) -> list[str]:
+    """each of the Master's landing pads is a place he (on the floor and
+    the gallery: Old Grinder under him) can land and go on from, and no
+    trap, with the firebox open as it is when he leaps: all its cells
+    (``pad_cells``) inside the dome and clear, so in no wall, rail or
+    deck, with a block or the floor under every one; on its level, out of
+    the pavilion, out of the porch and the firebox and off every main's
+    deck; walked to from the entrance, and its level's main from it; and
+    with him standing on it every walk of the room still clear, so that he
+    shuts nobody in. Every level has at least two, each more than twice
+    ``LEAP_CLEAR`` from the next: wherever a player stands, one is not on
+    top of them"""
+    place = room(dome)
+    b = room_blocks(dome, open_doors=True)
+    solid, blocked = _walkable(b)
+    cells = domes.dome_cells(dome)
+    full = set(b.everything()) | b.moving | blocked
+    from_door = rooms.reach(dome, domes.entrance(dome)[:3], solid, blocked)
+    targets = walks(dome) | {"the firebox": place.spot}
+    kept = (place.fence, place.porch, place.firebox, *(m.deck for m in place.mains))
+    problems = []
+    if len(place.pads) != len(LEVELS):
+        problems.append("not every level has landing pads")
+    for level, pads in enumerate(place.pads):
+        main = place.mains[level]
+        if len(pads) < 2:
+            problems.append(f"level {level} has fewer than two landing pads")
+        for i, cell in enumerate(pads):
+            what = f"the landing pad at {cell}"
+            feet, room_ = pad_cells(cell, level)
+            if any(math.dist(cell, other) <= 2 * LEAP_CLEAR for other in pads[:i]):
+                problems.append(f"{what} is too near another of level {level}")
+            if not room_ <= cells.interior or room_ & full:
+                problems.append(f"{what} is not clear to land on")
+            if any(_up(c, -1) not in cells.floor | set(b.solid) for c in feet):
+                problems.append(f"{what} has not a floor under all of it")
+            if not _in_box(cell, place.levels[level]) or cell[1] != main.stand[1]:
+                problems.append(f"{what} is not on level {level}")
+            if any(_in_box(c, box) for c in room_ for box in kept):
+                problems.append(
+                    f"{what} is in the pavilion, the Engine's doorway or a main's deck"
+                )
+            if cell not in from_door:
+                problems.append(f"{what} is not walked to from the entrance")
+            if main.stand not in rooms.reach(dome, cell, solid, blocked):
+                problems.append(f"no walk from {what} to main {main.name}'s deck")
+            problems += [
+                f"the Master on {what}: {p}"
+                for p in rooms.walk_problems(dome, solid, targets, blocked | feet)
+            ]
+    return problems
+
+
 def fire_problems(dome: Dome) -> list[str]:
     """the fire door's lever, as it stands from the third main shut until
     it is pulled: in no block of the room and inside the dome, an input on
@@ -1560,8 +1676,9 @@ def room_problems(dome: Dome) -> list[str]:
     cell inside the dome and off the cells the tunnels reserve, the relaid
     floor in the floor, the inputs on gold with a sign and nothing beside
     them that redstone would work, the walks clear, what must be seen in
-    sight, the hatches fit for automatons, and the fire door's lever (which
-    is no block of the room as built) fit to stand where it comes up"""
+    sight, the hatches fit for automatons, the fire door's lever (which
+    is no block of the room as built) fit to stand where it comes up, and
+    the Master's landing pads fit to land on"""
     try:
         b = room_blocks(dome)
     except ValueError as e:
@@ -1577,6 +1694,7 @@ def room_problems(dome: Dome) -> list[str]:
     if lost := set(b.floor) & lights:
         problems.append(f"{len(lost)} of the floor's lanterns are relaid")
     problems += casing_problems(dome) + hatch_problems(dome) + fire_problems(dome)
+    problems += leap_problems(dome)
     return problems + walk_problems(dome) + sight_problems(dome)
 
 

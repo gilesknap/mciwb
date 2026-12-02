@@ -1327,3 +1327,45 @@ assert "$(yes) of $(need), $(left) s" in f["vote/show_all"][0]
 assert "function station:vote/show" in f["vote/second"]
 """
     )
+
+
+def test_station_master_leap():
+    run(
+        """
+import dataclasses
+
+import build_station as B
+import dome_boss as E
+import station_layout as L
+
+dome = L.DOMES[E.INDEX]
+place = E.room(dome)
+fr = place.frame
+assert E.leap_problems(dome) == []
+# wherever a player stands on a level, a pad of it is not on top of them
+for level, pads in enumerate(place.pads):
+    assert len(pads) >= 2
+    for pad in pads:
+        there = E.leap_pad(dome, level, (pad[0] + 0.5, pad[1], pad[2] + 0.5))
+        assert there in pads and there != pad
+# the proof finds a pad in the pavilion, in the Engine, on a main's deck,
+# in a rail, in a wall of the dome and one that shuts a main in
+proved = E.room
+for level, f, r, fault in (
+    (0, E.PAV_F[0] + 4, 0, "in the pavilion"),
+    (0, 0, 0, "not clear to land on"),
+    (1, 0, -22, "main's deck"),
+    (1, 0, 19, "not a floor under all of it"),
+    (2, dome.radius, 0, "not clear to land on"),
+    (2, 18, 0, "no walk from the entrance to main C"),
+):
+    cell = fr.at(f, r, max(1, E.LEVELS[level][0]))
+    pads = tuple(
+        (cell, *ps[1:]) if n == level else ps for n, ps in enumerate(place.pads)
+    )
+    E.room = lambda dome, pads=pads: dataclasses.replace(place, pads=pads)
+    problems = E.leap_problems(dome)
+    assert any(fault in p for p in problems), (fault, problems)
+E.room = proved
+"""
+    )
