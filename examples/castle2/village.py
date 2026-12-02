@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import castle2_layout as C
 import castle_lib as L
+import heraldry
 from castle2_layout import LANES, MARKET_CROSS, SQUARE, V
 from house import House, medieval_house
 
@@ -102,6 +103,7 @@ def village() -> str:
     clear_lots()
     lanes_and_square()
     market_cross()
+    heraldry.guilds()
     built = houses()
     relight()
     return f"{len(built)} houses"

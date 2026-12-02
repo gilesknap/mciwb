@@ -67,6 +67,7 @@ from castle_layout import (  # noqa: E402, F401  (re-exported for castle2's modu
     OPPOSITE,
     ORIGIN,
     PATHS,
+    ROOFED_TOWERS,
     SEATS,
     SMITHY,
     SPAWN,
@@ -74,12 +75,15 @@ from castle_layout import (  # noqa: E402, F401  (re-exported for castle2's modu
     SUMMONED,
     TAG,
     TELEPORTS,
+    TOWER_DOORS,
     TOWER_LEVELS,
+    TOWER_STYLE,
     UD,
     VAULT_Y,
     WALL_H,
     WELL,
     WELL_GATE,
+    XG,
     YU,
     ZS,
     V,
@@ -95,6 +99,136 @@ def __getattr__(name: str):
         return getattr(castle_layout, name)
     except AttributeError:
         raise AttributeError(f"module 'castle2_layout' has no {name!r}") from None
+
+
+# ---------------------------------------------------------------- heraldry
+def banner_nbt(patterns: list[tuple[str, str]]) -> str:
+    """a banner's NBT from its patterns, [(pattern, colour) ...], the first
+    the lowest layer: e.g. [("rhombus", "yellow")]"""
+    layers = ",".join(f'{{color:"{c}",pattern:"minecraft:{p}"}}' for p, c in patterns)
+    return f"{{patterns:[{layers}]}}"
+
+
+# the castle's arms: on its own colour (BANNER, cyan) a golden lozenge.
+# Every banner of that colour that castle's stages and castle2's fly or
+# hang bears them (castle_lib.wall_banner, round_tower's arms): the
+# gatehouse's, the keep's front's, the walls', the towers' pennants, the
+# great hall's. The second colour (BANNER2, blue) stays plain: the
+# garrison's
+ARMS_PATTERNS = [("rhombus", "yellow")]
+castle_layout.ARMS[BANNER] = banner_nbt(ARMS_PATTERNS)
+# the arms either side of the keep's great door (local), facing south
+KEEP_ARMS = [(XG - 5, YU + 7, KEEP[3] + 1), (XG + 5, YU + 7, KEEP[3] + 1)]
+
+# ---- the towers: each kind a family (castle_layout.TOWER_STYLE, keyword
+# arguments of castle_lib.round_tower over what castle's stages pass).
+# Roofs of slate (the corners, the keep), timber shingles (the mid-wall
+# towers), red tile (the gate), copper (the keep's lantern, waxed: it
+# stays as it is; the alchemist's is castle's, oxidized already).
+# A tower with battlements keeps them, and its top stays a walk: its roof
+# is a canopy on the merlons. A banner here is the one the roof flies
+SLATE_ROOF = "minecraft:deepslate_tiles"
+SHINGLE = "minecraft:spruce_planks"
+ROOF_TILE = "minecraft:terracotta"
+COPPER = "minecraft:waxed_weathered_copper"
+LANTERN_RISE = 6  # the keep's lantern tower stands this much taller
+for _name in castle_layout.BAILEY_TOWERS:
+    if "corner" in _name:
+        # the bailey's corners: slate, as the upper ward's, and the arms
+        TOWER_STYLE[_name] = {
+            "canopy": SLATE_ROOF,
+            "band": SLATE_ROOF,
+            "banner": BANNER,
+            "pennant": 2,
+        }
+    elif "junction" in _name:
+        # where the bailey meets the cliff, the tallest on the walls: slate
+        # over a timber hoarding
+        TOWER_STYLE[_name] = {
+            "canopy": SLATE_ROOF,
+            "hoarding": "spruce",
+            "banner": BANNER2,
+            "pennant": 2,
+        }
+    else:
+        TOWER_STYLE[_name] = {"canopy": SHINGLE}
+for _name in castle_layout.GATE_TOWERS:
+    TOWER_STYLE[_name] = {
+        "canopy": ROOF_TILE,
+        "band": "minecraft:chiseled_stone_bricks",
+        "plinth_block": "minecraft:polished_deepslate",
+        "banner": BANNER,
+        "pennant": 2,
+    }
+for _name in castle_layout.UPPER_TOWERS:
+    if "corner" in _name:
+        TOWER_STYLE[_name] = {"band": SLATE_ROOF, "banner": BANNER2, "pennant": 2}
+    else:
+        TOWER_STYLE[_name] = {"canopy": SHINGLE}
+for _name in TOWER_LEVELS:
+    if _name.startswith("keep turret"):
+        TOWER_STYLE[_name] = {
+            "band": "minecraft:chiseled_stone_bricks",
+            "banner": BANNER,
+            "pennant": 2,
+        }
+TOWER_STYLE["keep's lantern tower"] = {
+    "roof": COPPER,
+    "band": "minecraft:chiseled_stone_bricks",
+    "banner": BANNER,
+    "pennant": 3,
+}
+_y0, _floors, _top, _roofed, _stair = TOWER_LEVELS["keep's lantern tower"]
+TOWER_LEVELS["keep's lantern tower"] = (
+    _y0,
+    _floors,
+    _top + LANTERN_RISE,
+    _roofed,
+    _stair,
+)
+_cx, _cz, _r = TOWER_DOORS["keep's lantern tower"][:3]
+# the highest block is still the rod on its roof: over the taller tower's
+# cone and the mast of its pennant
+castle_layout.HIGHEST += LANTERN_RISE + 2 * (
+    TOWER_STYLE["keep's lantern tower"]["pennant"] - 1
+)
+ROOFED_TOWERS[ROOFED_TOWERS.index((_cx, _cz, _r, _top))] = (
+    _cx,
+    _cz,
+    _r,
+    _top + LANTERN_RISE,
+)
+# the gate's square towers either side of the middle gate (castle's
+# grand_stair) get hipped slate roofs over their merlons (heraldry.py)
+GATE_ROOF = "minecraft:deepslate_tile_stairs"
+
+
+def tower_pennants() -> dict[str, tuple[str, list[tuple[int, int, int]]]]:
+    """the banners each styled tower's roof flies: name -> (colour, their
+    local cells, the lowest first), east of the roof's top (castle_lib's
+    `cone_banner`; a canopy's eaves are 2 above the top floor)"""
+    import castle_lib
+
+    out = {}
+    for name, style in TOWER_STYLE.items():
+        roofed = TOWER_LEVELS[name][3]
+        if not style.get("banner") or not (roofed or style.get("canopy")):
+            continue
+        cx, cz, r = TOWER_DOORS[name][:3]
+        y = TOWER_LEVELS[name][2] + (0 if roofed else 2)
+        p = castle_lib.cone_banner(cx, cz, r, y)
+        out[name] = (
+            style["banner"],
+            [(int(p.x), int(p.y) + 2 * k, int(p.z)) for k in range(style["pennant"])],
+        )
+    return out
+
+
+# every canopy that flies a banner is checked as castle's cones are
+for _name, _style in TOWER_STYLE.items():
+    if _style.get("canopy") and _style.get("banner"):
+        _cx, _cz, _r = TOWER_DOORS[_name][:3]
+        ROOFED_TOWERS.append((_cx, _cz, _r, TOWER_LEVELS[_name][2] + 2))
 
 
 def castle2_problems() -> list[str]:
@@ -117,6 +251,45 @@ def castle2_problems() -> list[str]:
 SQUARE = (44, 147, 76, 165)  # x1, z1, x2, z2
 MARKET_CROSS = (52, 156)  # a stone cross on steps in the square's west half
 CLOCK_TOWER = (68, 156)  # the square's east half: kept clear for the clock tower
+# the guilds' colours in the square (none of them the castle's cyan): a
+# banner on each arm of the market cross and one on a post in each corner
+# of the square. name -> (field, patterns, the banner's local cell, the
+# way it faces: away from the arm or post it hangs on)
+GUILD_POSTS = [(45, 148), (75, 148), (45, 164), (75, 164)]  # x, z
+GUILD_Y = 4  # the banners' level: their cloth hangs over head height
+GUILDS: dict[str, tuple[str, list[tuple[str, str]], tuple[int, int, int], str]] = {
+    "the bakers": (
+        "yellow",
+        [("circle", "brown")],
+        (MARKET_CROSS[0] - 2, GUILD_Y, MARKET_CROSS[1]),
+        "west",
+    ),
+    "the butchers": (
+        "red",
+        [("stripe_center", "white")],
+        (MARKET_CROSS[0] + 2, GUILD_Y, MARKET_CROSS[1]),
+        "east",
+    ),
+    "the brewers": (
+        "orange",
+        [("half_horizontal", "black")],
+        (46, GUILD_Y, 148),
+        "east",
+    ),
+    "the carpenters": (
+        "brown",
+        [("straight_cross", "yellow")],
+        (74, GUILD_Y, 148),
+        "west",
+    ),
+    "the fletchers": (
+        "green",
+        [("triangle_bottom", "white")],
+        (46, GUILD_Y, 164),
+        "east",
+    ),
+    "the weavers": ("white", [("small_stripes", "red")], (74, GUILD_Y, 164), "west"),
+}
 # the lanes round the square, joining the main street; the north and south
 # lanes run on past the ring to the houses by the walls (x1, z1, x2, z2)
 LANES = {

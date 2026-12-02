@@ -120,7 +120,22 @@ def gatehouse() -> dict:
     return g
 
 
+def keep() -> None:
+    """the keep (castle's), the castle's arms either side of its door"""
+    build_outer.keep_shell()
+    heraldry.keep_arms()
+
+
+def stair() -> dict:
+    """the grand stair and the middle gate (castle's), its towers roofed"""
+    g = build_outer.grand_stair()
+    heraldry.gate_roofs()
+    return g
+
+
 build_castle.STAGES["gatehouse"] = gatehouse
+build_castle.STAGES["keep"] = keep
+build_castle.STAGES["stair"] = stair
 build_castle.STAGES["interiors"] = interiors
 build_castle.STAGES["chapel"] = chapel
 build_castle.STAGES["bailey_buildings"] = bailey_buildings
