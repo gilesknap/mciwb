@@ -303,6 +303,17 @@ def test_save_load(world: Iwb, mock_client: MockClient, tmp_path: Path):
     assert world.copier.paste_pos == Vec3(10, 0, 0)
 
 
+def test_load_with_no_player(world: Iwb, mock_client: MockClient, tmp_path: Path):
+    """loading at a given position needs no player, as the demos do"""
+    file = tmp_path / "blocks.json"
+    mock_client.setblock(Vec3(0, 0, 0), Item.STONE)
+    world.save(file, Volume.from_corners(Vec3(0, 0, 0), Vec3(1, 1, 1)))
+
+    world.load(file, Vec3(10, 0, 0), Anchor3.BOTTOM_NW)
+
+    assert mock_client.getblock(Vec3(10, 0, 0)) == Item.STONE
+
+
 def test_save_load_need_copy_buffer(world: Iwb, tmp_path: Path):
     with pytest.raises(ValueError, match="copy buffer"):
         world.save(tmp_path / "blocks.json")

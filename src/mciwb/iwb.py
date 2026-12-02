@@ -657,8 +657,8 @@ class Iwb:
             # convert the items into a Blocks object which renders them
             volume = Blocks(get_client(), position, items, anchor=anchor).volume
 
-        if self.copier:
-            self.copier.apply_volume(volume)
+        if self._copier is not None:
+            self._copier.apply_volume(volume)
 
     def scan(self, start: Vec3, end: Vec3) -> BlockGrid:
         """
