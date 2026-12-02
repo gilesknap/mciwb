@@ -2755,6 +2755,8 @@ def functions(pack: dp.Pack) -> None:
             # the music stops and the fire dies; the Engine winds down, the
             # lights come back and the way home is shown by ``end/step``
             *([call("music/stop"), dp.fill(*place.fire, COOL)] if PHASE_2 else []),
+            # (the leap's markers go with him)
+            *([f"kill @e[tag={LEAP_TAG}]"] if PHASE_2 else []),
             *(_setblock(cell, f"{BULB}[lit=false]") for cell in place.eyes),
             *(_setblock(cell, AIR) for cell in torches),
             sound("block.beacon.deactivate", heart, 3, 0.5),

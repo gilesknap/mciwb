@@ -2717,7 +2717,8 @@ them and stand, and the fight was too easy. All of it is in the datapack
   Old Grinder stays where he is. The Master does not mount again.
 - **Limits:** 10 s between leaps. Nobody in the pavilion is leapt at and
   no pad is in it. A Master on foot is put out of the pavilion as Old
-  Grinder is.
+  Grinder is. The leap's markers (the pads, and where he last was) are
+  there from when he comes out to the win or the reset.
 
 A mob cannot be glided as a display can: the leap is a teleport, which a
 client draws as a dash of a few ticks.
