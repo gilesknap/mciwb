@@ -48,7 +48,8 @@ class Player:
     Args:
         name: The name of the player, or the ``CustomName`` of any other
             entity, such as an armour stand. If several entities have the
-            name, the server picks one.
+            name, the server picks one. A name that contains a double
+            quote or a backslash is not supported.
 
     Example::
 
