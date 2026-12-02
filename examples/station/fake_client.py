@@ -4,7 +4,8 @@ names.
 
 The fake client itself is mciwb's (see its reference page and
 ``src/mciwb/fake.py``, which says what it simulates and what it does not):
-`Recorder` answers every command plausibly without a server, and `World`
+`Recorder` records every command and simulates the ones a build needs
+without a server, and `World`
 holds the simulated blocks of a box. build_station.py runs the whole build
 against it (``offline_build``), so the unit test and the offline checks
 need no server, and two builds can be compared by their commands and

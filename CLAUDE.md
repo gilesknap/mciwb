@@ -236,14 +236,18 @@ page in the API reference.
   `pack.function("path", lines, tick=True)`, then
   `datapack.install(world, pack, datapacks_dir)`, which writes it into the
   world's `datapacks` folder, reloads, and raises `PackError` if the
-  server's log says that a function did not load.
+  server's log says that a function did not load (pass `log_file` when
+  the log is not where `install` looks for it, or only the load itself
+  is checked).
 - `mciwb.fake` runs a build with no server:
   `with offline(FakeClient(FakeWorld(lo, hi))) as fake:` makes `Placer`,
   the builders and `world.cmd` send to the fake, which records
   `fake.commands` and keeps the blocks in `fake.world`. As on a server,
   block commands are refused outside forceloaded chunks, unless the client
   is made with `everything_loaded=True`. Its docstring lists what it does
-  not simulate (terrain, reading blocks back, entities, ticking).
+  not simulate (terrain, reading blocks back with `Iwb.get_block` or
+  `scan`, entities, ticking other than `tick sprint`); a test inspects
+  the result with `fake.world.at` or `fake.world.name_at` instead.
 
 ## Examples
 
