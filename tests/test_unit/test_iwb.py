@@ -187,6 +187,14 @@ def test_add_player(world: Iwb, mock_client: MockClient):
     assert "position: Vec3(x=0, y=-60, z=0)" in repr(world)
 
 
+def test_no_player_copier_and_signs(world: Iwb):
+    """gilesknap/mciwb#205: these say what to do too, like world.player"""
+    with pytest.raises(AttributeError, match=r"no player has been added.*add_player"):
+        _ = world.copier.start_pos
+    with pytest.raises(AttributeError, match=r"no player has been added.*add_player"):
+        world.signs.give_signs()
+
+
 def test_repr_after_a_player_left(world: Iwb, monkeypatch: pytest.MonkeyPatch):
     """gilesknap/mciwb#205: a player who left does not stop repr(world)"""
     world.add_player(ENTITY_NAME)
