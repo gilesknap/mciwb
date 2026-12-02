@@ -7,8 +7,8 @@ cuboids of :class:`~mciwb.item.Item` that ``grab`` returns and
 :class:`~mciwb.cuboids.Blocks` renders. It can be read from the world, pasted into
 it, converted to and from those cuboids, rotated and mirrored, and loaded
 from and saved to files. Unlike a cuboid of :class:`~mciwb.item.Item`, it keeps
-block states, so stairs, slabs and logs still face the right way after a
-copy or a turn.
+block states, so stairs, slabs, doors and logs still face the right way
+after a copy or a turn.
 
 The files are Sponge schematics (``.schem``): the format that WorldEdit,
 Litematica and most other Minecraft tools exchange structures in. The
@@ -59,6 +59,29 @@ _STAIRS = [
 ]
 _SLAB = [("type", ["bottom", "top", "double"])]
 _AXIS = [("axis", ["y", "x", "z"])]
+# without its half a door cannot be put back: two lower halves break each
+# other, and so do the two parts of a bed
+_BED = [("part", ["foot", "head"]), ("facing", ["north", "south", "east", "west"])]
+# plants that are two blocks high: like a door, each has a lower and an upper
+# half, and two lower halves break each other
+_HALF = [("half", ["lower", "upper"])]
+_TALL_PLANTS = {
+    "large_fern",
+    "lilac",
+    "peony",
+    "pitcher_plant",
+    "rose_bush",
+    "small_dripleaf",
+    "sunflower",
+    "tall_grass",
+    "tall_seagrass",
+}
+_DOOR = [
+    ("half", ["lower", "upper"]),
+    ("facing", ["north", "south", "east", "west"]),
+    ("hinge", ["left", "right"]),
+    ("open", ["false", "true"]),
+]
 _AXIS_SUFFIXES = ("_log", "_wood", "_stem", "_hyphae", "_pillar", "_chain")
 _AXIS_BLOCKS = {
     "bamboo_block",
@@ -83,6 +106,12 @@ def _probed_properties(name: str) -> list[tuple[str, list[str]]]:
         return _STAIRS
     if short.endswith("_slab"):
         return _SLAB
+    if short.endswith("_door"):
+        return _DOOR
+    if short.endswith("_bed"):
+        return _BED
+    if short in _TALL_PLANTS:
+        return _HALF
     if short.endswith(_AXIS_SUFFIXES) or short in _AXIS_BLOCKS:
         return _AXIS
     return []
@@ -289,10 +318,12 @@ class Schematic:
         Read the blocks in a box of the world.
 
         Reading is slow: one RCON command for each block, and when *states*
-        is True a few more for each stairs, slab and log-like block, to find
-        its ``facing``, ``half``, ``shape``, ``type`` or ``axis``. Other
-        block states, such as the facing of a door or a furnace, cannot be
-        read back, and those blocks take their default state. Block entity
+        is True a few more for each stairs, slab, door, bed, two block high
+        plant (such as a sunflower) and log-like block, to find its
+        ``facing``, ``half``, ``shape``, ``type``, ``hinge``, ``open``,
+        ``part`` or ``axis``. Other block states, such
+        as the facing of a torch or a furnace, are not read back, and those
+        blocks take their default state. Block entity
         data, such as the contents of a chest, is not read either. Some
         blocks read back as a related block: a wall torch as a torch, and a
         wall sign as a sign.
@@ -302,8 +333,8 @@ class Schematic:
 
         Args:
             volume: The box of the world to read.
-            states: Whether to read the block states of stairs, slabs and
-                log-like blocks. If False, every block takes its default
+            states: Whether to read the block states of stairs, slabs,
+                doors, beds and log-like blocks. If False, every block takes its default
                 state, which is quicker.
 
         Returns:

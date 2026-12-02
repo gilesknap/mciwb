@@ -9,7 +9,8 @@ with mciwb. Ask Claude for a build, e.g. *"build a stone watchtower 20
 blocks north of me, my player is called steve"*, and it follows this loop:
 
 1. make sure the server is running (``mciwb start``)
-2. back up the world (``mciwb backup``)
+2. back up the world (``mciwb backup``), and snapshot the site
+   (``mciwb snapshot``, see `undo_howto`)
 3. survey the site: where the players are, the ground height and what the
    ground is made of, and an image of the area
 4. write a Python build script, starting from the skill's template and
@@ -17,8 +18,9 @@ blocks north of me, my player is called steve"*, and it follows this loop:
    roads and foundations that follow the terrain
 5. run it with ``mciwb run``
 6. render the build to an image (see `render_howto`) and look at it
-7. fix the script and run it again until the build is right, or restore the
-   backup (``mciwb restore``) if it went badly wrong
+7. fix the script and run it again until the build is right, or put the
+   site back (``mciwb undo``), or restore the backup (``mciwb restore``) if
+   it went badly wrong
 
 The skill is in the mciwb repository, in
 `.claude/skills/minecraft-build

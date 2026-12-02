@@ -4,7 +4,8 @@ Back up and restore
 ===================
 
 Back up the world before a build that could spoil it, and restore the
-backup if it does.
+backup if it does. To put back just one region, without restarting the
+server, see :ref:`undo_howto`.
 
 Back up
 -------

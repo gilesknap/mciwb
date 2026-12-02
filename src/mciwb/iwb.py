@@ -9,6 +9,7 @@ from pathlib import Path
 from mcipc.rcon.exceptions import NoPlayerFound
 from rcon.exceptions import SessionTimeout
 
+from mciwb import undo as _undo
 from mciwb.backup import Backup
 from mciwb.blockgrid import BlockGrid
 from mciwb.builders.schematic import Schematic
@@ -89,7 +90,9 @@ class Iwb:
     (:meth:`~mciwb.Iwb.set_block`, :meth:`~mciwb.Iwb.get_block`), run any
     command (:meth:`~mciwb.Iwb.cmd`), save and load regions
     (:meth:`~mciwb.Iwb.save`, :meth:`~mciwb.Iwb.load`), and read and draw
-    what was built (:meth:`~mciwb.Iwb.scan`, :meth:`~mciwb.Iwb.render`).
+    what was built (:meth:`~mciwb.Iwb.scan`, :meth:`~mciwb.Iwb.render`). Before
+    a risky build, :meth:`~mciwb.Iwb.snapshot` saves a region, for
+    :meth:`~mciwb.Iwb.undo` to put back.
 
     :meth:`~mciwb.Iwb.add_player` adds a player in the game, for
     :attr:`~mciwb.Iwb.player`, :meth:`~mciwb.Iwb.get_player` and
@@ -542,7 +545,7 @@ class Iwb:
         :func:`~mciwb.cuboids.save_items`, which is a JSON file containing a
         3D array of :class:`~mciwb.item.Item` names. If the filename ends in
         ``.schem`` it is saved as a Sponge schematic instead, with
-        the block states of stairs, slabs and logs (see
+        the block states of stairs, slabs, doors, beds and logs (see
         :meth:`~mciwb.builders.Schematic.from_world`), which other Minecraft
         tools such as WorldEdit can load.
 
@@ -760,3 +763,83 @@ class Iwb:
         if expect is None:
             return client.run_raw(cmd)
         return retry_command(lambda: client.run_raw(cmd), reply_matches(expect), cmd)
+
+    def snapshot(
+        self,
+        start: Vec3,
+        end: Vec3,
+        name: str | None = None,
+        folder: Path | str | None = None,
+    ) -> Path:
+        """
+        Save the region between two opposite corners, to undo a build.
+
+        Call this before a build that could spoil what is there, and
+        :meth:`~mciwb.Iwb.undo` to put the region back. The snapshot is a
+        ``.schem`` file in ``~/mciwb-snapshots``, so it outlasts the script.
+
+        If ``world_folder`` is set the blocks are read from the world's
+        files, with every block state. Otherwise they are read over RCON,
+        which is slow, limited to 32768 blocks, and reads only the states of
+        stairs, slabs, doors, beds and logs. No snapshot holds block entity data (the
+        contents of a chest, the text of a sign) or entities: use
+        :meth:`~mciwb.Iwb.backup` for those. See :mod:`mciwb.undo`.
+
+        Args:
+            start: A corner of the region.
+            end: The opposite corner of the region.
+            name: The name of the snapshot. Defaults to the date and time.
+            folder: The folder to save in. Defaults to ``~/mciwb-snapshots``.
+
+        Returns:
+            The path of the snapshot file.
+
+        Raises:
+            ValueError: If there is already a snapshot called *name*, or the
+                region cannot be read: see :func:`mciwb.undo.snapshot`.
+
+        Example::
+
+            a, b = Vec3(0, 60, 0), Vec3(30, 90, 30)
+            world.snapshot(a, b)
+            build_tower(a)      # oh no
+            world.undo()
+        """
+        vol = Volume.from_corners(Vec3(*start), Vec3(*end))
+        return _undo.snapshot(vol, name, folder, self.world_folder, get_client())
+
+    def undo(self, name: str | None = None, folder: Path | str | None = None) -> Volume:
+        """
+        Put back the blocks of a snapshot made by :meth:`~mciwb.Iwb.snapshot`.
+
+        Only the blocks that differ from the snapshot are placed, air
+        included. The region must be in loaded chunks. The snapshot is
+        kept. See :func:`mciwb.undo.undo`, and :mod:`mciwb.undo` for what
+        is not restored.
+
+        Args:
+            name: The name of the snapshot. Defaults to the newest one.
+            folder: The snapshots folder. Defaults to ``~/mciwb-snapshots``.
+
+        Returns:
+            The region that was restored.
+
+        Raises:
+            ValueError: If there is no such snapshot, or the region cannot
+                be read.
+            ~mciwb.builders.BuildError: If the server rejects a command.
+        """
+        return _undo.undo(name, folder, self.world_folder, get_client())
+
+    def snapshots(self, folder: Path | str | None = None) -> list[_undo.Snapshot]:
+        """
+        List the snapshots made by :meth:`~mciwb.Iwb.snapshot`, oldest first.
+
+        Args:
+            folder: The snapshots folder. Defaults to ``~/mciwb-snapshots``.
+
+        Returns:
+            A :class:`~mciwb.undo.Snapshot` for each one: print it for its
+            name, time and region.
+        """
+        return _undo.snapshots(folder)

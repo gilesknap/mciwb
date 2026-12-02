@@ -51,6 +51,17 @@ mciwb run build.py --player NAME   # NAME is optional: a player in the world
 (flushing it first over RCON if the server is running) and `mciwb restore
 [NAME]` restores it; give both the `--port`/`--password` used with `mciwb start`.
 
+`mciwb snapshot X1 Y1 Z1 X2 Y2 Z2 [--name NAME]` (or `mciwb run --snapshot
+X1 Y1 Z1 X2 Y2 Z2 build.py`, or `world.snapshot(a, b, name)` in a script)
+saves a region to `~/mciwb-snapshots/NAME.schem` before a risky build, and
+`mciwb undo [NAME]` (`world.undo(name)`) puts it back, placing only the
+blocks that differ; `mciwb snapshots` lists them. With the world files on
+this machine (`world.world_folder`, or `--folder`) a snapshot holds every
+block state and any size of region; over RCON only stairs, slab, door, bed
+and axis states, and at most 32768 blocks. Neither holds chest contents, sign text
+or entities: `mciwb backup` does. A name is never reused. The code is
+`src/mciwb/undo.py`; see docs/how-to/undo.rst.
+
 Every command takes the RCON password from `--password` (visible to other
 users in `ps`, so avoid it), else `--password-file FILE` (its first line),
 else `$MCIWB_PASSWORD`, else `default_pass`. It is never logged. A
@@ -210,7 +221,7 @@ their states with `Schematic.from_world(box)`.
   max_depth=64)`: fill each column from the ground up to a platform at
   `start.y`, going at most `max_depth` blocks below it. Build it first: anything already standing there counts as ground.
 - `Schematic`: Sponge `.schem` v3 (reads v2 too). `Schematic.from_world(vol)`
-  reads blocks plus stairs/slab/axis states (other states and block entities
+  reads blocks plus stairs/slab/door/bed/axis states (other states and block entities
   are not readable over RCON), `.paste(pos, air=False)`, `.rotate(steps)`
   (clockwise from above), `.mirror("x"|"z")`, `.save(file)`,
   `Schematic.load(file)`, `from_cuboid`/`to_cuboid` to convert from/to `grab`

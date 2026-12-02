@@ -4,7 +4,13 @@ from pathlib import Path
 import numpy as np
 import pytest
 
-from mciwb.anvil import RegionFile, read_nbt, read_world_blocks, region_folder
+from mciwb.anvil import (
+    RegionFile,
+    _palette_state,
+    read_nbt,
+    read_world_blocks,
+    region_folder,
+)
 from mciwb.imports import Vec3, Volume
 from tests.anvil_writer import chunk_nbt, write_nbt, write_region, write_world
 
@@ -207,6 +213,34 @@ def test_block_states(tmp_path: Path):
     assert grid[Vec3(2, 1, 1)] == "minecraft:oak_log"
     assert grid[Vec3(3, 1, 1)] == "minecraft:stone"
     assert grid[Vec3(1, 2, 1)] == "minecraft:oak_door"
+
+    # with states=True the names are whole block states
+    vol = Volume.from_corners(Vec3(1, 1, 1), Vec3(3, 2, 1))
+    grid = read_world_blocks(world, vol, states=True)
+    assert grid[Vec3(1, 1, 1)] == "minecraft:oak_stairs[facing=east]"
+    assert grid[Vec3(3, 1, 1)] == "minecraft:stone"
+    assert grid[Vec3(1, 2, 1)] == "minecraft:oak_door[facing=south,half=upper]"
+    assert grid[Vec3(2, 2, 1)] == "minecraft:air"
+
+
+@pytest.mark.parametrize(
+    "entry, state",
+    [
+        ("stone", "minecraft:stone"),
+        ("minecraft:oak_log[axis=x]", "minecraft:oak_log[axis=x]"),
+        ({"": "minecraft:stone"}, "minecraft:stone"),
+        (
+            {
+                "Name": "minecraft:lever",
+                "Properties": {"powered": "true", "face": "floor"},
+            },
+            "minecraft:lever[face=floor,powered=true]",
+        ),
+    ],
+)
+def test_palette_states(entry, state: str):
+    """every form of palette entry gives a block state string, properties sorted"""
+    assert _palette_state(entry) == state
 
 
 @pytest.mark.parametrize(

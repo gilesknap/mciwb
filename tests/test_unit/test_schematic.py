@@ -21,7 +21,7 @@ from mciwb.builders.nbtfile import (
     save_nbt,
     write_nbt,
 )
-from mciwb.builders.schematic import _read_varints, _write_varints
+from mciwb.builders.schematic import _TALL_PLANTS, _read_varints, _write_varints
 from mciwb.imports import Item, Vec3, Volume
 from tests.mockclient import MockClient
 
@@ -224,6 +224,59 @@ def test_schematic_mirror():
     assert list(flipped.block_entities[0]["Pos"]) == [1, 0, 3]
     with pytest.raises(ValueError):
         schematic.mirror("y")
+
+
+def test_schematic_world_doors_and_beds(mock_client: MockClient):
+    """
+    The halves of a door and the parts of a bed are read back: placed as
+    two lower halves, or two feet, they would break each other
+    """
+    door = "minecraft:oak_door[facing=east,half={},hinge=right,open=true]"
+    bed = "minecraft:red_bed[facing=south,part={}]"
+    mock_client.setblock(Vec3(0, 0, 0), door.format("lower"))
+    mock_client.setblock(Vec3(0, 1, 0), door.format("upper"))
+    mock_client.setblock(Vec3(0, 0, 1), bed.format("foot"))
+    mock_client.setblock(Vec3(0, 0, 2), bed.format("head"))
+    # a closed door: the mock reads the unset open state as false
+    mock_client.setblock(
+        Vec3(0, 1, 2), "minecraft:iron_door[half=upper,facing=north,hinge=left]"
+    )
+    mock_client.setblock(Vec3(0, 1, 1), Item.OAK_TRAPDOOR)  # not a door
+
+    schematic = Schematic.from_world(Volume.from_corners(Vec3(0, 0, 0), Vec3(0, 1, 2)))
+    assert [str(b) for b in schematic.blocks.ravel()] == [
+        door.format("lower"),
+        bed.format("foot"),
+        bed.format("head"),
+        door.format("upper"),
+        "minecraft:oak_trapdoor",
+        "minecraft:iron_door[facing=north,half=upper,hinge=left,open=false]",
+    ]
+    schematic.paste(Vec3(10, 0, 0))
+    assert mock_client.state_at(Vec3(10, 1, 0)) == door.format("upper")
+    assert mock_client.state_at(Vec3(10, 0, 2)) == bed.format("head")
+
+
+def test_schematic_world_tall_plants(mock_client: MockClient):
+    """Both halves of a two block high plant are read back, like a door's"""
+    # every plant that is probed is a block of this release
+    assert {Item(name) for name in _TALL_PLANTS} <= set(Item)
+    assert "tall_dry_grass" not in _TALL_PLANTS  # one block high
+
+    for x, name in enumerate(sorted(_TALL_PLANTS)):
+        mock_client.setblock(Vec3(x, 0, 0), f"minecraft:{name}[half=lower]")
+        mock_client.setblock(Vec3(x, 1, 0), f"minecraft:{name}[half=upper]")
+    mock_client.setblock(Vec3(len(_TALL_PLANTS), 0, 0), Item.SHORT_GRASS)
+
+    box = Volume.from_corners(Vec3(0, 0, 0), Vec3(len(_TALL_PLANTS), 1, 0))
+    schematic = Schematic.from_world(box)
+    for x, name in enumerate(sorted(_TALL_PLANTS)):
+        assert str(schematic.blocks[x, 0, 0]) == f"minecraft:{name}[half=lower]"
+        assert str(schematic.blocks[x, 1, 0]) == f"minecraft:{name}[half=upper]"
+    assert str(schematic.blocks[-1, 0, 0]) == "minecraft:short_grass"
+
+    schematic.paste(Vec3(0, 10, 0))
+    assert mock_client.state_at(Vec3(0, 11, 0)) == "minecraft:large_fern[half=upper]"
 
 
 def test_schematic_world(mock_client: MockClient):

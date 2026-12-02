@@ -140,7 +140,9 @@ class MockClient:
         # like Minecraft, a lower door half breaks when the block above it
         # changes to anything but a door
         below = (key[0], key[1] - 1, key[2])
-        lower_door = "half=lower" in self.states.get(below, "")
+        lower_door = "half=lower" in self.states.get(below, "") and str(
+            self.world[below]
+        ).endswith("_door")
         if changed and lower_door and not name.endswith("_door"):
             self._set(below, str(Item.AIR))
         return f"Changed the block at {key[0]}, {key[1]}, {key[2]}"
