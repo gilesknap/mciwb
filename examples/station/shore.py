@@ -82,8 +82,8 @@ from __future__ import annotations
 
 import math
 import re
-from collections.abc import Callable, Iterator
-from contextlib import contextmanager
+from collections.abc import Callable
+from contextlib import AbstractContextManager
 from typing import Any
 
 import datapack as dp
@@ -92,6 +92,8 @@ import game
 import game_checks
 import station_layout as layout
 from domes import AIR, Cell
+
+from mciwb import commands
 
 PLANKS = "minecraft:dark_oak_planks"
 LOG = "minecraft:dark_oak_log"
@@ -257,40 +259,11 @@ def shore_chunks() -> set[tuple[int, int]]:
     }
 
 
-def forceloaded(ctx: Any) -> set[tuple[int, int]]:
-    """the forceloaded chunks. Asked twice, and a chunk in either reply
-    counts: one missed (another RCON client can spoil a reply) would be
-    released by `loaded` as if this module had added it"""
-    found = set()
-    for _ in range(2):
-        reply = ctx.cmd("forceload query", "force loaded chunk")
-        found |= {
-            (int(x), int(z)) for x, z in re.findall(r"\[(-?\d+), (-?\d+)\]", reply)
-        }
-    return found
-
-
-@contextmanager
-def loaded(ctx: Any, chunks: set[tuple[int, int]]) -> Iterator[None]:
+def loaded(ctx: Any, chunks: set[tuple[int, int]]) -> AbstractContextManager[None]:
     """forceload chunks for as long as the block runs, and release those
-    (and only those) that were not forceloaded before"""
-    added = sorted(chunks - forceloaded(ctx))
-    try:
-        for cx, cz in added:
-            ctx.cmd(f"forceload add {cx * 16} {cz * 16}")
-        for cx, cz in sorted(chunks):
-            for _ in range(120):
-                probe = f"execute if block {cx * 16} 0 {cz * 16} {AIR}"
-                if "not loaded" not in ctx.cmd(probe):
-                    break
-                ctx.pause(0.5)
-            else:
-                raise RuntimeError(f"chunk {cx}, {cz} did not load")
-        ctx.advance(10)  # their entities too
-        yield
-    finally:
-        for cx, cz in added:
-            ctx.cmd(f"forceload remove {cx * 16} {cz * 16}")
+    (and only those) that were not forceloaded before
+    (``mciwb.commands.forceloaded_while``)"""
+    return commands.forceloaded_while(chunks, ctx.pause)
 
 
 def summon_moorings(ctx: Any, place: str) -> None:

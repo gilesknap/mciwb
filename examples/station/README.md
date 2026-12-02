@@ -75,9 +75,9 @@ game logic. Pass `--server` and `--port` for a server that is not the
 | `rooms.py` | offline checks of a room's plan: placement, walks, sight lines, inputs on gold, blocks with a meaning |
 | `shore.py`, `dome_start.py`, `dome_boiler.py`, `dome_gearworks.py`, `dome_flooded.py`, `dome_foundry.py`, `dome_signal.py`, `dome_maze.py`, `dome_boss.py` | the modules: the way in (shore, boats, dock, lift), then the domes in ring order: the Pump House, the Boiler Room, the Gearworks, (the Cargo Hold), the Flooded Dome, the Foundry, (Hull Breach), the Signal Room, the Clockwork Maze, the Engine |
 | `game_checks.py` | the live checks of the game core, with stand-ins for players |
-| `build_station.py` | the build, stage by stage |
+| `build_station.py` | the build, stage by stage. Its `Context` gives every stage and check the commands of `mciwb.commands` (sent again when a reply is garbled, refused when too long for RCON), with the station's objective and pause |
 | `resite.py` | what the build takes away when the ring changes under a station already built (the ring of eight before round 3), and the rollback to it |
-| `verify_station.py` | the checks: offline ones, and live ones over RCON |
+| `verify_station.py` | the checks: offline ones, and live ones over RCON. The runner, the PASS/FAIL/TODO report, `CHECKS=` and the checks of the pack's functions and of block names are mciwb's, `mciwb.checks` |
 | `fake_client.py` | a fake RCON client and a simulated box of blocks, for building with no server. They are mciwb's, `mciwb.fake` (`FakeClient`, `FakeWorld`); this file gives them again as `Recorder`, which answers `seed` with the station's, and `World` |
 | `survey_site.py`, `render_layout.py`, `rig_mechanisms.py` | the tools of stage 0: the survey of the ocean, the plan drawn, each mechanism proved in a rig |
 | `rig_domes.py` | the rig's second round: the mechanics the later domes rest on, each worked on a live server away from the station, and the hand test bench |
@@ -278,7 +278,9 @@ MODULE = game.Module(
 
 ## Checking
 
-`verify_station.py` has two kinds of check.
+`verify_station.py` has two kinds of check. It keeps them in two dicts,
+`OFFLINE` and `LIVE`, and runs and reports them with `mciwb.checks`
+(`run_checks`, `report`, and `selected` for `CHECKS=`).
 
 **Offline checks** need no server, and the unit test
 (`tests/test_station_example.py`) runs them all:

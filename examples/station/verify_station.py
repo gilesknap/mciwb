@@ -49,9 +49,7 @@ from __future__ import annotations
 
 import functools
 import io
-import json
 import os
-import re
 import sys
 import tempfile
 from collections.abc import Callable
@@ -68,7 +66,7 @@ import seabed  # noqa: E402
 import tunnels  # noqa: E402
 from fake_client import Recorder  # noqa: E402
 
-from mciwb.item import MINECRAFT_VERSION, Item  # noqa: E402
+from mciwb import checks  # noqa: E402
 
 NAMESPACE = "station"
 
@@ -91,17 +89,12 @@ def pack() -> dict[str, str]:
     return B.pack_files(B.new_pack("check"))
 
 
-def functions(pack: dict[str, str]) -> dict[str, list[str]]:
-    """a pack's functions: "namespace:path" -> its command lines"""
-    found = {}
-    for path, text in pack.items():
-        if m := re.fullmatch(r"data/([^/]+)/function/(.+)\.mcfunction", path):
-            found[f"{m.group(1)}:{m.group(2)}"] = [
-                line.strip()
-                for line in text.splitlines()
-                if line.strip() and not line.lstrip().startswith("#")
-            ]
-    return found
+# The checks of any datapack and any build's commands are mciwb's
+# (``mciwb.checks``); their names are given again here for the tests.
+functions = checks.pack_functions  # a pack's functions: id -> its lines
+function_problems = checks.function_problems
+names_in = checks.names_in
+name_problems = checks.name_problems
 
 
 def stage_problems() -> list[str]:
@@ -141,81 +134,9 @@ def forceload_problems() -> list[str]:
     return problems
 
 
-def function_problems(pack: dict[str, str]) -> list[str]:
-    """a pack's files read and its function references followed"""
-    problems = []
-    try:
-        json.loads(pack["pack.mcmeta"])["pack"]
-    except (KeyError, ValueError) as e:
-        problems.append(f"pack.mcmeta: {e!r}")
-    funcs = functions(pack)
-    if not funcs:
-        problems.append("no functions")
-    for path, text in pack.items():
-        if not re.fullmatch(r"data/[^/]+/tags/function/.+\.json", path):
-            continue
-        try:
-            values = json.loads(text)["values"]
-        except (KeyError, ValueError) as e:
-            problems.append(f"{path}: {e!r}")
-            continue
-        for value in values:
-            name = value if isinstance(value, str) else value.get("id")
-            if name not in funcs:
-                problems.append(f"{path}: no function {name}")
-    for name, lines in funcs.items():
-        for n, line in enumerate(lines, 1):
-            for called in re.findall(
-                r"\bfunction (#?[a-z0-9_.-]+:[a-z0-9_./-]+)", line
-            ):
-                if not called.startswith("#") and called not in funcs:
-                    problems.append(f"{name} line {n}: no function {called}")
-    return problems
-
-
-# where a command names a block or an item: the argument after these
-_NAMED = (
-    re.compile(r"\bsetblock(?: \S+){3} (\S+)"),
-    re.compile(r"\bfill(?: \S+){6} (\S+)"),
-    re.compile(r"\bfill(?: \S+){6} \S.* replace (\S+)"),
-    re.compile(r"\b(?:if|unless) block(?: \S+){3} (\S+)"),
-    re.compile(r"(?<!effect )\bgive (?:@\w(?:\[[^\]]*\])?|\w+) (\S+)"),
-)
-
-
-def names_in(command: str) -> set[str]:
-    """the blocks and items a command names (tags left out), as Item has them"""
-    found = set()
-    for pattern in _NAMED:
-        for arg in pattern.findall(command):
-            name = arg.partition("[")[0].partition("{")[0]
-            if name and not name.startswith("#"):
-                found.add(name if ":" in name else f"minecraft:{name}")
-    return found
-
-
-def name_problems(commands: dict[str, list[str]]) -> list[str]:
-    """the names that mciwb's Item does not know; ``commands`` is source ->
-    its commands"""
-    known = {str(item.value) for item in Item}
-    unknown: dict[str, str] = {}
-    for source, lines in commands.items():
-        for line in lines:
-            for name in names_in(line) - known:
-                unknown.setdefault(name, source)
-    return [
-        f"{name} (in {source}) is not in Minecraft {MINECRAFT_VERSION}"
-        for name, source in sorted(unknown.items())
-    ]
-
-
 def build_problems() -> list[str]:
     rec = recorded()
-    problems = [
-        f"command of {len(c.encode())} bytes: {c[:60]}..."
-        for c in rec.commands
-        if len(c.encode()) > B.MAX_COMMAND
-    ]
+    problems = checks.long_commands(rec.commands, B.MAX_COMMAND)
     if rec.forceloaded != B.site_chunks():
         problems.append(
             f"{len(rec.forceloaded)} chunks left forceloaded, not the "
@@ -322,14 +243,12 @@ OFFLINE: dict[str, Callable[[], list[str]]] = {
 
 def offline_checks(wanted: list[str] | None = None) -> dict[str, list[str]]:
     """run the offline checks (all, or those named): name -> its problems"""
-    results = {}
-    for name, check in OFFLINE.items():
-        if wanted is None or name in wanted:
-            try:
-                results[name] = check()
-            except SystemExit as e:  # the build refused to start
-                results[name] = [f"the offline build did not run: {e}"]
-    return results
+    return checks.run_checks(
+        OFFLINE,
+        wanted=wanted,
+        catch=SystemExit,  # the build refused to start
+        failed=lambda e: f"the offline build did not run: {e}",
+    )
 
 
 # ------------------------------------------------------------------- live checks
@@ -339,12 +258,7 @@ def offline_checks(wanted: list[str] | None = None) -> dict[str, list[str]]:
 
 def todo(what: str, plan_stage: int) -> Callable[[B.Context], list[str]]:
     """a live check that is in the plan and not written yet"""
-
-    def check(ctx: B.Context) -> list[str]:
-        raise NotImplementedError
-
-    check.todo = f"{what} (plan stage {plan_stage})"  # type: ignore[attr-defined]
-    return check
+    return checks.todo(f"{what} (plan stage {plan_stage})")
 
 
 def forceload_check(ctx: B.Context) -> list[str]:
@@ -437,7 +351,7 @@ for _module in B.modules():
 
 def todos() -> dict[str, str]:
     """the live checks not written yet: name -> what it will check"""
-    return {n: f.todo for n, f in LIVE.items() if hasattr(f, "todo")}  # type: ignore[attr-defined]
+    return checks.todos(LIVE)
 
 
 def live_checks(world, wanted: list[str] | None = None) -> dict[str, list[str]]:
@@ -458,40 +372,27 @@ def live_checks(world, wanted: list[str] | None = None) -> dict[str, list[str]]:
     # core's checks reset the game, and every check sprints the clock
     game_checks.no_run(ctx)
     B.forceload(ctx)
-    results = {}
-    for name in names:
-        print(f"-- {name}", flush=True)
-        try:
-            # the level and every level's best time put back after each
-            # check, whatever it did: no best time from no real run
-            with game_checks.kept_level(ctx):
-                results[name] = LIVE[name](ctx)
-        except Exception as e:  # noqa: BLE001
-            results[name] = [f"the check failed to run: {e!r}"]
-    return results
+    # the level and every level's best time put back after each check,
+    # whatever it did: no best time from no real run
+    return checks.run_checks(
+        LIVE,
+        ctx,
+        wanted=names,
+        around=lambda: game_checks.kept_level(ctx),
+        announce=True,
+    )
 
 
 def main(world=None) -> None:
-    named = os.environ.get("CHECKS")
-    wanted = named.split(",") if named else None
-    if wanted and "tunnels" in wanted:  # short for every tunnel's check
-        wanted += [f"tunnel_{i}" for i in tunnels.BUILT]
-        wanted.remove("tunnels")
-    if unknown := [n for n in wanted or [] if n not in OFFLINE and n not in LIVE]:
-        raise SystemExit(f"unknown checks {unknown}: choose from {[*OFFLINE, *LIVE]}")
+    wanted = checks.selected(
+        [*OFFLINE, *LIVE],
+        # short for every tunnel's check
+        groups={"tunnels": [f"tunnel_{i}" for i in tunnels.BUILT]},
+    )
     results = offline_checks(wanted)
     if world is not None:
         results.update(live_checks(world, wanted))
-    for name, problems in results.items():
-        print(("FAIL " if problems else "PASS ") + name)
-        for problem in problems:
-            print(f"     {problem}")
-    for name, what in todos().items():
-        if wanted is None or name in wanted:
-            print(f"TODO {name}: {what}")
-    passed = sum(not p for p in results.values())
-    print(f"{passed}/{len(results)} checks passed")
-    if passed < len(results):
+    if not checks.report(results, checks.todos(LIVE, wanted)):
         raise SystemExit(1)
 
 

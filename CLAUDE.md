@@ -228,8 +228,8 @@ the same shapes (`stair_shapes`), so grabbing back gives what was sent.
 
 ## Game logic and builds with no server
 
-Neither module is in `mciwb.imports`: import from the modules. Both have a
-page in the API reference.
+None of these modules is in `mciwb.imports`: import from the modules. Each
+has a page in the API reference.
 
 - `mciwb.datapack` builds a datapack from Python, for what must go on in
   the game after the script ends: `pack = datapack.Pack("name")`,
@@ -248,6 +248,20 @@ page in the API reference.
   not simulate (terrain, reading blocks back with `Iwb.get_block` or
   `scan`, entities, ticking other than `tick sprint`); a test inspects
   the result with `fake.world.at` or `fake.world.name_at` instead.
+- `mciwb.commands` is for a build of thousands of commands, with the
+  thread's client: `commands.cmd(command, expect)` refuses a command over
+  1446 bytes (RCON drops the connection on one) and, given the pattern to
+  `expect`, sends it again if another RCON client garbled the reply.
+  `fill`, `fill_boxes(cells, block)`, `setblock`, `is_block`, `count`,
+  `score` and `data` are built on it. `commands.forceload(x1, z1, x2, z2)`
+  waits until the chunks have their blocks, and `commands.advance(ticks)`
+  sprints the game's clock on a server with nobody online.
+- `mciwb.checks` is the harness for a build's own verify script: checks
+  are functions that return a list of problems, kept in a dict;
+  `run_checks`, `report` (PASS/FAIL/TODO lines) and `selected` (the
+  `CHECKS=a,b` variable) run them. `function_problems(pack.files())` and
+  `name_problems(...)` find calls of functions that do not exist and block
+  names that `Item` does not know, with no server.
 
 ## Examples
 

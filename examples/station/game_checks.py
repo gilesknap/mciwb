@@ -32,6 +32,8 @@ import game
 import station_layout as layout
 import tunnels
 
+from mciwb import checks
+
 SCAN = game.SCAN_TICKS + 2  # ticks that are sure to hold a scan
 #: ticks after which a dome its last player has left is sure to be empty
 EMPTY = (game.EMPTY_AFTER + 1) * game.SCAN_TICKS + 2
@@ -149,9 +151,8 @@ def scores(ctx: Any, *names: str) -> dict[str, int | None]:
     return {name: ctx.score(name) for name in names}
 
 
-def expect(problems: list[str], what: str, got: Any, want: Any) -> None:
-    if got != want:
-        problems.append(f"{what}: read {got}, expected {want}")
+# a reading that is not what it should be, added to a check's problems
+expect = checks.expect
 
 
 def pull_pump(ctx: Any, index: int) -> list[str]:

@@ -74,13 +74,13 @@ import station_layout  # noqa: E402
 import tunnels  # noqa: E402
 from fake_client import Recorder, World  # noqa: E402
 
+from mciwb import checks, commands  # noqa: E402
 from mciwb.fake import offline  # noqa: E402
-from mciwb.threads import get_client, reply_matches, retry_command  # noqa: E402
 
 # RCON drops a command longer than this (the connection breaks, and a build
 # that dies then leaves the site forceloaded): found by examples/castle2
-MAX_COMMAND = 1446
-FORCELOAD_LIMIT = 256  # chunks a forceload command, the server's limit
+MAX_COMMAND = commands.MAX_RCON_COMMAND
+FORCELOAD_LIMIT = commands.FORCELOAD_LIMIT  # chunks a forceload command
 
 Cell = tuple[int, int, int]
 Box = tuple[Cell, Cell]
@@ -162,15 +162,7 @@ def pack_problems() -> list[str]:
         files = pack_files(new_pack("check"))
     except datapack.PackError as e:
         return [str(e)]
-    problems = []
-    for path, text in files.items():
-        if path.endswith(".mcfunction"):
-            for n, line in enumerate(text.splitlines(), 1):
-                try:
-                    datapack.check_line(line, f"{path} line {n}")
-                except datapack.PackError as e:
-                    problems.append(str(e))
-    return problems
+    return checks.line_problems(files)
 
 
 def install_pack(pack: datapack.Pack, datapacks_dir: Path) -> Path:
@@ -180,36 +172,16 @@ def install_pack(pack: datapack.Pack, datapacks_dir: Path) -> Path:
 
 
 # ----------------------------------------------------------------- RCON helpers
+# The commands themselves are mciwb's (``mciwb.commands``): the length
+# limit, the replies sent again when another RCON client garbled them, the
+# forceloading. Their names are given again here for the station's modules
+# and tests.
 
-
-def cmd(command: str) -> str:
-    """send a console command with this thread's client; a command too long
-    for RCON is refused here, before it breaks the connection"""
-    size = len(command.encode())
-    if size > MAX_COMMAND:
-        raise ValueError(
-            f"command of {size} bytes (RCON takes {MAX_COMMAND}): {command[:60]}..."
-        )
-    return get_client().run(command)
-
-
-_LIST = re.compile(r"There are (\d+) of a max of \d+ players online:([^\n]*)")
-
-
-def players_online() -> list[str]:
-    """
-    The names of the players online. Another RCON client can empty the
-    reply or add its output to it, so ``list`` is sent again until its
-    reply reads as one; a reply that never does is an error (not "nobody").
-    """
-    reply = retry_command(lambda: cmd("list"), reply_matches(_LIST), "list")
-    m = _LIST.search(reply)
-    if not m:
-        raise RuntimeError(f"cannot tell who is online from {reply!r}")
-    if int(m.group(1)) == 0:
-        return []
-    return [n.strip() for n in m.group(2).split(",") if n.strip()] or ["?"]
-
+cmd = commands.cmd
+players_online = commands.players_online
+chunk_pieces = commands.chunk_pieces
+unloaded = commands.unloaded
+forceloaded = commands.forceloaded
 
 _SEED = re.compile(r"Seed: \[(-?\d+)\]")
 
@@ -230,8 +202,11 @@ def check_seed() -> None:
     is surveyed in that world alone), unless ``ANY_SEED=1``"""
     if os.environ.get("ANY_SEED") == "1":
         return
-    reply = retry_command(lambda: cmd("seed"), reply_matches(_SEED), "seed")
-    if problem := seed_problem(reply):
+    try:
+        problem = seed_problem(f"Seed: [{commands.world_seed()}]")
+    except RuntimeError as e:  # the reply to ``seed`` could not be read
+        problem = str(e)
+    if problem:
         raise SystemExit(f"{problem}: not running (ANY_SEED=1 to)")
 
 
@@ -256,33 +231,23 @@ class Context:
         """send a command. With ``expect`` (a pattern its reply must
         contain) it is sent again if the reply does not read as its own:
         only for commands that are safe to send twice"""
-        if expect is None:
-            return cmd(command)
-        whole = reply_matches(f"(?s).*(?:{expect}).*")
-        return retry_command(lambda: cmd(command), whole, command)
+        return commands.cmd(command, expect)
 
     def fill(self, a: Cell, b: Cell, block: str, how: str = "") -> str:
         """fill the box a..b (``how``: e.g. ``replace minecraft:water``)"""
-        return self.cmd(
-            datapack.fill(a, b, block, how), "filled|No blocks|not loaded|Too many"
-        )
+        return commands.fill(a, b, block, how)
 
     def fill_cells(self, cells, block: str, how: str = "") -> None:
         """fill a set of cells, a command a row along x"""
-        for a, b in domes.runs(cells):
-            self.fill(a, b, block, how)
+        commands.fill_cells(cells, block, how)
 
     def fill_boxes(self, cells, block: str, how: str = "") -> None:
         """fill a set of cells, a command a box: fewer commands than
         ``fill_cells`` where the cells make boxes"""
-        for a, b in domes.boxes(cells):
-            self.fill(a, b, block, how)
+        commands.fill_boxes(cells, block, how)
 
     def setblock(self, pos: Cell, block: str) -> str:
-        return self.cmd(
-            f"setblock {pos[0]} {pos[1]} {pos[2]} {block}",
-            "Changed the block|Could not set|not loaded",
-        )
+        return commands.setblock(pos, block)
 
     def function(self, path: str, args: str = "") -> str:
         """run one of the pack's functions (``path`` without the namespace)"""
@@ -292,40 +257,30 @@ class Context:
 
     def test(self, command: str) -> bool:
         """does an ``execute if ...`` pass?"""
-        return "Test passed" in self.cmd(command, "Test (passed|failed)|not loaded")
+        return commands.test(command)
 
     def is_block(self, pos: Cell, block: str) -> bool:
-        return self.test(f"execute if block {pos[0]} {pos[1]} {pos[2]} {block}")
+        return commands.is_block(pos, block)
 
     def count(self, selector: str) -> int:
         """how many entities a selector finds"""
-        reply = self.cmd(f"execute if entity {selector}", "Test (passed|failed)")
-        m = re.search(r"Count: (\d+)", reply)
-        return int(m.group(1)) if m else int("passed" in reply)
+        return commands.count(selector)
 
     def score(self, name: str, objective: str = game.OBJ) -> int | None:
         """a score, or None if it was never set"""
-        reply = self.cmd(
-            f"scoreboard players get {name} {objective}",
-            r"has -?\d+|Can't get|Unknown|none is set",
-        )
-        m = re.search(r"has (-?\d+)", reply)
-        return int(m.group(1)) if m else None
+        return commands.score(name, objective)
 
     def set_score(self, name: str, value: int, objective: str = game.OBJ) -> None:
-        self.cmd(f"scoreboard players set {name} {objective} {value}", "Set ")
+        commands.set_score(name, value, objective)
 
     def data(self, what: str) -> str:
         """``data get <what>``: the reply's value, or "" if there is none"""
-        reply = self.cmd(f"data get {what}", "following|Found no|has the")
-        return reply.partition(": ")[2] if "following" in reply else ""
+        return commands.data(what)
 
     # -- time --------------------------------------------------------------
 
     def gametime(self) -> int | None:
-        reply = self.cmd("time query gametime", r"\d+ tick")
-        m = re.search(r"(\d+) tick", reply)
-        return int(m.group(1)) if m else None
+        return commands.gametime()
 
     def tick(self, ticks: int) -> None:
         """
@@ -333,11 +288,7 @@ class Context:
         server does not tick, so sprint them; with a player online it ticks
         for them, and a sprint would wreck their game, so wait that long.
         """
-        if players_online():
-            self.pause(ticks / 20 + 0.5)
-        else:
-            cmd(f"tick sprint {ticks}")
-            self.pause(min(0.15 + ticks / 100, 3))
+        commands.tick(ticks, self.pause)
 
     def advance(self, ticks: int) -> None:
         """
@@ -345,37 +296,10 @@ class Context:
         the game's own clock: a sprint returns before it is done, and a
         second one sent too soon cuts the first short.
         """
-        start = self.gametime()
-        if start is None or players_online():
-            self.tick(ticks)
-            return
-        deadline = time.time() + 30 + ticks / 10
-        while (left := start + ticks - (self.gametime() or 0)) > 0:
-            if time.time() > deadline:
-                raise RuntimeError(f"the game did not advance {ticks} ticks")
-            cmd(f"tick sprint {min(left, 150)}")
-            for _ in range(200):
-                self.pause(0.05)
-                if "sprinting" not in self.cmd("tick query", "game is|The game"):
-                    break
+        commands.advance(ticks, self.pause)
 
 
 # ------------------------------------------------------------------- forceload
-
-
-def chunk_pieces(
-    x1: int, z1: int, x2: int, z2: int, limit: int = FORCELOAD_LIMIT
-) -> list[tuple[int, int, int, int]]:
-    """a block box split into boxes of at most ``limit`` chunks each"""
-    cx1, cx2, cz1, cz2 = x1 // 16, x2 // 16, z1 // 16, z2 // 16
-    columns = min(cx2 - cx1 + 1, limit)
-    rows = max(1, limit // columns)
-    pieces = []
-    for cx in range(cx1, cx2 + 1, columns):
-        for cz in range(cz1, cz2 + 1, rows):
-            ex, ez = min(cx + columns - 1, cx2), min(cz + rows - 1, cz2)
-            pieces.append((cx * 16, cz * 16, ex * 16 + 15, ez * 16 + 15))
-    return pieces
 
 
 def site_pieces() -> list[tuple[int, int, int, int]]:
@@ -390,47 +314,16 @@ def probe_points() -> list[tuple[int, int]]:
     return [(x, z) for x in (x1, (x1 + x2) // 2, x2) for z in (z1, (z1 + z2) // 2, z2)]
 
 
-def unloaded(points: list[tuple[int, int]]) -> list[tuple[int, int]]:
-    """those of the (x, z) whose chunk is not loaded"""
-    return [
-        (x, z)
-        for x, z in points
-        if "not loaded" in cmd(f"execute if block {x} 0 {z} minecraft:air")
-    ]
-
-
 def forceload(ctx: Context) -> None:
     """
     Forceload the station's box, for good, and wait until the chunks have
     their blocks: forceloading only asks for them, and a build is faster
-    than the loading. (examples/castle found that ``execute if loaded``
-    does not serve: a server with no players does not tick, and never
-    calls a chunk fully loaded.) Then tick a little, so that their
-    entities are in too.
+    than the loading (``mciwb.commands.forceload``). Then tick a little,
+    so that their entities are in too.
     """
-    for x1, z1, x2, z2 in site_pieces():
-        print(f"   {cmd(f'forceload add {x1} {z1} {x2} {z2}')}")
-    for _ in range(120):
-        if not unloaded(probe_points()):
-            break
-        ctx.pause(0.5)
-    else:
-        raise RuntimeError("the station's box is still not loaded after a minute")
-    ctx.tick(20)
-
-
-_FORCELOADED = re.compile(
-    r"(No|A|\d+) force loaded chunks? (was|were) found in minecraft:overworld"
-    r"( at: [-\d\[\], ]+)?"
-)
-
-
-def forceloaded() -> set[tuple[int, int]]:
-    """the overworld's forceloaded chunks, as (chunk x, chunk z)"""
-    reply = retry_command(
-        lambda: cmd("forceload query"), reply_matches(_FORCELOADED), "forceload query"
-    )
-    return {(int(x), int(z)) for x, z in re.findall(r"\[(-?\d+), (-?\d+)\]", reply)}
+    (x1, _, z1), (x2, _, z2) = station_box()
+    for reply in commands.forceload(x1, z1, x2, z2, ctx.pause):
+        print(f"   {reply}")
 
 
 def site_chunks() -> set[tuple[int, int]]:

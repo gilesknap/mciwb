@@ -45,6 +45,8 @@ sys.path.insert(0, str(Path(__file__).parent))
 
 import datapack as dp  # noqa: E402
 
+from mciwb import commands  # noqa: E402
+
 NS = "station_rig2"
 OBJ = "rig2"
 STORE = f"{NS}:rig"
@@ -109,9 +111,8 @@ class Bench:
     # -- talking to the server ---------------------------------------------
 
     def cmd(self, command: str, expect: str | None = None) -> str:
-        if expect is None:
-            return self.world.cmd(command)
-        return self.world.cmd(command, f"(?s).*(?:{expect}).*")
+        # raw: the rig asks the server what it refuses, and reads the reply
+        return commands.cmd(command, expect, raw=True)
 
     def check(self, name: str, ok: object, detail: object = "") -> bool:
         self.results.append((name, bool(ok)))
