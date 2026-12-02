@@ -82,7 +82,9 @@ class Player:
         client = get_client()
         for _ in range(5):
             # entity=self.name would not work for the dummy stand used for testing
-            data = client.data.get(entity=f"@e[name={self.name},limit=1]", path=path)
+            # quoted, as an entity's name may be more than one word
+            selector = f'@e[name="{self.name}",limit=1]'
+            data = client.data.get(entity=selector, path=path)
             match = regex.search(data)
             if match:
                 return match
