@@ -5,6 +5,7 @@ Unit tests for the thread helpers and the thread safe RCON Client
 import threading
 from time import sleep
 
+import numpy as np
 import pytest
 from mcipc.rcon.enumerations import CloneMode, FillMode, MaskMode, SetblockMode
 from mcipc.rcon.exceptions import InvalidArgument
@@ -95,9 +96,11 @@ def test_small_numbers_are_sent_without_an_exponent(
     server = FakeServer(monkeypatch, "Summoned new TNT")
     client.summon("minecraft:tnt", Vec3(0.00001, 64.5, -0.00002))
     client.run("tp", "georgeTest", 1e-7)  # type: ignore
+    client.run("tp", "georgeTest", np.float64(1e-5))  # type: ignore
     assert server.sent == [
         "summon minecraft:tnt 0.00001 64.5 -0.00002",
         "tp georgeTest 0.0000001",
+        "tp georgeTest 0.00001",
     ]
 
 

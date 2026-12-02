@@ -227,8 +227,8 @@ def _no_exponent(value: Any) -> Any:
     """
     if isinstance(value, tuple):
         return tuple(map(_no_exponent, value))
-    if isinstance(value, float) and "e" in repr(value):
-        return format(Decimal(repr(value)), "f")
+    if isinstance(value, float) and "e" in repr(float(value)):
+        return format(Decimal(repr(float(value))), "f")
     return value
 
 
