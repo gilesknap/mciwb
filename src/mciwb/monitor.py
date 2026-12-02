@@ -257,6 +257,29 @@ class Monitor:
         """
         self._polling = False
 
+    def join(self) -> None:
+        """
+        Wait until this monitor stops, or until Ctrl-C is pressed.
+
+        A script that only starts monitors ends at once, which stops them
+        (see the class description). Call this last in such a script to
+        keep it running. It returns when the monitor has stopped, or
+        straight away if it is not running. Ctrl-C makes it return too,
+        with no :exc:`KeyboardInterrupt`: the monitor is still running then,
+        so stop it, or let ``mciwb run`` do so as the script ends.
+
+        Example::
+
+            monitor = Monitor(flash, params=(Vec3(0, 70, 0),), poll_rate=1)
+            monitor.join()
+        """
+        thread = self.poll_thread
+        try:
+            while thread is not None and thread.is_alive():
+                sleep(0.2)
+        except KeyboardInterrupt:
+            pass
+
     @classmethod
     def stop_named(cls, name: str):
         """
