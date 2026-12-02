@@ -1,0 +1,1254 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Fake client &#8212; mciwb 0.9.2.dev205+gd929bf74f documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=73077767"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/fake';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Server and backups" href="server.html" />
+    <link rel="prev" title="Datapacks" href="datapack.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shapes.html">Shapes</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/blockstate.html">Block states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/schematic.html">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="datapack.html">Datapacks</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Fake client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Fake client</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-mciwb.fake">
+<span id="fake-client"></span><h1>Fake client<a class="headerlink" href="#module-mciwb.fake" title="Link to this heading">#</a></h1>
+<p>A fake RCON client, for running a build with no server.</p>
+<p><a class="reference internal" href="#mciwb.fake.FakeClient" title="mciwb.fake.FakeClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">FakeClient</span></code></a> records every command it is sent and
+answers it plausibly, and <a class="reference internal" href="#mciwb.fake.FakeWorld" title="mciwb.fake.FakeWorld"><code class="xref py py-class docutils literal notranslate"><span class="pre">FakeWorld</span></code></a> holds the blocks
+that the commands place. With them a build script can be run in a unit
+test, two builds can be compared by their commands and their blocks, and
+the result can be drawn. <a class="reference internal" href="#mciwb.fake.offline" title="mciwb.fake.offline"><code class="xref py py-func docutils literal notranslate"><span class="pre">offline()</span></code></a> makes a fake client
+the client of the current thread, so that <a class="reference internal" href="builders/placer.html#mciwb.builders.Placer" title="mciwb.builders.Placer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Placer</span></code></a>,
+the builders and <a class="reference internal" href="world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a> all send their commands to it:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders</span><span class="w"> </span><span class="kn">import</span> <span class="n">Placer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.fake</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakeClient</span><span class="p">,</span> <span class="n">FakeWorld</span><span class="p">,</span> <span class="n">offline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span>
+
+<span class="n">fake</span> <span class="o">=</span> <span class="n">FakeClient</span><span class="p">(</span><span class="n">FakeWorld</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">)),</span> <span class="n">everything_loaded</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="k">with</span> <span class="n">offline</span><span class="p">(</span><span class="n">fake</span><span class="p">):</span>
+    <span class="n">Placer</span><span class="p">()</span><span class="o">.</span><span class="n">fill</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"minecraft:stone"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fake</span><span class="o">.</span><span class="n">commands</span><span class="p">)</span>                    <span class="c1"># ['fill 0 0 0 4 0 4 minecraft:stone']</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fake</span><span class="o">.</span><span class="n">world</span><span class="o">.</span><span class="n">name_at</span><span class="p">((</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">2</span><span class="p">)))</span>    <span class="c1"># minecraft:stone</span>
+</pre></div>
+</div>
+<p>Import the names from this module, as none of them is in
+<a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>.</p>
+<p><strong>What it simulates.</strong></p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">setblock</span></code> and <code class="docutils literal notranslate"><span class="pre">fill</span></code>, with fill’s modes and a block filter. The
+filter may be one of the block tags in <a class="reference internal" href="#mciwb.fake.TAGS" title="mciwb.fake.TAGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TAGS</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">execute</span> <span class="pre">if</span> <span class="pre">block</span></code>, which compares block names and ignores states.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">forceload</span></code> (add, remove and query), with the server’s limit of 256
+chunks a command. A block command outside the forceloaded chunks is
+refused as the server refuses it, so a build that works outside its
+loaded site fails here too.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">fillbiome</span></code>: its size limit and the loaded chunks. The boxes are kept
+in <a class="reference internal" href="#mciwb.fake.FakeClient.biomes" title="mciwb.fake.FakeClient.biomes"><code class="xref py py-attr docutils literal notranslate"><span class="pre">biomes</span></code></a>.</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">list</span></code>, <code class="docutils literal notranslate"><span class="pre">seed</span></code> and <code class="docutils literal notranslate"><span class="pre">gamerule</span> <span class="pre">&lt;rule&gt;</span> <span class="pre">&lt;value&gt;</span></code>.</p></li>
+<li><p>A game clock that only <code class="docutils literal notranslate"><span class="pre">tick</span> <span class="pre">sprint</span></code> moves (<code class="docutils literal notranslate"><span class="pre">time</span> <span class="pre">query</span> <span class="pre">gametime</span></code>,
+<code class="docutils literal notranslate"><span class="pre">tick</span> <span class="pre">query</span></code>).</p></li>
+<li><p>The loading of datapacks. Given the world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder,
+<code class="docutils literal notranslate"><span class="pre">reload</span></code> runs the functions of each pack’s load tag. <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">modify</span>
+<span class="pre">storage</span> <span class="pre">...</span> <span class="pre">set</span> <span class="pre">value</span></code> and <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span> <span class="pre">storage</span></code> keep and give back a
+value. That is how <a class="reference internal" href="datapack.html#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.datapack.install()</span></code></a> sees that its pack
+loaded.</p></li>
+</ul>
+<p><strong>What it does not simulate.</strong></p>
+<ul class="simple">
+<li><p>Terrain. A cell that nothing has set reads as air: there is no ground,
+sea or sea bed, so this checks the logic of a build and not how it sits
+in a world.</p></li>
+<li><p>Reading blocks back. The fake client has only the <code class="docutils literal notranslate"><span class="pre">setblock</span></code> and
+<code class="docutils literal notranslate"><span class="pre">fill</span></code> command methods, so <a class="reference internal" href="world.html#mciwb.Iwb.get_block" title="mciwb.Iwb.get_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_block()</span></code></a> and
+<a class="reference internal" href="render.html#mciwb.render.scan" title="mciwb.render.scan"><code class="xref py py-func docutils literal notranslate"><span class="pre">scan()</span></code></a> over RCON, which read blocks with the
+client’s <code class="docutils literal notranslate"><span class="pre">loot</span></code> method, raise <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#AttributeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">AttributeError</span></code></a>. <code class="docutils literal notranslate"><span class="pre">clone</span></code> sent
+as text is recorded, gets an empty reply and copies nothing. Read the
+blocks from the <a class="reference internal" href="#mciwb.fake.FakeWorld" title="mciwb.fake.FakeWorld"><code class="xref py py-class docutils literal notranslate"><span class="pre">FakeWorld</span></code></a>.</p></li>
+<li><p>Entities, players’ positions, scoreboards, bossbars, and <code class="docutils literal notranslate"><span class="pre">data</span></code> on
+anything but the one storage form above.</p></li>
+<li><p>Datapack functions. Nothing ticks, <code class="docutils literal notranslate"><span class="pre">function</span></code> is only recorded, and
+<code class="docutils literal notranslate"><span class="pre">reload</span></code> runs only the load tags’ functions, whose block and storage
+commands take effect.</p></li>
+<li><p>Physics and block updates: water does not flow, sand does not fall and
+redstone does nothing.</p></li>
+<li><p>Errors. A block name is not checked, a command that the fake does not
+know is recorded and answered with an empty reply, and no command raises
+an exception. <code class="docutils literal notranslate"><span class="pre">fill</span></code> always replies that it filled 1 block, and its
+<code class="docutils literal notranslate"><span class="pre">destroy</span></code> mode drops nothing.</p></li>
+<li><p>Other RCON clients: no reply is ever lost or garbled.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.fake.FakeClient" title="mciwb.fake.FakeClient"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.fake.FakeClient</span></code></a></p></td>
+<td><p>A fake RCON client that records every command and answers it plausibly.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.fake.FakeWorld" title="mciwb.fake.FakeWorld"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.fake.FakeWorld</span></code></a></p></td>
+<td><p>The blocks inside a box, as the text that placed them.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.fake.offline" title="mciwb.fake.offline"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.fake.offline</span></code></a></p></td>
+<td><p>Make a fake client the client of the current thread, for a while.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="the-client">
+<h2>The client<a class="headerlink" href="#the-client" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">FakeClient</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">players</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">()</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">everything_loaded</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datapacks_dir</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">seed</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient" title="Link to this definition">#</a></dt>
+<dd><p>A fake RCON client that records every command and answers it plausibly.</p>
+<p>It stands in for <a class="reference internal" href="world.html#mciwb.Client" title="mciwb.Client"><code class="xref py py-class docutils literal notranslate"><span class="pre">Client</span></code></a> with no server: make it the
+client of the thread with <a class="reference internal" href="#mciwb.fake.offline" title="mciwb.fake.offline"><code class="xref py py-func docutils literal notranslate"><span class="pre">offline()</span></code></a>, or pass it to
+<a class="reference internal" href="builders/placer.html#mciwb.builders.Placer" title="mciwb.builders.Placer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Placer</span></code></a>. See <a class="reference internal" href="#module-mciwb.fake" title="mciwb.fake"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.fake</span></code></a> for what it
+simulates and what it does not.</p>
+<p>Block commands work only in chunks that a <code class="docutils literal notranslate"><span class="pre">forceload</span></code> command has
+loaded, unless <em>everything_loaded</em> is set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>world</strong> (<a class="reference internal" href="#mciwb.fake.FakeWorld" title="mciwb.fake.FakeWorld"><em>FakeWorld</em></a>) -- The blocks that the commands place.</p></li>
+<li><p><strong>players</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><em>...</em><em>]</em>) -- The names that <code class="docutils literal notranslate"><span class="pre">list</span></code> reports as online.</p></li>
+<li><p><strong>everything_loaded</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Let block commands work anywhere, with no
+<code class="docutils literal notranslate"><span class="pre">forceload</span></code>.</p></li>
+<li><p><strong>datapacks_dir</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The fake world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder, which
+<code class="docutils literal notranslate"><span class="pre">reload</span></code> reads. With None, <code class="docutils literal notranslate"><span class="pre">reload</span></code> does nothing.</p></li>
+<li><p><strong>seed</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The world seed that <code class="docutils literal notranslate"><span class="pre">seed</span></code> reports.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.fake</span><span class="w"> </span><span class="kn">import</span> <span class="n">NOT_LOADED</span><span class="p">,</span> <span class="n">FakeClient</span><span class="p">,</span> <span class="n">FakeWorld</span>
+
+<span class="n">fake</span> <span class="o">=</span> <span class="n">FakeClient</span><span class="p">(</span><span class="n">FakeWorld</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">,</span> <span class="mi">31</span><span class="p">)))</span>
+<span class="k">assert</span> <span class="n">fake</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"setblock 1 2 3 stone"</span><span class="p">)</span> <span class="o">==</span> <span class="n">NOT_LOADED</span>
+<span class="n">fake</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"forceload add 0 0 31 31"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">fake</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"setblock 1 2 3 stone"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Changed the block at 1, 2, 3"</span>
+<span class="k">assert</span> <span class="n">fake</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"execute if block 1 2 3 stone"</span><span class="p">)</span> <span class="o">==</span> <span class="s2">"Test passed"</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">fake</span><span class="o">.</span><span class="n">commands</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.world">
+<span class="sig-name descname"><span class="pre">world</span></span><a class="headerlink" href="#mciwb.fake.FakeClient.world" title="Link to this definition">#</a></dt>
+<dd><p>The blocks that the commands place.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.players">
+<span class="sig-name descname"><span class="pre">players</span></span><a class="headerlink" href="#mciwb.fake.FakeClient.players" title="Link to this definition">#</a></dt>
+<dd><p>The names that <code class="docutils literal notranslate"><span class="pre">list</span></code> reports as online.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.everything_loaded">
+<span class="sig-name descname"><span class="pre">everything_loaded</span></span><a class="headerlink" href="#mciwb.fake.FakeClient.everything_loaded" title="Link to this definition">#</a></dt>
+<dd><p>Whether block commands work in chunks that are not forceloaded.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.seed">
+<span class="sig-name descname"><span class="pre">seed</span></span><a class="headerlink" href="#mciwb.fake.FakeClient.seed" title="Link to this definition">#</a></dt>
+<dd><p>The world seed that <code class="docutils literal notranslate"><span class="pre">seed</span></code> reports.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.commands">
+<span class="sig-name descname"><span class="pre">commands</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.fake.FakeClient.commands" title="Link to this definition">#</a></dt>
+<dd><p>Every command that was sent, in order.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.replies">
+<span class="sig-name descname"><span class="pre">replies</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.fake.FakeClient.replies" title="Link to this definition">#</a></dt>
+<dd><p>The reply to each of <a class="reference internal" href="#mciwb.fake.FakeClient.commands" title="mciwb.fake.FakeClient.commands"><code class="xref py py-attr docutils literal notranslate"><span class="pre">commands</span></code></a>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.forceloaded">
+<span class="sig-name descname"><span class="pre">forceloaded</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><span class="pre">int</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.fake.FakeClient.forceloaded" title="Link to this definition">#</a></dt>
+<dd><p>The chunks that <code class="docutils literal notranslate"><span class="pre">forceload</span></code> has loaded, as (chunk x, chunk z).</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.datapacks_dir">
+<span class="sig-name descname"><span class="pre">datapacks_dir</span></span><a class="headerlink" href="#mciwb.fake.FakeClient.datapacks_dir" title="Link to this definition">#</a></dt>
+<dd><p>The fake world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder, read on <code class="docutils literal notranslate"><span class="pre">reload</span></code>, or
+None.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.storage">
+<span class="sig-name descname"><span class="pre">storage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.fake.FakeClient.storage" title="Link to this definition">#</a></dt>
+<dd><p>the SNBT text of each
+value, by (storage, path).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Type<span class="colon">:</span></dt>
+<dd class="field-odd"><p>What <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">modify</span> <span class="pre">storage</span></code> has set</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.gametime">
+<span class="sig-name descname"><span class="pre">gametime</span></span><a class="headerlink" href="#mciwb.fake.FakeClient.gametime" title="Link to this definition">#</a></dt>
+<dd><p>The game time in ticks, which only <code class="docutils literal notranslate"><span class="pre">tick</span> <span class="pre">sprint</span></code> moves.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.biomes">
+<span class="sig-name descname"><span class="pre">biomes</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.fake.FakeClient.biomes" title="Link to this definition">#</a></dt>
+<dd><p>Each box that <code class="docutils literal notranslate"><span class="pre">fillbiome</span></code> has set, as (corner, corner, biome).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.connect">
+<span class="sig-name descname"><span class="pre">connect</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">retry</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">True</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient.connect"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient.connect" title="Link to this definition">#</a></dt>
+<dd><p>Do nothing: there is no server to connect to.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>retry</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Ignored.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.loaded">
+<span class="sig-name descname"><span class="pre">loaded</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient.loaded"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient.loaded" title="Link to this definition">#</a></dt>
+<dd><p>Check that the chunks of a position, or of a box, are loaded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The position, or one corner of the box.</p></li>
+<li><p><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The opposite corner of the box.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if every chunk is forceloaded, or the client was made
+with <em>everything_loaded</em>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.setblock">
+<span class="sig-name descname"><span class="pre">setblock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient.setblock"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient.setblock" title="Link to this definition">#</a></dt>
+<dd><p>Place a block, as the client’s <code class="docutils literal notranslate"><span class="pre">setblock</span></code> method does.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The position of the block.</p></li>
+<li><p><strong>block</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The block, with any states and NBT.</p></li>
+<li><p><strong>mode</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- Ignored.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>The reply</em> -- that the block was changed, or
+<a class="reference internal" href="#mciwb.fake.NOT_LOADED" title="mciwb.fake.NOT_LOADED"><code class="xref py py-data docutils literal notranslate"><span class="pre">NOT_LOADED</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.fill">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient.fill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient.fill" title="Link to this definition">#</a></dt>
+<dd><p>Fill a box, as the client’s <code class="docutils literal notranslate"><span class="pre">fill</span></code> method does.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- One corner of the box.</p></li>
+<li><p><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The opposite corner. Both corners are in the box.</p></li>
+<li><p><strong>block</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The block, with any states and NBT.</p></li>
+<li><p><strong>mode</strong> (<a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.FillMode" title="(in mcipc)"><em>FillMode</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The mode of the fill (see
+<a class="reference internal" href="#mciwb.fake.FakeWorld.fill" title="mciwb.fake.FakeWorld.fill"><code class="xref py py-meth docutils literal notranslate"><span class="pre">fill()</span></code></a>).</p></li>
+<li><p><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The block or tag to replace.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>The reply</em> -- that 1 block was filled, whatever the size of the
+box, or <a class="reference internal" href="#mciwb.fake.NOT_LOADED" title="mciwb.fake.NOT_LOADED"><code class="xref py py-data docutils literal notranslate"><span class="pre">NOT_LOADED</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.run">
+<span class="sig-name descname"><span class="pre">run</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient.run"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient.run" title="Link to this definition">#</a></dt>
+<dd><p>Record a command and answer it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command, or its first word, with no leading
+slash.</p></li>
+<li><p><strong>*args</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- More words of the command, joined to <em>command</em> with
+spaces.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>The reply</em> -- what the server would say for the commands that
+are simulated, and <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> for any other.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.run_raw">
+<span class="sig-name descname"><span class="pre">run_raw</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">command</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient.run_raw"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient.run_raw" title="Link to this definition">#</a></dt>
+<dd><p>Record a command and answer it, as <a class="reference internal" href="#mciwb.fake.FakeClient.run" title="mciwb.fake.FakeClient.run"><code class="xref py py-meth docutils literal notranslate"><span class="pre">run()</span></code></a>
+does.</p>
+<p>The fake client raises no exception for an error reply, so the two
+methods are the same. <a class="reference internal" href="world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a> sends its commands
+with this one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>command</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command, or its first word, with no leading
+slash.</p></li>
+<li><p><strong>*args</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- More words of the command.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The reply.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeClient.cmd">
+<span class="sig-name descname"><span class="pre">cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeClient.cmd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeClient.cmd" title="Link to this definition">#</a></dt>
+<dd><p>Record a whole command and answer it.</p>
+<p>This makes the client a world for
+<a class="reference internal" href="datapack.html#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.datapack.install()</span></code></a>, as <a class="reference internal" href="world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a> makes an
+<a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cmd</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command, with no leading slash.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The reply.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.fake.offline">
+<span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">offline</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">client</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#offline"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.offline" title="Link to this definition">#</a></dt>
+<dd><p>Make a fake client the client of the current thread, for a while.</p>
+<p>Inside the <code class="docutils literal notranslate"><span class="pre">with</span></code> block, <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> returns <em>client</em>,
+so everything in mciwb that sends a command sends it there. Afterwards
+the thread has the client it had before, or none if it had none, even
+if the block raised an exception.</p>
+<p>Only the current thread is changed. A thread started with
+<a class="reference internal" href="world.html#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a> makes a client of its own.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>client</strong> (<a class="reference internal" href="#mciwb.fake.FakeClient" title="mciwb.fake.FakeClient"><em>FakeClient</em></a>) -- The fake client to use.</p>
+</dd>
+<dt class="field-even">Yields<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>client</em>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterator" title="(in Python v3.15)"><em>Iterator</em></a>[<a class="reference internal" href="#mciwb.fake.FakeClient" title="mciwb.fake.FakeClient"><em>FakeClient</em></a>]</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders</span><span class="w"> </span><span class="kn">import</span> <span class="n">Placer</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.fake</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakeClient</span><span class="p">,</span> <span class="n">FakeWorld</span><span class="p">,</span> <span class="n">offline</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">FakeWorld</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">80</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+<span class="k">with</span> <span class="n">offline</span><span class="p">(</span><span class="n">FakeClient</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">everything_loaded</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span> <span class="k">as</span> <span class="n">fake</span><span class="p">:</span>
+    <span class="n">Placer</span><span class="p">()</span><span class="o">.</span><span class="n">setblock</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">64</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="s2">"minecraft:lantern"</span><span class="p">)</span>
+<span class="k">assert</span> <span class="n">fake</span><span class="o">.</span><span class="n">commands</span> <span class="o">==</span> <span class="p">[</span><span class="s2">"setblock 1 64 1 minecraft:lantern"</span><span class="p">]</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
+<section id="the-blocks">
+<h2>The blocks<a class="headerlink" href="#the-blocks" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">FakeWorld</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lo</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hi</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeWorld"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeWorld" title="Link to this definition">#</a></dt>
+<dd><p>The blocks inside a box, as the text that placed them.</p>
+<p>Each cell holds the block that was last set there, with its states and
+NBT, or <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> if nothing has set it. Outside the box there is
+nothing: setting a block there does nothing, and reading one gives
+<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code>.</p>
+<p>Positions are anything with three numbers, such as a tuple or a
+<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><code class="xref py py-class docutils literal notranslate"><span class="pre">Vec3</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lo</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- The low corner of the box, as (x, y, z).</p></li>
+<li><p><strong>hi</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- The high corner. Both corners are in the box.</p></li>
+</ul>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.fake</span><span class="w"> </span><span class="kn">import</span> <span class="n">FakeWorld</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">FakeWorld</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+<span class="n">world</span><span class="o">.</span><span class="n">fill</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">15</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="s2">"minecraft:stone"</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">setblock</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="s2">"minecraft:oak_stairs[facing=east]"</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">at</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>        <span class="c1"># minecraft:oak_stairs[facing=east]</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">name_at</span><span class="p">((</span><span class="mi">3</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">3</span><span class="p">)))</span>   <span class="c1"># minecraft:air</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.lo">
+<span class="sig-name descname"><span class="pre">lo</span></span><a class="headerlink" href="#mciwb.fake.FakeWorld.lo" title="Link to this definition">#</a></dt>
+<dd><p>The low corner of the box.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.shape">
+<span class="sig-name descname"><span class="pre">shape</span></span><a class="headerlink" href="#mciwb.fake.FakeWorld.shape" title="Link to this definition">#</a></dt>
+<dd><p>The size of the box along x, y and z.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.blocks">
+<span class="sig-name descname"><span class="pre">blocks</span></span><a class="headerlink" href="#mciwb.fake.FakeWorld.blocks" title="Link to this definition">#</a></dt>
+<dd><p>The block of each cell, indexed by its offset from
+<a class="reference internal" href="#mciwb.fake.FakeWorld.lo" title="mciwb.fake.FakeWorld.lo"><code class="xref py py-attr docutils literal notranslate"><span class="pre">lo</span></code></a>. <code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> is a cell that nothing
+has set.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.setblock">
+<span class="sig-name descname"><span class="pre">setblock</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeWorld.setblock"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeWorld.setblock" title="Link to this definition">#</a></dt>
+<dd><p>Set the block of one cell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The position of the cell.</p></li>
+<li><p><strong>block</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block, with any states and NBT.</p></li>
+</ul>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.fill">
+<span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">mode</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">filter</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeWorld.fill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeWorld.fill" title="Link to this definition">#</a></dt>
+<dd><p>Set the blocks of a box, as the <code class="docutils literal notranslate"><span class="pre">fill</span></code> command does.</p>
+<p>The part of the box that is outside the world is ignored.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- One corner of the box.</p></li>
+<li><p><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The opposite corner. Both corners are in the box.</p></li>
+<li><p><strong>block</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block, with any states and NBT.</p></li>
+<li><p><strong>mode</strong> (<a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.FillMode" title="(in mcipc)"><em>FillMode</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The mode of the fill, as a
+<a class="reference external" href="https://mcipc.readthedocs.io/en/latest/mcipc.rcon.html#mcipc.rcon.enumerations.FillMode" title="(in mcipc)"><code class="xref py py-class docutils literal notranslate"><span class="pre">mcipc.rcon.enumerations.FillMode</span></code></a> or its text.
+<code class="docutils literal notranslate"><span class="pre">keep</span></code> sets only the cells that are air or unset.
+<code class="docutils literal notranslate"><span class="pre">outline</span></code> sets only the faces of the box, and <code class="docutils literal notranslate"><span class="pre">hollow</span></code>
+also sets the inside to air. <code class="docutils literal notranslate"><span class="pre">replace</span></code> (the default) and
+<code class="docutils literal notranslate"><span class="pre">destroy</span></code> set every cell.</p></li>
+<li><p><strong>filter</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- With <code class="docutils literal notranslate"><span class="pre">replace</span></code>, set only the cells that hold this
+block (compared by name, without states), or a block of
+this tag from <a class="reference internal" href="#mciwb.fake.TAGS" title="mciwb.fake.TAGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TAGS</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If <em>filter</em> is a tag that is not in
+    <a class="reference internal" href="#mciwb.fake.TAGS" title="mciwb.fake.TAGS"><code class="xref py py-data docutils literal notranslate"><span class="pre">TAGS</span></code></a>, or <em>mode</em> is not a fill mode.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.at">
+<span class="sig-name descname"><span class="pre">at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeWorld.at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeWorld.at" title="Link to this definition">#</a></dt>
+<dd><p>Get the block that was placed in a cell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The position of the cell.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The block, with its states and NBT as they were given, or
+<code class="docutils literal notranslate"><span class="pre">&quot;&quot;</span></code> if nothing has set the cell or it is outside the box.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.name_at">
+<span class="sig-name descname"><span class="pre">name_at</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeWorld.name_at"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeWorld.name_at" title="Link to this definition">#</a></dt>
+<dd><p>Get the name of the block in a cell.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>pos</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The position of the cell.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The block’s name with its namespace and without its states,
+such as <code class="docutils literal notranslate"><span class="pre">&quot;minecraft:oak_stairs&quot;</span></code>. A cell that nothing has
+set is <code class="docutils literal notranslate"><span class="pre">&quot;minecraft:air&quot;</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.grid">
+<span class="sig-name descname"><span class="pre">grid</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">lo</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">hi</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeWorld.grid"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeWorld.grid" title="Link to this definition">#</a></dt>
+<dd><p>Get the blocks as a <a class="reference internal" href="render.html#mciwb.BlockGrid" title="mciwb.BlockGrid"><code class="xref py py-class docutils literal notranslate"><span class="pre">BlockGrid</span></code></a>, to draw them.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>lo</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- One corner of the box to get. By default, the whole world.</p></li>
+<li><p><strong>hi</strong> (<a class="reference external" href="https://docs.python.org/3/library/typing.html#typing.Any" title="(in Python v3.15)"><em>Any</em></a>) -- The opposite corner, needed with <em>lo</em>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The names of the blocks, without their states, for
+<a class="reference internal" href="render.html#mciwb.render.render" title="mciwb.render.render"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.render.render()</span></code></a>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="render.html#mciwb.BlockGrid" title="mciwb.blockgrid.BlockGrid"><em>BlockGrid</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.fake.FakeWorld.dump">
+<span class="sig-name descname"><span class="pre">dump</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/fake.html#FakeWorld.dump"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.fake.FakeWorld.dump" title="Link to this definition">#</a></dt>
+<dd><p>List every cell that was set.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>A line for each cell, as <code class="docutils literal notranslate"><span class="pre">&quot;x</span> <span class="pre">y</span> <span class="pre">z</span> <span class="pre">block&quot;</span></code>, sorted as text.
+Two builds placed the same blocks if their dumps are equal.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="constants">
+<h2>Constants<a class="headerlink" href="#constants" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.fake.AIR">
+<span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">AIR</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'minecraft:air'</span></span><a class="headerlink" href="#mciwb.fake.AIR" title="Link to this definition">#</a></dt>
+<dd><p>The name of air, which is how a cell that nothing has set reads.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.fake.NOT_LOADED">
+<span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">NOT_LOADED</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">'That</span> <span class="pre">position</span> <span class="pre">is</span> <span class="pre">not</span> <span class="pre">loaded'</span></span><a class="headerlink" href="#mciwb.fake.NOT_LOADED" title="Link to this definition">#</a></dt>
+<dd><p>The server’s reply to a block command in a chunk that is not loaded.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.fake.FORCELOAD_LIMIT">
+<span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">FORCELOAD_LIMIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">256</span></span><a class="headerlink" href="#mciwb.fake.FORCELOAD_LIMIT" title="Link to this definition">#</a></dt>
+<dd><p>The most chunks that one <code class="docutils literal notranslate"><span class="pre">forceload</span></code> command may name (the server’s
+limit).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.fake.FILLBIOME_LIMIT">
+<span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">FILLBIOME_LIMIT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32768</span></span><a class="headerlink" href="#mciwb.fake.FILLBIOME_LIMIT" title="Link to this definition">#</a></dt>
+<dd><p>The most blocks that one <code class="docutils literal notranslate"><span class="pre">fillbiome</span></code> command may cover, counted in
+whole 4 x 4 x 4 cells (the server’s limit).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.fake.TAGS">
+<span class="sig-prename descclassname"><span class="pre">mciwb.fake.</span></span><span class="sig-name descname"><span class="pre">TAGS</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#set" title="(in Python v3.15)"><span class="pre">set</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.fake.TAGS" title="Link to this definition">#</a></dt>
+<dd><p>The block tags that a <code class="docutils literal notranslate"><span class="pre">fill</span></code> filter may name, with the blocks of each
+as far as the fake world can hold them: it has no plants and no lava.
+Add a tag here to use it in a filter.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="datapack.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Datapacks</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="server.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Server and backups</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-client">The client</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient"><code class="docutils literal notranslate"><span class="pre">FakeClient</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.world"><code class="docutils literal notranslate"><span class="pre">FakeClient.world</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.players"><code class="docutils literal notranslate"><span class="pre">FakeClient.players</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.everything_loaded"><code class="docutils literal notranslate"><span class="pre">FakeClient.everything_loaded</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.seed"><code class="docutils literal notranslate"><span class="pre">FakeClient.seed</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.commands"><code class="docutils literal notranslate"><span class="pre">FakeClient.commands</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.replies"><code class="docutils literal notranslate"><span class="pre">FakeClient.replies</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.forceloaded"><code class="docutils literal notranslate"><span class="pre">FakeClient.forceloaded</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.datapacks_dir"><code class="docutils literal notranslate"><span class="pre">FakeClient.datapacks_dir</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.storage"><code class="docutils literal notranslate"><span class="pre">FakeClient.storage</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.gametime"><code class="docutils literal notranslate"><span class="pre">FakeClient.gametime</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.biomes"><code class="docutils literal notranslate"><span class="pre">FakeClient.biomes</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.connect"><code class="docutils literal notranslate"><span class="pre">FakeClient.connect()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.loaded"><code class="docutils literal notranslate"><span class="pre">FakeClient.loaded()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.setblock"><code class="docutils literal notranslate"><span class="pre">FakeClient.setblock()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.fill"><code class="docutils literal notranslate"><span class="pre">FakeClient.fill()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.run"><code class="docutils literal notranslate"><span class="pre">FakeClient.run()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.run_raw"><code class="docutils literal notranslate"><span class="pre">FakeClient.run_raw()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeClient.cmd"><code class="docutils literal notranslate"><span class="pre">FakeClient.cmd()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.offline"><code class="docutils literal notranslate"><span class="pre">offline()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#the-blocks">The blocks</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld"><code class="docutils literal notranslate"><span class="pre">FakeWorld</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.lo"><code class="docutils literal notranslate"><span class="pre">FakeWorld.lo</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.shape"><code class="docutils literal notranslate"><span class="pre">FakeWorld.shape</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.blocks"><code class="docutils literal notranslate"><span class="pre">FakeWorld.blocks</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.setblock"><code class="docutils literal notranslate"><span class="pre">FakeWorld.setblock()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.fill"><code class="docutils literal notranslate"><span class="pre">FakeWorld.fill()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.at"><code class="docutils literal notranslate"><span class="pre">FakeWorld.at()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.name_at"><code class="docutils literal notranslate"><span class="pre">FakeWorld.name_at()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.grid"><code class="docutils literal notranslate"><span class="pre">FakeWorld.grid()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FakeWorld.dump"><code class="docutils literal notranslate"><span class="pre">FakeWorld.dump()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#constants">Constants</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.AIR"><code class="docutils literal notranslate"><span class="pre">AIR</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.NOT_LOADED"><code class="docutils literal notranslate"><span class="pre">NOT_LOADED</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FORCELOAD_LIMIT"><code class="docutils literal notranslate"><span class="pre">FORCELOAD_LIMIT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.FILLBIOME_LIMIT"><code class="docutils literal notranslate"><span class="pre">FILLBIOME_LIMIT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.fake.TAGS"><code class="docutils literal notranslate"><span class="pre">TAGS</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/fake.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/api/fake.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

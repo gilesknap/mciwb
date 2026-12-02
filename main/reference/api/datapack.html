@@ -1,0 +1,1473 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <title>Datapacks &#8212; mciwb 0.9.2.dev205+gd929bf74f documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=73077767"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = 'reference/api/datapack';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+    <link rel="next" title="Fake client" href="fake.html" />
+    <link rel="prev" title="Scan and render" href="render.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+    <button type="button" class="pst-navbar-icon sidebar-toggle secondary-toggle" aria-label="On this page">
+      <span class="fa-solid fa-outdent"></span>
+    </button>
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item current active">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+    <div class="sidebar-primary-items__start sidebar-primary__section">
+        <div class="sidebar-primary-item pst-sidebar-collapse"><button type="button" id="pst-collapse-sidebar-button" aria-expanded="true" aria-controls="pst-primary-sidebar">
+  <svg class="pst-icon" role="img" aria-hidden="true" focusable="false" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+    <path fill="currentColor" d="M3 15.5C2.36232 15.5 1.74874 15.2564 1.28478 14.8189C0.820828 14.3815 0.541576 13.7832 0.504167 13.1467L0.5 13L0.5 3C0.499965 2.36232 0.743605 1.74874 1.18107 1.28478C1.61854 0.820828 2.21676 0.541576 2.85333 0.504167L3 0.5L13 0.5C13.6377 0.499965 14.2513 0.743605 14.7152 1.18107C15.1792 1.61854 15.4584 2.21676 15.4958 2.85333L15.5 3L15.5 13C15.5 13.6377 15.2564 14.2513 14.8189 14.7152C14.3815 15.1792 13.7832 15.4584 13.1467 15.4958L13 15.5L3 15.5ZM3 13.8333L10.5 13.8333L10.5 2.16667L3 2.16667C2.79589 2.16669 2.59889 2.24163 2.44636 2.37726C2.29383 2.5129 2.19638 2.69979 2.1725 2.9025L2.16667 3L2.16667 13C2.16669 13.2041 2.24163 13.4011 2.37726 13.5536C2.5129 13.7062 2.69979 13.8036 2.9025 13.8275L3 13.8333ZM6.65583 10.325L6.5775 10.2558L4.91083 8.58917C4.76735 8.44567 4.68116 8.25476 4.66843 8.05223C4.65569 7.84971 4.71729 7.6495 4.84167 7.48917L4.91083 7.41083L6.5775 5.74417C6.72747 5.59471 6.9287 5.50794 7.14032 5.50148C7.35194 5.49502 7.55809 5.56935 7.7169 5.70937C7.8757 5.8494 7.97525 6.04463 7.99533 6.25539C8.01541 6.46616 7.95451 6.67667 7.825 6.84417L7.75583 6.9225L6.67917 8L7.75583 9.0775C7.89931 9.22099 7.98551 9.41191 7.99824 9.61443C8.01097 9.81695 7.94938 10.0172 7.825 10.1775L7.75583 10.2558C7.61234 10.3993 7.42142 10.4855 7.2189 10.4982C7.01638 10.511 6.81617 10.4494 6.65583 10.325Z"/>
+  </svg>
+  <span class="pst-collapse-sidebar-label">Collapse Sidebar</span>
+  <span class="pst-expand-sidebar-label">Expand Sidebar</span>
+</button></div>
+        <div class="sidebar-primary-item">
+
+<nav class="bd-docs-nav bd-links"
+     aria-label="Section Navigation">
+  <p class="bd-links__title" role="heading" aria-level="1">Section Navigation</p>
+  <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
+<li class="toctree-l1 current active has-children"><a class="reference internal" href="index.html">API</a><details open="open"><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul class="current">
+<li class="toctree-l2"><a class="reference internal" href="imports.html"><code class="docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a></li>
+<li class="toctree-l2"><a class="reference internal" href="world.html">Connect and world</a></li>
+<li class="toctree-l2"><a class="reference internal" href="geometry.html">Positions and boxes</a></li>
+<li class="toctree-l2"><a class="reference internal" href="item.html">Items</a></li>
+<li class="toctree-l2"><a class="reference internal" href="shapes.html">Shapes</a></li>
+<li class="toctree-l2 has-children"><a class="reference internal" href="builders.html">Builders</a><details><summary><span class="toctree-toggle" role="presentation"><i class="fa-solid fa-chevron-down"></i></span></summary><ul>
+<li class="toctree-l3"><a class="reference internal" href="builders/placer.html">Placing blocks</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/roofs.html">Roofs</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/arches.html">Arches and columns</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/paths.html">Stairways and roads</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/terrain.html">Terrain and foundations</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/blockstate.html">Block states</a></li>
+<li class="toctree-l3"><a class="reference internal" href="builders/schematic.html">Schematics</a></li>
+</ul>
+</details></li>
+<li class="toctree-l2"><a class="reference internal" href="render.html">Scan and render</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Datapacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="fake.html">Fake client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
+<li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive (frozen)</a></li>
+<li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
+</ul>
+</details></li>
+<li class="toctree-l1"><a class="reference internal" href="../cli.html">Command line</a></li>
+<li class="toctree-l1"><a class="reference internal" href="../../genindex.html">Index</a></li>
+<li class="toctree-l1"><a class="reference external" href="https://github.com/gilesknap/mciwb/releases">Release Notes</a></li>
+</ul>
+</div>
+</nav></div>
+    </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../../reference.html" class="nav-link">Reference</a></li>
+    
+    
+    <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Datapacks</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <section id="module-mciwb.datapack">
+<span id="datapacks"></span><h1>Datapacks<a class="headerlink" href="#module-mciwb.datapack" title="Link to this heading">#</a></h1>
+<p>Build a datapack in memory from Python, write it to a folder and install it
+in a running world.</p>
+<p>A build script can only place blocks and run commands while it runs. For
+anything that must go on happening in the game afterwards (a timer, a door
+that opens when a lever is pulled, a score that counts), the script writes
+a datapack: a folder of functions (lists of commands) that the server runs
+itself, on load and on every tick, with no Python running.</p>
+<p>Nothing here talks to the server until <a class="reference internal" href="#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-func docutils literal notranslate"><span class="pre">install()</span></code></a> or
+<a class="reference internal" href="#mciwb.datapack.uninstall" title="mciwb.datapack.uninstall"><code class="xref py py-func docutils literal notranslate"><span class="pre">uninstall()</span></code></a> is called with a world: anything with
+<code class="docutils literal notranslate"><span class="pre">cmd(command)</span> <span class="pre">-&gt;</span> <span class="pre">str</span></code>, such as <a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a>. Import the module by
+name, as none of it is in <a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">datapack</span>
+
+<span class="n">pack</span> <span class="o">=</span> <span class="n">datapack</span><span class="o">.</span><span class="n">Pack</span><span class="p">(</span><span class="s2">"timer"</span><span class="p">)</span>
+<span class="n">pack</span><span class="o">.</span><span class="n">objectives</span><span class="p">({</span><span class="s2">"timer"</span><span class="p">:</span> <span class="s2">"dummy"</span><span class="p">})</span>
+<span class="n">pack</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="s2">"tick"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"scoreboard players add #ticks timer 1"</span><span class="p">],</span> <span class="n">tick</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+<span class="n">datapack</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">pack</span><span class="p">,</span> <span class="s2">"/path/to/server/world/datapacks"</span><span class="p">)</span>
+</pre></div>
+</div>
+<p>The formats are those of Minecraft Java 26.3 (data pack format 121):</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">pack.mcmeta</span></code> takes <code class="docutils literal notranslate"><span class="pre">min_format</span></code> and <code class="docutils literal notranslate"><span class="pre">max_format</span></code>. With the old
+<code class="docutils literal notranslate"><span class="pre">pack_format</span></code> alone the pack still loads, but each scan of the folder
+logs a warning and a stack trace.</p></li>
+<li><p>Functions are in <code class="docutils literal notranslate"><span class="pre">data/&lt;namespace&gt;/function/</span></code> and the tags that run
+them in <code class="docutils literal notranslate"><span class="pre">data/minecraft/tags/function/{load,tick}.json</span></code>. Both folder
+names are singular: the plural folders are ignored, silently.</p></li>
+<li><p>A new folder in the world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> is found and enabled by
+<code class="docutils literal notranslate"><span class="pre">reload</span></code>, and nothing else is needed. <code class="docutils literal notranslate"><span class="pre">reload</span></code> takes effect at once,
+even on a server with nobody online.</p></li>
+</ul>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.datapack.Pack" title="mciwb.datapack.Pack"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.Pack</span></code></a></p></td>
+<td><p>A datapack being built.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.install</span></code></a></p></td>
+<td><p>Write a pack into a world's <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder and load it.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.datapack.uninstall" title="mciwb.datapack.uninstall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.uninstall</span></code></a></p></td>
+<td><p>Remove a pack from a world.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.datapack.enabled_packs" title="mciwb.datapack.enabled_packs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.enabled_packs</span></code></a></p></td>
+<td><p>List the data packs that are enabled in a world.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.datapack.load_errors" title="mciwb.datapack.load_errors"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.load_errors</span></code></a></p></td>
+<td><p>Find the data pack problems that a server's log reports.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.datapack.server_log" title="mciwb.datapack.server_log"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.server_log</span></code></a></p></td>
+<td><p>Find the server's log from a world's <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.datapack.check_line" title="mciwb.datapack.check_line"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.check_line</span></code></a></p></td>
+<td><p>Check that a string is one good line of a function.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.datapack.fill" title="mciwb.datapack.fill"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.fill</span></code></a></p></td>
+<td><p>Make a <code class="docutils literal notranslate"><span class="pre">fill</span></code> command for a function, and refuse a box that is too big.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.datapack.fill_volume" title="mciwb.datapack.fill_volume"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.fill_volume</span></code></a></p></td>
+<td><p>Count the blocks in a box.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.datapack.box_selector" title="mciwb.datapack.box_selector"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.box_selector</span></code></a></p></td>
+<td><p>Make the selector arguments for the entities in a box of blocks.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.datapack.mmss_lines" title="mciwb.datapack.mmss_lines"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.mmss_lines</span></code></a></p></td>
+<td><p>Make the commands that turn a score in seconds into minutes and seconds.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.datapack.pack_folder" title="mciwb.datapack.pack_folder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.pack_folder</span></code></a></p></td>
+<td><p>Get the folder of a pack in a world's <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.datapack.remove_folder" title="mciwb.datapack.remove_folder"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.datapack.remove_folder</span></code></a></p></td>
+<td><p>Delete a pack's folder, if it is there.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<section id="building-a-pack">
+<h2>Building a pack<a class="headerlink" href="#building-a-pack" title="Link to this heading">#</a></h2>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">Pack</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">namespace</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">description</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">stamp</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack" title="Link to this definition">#</a></dt>
+<dd><p>A datapack being built.</p>
+<p>It holds functions, the tags that run them on load and on every tick,
+loot tables, other tags, and the scoreboard objectives that its own
+load function makes. <a class="reference internal" href="#mciwb.datapack.Pack.files" title="mciwb.datapack.Pack.files"><code class="xref py py-meth docutils literal notranslate"><span class="pre">files()</span></code></a> gives the
+pack’s files as text, <a class="reference internal" href="#mciwb.datapack.Pack.write" title="mciwb.datapack.Pack.write"><code class="xref py py-meth docutils literal notranslate"><span class="pre">write()</span></code></a> writes them,
+and <a class="reference internal" href="#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-func docutils literal notranslate"><span class="pre">install()</span></code></a> writes them and loads them into a
+world.</p>
+<p>The pack has a load function of its own, <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;:_load</span></code>, which
+makes the objectives, sets the constants and writes the pack’s stamp to
+the command storage <a class="reference internal" href="#mciwb.datapack.Pack.storage" title="mciwb.datapack.Pack.storage"><code class="xref py py-attr docutils literal notranslate"><span class="pre">storage</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The pack’s folder in the world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder. The
+game calls the pack <code class="docutils literal notranslate"><span class="pre">file/&lt;name&gt;</span></code>.</p></li>
+<li><p><strong>namespace</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The namespace of the pack’s functions and loot tables.
+Defaults to <em>name</em>.</p></li>
+<li><p><strong>description</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The description in <code class="docutils literal notranslate"><span class="pre">pack.mcmeta</span></code>, which
+<code class="docutils literal notranslate"><span class="pre">datapack</span> <span class="pre">list</span></code> shows.</p></li>
+<li><p><strong>stamp</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- A text that tells this build of the pack from any other.
+Defaults to the time now.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the name or the namespace has a character that the
+    game does not allow (it allows <code class="docutils literal notranslate"><span class="pre">a-z</span></code>, <code class="docutils literal notranslate"><span class="pre">0-9</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code>, <code class="docutils literal notranslate"><span class="pre">.</span></code>
+    and <code class="docutils literal notranslate"><span class="pre">-</span></code>).</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">datapack</span>
+
+<span class="n">pack</span> <span class="o">=</span> <span class="n">datapack</span><span class="o">.</span><span class="n">Pack</span><span class="p">(</span><span class="s2">"lamps"</span><span class="p">)</span>
+<span class="n">pack</span><span class="o">.</span><span class="n">objectives</span><span class="p">({</span><span class="s2">"lamps"</span><span class="p">:</span> <span class="s2">"dummy"</span><span class="p">})</span>
+<span class="n">on</span> <span class="o">=</span> <span class="n">pack</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="s2">"on"</span><span class="p">,</span> <span class="p">[</span><span class="n">datapack</span><span class="o">.</span><span class="n">fill</span><span class="p">((</span><span class="mi">0</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="p">(</span><span class="mi">4</span><span class="p">,</span> <span class="mi">70</span><span class="p">,</span> <span class="mi">4</span><span class="p">),</span> <span class="s2">"glowstone"</span><span class="p">)])</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">on</span><span class="p">)</span>                          <span class="c1"># lamps:on</span>
+<span class="n">pack</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="s2">"/path/to/server/world/datapacks"</span><span class="p">)</span>
+</pre></div>
+</div>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.name">
+<span class="sig-name descname"><span class="pre">name</span></span><a class="headerlink" href="#mciwb.datapack.Pack.name" title="Link to this definition">#</a></dt>
+<dd><p>The pack’s folder in the world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.namespace">
+<span class="sig-name descname"><span class="pre">namespace</span></span><a class="headerlink" href="#mciwb.datapack.Pack.namespace" title="Link to this definition">#</a></dt>
+<dd><p>The namespace of the pack’s functions and loot tables.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.description">
+<span class="sig-name descname"><span class="pre">description</span></span><a class="headerlink" href="#mciwb.datapack.Pack.description" title="Link to this definition">#</a></dt>
+<dd><p>The description in <code class="docutils literal notranslate"><span class="pre">pack.mcmeta</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.stamp">
+<span class="sig-name descname"><span class="pre">stamp</span></span><a class="headerlink" href="#mciwb.datapack.Pack.stamp" title="Link to this definition">#</a></dt>
+<dd><p>The text that the pack’s load function writes to
+<a class="reference internal" href="#mciwb.datapack.Pack.storage" title="mciwb.datapack.Pack.storage"><code class="xref py py-attr docutils literal notranslate"><span class="pre">storage</span></code></a>, so that
+<a class="reference internal" href="#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-func docutils literal notranslate"><span class="pre">install()</span></code></a> can see that this build of the
+pack, and not an older one, loaded.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.functions">
+<span class="sig-name descname"><span class="pre">functions</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.datapack.Pack.functions" title="Link to this definition">#</a></dt>
+<dd><p>The lines of each function, by its path in the namespace.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.loot_tables">
+<span class="sig-name descname"><span class="pre">loot_tables</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.datapack.Pack.loot_tables" title="Link to this definition">#</a></dt>
+<dd><p>Each loot table, by its path in the namespace.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.tags">
+<span class="sig-name descname"><span class="pre">tags</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><span class="pre">dict</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><span class="pre">tuple</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">,</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><span class="pre">list</span></a><span class="p"><span class="pre">[</span></span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a><span class="p"><span class="pre">]</span></span><span class="p"><span class="pre">]</span></span></span><a class="headerlink" href="#mciwb.datapack.Pack.tags" title="Link to this definition">#</a></dt>
+<dd><p>The values of each tag, by (registry, name).</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.id">
+<span class="sig-name descname"><span class="pre">id</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.id"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.id" title="Link to this definition">#</a></dt>
+<dd><p>Get the full name of one of this pack’s functions.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The function’s path in the namespace, such as
+<code class="docutils literal notranslate"><span class="pre">&quot;door/open&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The name, as <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;:&lt;path&gt;</span></code>, to use after <code class="docutils literal notranslate"><span class="pre">function</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the path has a character that the game does not
+    allow.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.storage">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">storage</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mciwb.datapack.Pack.storage" title="Link to this definition">#</a></dt>
+<dd><p>The command storage that the pack’s load function stamps:
+<code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;:pack</span></code>.</p>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.function">
+<span class="sig-name descname"><span class="pre">function</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">lines</span></span></em>, <em class="sig-param"><span class="keyword-only-separator o"><abbr title="Keyword-only parameters separator (PEP 3102)"><span class="pre">*</span></abbr></span></em>, <em class="sig-param"><span class="n"><span class="pre">load</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">tick</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">False</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.function"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.function" title="Link to this definition">#</a></dt>
+<dd><p>Add a function.</p>
+<p>Each line is checked with <a class="reference internal" href="#mciwb.datapack.check_line" title="mciwb.datapack.check_line"><code class="xref py py-func docutils literal notranslate"><span class="pre">check_line()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The function’s path in the namespace, such as
+<code class="docutils literal notranslate"><span class="pre">&quot;door/open&quot;</span></code>.</p></li>
+<li><p><strong>lines</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><em>Iterable</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- The function’s lines: commands with no leading slash,
+macro lines and <code class="docutils literal notranslate"><span class="pre">#</span></code> comments.</p></li>
+<li><p><strong>load</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Run the function on every <code class="docutils literal notranslate"><span class="pre">reload</span></code> and at server
+start, after the pack’s own load function and the load
+functions added before it.</p></li>
+<li><p><strong>tick</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a>) -- Run the function on every game tick, after the tick
+functions added before it.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The function’s full name, as <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;:&lt;path&gt;</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If a line or the path is bad, the function is
+    already in the pack, it is called <code class="docutils literal notranslate"><span class="pre">_load</span></code> (the pack’s
+    own load function), or it has more than
+    <a class="reference internal" href="#mciwb.datapack.MAX_COMMANDS" title="mciwb.datapack.MAX_COMMANDS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_COMMANDS</span></code></a> commands.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.loot_table">
+<span class="sig-name descname"><span class="pre">loot_table</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">table</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.loot_table"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.loot_table" title="Link to this definition">#</a></dt>
+<dd><p>Add a loot table.</p>
+<p>It is written as <code class="docutils literal notranslate"><span class="pre">data/&lt;namespace&gt;/loot_table/&lt;path&gt;.json</span></code>. The
+folder name is singular, as the function folder is.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The table’s path in the namespace.</p></li>
+<li><p><strong>table</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>) -- The table, as the JSON that the game reads.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The table’s full name, as <code class="docutils literal notranslate"><span class="pre">&lt;namespace&gt;:&lt;path&gt;</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the path has a character that the game does not
+    allow.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.tag">
+<span class="sig-name descname"><span class="pre">tag</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">registry</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.tag"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.tag" title="Link to this definition">#</a></dt>
+<dd><p>Add values to a tag of any namespace, the game’s own included.</p>
+<p>The pack adds to the tag and replaces nothing in it. Calling this
+again for the same tag adds more values.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>registry</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The folder under <code class="docutils literal notranslate"><span class="pre">tags</span></code> that the tag is in, such
+as <code class="docutils literal notranslate"><span class="pre">&quot;entity_type&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;block&quot;</span></code>. Not <code class="docutils literal notranslate"><span class="pre">&quot;function&quot;</span></code>:
+the pack writes the load and tick tags itself.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The tag’s full name, such as <code class="docutils literal notranslate"><span class="pre">&quot;minecraft:raiders&quot;</span></code>.</p></li>
+<li><p><strong>values</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable" title="(in Python v3.15)"><em>Iterable</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- The names to add to the tag.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The tag as a command names it, such as <code class="docutils literal notranslate"><span class="pre">&quot;#minecraft:raiders&quot;</span></code>.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the name or the registry is bad.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.objectives">
+<span class="sig-name descname"><span class="pre">objectives</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objectives</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.objectives"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.objectives" title="Link to this definition">#</a></dt>
+<dd><p>Add scoreboard objectives for the pack’s load function to make.</p>
+<p>Adding an objective that the world already has is harmless: the
+command fails and the objective keeps its scores.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>objectives</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em>]</em>) -- The criterion of each objective, by its name. The
+criterion is usually <code class="docutils literal notranslate"><span class="pre">&quot;dummy&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If a name is bad, or an objective already in the
+    pack is given another criterion.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.constants">
+<span class="sig-name descname"><span class="pre">constants</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">objective</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">values</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.constants"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.constants" title="Link to this definition">#</a></dt>
+<dd><p>Add constants for the pack’s load function to set.</p>
+<p><code class="docutils literal notranslate"><span class="pre">scoreboard</span> <span class="pre">players</span> <span class="pre">operation</span></code> takes no literal numbers, so each
+constant is the score of a fake player called <code class="docutils literal notranslate"><span class="pre">#&lt;value&gt;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>objective</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The objective to hold the constants, which must
+already be in the pack.</p></li>
+<li><p><strong>*values</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The numbers.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the objective is not in the pack.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.setup_lines">
+<span class="sig-name descname"><span class="pre">setup_lines</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.setup_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.setup_lines" title="Link to this definition">#</a></dt>
+<dd><p>Get the lines of the pack’s own load function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The commands that make the objectives, set the constants and
+write the stamp.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.teardown_lines">
+<span class="sig-name descname"><span class="pre">teardown_lines</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.teardown_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.teardown_lines" title="Link to this definition">#</a></dt>
+<dd><p>Get the commands that remove what the pack’s load function made.</p>
+<p>They remove the objectives, with every score in them, and the
+stamp. Run them over RCON or from a function.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The commands.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.files">
+<span class="sig-name descname"><span class="pre">files</span></span><span class="sig-paren">(</span><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.files"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.files" title="Link to this definition">#</a></dt>
+<dd><p>Get the files of the pack.</p>
+<p>The files are in a fixed order: <code class="docutils literal notranslate"><span class="pre">pack.mcmeta</span></code>, the pack’s own
+load function, the functions, the loot tables and the tags in the
+order they were added, then the load tag and (if any function
+ticks) the tick tag.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Returns<span class="colon">:</span></dt>
+<dd class="field-odd"><p>The text of each file, by its path in the pack’s folder.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#dict" title="(in Python v3.15)"><em>dict</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>, <a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.Pack.write">
+<span class="sig-name descname"><span class="pre">write</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">datapacks_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#Pack.write"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.Pack.write" title="Link to this definition">#</a></dt>
+<dd><p>Write the pack as <code class="docutils literal notranslate"><span class="pre">&lt;datapacks_dir&gt;/&lt;name&gt;</span></code>.</p>
+<p>An older copy of this pack is replaced. Nothing else in the folder
+is touched.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>datapacks_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder, which must
+exist.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The pack’s folder.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If <em>datapacks_dir</em> is not a folder, or the pack’s
+    folder is there already and is not a datapack (see
+    <a class="reference internal" href="#mciwb.datapack.remove_folder" title="mciwb.datapack.remove_folder"><code class="xref py py-func docutils literal notranslate"><span class="pre">remove_folder()</span></code></a>).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py exception">
+<dt class="sig sig-object py" id="mciwb.datapack.PackError">
+<span class="property"><span class="k"><span class="pre">exception</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">PackError</span></span><a class="reference internal" href="../../_modules/mciwb/datapack.html#PackError"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.PackError" title="Link to this definition">#</a></dt>
+<dd><p>A pack that the game would refuse, or would load only part of.</p>
+<p>Raised while a <a class="reference internal" href="#mciwb.datapack.Pack" title="mciwb.datapack.Pack"><code class="xref py py-class docutils literal notranslate"><span class="pre">Pack</span></code></a> is being built, for a
+function line, a name or a <code class="docutils literal notranslate"><span class="pre">fill</span></code> that the game would not take, and
+by <a class="reference internal" href="#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-func docutils literal notranslate"><span class="pre">install()</span></code></a> when the server did not load the
+whole pack.</p>
+</dd></dl>
+
+</section>
+<section id="installing-a-pack">
+<h2>Installing a pack<a class="headerlink" href="#installing-a-pack" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.install">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">install</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pack</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datapacks_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">log_file</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#install"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.install" title="Link to this definition">#</a></dt>
+<dd><p>Write a pack into a world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder and load it.</p>
+<p>The pack is written (replacing an older copy of it), the world is told
+to <code class="docutils literal notranslate"><span class="pre">reload</span></code>, and the reload is checked: the game must have enabled
+the pack and run this build’s load function, which is seen by the
+pack’s stamp. That is polled for up to about 10 seconds. A pack that
+was disabled by hand is enabled, and given as long again.</p>
+<p>The game loads what it can of a pack and says nothing over RCON about
+the rest: a function with a bad line is left out, and the whole load or
+tick tag with it if the tag names it. Only the server’s log tells, so
+it is read too, and any error in it that names this pack raises
+<a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><code class="xref py py-exc docutils literal notranslate"><span class="pre">PackError</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>world</strong> (<a class="reference internal" href="#mciwb.datapack.CommandRunner" title="mciwb.datapack.CommandRunner"><em>CommandRunner</em></a>) -- The world to load the pack into, such as an
+<a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a>.</p></li>
+<li><p><strong>pack</strong> (<a class="reference internal" href="#mciwb.datapack.Pack" title="mciwb.datapack.Pack"><em>Pack</em></a>) -- The pack.</p></li>
+<li><p><strong>datapacks_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder. It must be a
+folder that this process can write, so the script runs where
+the world’s files are.</p></li>
+<li><p><strong>log_file</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><em>None</em>) -- The server’s log. By default it is found with
+<a class="reference internal" href="#mciwb.datapack.server_log" title="mciwb.datapack.server_log"><code class="xref py py-func docutils literal notranslate"><span class="pre">server_log()</span></code></a>. If there is no log, only
+the stamp is checked.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The pack’s folder.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the pack did not load whole. The message has the
+    lines of the server’s log that say why. The pack’s folder
+    stays in place.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">datapack</span>
+
+<span class="n">pack</span> <span class="o">=</span> <span class="n">datapack</span><span class="o">.</span><span class="n">Pack</span><span class="p">(</span><span class="s2">"hello"</span><span class="p">)</span>
+<span class="n">pack</span><span class="o">.</span><span class="n">function</span><span class="p">(</span><span class="s2">"hi"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"say hello"</span><span class="p">])</span>
+<span class="n">datapack</span><span class="o">.</span><span class="n">install</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">pack</span><span class="p">,</span> <span class="n">world</span><span class="o">.</span><span class="n">world_folder</span> <span class="o">/</span> <span class="s2">"datapacks"</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"function </span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">id</span><span class="p">(</span><span class="s1">'hi'</span><span class="p">)</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.uninstall">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">uninstall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pack</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">datapacks_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#uninstall"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.uninstall" title="Link to this definition">#</a></dt>
+<dd><p>Remove a pack from a world.</p>
+<p>The pack’s objectives (with their scores) and its stamp are removed,
+its folder is deleted, and the world is told to <code class="docutils literal notranslate"><span class="pre">reload</span></code>, so that
+its functions stop.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>world</strong> (<a class="reference internal" href="#mciwb.datapack.CommandRunner" title="mciwb.datapack.CommandRunner"><em>CommandRunner</em></a>) -- The world, such as an <a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a>.</p></li>
+<li><p><strong>pack</strong> (<a class="reference internal" href="#mciwb.datapack.Pack" title="mciwb.datapack.Pack"><em>Pack</em></a>) -- The pack. It needs the same name, namespace and objectives
+as the one that was installed, but not its functions.</p></li>
+<li><p><strong>datapacks_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if there was a folder to delete.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If <em>datapacks_dir</em> is not a folder, or the pack’s
+    folder is not a datapack (see
+    <a class="reference internal" href="#mciwb.datapack.remove_folder" title="mciwb.datapack.remove_folder"><code class="xref py py-func docutils literal notranslate"><span class="pre">remove_folder()</span></code></a>).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.enabled_packs">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">enabled_packs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">world</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#enabled_packs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.enabled_packs" title="Link to this definition">#</a></dt>
+<dd><p>List the data packs that are enabled in a world.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>world</strong> (<a class="reference internal" href="#mciwb.datapack.CommandRunner" title="mciwb.datapack.CommandRunner"><em>CommandRunner</em></a>) -- The world to ask, such as an <a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>The names of the enabled packs, as the game gives them</em> -- a pack in
+the world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder is <code class="docutils literal notranslate"><span class="pre">file/&lt;name&gt;</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.load_errors">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">load_errors</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">log_file</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">since</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">0</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#load_errors"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.load_errors" title="Link to this definition">#</a></dt>
+<dd><p>Find the data pack problems that a server’s log reports.</p>
+<p>These are a function that did not parse, and a tag that names a
+function that is missing. Every line at the <code class="docutils literal notranslate"><span class="pre">ERROR</span></code> level counts,
+whatever it is about.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>log_file</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The server’s log.</p></li>
+<li><p><strong>since</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a>) -- The byte of the log to read from. Take the log’s size
+before the <code class="docutils literal notranslate"><span class="pre">reload</span></code>, to see only what that reload reported.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The lines of the log that report a problem.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.server_log">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">server_log</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">datapacks_dir</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#server_log"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.server_log" title="Link to this definition">#</a></dt>
+<dd><p>Find the server’s log from a world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>datapacks_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p><em>The log, if it is where a plain server keeps it</em> -- <code class="docutils literal notranslate"><span class="pre">logs/latest.log</span></code> beside the world folder that holds
+<em>datapacks_dir</em>. Otherwise None.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a> | <em>None</em></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.datapack.CommandRunner">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">CommandRunner</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="o"><span class="pre">*</span></span><span class="n"><span class="pre">args</span></span></em>, <em class="sig-param"><span class="o"><span class="pre">**</span></span><span class="n"><span class="pre">kwargs</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#CommandRunner"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.CommandRunner" title="Link to this definition">#</a></dt>
+<dd><p>Anything that runs a server command and returns the reply as text.</p>
+<p><a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> is one, and so is <a class="reference internal" href="fake.html#mciwb.fake.FakeClient" title="mciwb.fake.FakeClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">FakeClient</span></code></a>.
+<a class="reference internal" href="#mciwb.datapack.install" title="mciwb.datapack.install"><code class="xref py py-func docutils literal notranslate"><span class="pre">install()</span></code></a> and <a class="reference internal" href="#mciwb.datapack.uninstall" title="mciwb.datapack.uninstall"><code class="xref py py-func docutils literal notranslate"><span class="pre">uninstall()</span></code></a>
+take one as their world.</p>
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.datapack.CommandRunner.cmd">
+<span class="sig-name descname"><span class="pre">cmd</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">cmd</span></span></em>, <em class="sig-param"><span class="positional-only-separator o"><abbr title="Positional-only parameter separator (PEP 570)"><span class="pre">/</span></abbr></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#CommandRunner.cmd"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.CommandRunner.cmd" title="Link to this definition">#</a></dt>
+<dd><p>Run a command.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>cmd</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command, without the leading slash.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The whole of the server’s reply.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</dd></dl>
+
+</section>
+<section id="writing-function-lines">
+<h2>Writing function lines<a class="headerlink" href="#writing-function-lines" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.check_line">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">check_line</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">line</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">where</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#check_line"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.check_line" title="Link to this definition">#</a></dt>
+<dd><p>Check that a string is one good line of a function.</p>
+<p>This finds the mistakes that the game would only report in the server’s
+log, leaving the function out of the pack: a line break in the command,
+an empty line, spaces round the command, a leading <code class="docutils literal notranslate"><span class="pre">/</span></code>, a line longer
+than <a class="reference internal" href="#mciwb.datapack.MAX_LINE" title="mciwb.datapack.MAX_LINE"><code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_LINE</span></code></a>, a trailing backslash (which joins
+the next line on), and a macro <code class="docutils literal notranslate"><span class="pre">$(name)</span></code> in a line that does not start
+with <code class="docutils literal notranslate"><span class="pre">$</span></code> (or a <code class="docutils literal notranslate"><span class="pre">$</span></code> line with no macro). It does not check that the
+command itself is one the game knows.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>line</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The line: a command, a macro line or a <code class="docutils literal notranslate"><span class="pre">#</span></code> comment.</p></li>
+<li><p><strong>where</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- Where the line is, to start the error message with.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the line is not a good one.</p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.fill">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">fill</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">block</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">how</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#fill"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.fill" title="Link to this definition">#</a></dt>
+<dd><p>Make a <code class="docutils literal notranslate"><span class="pre">fill</span></code> command for a function, and refuse a box that is too big.</p>
+<p>The game refuses a <code class="docutils literal notranslate"><span class="pre">fill</span></code> of more than
+<a class="reference internal" href="#mciwb.datapack.MAX_FILL" title="mciwb.datapack.MAX_FILL"><code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_FILL</span></code></a> blocks, and in a function that only
+shows as blocks that are missing.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- One corner of the box, as (x, y, z).</p></li>
+<li><p><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- The opposite corner. Both corners are in the box.</p></li>
+<li><p><strong>block</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The block to fill with, with any states and NBT.</p></li>
+<li><p><strong>how</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The rest of the command, for example
+<code class="docutils literal notranslate"><span class="pre">&quot;replace</span> <span class="pre">minecraft:water&quot;</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The command, with the lower corner first.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the box holds more blocks than the game’s limit.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.fill_volume">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">fill_volume</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#fill_volume"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.fill_volume" title="Link to this definition">#</a></dt>
+<dd><p>Count the blocks in a box.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- One corner of the box, as (x, y, z).</p></li>
+<li><p><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- The opposite corner. Both corners are in the box.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The number of blocks in the box.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.box_selector">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">box_selector</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">a</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">b</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#box_selector"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.box_selector" title="Link to this definition">#</a></dt>
+<dd><p>Make the selector arguments for the entities in a box of blocks.</p>
+<p>The arguments select the entities whose hitbox touches the box. Put
+them inside a selector: <code class="docutils literal notranslate"><span class="pre">f&quot;&#64;a[{box_selector(a,</span> <span class="pre">b)}]&quot;</span></code>. <code class="docutils literal notranslate"><span class="pre">dx=0</span></code> still
+means one block wide.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>a</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- One corner of the box, as (x, y, z).</p></li>
+<li><p><strong>b</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#tuple" title="(in Python v3.15)"><em>tuple</em></a><em>[</em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>, </em><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#int" title="(in Python v3.15)"><em>int</em></a><em>]</em>) -- The opposite corner. Both corners are in the box.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The arguments, as <code class="docutils literal notranslate"><span class="pre">x=..,y=..,z=..,dx=..,dy=..,dz=..</span></code>.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.mmss_lines">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">mmss_lines</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">source</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">objective</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">storage</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">path</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#mmss_lines"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.mmss_lines" title="Link to this definition">#</a></dt>
+<dd><p>Make the commands that turn a score in seconds into minutes and seconds.</p>
+<p>The commands write the compound <code class="docutils literal notranslate"><span class="pre">{m,</span> <span class="pre">t,</span> <span class="pre">o}</span></code> at <em>path</em> in <em>storage</em>:
+the minutes, and the tens and the ones of the seconds. A macro line can
+then show the time, such as <code class="docutils literal notranslate"><span class="pre">$title</span> <span class="pre">&#64;a</span> <span class="pre">actionbar</span> <span class="pre">&quot;$(m):$(t)$(o)&quot;</span></code>.</p>
+<p>The objective must hold the constants <code class="docutils literal notranslate"><span class="pre">#60</span></code> and <code class="docutils literal notranslate"><span class="pre">#10</span></code> (see
+<a class="reference internal" href="#mciwb.datapack.Pack.constants" title="mciwb.datapack.Pack.constants"><code class="xref py py-meth docutils literal notranslate"><span class="pre">constants()</span></code></a>). The commands use the fake
+players <code class="docutils literal notranslate"><span class="pre">#mm.m</span></code>, <code class="docutils literal notranslate"><span class="pre">#mm.s</span></code>, <code class="docutils literal notranslate"><span class="pre">#mm.t</span></code> and <code class="docutils literal notranslate"><span class="pre">#mm.o</span></code> in it.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>source</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The score holder whose score is the number of seconds.</p></li>
+<li><p><strong>objective</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The objective of that score.</p></li>
+<li><p><strong>storage</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The command storage to write to, such as <code class="docutils literal notranslate"><span class="pre">&quot;timer:pack&quot;</span></code>.</p></li>
+<li><p><strong>path</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The path of the compound in the storage.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The commands, in the order to run them.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="pack-folders">
+<h2>Pack folders<a class="headerlink" href="#pack-folders" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.pack_folder">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">pack_folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">datapacks_dir</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#pack_folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.pack_folder" title="Link to this definition">#</a></dt>
+<dd><p>Get the folder of a pack in a world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>datapacks_dir</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The world’s <code class="docutils literal notranslate"><span class="pre">datapacks</span></code> folder.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The pack’s name.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The pack’s folder, which need not exist.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If <em>datapacks_dir</em> is not a folder, or the name is bad.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.datapack.remove_folder">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">remove_folder</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/datapack.html#remove_folder"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.datapack.remove_folder" title="Link to this definition">#</a></dt>
+<dd><p>Delete a pack’s folder, if it is there.</p>
+<p>Anything that is not a datapack’s folder is refused, so that a wrong
+path cannot delete something else.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a>) -- The pack’s folder.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>True if there was a folder to delete.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference internal" href="#mciwb.datapack.PackError" title="mciwb.datapack.PackError"><strong>PackError</strong></a> -- If the folder is a symbolic link, or has no
+    <code class="docutils literal notranslate"><span class="pre">pack.mcmeta</span></code> file. It is left alone.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#bool" title="(in Python v3.15)"><em>bool</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+</section>
+<section id="limits">
+<h2>Limits<a class="headerlink" href="#limits" title="Link to this heading">#</a></h2>
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.datapack.PACK_FORMAT">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">PACK_FORMAT</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">121</span></span><a class="headerlink" href="#mciwb.datapack.PACK_FORMAT" title="Link to this definition">#</a></dt>
+<dd><p>The data pack format of Minecraft 26.3 (<code class="docutils literal notranslate"><span class="pre">pack_version.data_major</span></code> in the
+server jar’s <code class="docutils literal notranslate"><span class="pre">version.json</span></code>).</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.datapack.MAX_LINE">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">MAX_LINE</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32500</span></span><a class="headerlink" href="#mciwb.datapack.MAX_LINE" title="Link to this definition">#</a></dt>
+<dd><p>The longest line that a function may have here. It is the longest command
+that the game takes anywhere else (a command block’s limit). A function
+line has no limit of its own, but a longer one is almost certainly a
+mistake in the code that made it.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.datapack.MAX_COMMANDS">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">MAX_COMMANDS</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">65536</span></span><a class="headerlink" href="#mciwb.datapack.MAX_COMMANDS" title="Link to this definition">#</a></dt>
+<dd><p>The most commands that one function may have here. It is the default of
+the <code class="docutils literal notranslate"><span class="pre">max_command_sequence_length</span></code> game rule: a function that runs more
+commands than this in one tick is cut short, silently.</p>
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.datapack.MAX_FILL">
+<span class="sig-prename descclassname"><span class="pre">mciwb.datapack.</span></span><span class="sig-name descname"><span class="pre">MAX_FILL</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">32768</span></span><a class="headerlink" href="#mciwb.datapack.MAX_FILL" title="Link to this definition">#</a></dt>
+<dd><p>The most blocks that one <code class="docutils literal notranslate"><span class="pre">fill</span></code> command may change (the default of
+the <code class="docutils literal notranslate"><span class="pre">max_block_modifications</span></code> game rule). <code class="docutils literal notranslate"><span class="pre">clone</span></code> has the same
+limit. It is the limit that <a class="reference internal" href="builders/placer.html#mciwb.builders.Placer" title="mciwb.builders.Placer"><code class="xref py py-class docutils literal notranslate"><span class="pre">Placer</span></code></a> splits its
+fills by.</p>
+</dd></dl>
+
+</section>
+</section>
+
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+    <a class="left-prev"
+       href="render.html"
+       title="previous page">
+      <i class="fa-solid fa-angle-left"></i>
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">previous</p>
+        <p class="prev-next-title">Scan and render</p>
+      </div>
+    </a>
+    <a class="right-next"
+       href="fake.html"
+       title="next page">
+      <div class="prev-next-info">
+        <p class="prev-next-subtitle">next</p>
+        <p class="prev-next-title">Fake client</p>
+      </div>
+      <i class="fa-solid fa-angle-right"></i>
+    </a>
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+                <dialog id="pst-secondary-sidebar-modal"></dialog>
+                <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
+
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building-a-pack">Building a pack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack"><code class="docutils literal notranslate"><span class="pre">Pack</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.name"><code class="docutils literal notranslate"><span class="pre">Pack.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.namespace"><code class="docutils literal notranslate"><span class="pre">Pack.namespace</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.description"><code class="docutils literal notranslate"><span class="pre">Pack.description</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.stamp"><code class="docutils literal notranslate"><span class="pre">Pack.stamp</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.functions"><code class="docutils literal notranslate"><span class="pre">Pack.functions</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.loot_tables"><code class="docutils literal notranslate"><span class="pre">Pack.loot_tables</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.tags"><code class="docutils literal notranslate"><span class="pre">Pack.tags</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.id"><code class="docutils literal notranslate"><span class="pre">Pack.id()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.storage"><code class="docutils literal notranslate"><span class="pre">Pack.storage</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.function"><code class="docutils literal notranslate"><span class="pre">Pack.function()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.loot_table"><code class="docutils literal notranslate"><span class="pre">Pack.loot_table()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.tag"><code class="docutils literal notranslate"><span class="pre">Pack.tag()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.objectives"><code class="docutils literal notranslate"><span class="pre">Pack.objectives()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.constants"><code class="docutils literal notranslate"><span class="pre">Pack.constants()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.setup_lines"><code class="docutils literal notranslate"><span class="pre">Pack.setup_lines()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.teardown_lines"><code class="docutils literal notranslate"><span class="pre">Pack.teardown_lines()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.files"><code class="docutils literal notranslate"><span class="pre">Pack.files()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.Pack.write"><code class="docutils literal notranslate"><span class="pre">Pack.write()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.PackError"><code class="docutils literal notranslate"><span class="pre">PackError</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#installing-a-pack">Installing a pack</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.install"><code class="docutils literal notranslate"><span class="pre">install()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.uninstall"><code class="docutils literal notranslate"><span class="pre">uninstall()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.enabled_packs"><code class="docutils literal notranslate"><span class="pre">enabled_packs()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.load_errors"><code class="docutils literal notranslate"><span class="pre">load_errors()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.server_log"><code class="docutils literal notranslate"><span class="pre">server_log()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.CommandRunner"><code class="docutils literal notranslate"><span class="pre">CommandRunner</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.CommandRunner.cmd"><code class="docutils literal notranslate"><span class="pre">CommandRunner.cmd()</span></code></a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#writing-function-lines">Writing function lines</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.check_line"><code class="docutils literal notranslate"><span class="pre">check_line()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.fill"><code class="docutils literal notranslate"><span class="pre">fill()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.fill_volume"><code class="docutils literal notranslate"><span class="pre">fill_volume()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.box_selector"><code class="docutils literal notranslate"><span class="pre">box_selector()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.mmss_lines"><code class="docutils literal notranslate"><span class="pre">mmss_lines()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#pack-folders">Pack folders</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.pack_folder"><code class="docutils literal notranslate"><span class="pre">pack_folder()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.remove_folder"><code class="docutils literal notranslate"><span class="pre">remove_folder()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#limits">Limits</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.PACK_FORMAT"><code class="docutils literal notranslate"><span class="pre">PACK_FORMAT</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.MAX_LINE"><code class="docutils literal notranslate"><span class="pre">MAX_LINE</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.MAX_COMMANDS"><code class="docutils literal notranslate"><span class="pre">MAX_COMMANDS</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.datapack.MAX_FILL"><code class="docutils literal notranslate"><span class="pre">mciwb.datapack.MAX_FILL</span></code></a></li>
+</ul>
+</li>
+</ul>
+  </nav></div>
+
+  <div class="sidebar-secondary-item">
+
+  
+  <div class="tocsection editthispage">
+    <a href="https://github.com/gilesknap/mciwb/edit/main/docs/reference/api/datapack.rst">
+      <i class="fa-solid fa-pencil"></i>
+      
+      
+        
+          Edit on GitHub
+        
+      
+    </a>
+  </div>
+</div>
+
+  <div class="sidebar-secondary-item">
+
+  <div class="tocsection sourcelink">
+    <a href="../../_sources/reference/api/datapack.rst.txt">
+      <i class="fa-solid fa-file-lines"></i> Show Source
+    </a>
+  </div>
+</div>
+
+</div></div>
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>

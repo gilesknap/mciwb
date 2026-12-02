@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; mciwb 0.9.2.dev195+g46eb5d2e8 documentation</title>
+    <title>Index &#8212; mciwb 0.9.2.dev205+gd929bf74f documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="_static/documentation_options.js?v=a450c10f"></script>
+    <script src="_static/documentation_options.js?v=73077767"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -431,6 +431,8 @@
 </ul>
 </details></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/render.html">Scan and render</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/api/datapack.html">Datapacks</a></li>
+<li class="toctree-l2"><a class="reference internal" href="reference/api/fake.html">Fake client</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/interactive.html">Interactive (frozen)</a></li>
 <li class="toctree-l2"><a class="reference internal" href="reference/api/cuboids.html">Cuboids (frozen)</a></li>
@@ -520,6 +522,8 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.add_sign">add_sign() (mciwb.Signs method)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.AIR">AIR (in module mciwb.fake)</a>
+</li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.all">all() (mciwb.geometry.Direction class method)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.anchor">anchor (mciwb.geometry.Volume attribute)</a>
@@ -535,6 +539,8 @@
       <li><a href="reference/api/builders/arches.html#mciwb.builders.arch">arch() (in module mciwb.builders)</a>
 </li>
       <li><a href="reference/api/builders/arches.html#mciwb.builders.arch_profile">arch_profile() (in module mciwb.builders)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.at">at() (mciwb.fake.FakeWorld method)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.render.auto_scale">auto_scale() (in module mciwb.render)</a>
 </li>
@@ -556,6 +562,8 @@
 </li>
       <li><a href="reference/api/server.html#mciwb.server.backup_folder_default">backup_folder_default (in module mciwb.server)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.biomes">biomes (mciwb.fake.FakeClient attribute)</a>
+</li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.Block">Block (in module mciwb.builders)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.palette.BLOCK_COLOURS">BLOCK_COLOURS (in module mciwb.palette)</a>
@@ -568,10 +576,14 @@
 </li>
       <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks">Blocks (class in mciwb.cuboids)</a>
 </li>
+      <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.blocks">blocks (mciwb.builders.Schematic attribute)</a>
+
+      <ul>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.blocks">(mciwb.fake.FakeWorld attribute)</a>
+</li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.blocks">blocks (mciwb.builders.Schematic attribute)</a>
-</li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState">BlockState (class in mciwb.builders)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_CENTER">BOTTOM_CENTER (mciwb.geometry.Anchor3 attribute)</a>
@@ -587,6 +599,8 @@
       <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_SE">BOTTOM_SE (mciwb.geometry.Anchor3 attribute)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.BOTTOM_SW">BOTTOM_SW (mciwb.geometry.Anchor3 attribute)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.box_selector">box_selector() (in module mciwb.datapack)</a>
 </li>
       <li><a href="reference/api/builders/placer.html#mciwb.builders.BuildError">BuildError</a>
 </li>
@@ -608,6 +622,8 @@
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.CENTRE">CENTRE (mciwb.geometry.Anchor3 attribute)</a>
 </li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.check_line">check_line() (in module mciwb.datapack)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.check_state">check_state() (mciwb.Switch method)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.anvil.RegionFile.chunk">chunk() (mciwb.anvil.RegionFile method)</a>
@@ -618,15 +634,31 @@
 </li>
       <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.client">client (mciwb.builders.Placer attribute)</a>
 </li>
-      <li><a href="reference/api/world.html#mciwb.Iwb.cmd">cmd() (mciwb.Iwb method)</a>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.CommandRunner.cmd">cmd() (mciwb.datapack.CommandRunner method)</a>
+
+      <ul>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.cmd">(mciwb.fake.FakeClient method)</a>
+</li>
+        <li><a href="reference/api/world.html#mciwb.Iwb.cmd">(mciwb.Iwb method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/api/render.html#mciwb.Palette.colour">colour() (mciwb.Palette method)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/api/render.html#mciwb.Palette.colour">colour() (mciwb.Palette method)</a>
-</li>
       <li><a href="reference/api/builders/arches.html#mciwb.builders.column">column() (in module mciwb.builders)</a>
 </li>
-      <li><a href="reference/api/world.html#mciwb.Iwb.connect">connect() (mciwb.Iwb method)</a>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.CommandRunner">CommandRunner (class in mciwb.datapack)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.commands">commands (mciwb.fake.FakeClient attribute)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.connect">connect() (mciwb.fake.FakeClient method)</a>
+
+      <ul>
+        <li><a href="reference/api/world.html#mciwb.Iwb.connect">(mciwb.Iwb method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.constants">constants() (mciwb.datapack.Pack method)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.container">container (mciwb.MinecraftServer attribute)</a>
 </li>
@@ -656,6 +688,8 @@
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.data_version">data_version (mciwb.builders.Schematic attribute)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.datapacks_dir">datapacks_dir (mciwb.fake.FakeClient attribute)</a>
+</li>
       <li><a href="reference/api/world.html#mciwb.Iwb.debug">debug() (mciwb.Iwb method)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.server.def_pass">def_pass (in module mciwb.server)</a>
@@ -669,6 +703,8 @@
       <li><a href="reference/api/server.html#mciwb.server.default_password">default_password() (in module mciwb.server)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.server.default_server_folder">default_server_folder (in module mciwb.server)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.description">description (mciwb.datapack.Pack attribute)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
@@ -688,6 +724,8 @@
 </li>
       <li><a href="reference/api/shapes.html#mciwb.shapes.draw_line_xz">draw_line_xz() (in module mciwb.shapes)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.dump">dump() (mciwb.fake.FakeWorld method)</a>
+</li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.dx">dx (mciwb.geometry.Vec3 property)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.dy">dy (mciwb.geometry.Vec3 property)</a>
@@ -704,6 +742,8 @@
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.east">east (mciwb.geometry.Vec3 property)</a>
 </li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.enabled_packs">enabled_packs() (in module mciwb.datapack)</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.end">end (mciwb.BlockGrid property)</a>
 
       <ul>
@@ -714,6 +754,8 @@
       </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.everything_loaded">everything_loaded (mciwb.fake.FakeClient attribute)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.expand">expand() (mciwb.CopyPaste method)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.expand_to">expand_to() (mciwb.CopyPaste method)</a>
@@ -732,21 +774,41 @@
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.facing_name">facing_name() (in module mciwb.builders)</a>
 </li>
-      <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.fill">fill() (mciwb.builders.Placer method)</a>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient">FakeClient (class in mciwb.fake)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld">FakeWorld (class in mciwb.fake)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.files">files() (mciwb.datapack.Pack method)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.fill">fill() (in module mciwb.datapack)</a>
 
       <ul>
+        <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.fill">(mciwb.builders.Placer method)</a>
+</li>
         <li><a href="reference/api/interactive.html#mciwb.CopyPaste.fill">(mciwb.CopyPaste method)</a>
+</li>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.fill">(mciwb.fake.FakeClient method)</a>
+</li>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.fill">(mciwb.fake.FakeWorld method)</a>
 </li>
         <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.fill">(mciwb.geometry.Volume method)</a>
 </li>
       </ul></li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.fill_volume">fill_volume() (in module mciwb.datapack)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FILLBIOME_LIMIT">FILLBIOME_LIMIT (in module mciwb.fake)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/server.html#mciwb.Backup.find">find() (mciwb.Backup method)</a>
 </li>
       <li><a href="reference/api/builders/roofs.html#mciwb.builders.flat_roof">flat_roof() (in module mciwb.builders)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Float">Float (class in mciwb.builders.nbtfile)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FORCELOAD_LIMIT">FORCELOAD_LIMIT (in module mciwb.fake)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.forceloaded">forceloaded (mciwb.fake.FakeClient attribute)</a>
 </li>
       <li><a href="reference/api/builders/terrain.html#mciwb.builders.foundation">foundation() (in module mciwb.builders)</a>
 </li>
@@ -764,6 +826,10 @@
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.full_block_of">full_block_of() (in module mciwb.builders)</a>
 </li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.function">function() (mciwb.datapack.Pack method)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.functions">functions (mciwb.datapack.Pack attribute)</a>
+</li>
   </ul></td>
 </tr></table>
 
@@ -771,6 +837,8 @@
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/roofs.html#mciwb.builders.gable_roof">gable_roof() (in module mciwb.builders)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.gametime">gametime (mciwb.fake.FakeClient attribute)</a>
 </li>
       <li><a href="reference/api/cuboids.html#mciwb.cuboids.get_block">get_block() (in module mciwb.cuboids)</a>
 
@@ -795,6 +863,8 @@
       <li><a href="reference/api/cuboids.html#mciwb.cuboids.grab">grab() (in module mciwb.cuboids)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.blockgrid.grab_blocks">grab_blocks() (in module mciwb.blockgrid)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.grid">grid() (mciwb.fake.FakeWorld method)</a>
 </li>
       <li><a href="reference/api/builders/terrain.html#mciwb.builders.ground_height">ground_height() (in module mciwb.builders)</a>
 </li>
@@ -826,6 +896,8 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.id">id (mciwb.Switch attribute)</a>
 </li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.id">id() (mciwb.datapack.Pack method)</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.ids">ids (mciwb.BlockGrid attribute)</a>
 </li>
       <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.include">include() (mciwb.builders.Placer method)</a>
@@ -834,12 +906,14 @@
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.inside">inside() (mciwb.geometry.Volume method)</a>
 </li>
-      <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Int">Int (class in mciwb.builders.nbtfile)</a>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.install">install() (in module mciwb.datapack)</a>
 </li>
-      <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.IntArray">IntArray (class in mciwb.builders.nbtfile)</a>
+      <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Int">Int (class in mciwb.builders.nbtfile)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.IntArray">IntArray (class in mciwb.builders.nbtfile)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Player.inventory">inventory (mciwb.Player property)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.is_air">is_air (mciwb.builders.BlockState property)</a>
@@ -880,23 +954,33 @@
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.length">length (mciwb.geometry.Vec3 property)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.lo">lo (mciwb.fake.FakeWorld attribute)</a>
+</li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.load">load() (mciwb.builders.Schematic class method)</a>
 
       <ul>
         <li><a href="reference/api/world.html#mciwb.Iwb.load">(mciwb.Iwb method)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.load_blocks">load_blocks() (mciwb.cuboids.Blocks method)</a>
 </li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.load_errors">load_errors() (in module mciwb.datapack)</a>
+</li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/cuboids.html#mciwb.cuboids.load_items">load_items() (in module mciwb.cuboids)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.load_nbt">load_nbt() (in module mciwb.builders.nbtfile)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.loaded">loaded() (mciwb.fake.FakeClient method)</a>
+</li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Long">Long (class in mciwb.builders.nbtfile)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.LongArray">LongArray (class in mciwb.builders.nbtfile)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.loot_table">loot_table() (mciwb.datapack.Pack method)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.loot_tables">loot_tables (mciwb.datapack.Pack attribute)</a>
 </li>
   </ul></td>
 </tr></table>
@@ -904,6 +988,10 @@
 <h2 id="M">M</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.MAX_COMMANDS">MAX_COMMANDS (in module mciwb.datapack)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.MAX_LINE">MAX_LINE (in module mciwb.datapack)</a>
+</li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.MAX_MINECRAFT_FILL_COMMAND">MAX_MINECRAFT_FILL_COMMAND (in module mciwb.geometry)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.render.MAX_RCON_BLOCKS">MAX_RCON_BLOCKS (in module mciwb.render)</a>
@@ -1007,6 +1095,22 @@
 </li>
       </ul></li>
       <li>
+    mciwb.datapack
+
+      <ul>
+        <li><a href="reference/api/datapack.html#module-mciwb.datapack">module</a>
+</li>
+      </ul></li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.MAX_FILL">mciwb.datapack.MAX_FILL (built-in variable)</a>
+</li>
+      <li>
+    mciwb.fake
+
+      <ul>
+        <li><a href="reference/api/fake.html#module-mciwb.fake">module</a>
+</li>
+      </ul></li>
+      <li>
     mciwb.geometry
 
       <ul>
@@ -1041,6 +1145,8 @@
         <li><a href="reference/api/render.html#module-mciwb.render">module</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     mciwb.server
 
@@ -1048,8 +1154,6 @@
         <li><a href="reference/api/server.html#module-mciwb.server">module</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li>
     mciwb.shapes
 
@@ -1082,6 +1186,8 @@
         <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.mirror">(mciwb.builders.Schematic method)</a>
 </li>
       </ul></li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.mmss_lines">mmss_lines() (in module mciwb.datapack)</a>
+</li>
       <li>
     module
 
@@ -1113,6 +1219,10 @@
         <li><a href="reference/api/builders/terrain.html#module-mciwb.builders.terrain">mciwb.builders.terrain</a>
 </li>
         <li><a href="reference/api/cuboids.html#module-mciwb.cuboids">mciwb.cuboids</a>
+</li>
+        <li><a href="reference/api/datapack.html#module-mciwb.datapack">mciwb.datapack</a>
+</li>
+        <li><a href="reference/api/fake.html#module-mciwb.fake">mciwb.fake</a>
 </li>
         <li><a href="reference/api/geometry.html#module-mciwb.geometry">mciwb.geometry</a>
 </li>
@@ -1162,6 +1272,8 @@
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.name">name (mciwb.builders.BlockState attribute)</a>
 
       <ul>
+        <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.name">(mciwb.datapack.Pack attribute)</a>
+</li>
         <li><a href="reference/api/server.html#mciwb.MinecraftServer.name">(mciwb.MinecraftServer attribute)</a>
 </li>
         <li><a href="reference/api/interactive.html#mciwb.Monitor.name">(mciwb.Monitor attribute)</a>
@@ -1173,9 +1285,13 @@
       </ul></li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.name">name() (mciwb.geometry.Direction class method)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.name_at">name_at() (mciwb.fake.FakeWorld method)</a>
+</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.names">names (mciwb.BlockGrid attribute)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.namespace">namespace (mciwb.datapack.Pack attribute)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.nbt">nbt (mciwb.builders.BlockState attribute)</a>
 </li>
@@ -1185,6 +1301,8 @@
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.north">north (mciwb.geometry.Vec3 property)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.NOT_LOADED">NOT_LOADED (in module mciwb.fake)</a>
+</li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Number">Number (in module mciwb.geometry)</a>
 </li>
   </ul></td>
@@ -1193,6 +1311,8 @@
 <h2 id="O">O</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.objectives">objectives() (mciwb.datapack.Pack method)</a>
+</li>
       <li><a href="reference/api/builders/terrain.html#mciwb.builders.Heightmap.OCEAN_FLOOR">OCEAN_FLOOR (mciwb.builders.Heightmap attribute)</a>
 </li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.of">of() (mciwb.builders.BlockState class method)</a>
@@ -1201,6 +1321,8 @@
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/fake.html#mciwb.fake.offline">offline() (in module mciwb.fake)</a>
+</li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.offset">offset (mciwb.builders.Schematic attribute)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.on">on (mciwb.Switch attribute)</a>
@@ -1215,6 +1337,14 @@
 <h2 id="P">P</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack">Pack (class in mciwb.datapack)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.pack_folder">pack_folder() (in module mciwb.datapack)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.PACK_FORMAT">PACK_FORMAT (in module mciwb.datapack)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.PackError">PackError</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.Palette">Palette (class in mciwb)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.palette">palette (mciwb.builders.Schematic property)</a>
@@ -1261,10 +1391,14 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.PlayerNotInWorldError">PlayerNotInWorldError</a>
 </li>
-      <li><a href="reference/api/world.html#mciwb.Iwb.players">players (mciwb.Iwb property)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.players">players (mciwb.fake.FakeClient attribute)</a>
+
+      <ul>
+        <li><a href="reference/api/world.html#mciwb.Iwb.players">(mciwb.Iwb property)</a>
+</li>
+      </ul></li>
       <li><a href="reference/api/interactive.html#mciwb.Player.players_in">players_in() (mciwb.Player class method)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.server.podman_client">podman_client() (in module mciwb.server)</a>
@@ -1343,6 +1477,8 @@
         <li><a href="reference/api/interactive.html#mciwb.WallMaker.remove">(mciwb.WallMaker method)</a>
 </li>
       </ul></li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.remove_folder">remove_folder() (in module mciwb.datapack)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.remove_named">remove_named() (mciwb.Switch class method)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Monitor.remove_poller_func">remove_poller_func() (mciwb.Monitor method)</a>
@@ -1358,6 +1494,8 @@
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.render.render_view">render_view() (in module mciwb.render)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.replies">replies (mciwb.fake.FakeClient attribute)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.threads.reply_matches">reply_matches() (in module mciwb.threads)</a>
 </li>
@@ -1382,9 +1520,17 @@
       <li><a href="reference/api/geometry.html#mciwb.geometry.Row">Row (in module mciwb.geometry)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Client.run">run() (mciwb.Client method)</a>
+
+      <ul>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.run">(mciwb.fake.FakeClient method)</a>
 </li>
+      </ul></li>
       <li><a href="reference/api/world.html#mciwb.Client.run_raw">run_raw() (mciwb.Client method)</a>
+
+      <ul>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.run_raw">(mciwb.fake.FakeClient method)</a>
 </li>
+      </ul></li>
   </ul></td>
 </tr></table>
 
@@ -1411,11 +1557,15 @@
       </ul></li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic">Schematic (class in mciwb.builders)</a>
 </li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.seed">seed (mciwb.fake.FakeClient attribute)</a>
+</li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.select">select() (mciwb.CopyPaste method)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.server_folder">server_folder (mciwb.MinecraftServer attribute)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.server.SERVER_IMAGE">SERVER_IMAGE (in module mciwb.server)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.server_log">server_log() (in module mciwb.datapack)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.server.server_name">server_name (in module mciwb.server)</a>
 </li>
@@ -1432,8 +1582,18 @@
       <li><a href="reference/api/interactive.html#mciwb.Wall.set_start">set_start() (mciwb.Wall method)</a>
 </li>
       <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.setblock">setblock() (mciwb.builders.Placer method)</a>
+
+      <ul>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.setblock">(mciwb.fake.FakeClient method)</a>
 </li>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.setblock">(mciwb.fake.FakeWorld method)</a>
+</li>
+      </ul></li>
       <li><a href="reference/api/interactive.html#mciwb.Player.setup">setup() (mciwb.Player method)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.setup_lines">setup_lines() (mciwb.datapack.Pack method)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.shape">shape (mciwb.fake.FakeWorld attribute)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Short">Short (class in mciwb.builders.nbtfile)</a>
 </li>
@@ -1441,6 +1601,8 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.sign_item">sign_item() (mciwb.Signs class method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/interactive.html#mciwb.Signs">Signs (class in mciwb)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb.signs">signs (mciwb.Iwb attribute)</a>
@@ -1449,8 +1611,6 @@
         <li><a href="reference/api/interactive.html#mciwb.Signs.signs">(mciwb.Signs attribute)</a>
 </li>
       </ul></li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.size">size (mciwb.BlockGrid property)</a>
 
       <ul>
@@ -1470,6 +1630,8 @@
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.stair_shapes">stair_shapes() (in module mciwb.builders)</a>
 </li>
       <li><a href="reference/api/builders/paths.html#mciwb.builders.stairway">stairway() (in module mciwb.builders)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.stamp">stamp (mciwb.datapack.Pack attribute)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Volume.start">start (mciwb.geometry.Volume attribute)</a>
 
@@ -1503,6 +1665,12 @@
       </ul></li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.stop_pos">stop_pos (mciwb.CopyPaste attribute)</a>
 </li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.storage">storage (mciwb.datapack.Pack property)</a>
+
+      <ul>
+        <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.storage">(mciwb.fake.FakeClient attribute)</a>
+</li>
+      </ul></li>
       <li><a href="reference/api/interactive.html#mciwb.Switch">Switch (class in mciwb)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Switch.switches">switches (mciwb.Switch attribute)</a>
@@ -1513,9 +1681,17 @@
 <h2 id="T">T</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.tag">tag() (mciwb.datapack.Pack method)</a>
+</li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.TagList.tag_type">tag_type (mciwb.builders.nbtfile.TagList attribute)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.TagList">TagList (class in mciwb.builders.nbtfile)</a>
+</li>
+      <li><a href="reference/api/fake.html#mciwb.fake.TAGS">TAGS (in module mciwb.fake)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.tags">tags (mciwb.datapack.Pack attribute)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.teardown_lines">teardown_lines() (mciwb.datapack.Pack method)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.test">test (mciwb.MinecraftServer attribute)</a>
 </li>
@@ -1525,12 +1701,12 @@
         <li><a href="reference/api/cuboids.html#mciwb.cuboids.Blocks.to_cuboid">(mciwb.cuboids.Blocks method)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.to_names">to_names() (mciwb.BlockGrid method)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.to_volume">to_volume() (mciwb.CopyPaste method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_CENTER">TOP_CENTER (mciwb.geometry.Anchor3 attribute)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.TOP_CENTRE">TOP_CENTRE (mciwb.geometry.Anchor3 attribute)</a>
@@ -1553,10 +1729,12 @@
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.UP">UP (mciwb.geometry.Direction attribute)</a>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.uninstall">uninstall() (in module mciwb.datapack)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.UP">UP (mciwb.geometry.Direction attribute)</a>
+</li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.up">up (mciwb.geometry.Vec3 property)</a>
 </li>
   </ul></td>
@@ -1609,14 +1787,18 @@
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.with_ints">with_ints() (mciwb.geometry.Vec3 method)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.with_nbt">with_nbt() (mciwb.builders.BlockState method)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.BlockState.with_props">with_props() (mciwb.builders.BlockState method)</a>
 </li>
-      <li><a href="reference/api/server.html#mciwb.MinecraftServer.world">world (mciwb.MinecraftServer attribute)</a>
+      <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.world">world (mciwb.fake.FakeClient attribute)</a>
+
+      <ul>
+        <li><a href="reference/api/server.html#mciwb.MinecraftServer.world">(mciwb.MinecraftServer attribute)</a>
 </li>
+      </ul></li>
       <li><a href="reference/api/server.html#mciwb.Backup.world_folder">world_folder (mciwb.Backup attribute)</a>
 
       <ul>
@@ -1626,6 +1808,8 @@
       <li><a href="reference/api/builders/terrain.html#mciwb.builders.Heightmap.WORLD_SURFACE">WORLD_SURFACE (mciwb.builders.Heightmap attribute)</a>
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.world_type">world_type (mciwb.MinecraftServer attribute)</a>
+</li>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.Pack.write">write() (mciwb.datapack.Pack method)</a>
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.write_nbt">write_nbt() (in module mciwb.builders.nbtfile)</a>
 </li>

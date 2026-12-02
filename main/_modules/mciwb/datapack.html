@@ -1,0 +1,1442 @@
+<!DOCTYPE html>
+
+
+<html lang="en" data-content_root="../../" >
+
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>mciwb.datapack &#8212; mciwb 0.9.2.dev205+gd929bf74f documentation</title>
+  
+  
+  
+  <script data-cfasync="false">
+    document.documentElement.dataset.mode = localStorage.getItem("mode") || "";
+    document.documentElement.dataset.theme = localStorage.getItem("theme") || "";
+  </script>
+  <!--
+    this give us a css class that will be invisible only if js is disabled
+  -->
+  <noscript>
+    <style>
+      .pst-js-only { display: none !important; }
+
+    </style>
+  </noscript>
+  
+  <!-- Loaded before other Sphinx assets -->
+  <link href="../../_static/styles/theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+<link href="../../_static/styles/pydata-sphinx-theme.css?digest=18bd87630a240e9c25be" rel="stylesheet" />
+
+    <link rel="stylesheet" type="text/css" href="../../_static/pygments.css?v=03e43079" />
+    <link rel="stylesheet" type="text/css" href="../../_static/copybutton.css?v=76b2166b" />
+    <link rel="stylesheet" type="text/css" href="../../_static/sphinx-design.min.css?v=95c83b7e" />
+  
+  <!-- So that users can add custom icons -->
+  <script defer src="../../_static/scripts/fontawesome.js?digest=18bd87630a240e9c25be"></script>
+  <!-- Pre-loaded scripts that we'll load fully later -->
+  <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
+<link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
+
+    <script src="../../_static/documentation_options.js?v=73077767"></script>
+    <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
+    <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
+    <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
+    <script src="../../_static/copybutton.js?v=30646c52"></script>
+    <script src="../../_static/design-tabs.js?v=f930bc37"></script>
+    <script>DOCUMENTATION_OPTIONS.pagename = '_modules/mciwb/datapack';</script>
+    <script>
+        DOCUMENTATION_OPTIONS.theme_version = '0.23.0';
+        DOCUMENTATION_OPTIONS.theme_switcher_json_url = 'https://gilesknap.github.io/mciwb/switcher.json';
+        DOCUMENTATION_OPTIONS.theme_switcher_version_match = 'main';
+        DOCUMENTATION_OPTIONS.show_version_warning_banner =
+            false;
+        </script>
+    <script>DOCUMENTATION_OPTIONS.search_as_you_type = false;</script>
+    <link rel="icon" href="../../_static/logo.png"/>
+    <link rel="index" title="Index" href="../../genindex.html" />
+    <link rel="search" title="Search" href="../../search.html" />
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <meta name="color-scheme" content="light dark"/>
+  <meta name="docsearch:language" content="en"/>
+  <meta name="docsearch:version" content="main" />
+  
+    
+    <script src="../../_static/searchtools.js"></script>
+    <script src="../../_static/language_data.js"></script>
+    <script src="../../searchindex.js"></script>
+  
+  </head>
+  <body data-default-mode="">
+  
+  
+  <div id="pst-skip-link" class="skip-link d-print-none"><a href="#main-content">Skip to main content</a></div>
+
+  
+  <div id="pst-scroll-pixel-helper"></div>
+  
+  <button type="button" class="btn rounded-pill" id="pst-back-to-top">
+    <i class="fa-solid fa-arrow-up"></i>Back to top</button>
+  
+  
+  
+  
+  <dialog id="pst-search-dialog">
+    
+<form class="bd-search d-flex align-items-center"
+      action="../../search.html"
+      method="get">
+  <i class="fa-solid fa-magnifying-glass"></i>
+  <input type="search"
+         class="form-control"
+         name="q"
+         placeholder="Search the docs ..."
+         aria-label="Search the docs ..."
+         autocomplete="off"
+         autocorrect="off"
+         autocapitalize="off"
+         spellcheck="false"/>
+  <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd>K</kbd></span>
+</form>
+  </dialog>
+
+  <div class="pst-async-banner-revealer d-none">
+  <aside id="bd-header-version-warning" class="d-none d-print-none" aria-label="Version warning"></aside>
+</div>
+
+  
+    <header id="pst-header" class="bd-header navbar navbar-expand-lg bd-navbar d-print-none">
+<div class="bd-header__inner bd-page-width">
+  <button type="button" class="pst-navbar-icon sidebar-toggle primary-toggle" aria-label="Site navigation">
+    <span class="fa-solid fa-bars"></span>
+  </button>
+  
+  
+  <div class="col-lg-3 navbar-header-items__start">
+    
+      <div class="navbar-item">
+
+  
+    
+  
+
+<a class="navbar-brand logo" href="../../index.html">
+  
+  
+  
+  
+  
+    
+    
+      
+    
+    
+    <img src="../../_static/logo.png" class="logo__image only-light" alt=""/>
+    <img src="../../_static/logo.png" class="logo__image only-dark pst-js-only" alt=""/>
+  
+  
+    <p class="title logo__title">mciwb</p>
+  
+</a></div>
+    
+  </div>
+  
+  <div class="col-lg-9 navbar-header-items">
+    
+    <div class="me-auto navbar-header-items__center">
+      
+        <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+      
+    </div>
+    
+    
+    <div class="navbar-header-items__end">
+      
+        <div class="navbar-item navbar-persistent--container">
+          
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+        </div>
+      
+      
+        <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+      
+        <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+      
+        <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-2"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-2"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-2"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-2">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+      
+    </div>
+    
+  </div>
+  
+  
+    <div class="navbar-persistent--mobile">
+
+<button type="button" class="btn search-button-field search-button__button pst-js-only" title="Search" aria-label="Search" data-bs-placement="bottom" data-bs-toggle="tooltip">
+ <i class="fa-solid fa-magnifying-glass"></i>
+ <span class="search-button__default-text">Search</span>
+ <span class="search-button__kbd-shortcut"><kbd class="kbd-shortcut__modifier">Ctrl</kbd>+<kbd class="kbd-shortcut__modifier">K</kbd></span>
+</button>
+    </div>
+  
+
+  
+</div>
+
+    </header>
+  
+
+  <div class="bd-container">
+    <div class="bd-container__inner bd-page-width">
+      
+      
+      
+        
+      
+      <dialog id="pst-primary-sidebar-modal"></dialog>
+      <div id="pst-primary-sidebar" class="bd-sidebar-primary bd-sidebar hide-on-wide">
+        
+
+  
+  <div class="sidebar-header-items sidebar-primary__section">
+    
+    
+      <div class="sidebar-header-items__center">
+        
+          
+          
+            <div class="navbar-item">
+<nav>
+  <ul class="bd-navbar-elements navbar-nav">
+    
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../tutorials.html">
+    Tutorials
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../how-to.html">
+    How-to Guides
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../explanations.html">
+    Explanations
+  </a>
+</li>
+
+
+<li class="nav-item ">
+  <a class="nav-link nav-internal" href="../../reference.html">
+    Reference
+  </a>
+</li>
+
+  </ul>
+</nav></div>
+          
+        
+      </div>
+    
+    
+    
+      <div class="sidebar-header-items__end">
+        
+          <div class="navbar-item">
+
+<div class="theme-switch-container dropdown pst-js-only" data-bs-toggle="tooltip" data-bs-placement="bottom" title="Color mode">
+  <button type="button" class="btn btn-sm nav-link pst-navbar-icon theme-switch-button dropdown-toggle" aria-label="Color mode" data-bs-toggle="dropdown">
+    <i class="theme-switch fa-solid fa-sun fa-lg fa-fw" data-mode="light" title="Light"></i>
+    <i class="theme-switch fa-solid fa-moon fa-lg fa-fw" data-mode="dark" title="Dark"></i>
+    <i class="theme-switch fa-solid fa-circle-half-stroke fa-lg fa-fw" data-mode="auto" title="System Settings"></i>
+  </button>
+  <ul class="dropdown-menu dropdown-menu-end">
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="auto"><i class="fa-solid fa-circle-half-stroke fa-lg fa-fw me-1"></i>System Settings</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="light"><i class="fa-solid fa-sun fa-lg fa-fw me-1"></i>Light</button></li>
+    <li><button type="button" class="dropdown-item d-flex align-items-center theme-change-button" data-mode="dark"><i class="fa-solid fa-moon fa-lg fa-fw me-1"></i>Dark</button></li>
+  </ul>
+</div></div>
+        
+          <div class="navbar-item"><ul class="navbar-icon-links"
+    aria-label="Icon Links">
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://github.com/gilesknap/mciwb" title="GitHub" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fa-brands fa-square-github fa-lg" aria-hidden="true"></i><span class="visually-hidden">GitHub</span></a>
+        </li>
+        <li class="nav-item">
+          
+          
+          
+          
+          
+          
+          
+          
+          <a href="https://pypi.org/project/mciwb" title="PyPI" class="nav-link pst-navbar-icon" rel="noopener" target="_blank" data-bs-toggle="tooltip" data-bs-placement="bottom"><i class="fas fa-cube fa-lg" aria-hidden="true"></i><span class="visually-hidden">PyPI</span></a>
+        </li>
+</ul></div>
+        
+          <div class="navbar-item">
+<div class="version-switcher__container dropdown pst-js-only">
+  <button id="pst-version-switcher-button-3"
+    type="button"
+    class="version-switcher__button btn btn-sm dropdown-toggle"
+    data-bs-toggle="dropdown"
+    aria-haspopup="listbox"
+    aria-controls="pst-version-switcher-list-3"
+    aria-label="Version switcher list"
+  >
+    Choose version  <!-- this text may get changed later by javascript -->
+    <span class="caret"></span>
+  </button>
+  <div id="pst-version-switcher-list-3"
+    class="version-switcher__menu dropdown-menu list-group-flush py-0"
+    role="listbox" aria-labelledby="pst-version-switcher-button-3">
+    <!-- dropdown will be populated by javascript on page load -->
+  </div>
+</div></div>
+        
+      </div>
+    
+  </div>
+  
+  
+  <div class="sidebar-primary-items__end sidebar-primary__section">
+      <div class="sidebar-primary-item">
+<div id="ethical-ad-placement"
+      class="flat"
+      data-ea-publisher="readthedocs"
+      data-ea-type="readthedocs-sidebar"
+      data-ea-manual="true">
+</div></div>
+  </div>
+
+
+      </div>
+      
+      <main id="main-content" class="bd-main" role="main">
+        
+        
+          <div class="bd-content">
+            <div class="bd-article-container">
+              
+              <div class="bd-header-article d-print-none">
+<div class="header-article-items header-article__inner">
+  
+    <div class="header-article-items__start">
+      
+        <div class="header-article-item">
+
+<nav aria-label="Breadcrumb" class="d-print-none">
+  <ul class="bd-breadcrumbs">
+    
+    <li class="breadcrumb-item breadcrumb-home">
+      <a href="../../index.html" class="nav-link" aria-label="Home">
+        <i class="fa-solid fa-home"></i>
+      </a>
+    </li>
+    
+    <li class="breadcrumb-item"><a href="../index.html" class="nav-link">Module code</a></li>
+    
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">mciwb.datapack</span></li>
+  </ul>
+</nav>
+</div>
+      
+    </div>
+  
+  
+</div>
+</div>
+              
+              
+              
+                
+<div id="searchbox"></div>
+                <article class="bd-article">
+                  
+  <h1>Source code for mciwb.datapack</h1><div class="highlight"><pre>
+<span></span><span class="sd">"""</span>
+<span class="sd">Build a datapack in memory from Python, write it to a folder and install it</span>
+<span class="sd">in a running world.</span>
+
+<span class="sd">A build script can only place blocks and run commands while it runs. For</span>
+<span class="sd">anything that must go on happening in the game afterwards (a timer, a door</span>
+<span class="sd">that opens when a lever is pulled, a score that counts), the script writes</span>
+<span class="sd">a datapack: a folder of functions (lists of commands) that the server runs</span>
+<span class="sd">itself, on load and on every tick, with no Python running.</span>
+
+<span class="sd">Nothing here talks to the server until :func:`~mciwb.datapack.install` or</span>
+<span class="sd">:func:`~mciwb.datapack.uninstall` is called with a world: anything with</span>
+<span class="sd">``cmd(command) -&gt; str``, such as :class:`~mciwb.Iwb`. Import the module by</span>
+<span class="sd">name, as none of it is in :mod:`mciwb.imports`::</span>
+
+<span class="sd">    from mciwb import datapack</span>
+
+<span class="sd">    pack = datapack.Pack("timer")</span>
+<span class="sd">    pack.objectives({"timer": "dummy"})</span>
+<span class="sd">    pack.function("tick", ["scoreboard players add #ticks timer 1"], tick=True)</span>
+<span class="sd">    datapack.install(world, pack, "/path/to/server/world/datapacks")</span>
+
+<span class="sd">The formats are those of Minecraft Java 26.3 (data pack format 121):</span>
+
+<span class="sd">- ``pack.mcmeta`` takes ``min_format`` and ``max_format``. With the old</span>
+<span class="sd">  ``pack_format`` alone the pack still loads, but each scan of the folder</span>
+<span class="sd">  logs a warning and a stack trace.</span>
+<span class="sd">- Functions are in ``data/&lt;namespace&gt;/function/`` and the tags that run</span>
+<span class="sd">  them in ``data/minecraft/tags/function/{load,tick}.json``. Both folder</span>
+<span class="sd">  names are singular: the plural folders are ignored, silently.</span>
+<span class="sd">- A new folder in the world's ``datapacks`` is found and enabled by</span>
+<span class="sd">  ``reload``, and nothing else is needed. ``reload`` takes effect at once,</span>
+<span class="sd">  even on a server with nobody online.</span>
+<span class="sd">"""</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">json</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">shutil</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">time</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Callable</span><span class="p">,</span> <span class="n">Iterable</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Protocol</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.placer</span><span class="w"> </span><span class="kn">import</span> <span class="n">MAX_FILL</span>
+
+<span class="n">__all__</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="s2">"MAX_COMMANDS"</span><span class="p">,</span>
+    <span class="s2">"MAX_FILL"</span><span class="p">,</span>
+    <span class="s2">"MAX_LINE"</span><span class="p">,</span>
+    <span class="s2">"PACK_FORMAT"</span><span class="p">,</span>
+    <span class="s2">"CommandRunner"</span><span class="p">,</span>
+    <span class="s2">"Pack"</span><span class="p">,</span>
+    <span class="s2">"PackError"</span><span class="p">,</span>
+    <span class="s2">"box_selector"</span><span class="p">,</span>
+    <span class="s2">"check_line"</span><span class="p">,</span>
+    <span class="s2">"enabled_packs"</span><span class="p">,</span>
+    <span class="s2">"fill"</span><span class="p">,</span>
+    <span class="s2">"fill_volume"</span><span class="p">,</span>
+    <span class="s2">"install"</span><span class="p">,</span>
+    <span class="s2">"load_errors"</span><span class="p">,</span>
+    <span class="s2">"mmss_lines"</span><span class="p">,</span>
+    <span class="s2">"pack_folder"</span><span class="p">,</span>
+    <span class="s2">"remove_folder"</span><span class="p">,</span>
+    <span class="s2">"server_log"</span><span class="p">,</span>
+    <span class="s2">"uninstall"</span><span class="p">,</span>
+<span class="p">]</span>
+
+<span class="c1">#: The data pack format of Minecraft 26.3 (``pack_version.data_major`` in the</span>
+<span class="c1">#: server jar's ``version.json``).</span>
+<span class="n">PACK_FORMAT</span> <span class="o">=</span> <span class="mi">121</span>
+
+<span class="c1">#: The longest line that a function may have here. It is the longest command</span>
+<span class="c1">#: that the game takes anywhere else (a command block's limit). A function</span>
+<span class="c1">#: line has no limit of its own, but a longer one is almost certainly a</span>
+<span class="c1">#: mistake in the code that made it.</span>
+<span class="n">MAX_LINE</span> <span class="o">=</span> <span class="mi">32500</span>
+
+<span class="c1">#: The most commands that one function may have here. It is the default of</span>
+<span class="c1">#: the ``max_command_sequence_length`` game rule: a function that runs more</span>
+<span class="c1">#: commands than this in one tick is cut short, silently.</span>
+<span class="n">MAX_COMMANDS</span> <span class="o">=</span> <span class="mi">65536</span>
+
+<span class="c1"># scoreboard objective names are safe with these characters</span>
+<span class="n">_OBJECTIVE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"^[A-Za-z0-9_.+-]{1,40}$"</span><span class="p">)</span>
+<span class="c1"># a name or path part, but not one of only dots, such as ".." (it would</span>
+<span class="c1"># reach outside the pack's folder)</span>
+<span class="n">_PART</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">"(?!\.+(?:/|$))[a-z0-9_.-]+"</span>
+<span class="n">_NAMESPACE</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"^</span><span class="si">{</span><span class="n">_PART</span><span class="si">}</span><span class="s2">$"</span><span class="p">)</span>
+<span class="n">_PATH</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">rf</span><span class="s2">"^</span><span class="si">{</span><span class="n">_PART</span><span class="si">}</span><span class="s2">(/</span><span class="si">{</span><span class="n">_PART</span><span class="si">}</span><span class="s2">)*$"</span><span class="p">)</span>
+<span class="n">_MACRO</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\$\([A-Za-z0-9_]+\)"</span><span class="p">)</span>
+
+<span class="n">Cell</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">,</span> <span class="nb">int</span><span class="p">]</span>
+
+
+<div class="viewcode-block" id="PackError">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.PackError">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">PackError</span><span class="p">(</span><span class="ne">ValueError</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A pack that the game would refuse, or would load only part of.</span>
+
+<span class="sd">    Raised while a :class:`~mciwb.datapack.Pack` is being built, for a</span>
+<span class="sd">    function line, a name or a ``fill`` that the game would not take, and</span>
+<span class="sd">    by :func:`~mciwb.datapack.install` when the server did not load the</span>
+<span class="sd">    whole pack.</span>
+<span class="sd">    """</span></div>
+
+
+
+<div class="viewcode-block" id="CommandRunner">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.CommandRunner">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">CommandRunner</span><span class="p">(</span><span class="n">Protocol</span><span class="p">):</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Anything that runs a server command and returns the reply as text.</span>
+
+<span class="sd">    :class:`~mciwb.Iwb` is one, and so is :class:`~mciwb.fake.FakeClient`.</span>
+<span class="sd">    :func:`~mciwb.datapack.install` and :func:`~mciwb.datapack.uninstall`</span>
+<span class="sd">    take one as their world.</span>
+<span class="sd">    """</span>
+
+<div class="viewcode-block" id="CommandRunner.cmd">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.CommandRunner.cmd">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">cmd</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">cmd</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">/</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Run a command.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            cmd: The command, without the leading slash.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The whole of the server's reply.</span>
+<span class="sd">        """</span>
+        <span class="o">...</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="check_line">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.check_line">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">check_line</span><span class="p">(</span><span class="n">line</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">where</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Check that a string is one good line of a function.</span>
+
+<span class="sd">    This finds the mistakes that the game would only report in the server's</span>
+<span class="sd">    log, leaving the function out of the pack: a line break in the command,</span>
+<span class="sd">    an empty line, spaces round the command, a leading ``/``, a line longer</span>
+<span class="sd">    than :data:`~mciwb.datapack.MAX_LINE`, a trailing backslash (which joins</span>
+<span class="sd">    the next line on), and a macro ``$(name)`` in a line that does not start</span>
+<span class="sd">    with ``$`` (or a ``$`` line with no macro). It does not check that the</span>
+<span class="sd">    command itself is one the game knows.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        line: The line: a command, a macro line or a ``#`` comment.</span>
+<span class="sd">        where: Where the line is, to start the error message with.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If the line is not a good one.</span>
+<span class="sd">    """</span>
+    <span class="n">at</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">where</span><span class="si">}</span><span class="s2">: "</span> <span class="k">if</span> <span class="n">where</span> <span class="k">else</span> <span class="s2">""</span>
+    <span class="k">if</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">line</span> <span class="ow">or</span> <span class="s2">"</span><span class="se">\r</span><span class="s2">"</span> <span class="ow">in</span> <span class="n">line</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">a line break inside a command: </span><span class="si">{</span><span class="n">line</span><span class="p">[:</span><span class="mi">60</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">an empty command"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">line</span> <span class="o">!=</span> <span class="n">line</span><span class="o">.</span><span class="n">strip</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">space round a command: </span><span class="si">{</span><span class="n">line</span><span class="p">[:</span><span class="mi">60</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"/"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">function commands have no leading /: </span><span class="si">{</span><span class="n">line</span><span class="p">[:</span><span class="mi">60</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span> <span class="o">&gt;</span> <span class="n">MAX_LINE</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">a command of </span><span class="si">{</span><span class="nb">len</span><span class="p">(</span><span class="n">line</span><span class="p">)</span><span class="si">}</span><span class="s2"> characters (max </span><span class="si">{</span><span class="n">MAX_LINE</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"</span><span class="se">\\</span><span class="s2">"</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">a trailing backslash joins the next line on"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"$"</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_MACRO</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">a macro line with no $(name): </span><span class="si">{</span><span class="n">line</span><span class="p">[:</span><span class="mi">60</span><span class="p">]</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">elif</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">_MACRO</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">line</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">at</span><span class="si">}</span><span class="s2">$(name) in a line that does not start with $"</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fill_volume">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.fill_volume">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill_volume</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Cell</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">int</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Count the blocks in a box.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        a: One corner of the box, as (x, y, z).</span>
+<span class="sd">        b: The opposite corner. Both corners are in the box.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The number of blocks in the box.</span>
+<span class="sd">    """</span>
+    <span class="k">return</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="mi">0</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="mi">1</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span> <span class="o">*</span> <span class="p">(</span><span class="nb">abs</span><span class="p">(</span><span class="n">a</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span> <span class="o">-</span> <span class="n">b</span><span class="p">[</span><span class="mi">2</span><span class="p">])</span> <span class="o">+</span> <span class="mi">1</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="fill">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.fill">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">fill</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">block</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">how</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Make a ``fill`` command for a function, and refuse a box that is too big.</span>
+
+<span class="sd">    The game refuses a ``fill`` of more than</span>
+<span class="sd">    :data:`~mciwb.datapack.MAX_FILL` blocks, and in a function that only</span>
+<span class="sd">    shows as blocks that are missing.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        a: One corner of the box, as (x, y, z).</span>
+<span class="sd">        b: The opposite corner. Both corners are in the box.</span>
+<span class="sd">        block: The block to fill with, with any states and NBT.</span>
+<span class="sd">        how: The rest of the command, for example</span>
+<span class="sd">            ``"replace minecraft:water"``.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The command, with the lower corner first.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If the box holds more blocks than the game's limit.</span>
+<span class="sd">    """</span>
+    <span class="n">volume</span> <span class="o">=</span> <span class="n">fill_volume</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">volume</span> <span class="o">&gt;</span> <span class="n">MAX_FILL</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"fill of </span><span class="si">{</span><span class="n">volume</span><span class="si">}</span><span class="s2"> blocks (max </span><span class="si">{</span><span class="n">MAX_FILL</span><span class="si">}</span><span class="s2">): </span><span class="si">{</span><span class="n">a</span><span class="si">}</span><span class="s2"> to </span><span class="si">{</span><span class="n">b</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">lo</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">hi</span> <span class="o">=</span> <span class="nb">tuple</span><span class="p">(</span><span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+    <span class="n">text</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"fill </span><span class="si">{</span><span class="n">lo</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">lo</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">lo</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">hi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">hi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">hi</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">block</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">text</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">how</span><span class="si">}</span><span class="s2">"</span> <span class="k">if</span> <span class="n">how</span> <span class="k">else</span> <span class="n">text</span></div>
+
+
+
+<div class="viewcode-block" id="box_selector">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.box_selector">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">box_selector</span><span class="p">(</span><span class="n">a</span><span class="p">:</span> <span class="n">Cell</span><span class="p">,</span> <span class="n">b</span><span class="p">:</span> <span class="n">Cell</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Make the selector arguments for the entities in a box of blocks.</span>
+
+<span class="sd">    The arguments select the entities whose hitbox touches the box. Put</span>
+<span class="sd">    them inside a selector: ``f"@a[{box_selector(a, b)}]"``. ``dx=0`` still</span>
+<span class="sd">    means one block wide.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        a: One corner of the box, as (x, y, z).</span>
+<span class="sd">        b: The opposite corner. Both corners are in the box.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The arguments, as ``x=..,y=..,z=..,dx=..,dy=..,dz=..``.</span>
+<span class="sd">    """</span>
+    <span class="n">lo</span> <span class="o">=</span> <span class="p">[</span><span class="nb">min</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="n">hi</span> <span class="o">=</span> <span class="p">[</span><span class="nb">max</span><span class="p">(</span><span class="n">p</span><span class="p">,</span> <span class="n">q</span><span class="p">)</span> <span class="k">for</span> <span class="n">p</span><span class="p">,</span> <span class="n">q</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">,</span> <span class="n">strict</span><span class="o">=</span><span class="kc">True</span><span class="p">)]</span>
+    <span class="k">return</span> <span class="p">(</span>
+        <span class="sa">f</span><span class="s2">"x=</span><span class="si">{</span><span class="n">lo</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">,y=</span><span class="si">{</span><span class="n">lo</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">,z=</span><span class="si">{</span><span class="n">lo</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">,"</span>
+        <span class="sa">f</span><span class="s2">"dx=</span><span class="si">{</span><span class="n">hi</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span><span class="si">}</span><span class="s2">,dy=</span><span class="si">{</span><span class="n">hi</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">[</span><span class="mi">1</span><span class="p">]</span><span class="si">}</span><span class="s2">,dz=</span><span class="si">{</span><span class="n">hi</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="w"> </span><span class="o">-</span><span class="w"> </span><span class="n">lo</span><span class="p">[</span><span class="mi">2</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span>
+    <span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="mmss_lines">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.mmss_lines">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">mmss_lines</span><span class="p">(</span><span class="n">source</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">objective</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">storage</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Make the commands that turn a score in seconds into minutes and seconds.</span>
+
+<span class="sd">    The commands write the compound ``{m, t, o}`` at *path* in *storage*:</span>
+<span class="sd">    the minutes, and the tens and the ones of the seconds. A macro line can</span>
+<span class="sd">    then show the time, such as ``$title @a actionbar "$(m):$(t)$(o)"``.</span>
+
+<span class="sd">    The objective must hold the constants ``#60`` and ``#10`` (see</span>
+<span class="sd">    :meth:`~mciwb.datapack.Pack.constants`). The commands use the fake</span>
+<span class="sd">    players ``#mm.m``, ``#mm.s``, ``#mm.t`` and ``#mm.o`` in it.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        source: The score holder whose score is the number of seconds.</span>
+<span class="sd">        objective: The objective of that score.</span>
+<span class="sd">        storage: The command storage to write to, such as ``"timer:pack"``.</span>
+<span class="sd">        path: The path of the compound in the storage.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The commands, in the order to run them.</span>
+<span class="sd">    """</span>
+    <span class="n">o</span> <span class="o">=</span> <span class="n">objective</span>
+    <span class="n">store</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"execute store result storage </span><span class="si">{</span><span class="n">storage</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.m </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.m </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> /= #60 </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.s </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> = </span><span class="si">{</span><span class="n">source</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.s </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> %= #60 </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.t </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> = #mm.s </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.t </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> /= #10 </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.o </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> = #mm.s </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"scoreboard players operation #mm.o </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2"> %= #10 </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store</span><span class="si">}</span><span class="s2">.m int 1 run scoreboard players get #mm.m </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store</span><span class="si">}</span><span class="s2">.t int 1 run scoreboard players get #mm.t </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+        <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">store</span><span class="si">}</span><span class="s2">.o int 1 run scoreboard players get #mm.o </span><span class="si">{</span><span class="n">o</span><span class="si">}</span><span class="s2">"</span><span class="p">,</span>
+    <span class="p">]</span></div>
+
+
+
+<div class="viewcode-block" id="Pack">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack">[docs]</a>
+<span class="k">class</span><span class="w"> </span><span class="nc">Pack</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    A datapack being built.</span>
+
+<span class="sd">    It holds functions, the tags that run them on load and on every tick,</span>
+<span class="sd">    loot tables, other tags, and the scoreboard objectives that its own</span>
+<span class="sd">    load function makes. :meth:`~mciwb.datapack.Pack.files` gives the</span>
+<span class="sd">    pack's files as text, :meth:`~mciwb.datapack.Pack.write` writes them,</span>
+<span class="sd">    and :func:`~mciwb.datapack.install` writes them and loads them into a</span>
+<span class="sd">    world.</span>
+
+<span class="sd">    The pack has a load function of its own, ``&lt;namespace&gt;:_load``, which</span>
+<span class="sd">    makes the objectives, sets the constants and writes the pack's stamp to</span>
+<span class="sd">    the command storage :attr:`~mciwb.datapack.Pack.storage`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        name: The pack's folder in the world's ``datapacks`` folder. The</span>
+<span class="sd">            game calls the pack ``file/&lt;name&gt;``.</span>
+<span class="sd">        namespace: The namespace of the pack's functions and loot tables.</span>
+<span class="sd">            Defaults to *name*.</span>
+<span class="sd">        description: The description in ``pack.mcmeta``, which</span>
+<span class="sd">            ``datapack list`` shows.</span>
+<span class="sd">        stamp: A text that tells this build of the pack from any other.</span>
+<span class="sd">            Defaults to the time now.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If the name or the namespace has a character that the</span>
+<span class="sd">            game does not allow (it allows ``a-z``, ``0-9``, ``_``, ``.``</span>
+<span class="sd">            and ``-``).</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import datapack</span>
+
+<span class="sd">        pack = datapack.Pack("lamps")</span>
+<span class="sd">        pack.objectives({"lamps": "dummy"})</span>
+<span class="sd">        on = pack.function("on", [datapack.fill((0, 70, 0), (4, 70, 4), "glowstone")])</span>
+<span class="sd">        print(on)                          # lamps:on</span>
+<span class="sd">        pack.write("/path/to/server/world/datapacks")</span>
+<span class="sd">    """</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">namespace</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">description</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="n">stamp</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="n">namespace</span> <span class="o">=</span> <span class="n">name</span> <span class="k">if</span> <span class="n">namespace</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">namespace</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_NAMESPACE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">_NAMESPACE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">namespace</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bad pack name or namespace: </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">, </span><span class="si">{</span><span class="n">namespace</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="c1">#: The pack's folder in the world's ``datapacks`` folder.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">name</span> <span class="o">=</span> <span class="n">name</span>
+        <span class="c1">#: The namespace of the pack's functions and loot tables.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">namespace</span> <span class="o">=</span> <span class="n">namespace</span>
+        <span class="c1">#: The description in ``pack.mcmeta``.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">description</span> <span class="o">=</span> <span class="n">description</span>
+        <span class="c1">#: The text that the pack's load function writes to</span>
+        <span class="c1">#: :attr:`~mciwb.datapack.Pack.storage`, so that</span>
+        <span class="c1">#: :func:`~mciwb.datapack.install` can see that this build of the</span>
+        <span class="c1">#: pack, and not an older one, loaded.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">stamp</span> <span class="o">=</span> <span class="n">stamp</span> <span class="k">if</span> <span class="n">stamp</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span> <span class="k">else</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">time</span><span class="o">.</span><span class="n">time</span><span class="p">()</span><span class="si">:</span><span class="s2">.3f</span><span class="si">}</span><span class="s2">"</span>
+        <span class="c1">#: The lines of each function, by its path in the namespace.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1">#: Each loot table, by its path in the namespace.</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loot_tables</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">dict</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1">#: The values of each tag, by (registry, name).</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">tags</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">tuple</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">],</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_load</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_tick</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">[]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_objectives</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_constants</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">set</span><span class="p">[</span><span class="nb">int</span><span class="p">]]</span> <span class="o">=</span> <span class="p">{}</span>
+
+    <span class="c1"># -- names ------------------------------------------------------------</span>
+
+<div class="viewcode-block" id="Pack.id">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.id">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">id</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the full name of one of this pack's functions.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            path: The function's path in the namespace, such as</span>
+<span class="sd">                ``"door/open"``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The name, as ``&lt;namespace&gt;:&lt;path&gt;``, to use after ``function``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PackError: If the path has a character that the game does not</span>
+<span class="sd">                allow.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_PATH</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bad function name: </span><span class="si">{</span><span class="n">path</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">:</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+    <span class="nd">@property</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">storage</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        The command storage that the pack's load function stamps:</span>
+<span class="sd">        ``&lt;namespace&gt;:pack``.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">:pack"</span>
+
+    <span class="c1"># -- content ----------------------------------------------------------</span>
+
+<div class="viewcode-block" id="Pack.function">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.function">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">function</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span>
+        <span class="n">lines</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span>
+        <span class="o">*</span><span class="p">,</span>
+        <span class="n">load</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+        <span class="n">tick</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Add a function.</span>
+
+<span class="sd">        Each line is checked with :func:`~mciwb.datapack.check_line`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            path: The function's path in the namespace, such as</span>
+<span class="sd">                ``"door/open"``.</span>
+<span class="sd">            lines: The function's lines: commands with no leading slash,</span>
+<span class="sd">                macro lines and ``#`` comments.</span>
+<span class="sd">            load: Run the function on every ``reload`` and at server</span>
+<span class="sd">                start, after the pack's own load function and the load</span>
+<span class="sd">                functions added before it.</span>
+<span class="sd">            tick: Run the function on every game tick, after the tick</span>
+<span class="sd">                functions added before it.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The function's full name, as ``&lt;namespace&gt;:&lt;path&gt;``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PackError: If a line or the path is bad, the function is</span>
+<span class="sd">                already in the pack, it is called ``_load`` (the pack's</span>
+<span class="sd">                own load function), or it has more than</span>
+<span class="sd">                :data:`~mciwb.datapack.MAX_COMMANDS` commands.</span>
+<span class="sd">        """</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">functions</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"function </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> defined twice"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">path</span> <span class="o">==</span> <span class="s2">"_load"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="s2">"_load is the pack's own load function"</span><span class="p">)</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">n</span><span class="p">,</span> <span class="n">line</span> <span class="ow">in</span> <span class="nb">enumerate</span><span class="p">(</span><span class="n">lines</span><span class="p">,</span> <span class="mi">1</span><span class="p">):</span>
+            <span class="n">check_line</span><span class="p">(</span><span class="n">line</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> line </span><span class="si">{</span><span class="n">n</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">commands</span> <span class="o">=</span> <span class="nb">sum</span><span class="p">(</span><span class="mi">1</span> <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">lines</span> <span class="k">if</span> <span class="ow">not</span> <span class="n">line</span><span class="o">.</span><span class="n">startswith</span><span class="p">(</span><span class="s2">"#"</span><span class="p">))</span>
+        <span class="k">if</span> <span class="n">commands</span> <span class="o">&gt;</span> <span class="n">MAX_COMMANDS</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> has </span><span class="si">{</span><span class="n">commands</span><span class="si">}</span><span class="s2"> commands (max </span><span class="si">{</span><span class="n">MAX_COMMANDS</span><span class="si">}</span><span class="s2">)"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">functions</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="n">lines</span>
+        <span class="k">if</span> <span class="n">load</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_load</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">tick</span><span class="p">:</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_tick</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">name</span></div>
+
+
+<div class="viewcode-block" id="Pack.loot_table">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.loot_table">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">loot_table</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">path</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">table</span><span class="p">:</span> <span class="nb">dict</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Add a loot table.</span>
+
+<span class="sd">        It is written as ``data/&lt;namespace&gt;/loot_table/&lt;path&gt;.json``. The</span>
+<span class="sd">        folder name is singular, as the function folder is.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            path: The table's path in the namespace.</span>
+<span class="sd">            table: The table, as the JSON that the game reads.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The table's full name, as ``&lt;namespace&gt;:&lt;path&gt;``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PackError: If the path has a character that the game does not</span>
+<span class="sd">                allow.</span>
+<span class="sd">        """</span>
+        <span class="n">name</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">loot_tables</span><span class="p">[</span><span class="n">path</span><span class="p">]</span> <span class="o">=</span> <span class="n">table</span>
+        <span class="k">return</span> <span class="n">name</span></div>
+
+
+<div class="viewcode-block" id="Pack.tag">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.tag">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">tag</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">registry</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">values</span><span class="p">:</span> <span class="n">Iterable</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Add values to a tag of any namespace, the game's own included.</span>
+
+<span class="sd">        The pack adds to the tag and replaces nothing in it. Calling this</span>
+<span class="sd">        again for the same tag adds more values.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            registry: The folder under ``tags`` that the tag is in, such</span>
+<span class="sd">                as ``"entity_type"`` or ``"block"``. Not ``"function"``:</span>
+<span class="sd">                the pack writes the load and tick tags itself.</span>
+<span class="sd">            name: The tag's full name, such as ``"minecraft:raiders"``.</span>
+<span class="sd">            values: The names to add to the tag.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The tag as a command names it, such as ``"#minecraft:raiders"``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PackError: If the name or the registry is bad.</span>
+<span class="sd">        """</span>
+        <span class="n">namespace</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">path</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_NAMESPACE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">namespace</span><span class="p">)</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">_PATH</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">path</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bad tag name: </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">_PATH</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">registry</span><span class="p">)</span> <span class="ow">or</span> <span class="n">registry</span> <span class="o">==</span> <span class="s2">"function"</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bad tag registry: </span><span class="si">{</span><span class="n">registry</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">have</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">setdefault</span><span class="p">((</span><span class="n">registry</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="p">[])</span>
+        <span class="n">have</span> <span class="o">+=</span> <span class="p">[</span><span class="n">v</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="n">values</span> <span class="k">if</span> <span class="n">v</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">have</span><span class="p">]</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"#</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span></div>
+
+
+<div class="viewcode-block" id="Pack.objectives">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.objectives">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">objectives</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">objectives</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Add scoreboard objectives for the pack's load function to make.</span>
+
+<span class="sd">        Adding an objective that the world already has is harmless: the</span>
+<span class="sd">        command fails and the objective keeps its scores.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            objectives: The criterion of each objective, by its name. The</span>
+<span class="sd">                criterion is usually ``"dummy"``.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PackError: If a name is bad, or an objective already in the</span>
+<span class="sd">                pack is given another criterion.</span>
+<span class="sd">        """</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">criterion</span> <span class="ow">in</span> <span class="n">objectives</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="k">if</span> <span class="ow">not</span> <span class="n">_OBJECTIVE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+                <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bad objective name: </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+            <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_objectives</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">criterion</span><span class="p">)</span> <span class="o">!=</span> <span class="n">criterion</span><span class="p">:</span>
+                <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"objective </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> given two criteria"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_objectives</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">criterion</span></div>
+
+
+<div class="viewcode-block" id="Pack.constants">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.constants">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">constants</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">objective</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="o">*</span><span class="n">values</span><span class="p">:</span> <span class="nb">int</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Add constants for the pack's load function to set.</span>
+
+<span class="sd">        ``scoreboard players operation`` takes no literal numbers, so each</span>
+<span class="sd">        constant is the score of a fake player called ``#&lt;value&gt;``.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            objective: The objective to hold the constants, which must</span>
+<span class="sd">                already be in the pack.</span>
+<span class="sd">            *values: The numbers.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PackError: If the objective is not in the pack.</span>
+<span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">objective</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_objectives</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"constants in an unknown objective: </span><span class="si">{</span><span class="n">objective</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_constants</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">objective</span><span class="p">,</span> <span class="nb">set</span><span class="p">())</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">values</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Pack.setup_lines">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.setup_lines">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">setup_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the lines of the pack's own load function.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The commands that make the objectives, set the constants and</span>
+<span class="sd">            write the stamp.</span>
+<span class="sd">        """</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span>
+            <span class="sa">f</span><span class="s2">"scoreboard objectives add </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">criterion</span><span class="si">}</span><span class="s2">"</span>
+            <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">criterion</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_objectives</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
+        <span class="p">]</span>
+        <span class="k">for</span> <span class="n">objective</span><span class="p">,</span> <span class="n">values</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_constants</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">lines</span> <span class="o">+=</span> <span class="p">[</span>
+                <span class="sa">f</span><span class="s2">"scoreboard players set #</span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">objective</span><span class="si">}</span><span class="s2"> </span><span class="si">{</span><span class="n">v</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">v</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">values</span><span class="p">)</span>
+            <span class="p">]</span>
+        <span class="n">stamp</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">stamp</span><span class="p">)</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"data modify storage </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="si">}</span><span class="s2"> stamp set value </span><span class="si">{</span><span class="n">stamp</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">lines</span></div>
+
+
+<div class="viewcode-block" id="Pack.teardown_lines">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.teardown_lines">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">teardown_lines</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the commands that remove what the pack's load function made.</span>
+
+<span class="sd">        They remove the objectives, with every score in them, and the</span>
+<span class="sd">        stamp. Run them over RCON or from a function.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The commands.</span>
+<span class="sd">        """</span>
+        <span class="n">lines</span> <span class="o">=</span> <span class="p">[</span><span class="sa">f</span><span class="s2">"scoreboard objectives remove </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_objectives</span><span class="p">]</span>
+        <span class="n">lines</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="sa">f</span><span class="s2">"data remove storage </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">storage</span><span class="si">}</span><span class="s2"> stamp"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">lines</span></div>
+
+
+    <span class="c1"># -- output -----------------------------------------------------------</span>
+
+<div class="viewcode-block" id="Pack.files">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.files">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">files</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Get the files of the pack.</span>
+
+<span class="sd">        The files are in a fixed order: ``pack.mcmeta``, the pack's own</span>
+<span class="sd">        load function, the functions, the loot tables and the tags in the</span>
+<span class="sd">        order they were added, then the load tag and (if any function</span>
+<span class="sd">        ticks) the tick tag.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The text of each file, by its path in the pack's folder.</span>
+<span class="sd">        """</span>
+        <span class="n">meta</span> <span class="o">=</span> <span class="p">{</span>
+            <span class="s2">"pack"</span><span class="p">:</span> <span class="p">{</span>
+                <span class="s2">"description"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">description</span><span class="p">,</span>
+                <span class="s2">"min_format"</span><span class="p">:</span> <span class="n">PACK_FORMAT</span><span class="p">,</span>
+                <span class="s2">"max_format"</span><span class="p">:</span> <span class="n">PACK_FORMAT</span><span class="p">,</span>
+            <span class="p">}</span>
+        <span class="p">}</span>
+        <span class="n">out</span> <span class="o">=</span> <span class="p">{</span><span class="s2">"pack.mcmeta"</span><span class="p">:</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">meta</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">}</span>
+        <span class="n">base</span> <span class="o">=</span> <span class="sa">f</span><span class="s2">"data/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">/function"</span>
+        <span class="n">out</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/_load.mcfunction"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">setup_lines</span><span class="p">())</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">lines</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">functions</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">out</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">base</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.mcfunction"</span><span class="p">]</span> <span class="o">=</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">lines</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">table</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">loot_tables</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">out</span><span class="p">[</span><span class="sa">f</span><span class="s2">"data/</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">/loot_table/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.json"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">(</span><span class="n">table</span><span class="p">,</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">for</span> <span class="p">(</span><span class="n">registry</span><span class="p">,</span> <span class="n">name</span><span class="p">),</span> <span class="n">values</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">tags</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">namespace</span><span class="p">,</span> <span class="n">_</span><span class="p">,</span> <span class="n">path</span> <span class="o">=</span> <span class="n">name</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">":"</span><span class="p">)</span>
+            <span class="n">out</span><span class="p">[</span><span class="sa">f</span><span class="s2">"data/</span><span class="si">{</span><span class="n">namespace</span><span class="si">}</span><span class="s2">/tags/</span><span class="si">{</span><span class="n">registry</span><span class="si">}</span><span class="s2">/</span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">.json"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"replace"</span><span class="p">:</span> <span class="kc">False</span><span class="p">,</span> <span class="s2">"values"</span><span class="p">:</span> <span class="n">values</span><span class="p">},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="n">tags</span> <span class="o">=</span> <span class="s2">"data/minecraft/tags/function"</span>
+        <span class="n">load</span> <span class="o">=</span> <span class="p">[</span><span class="bp">self</span><span class="o">.</span><span class="n">id</span><span class="p">(</span><span class="s2">"_load"</span><span class="p">),</span> <span class="o">*</span><span class="bp">self</span><span class="o">.</span><span class="n">_load</span><span class="p">]</span>
+        <span class="n">out</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tags</span><span class="si">}</span><span class="s2">/load.json"</span><span class="p">]</span> <span class="o">=</span> <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"values"</span><span class="p">:</span> <span class="n">load</span><span class="p">},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tick</span><span class="p">:</span>
+            <span class="n">out</span><span class="p">[</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">tags</span><span class="si">}</span><span class="s2">/tick.json"</span><span class="p">]</span> <span class="o">=</span> <span class="p">(</span>
+                <span class="n">json</span><span class="o">.</span><span class="n">dumps</span><span class="p">({</span><span class="s2">"values"</span><span class="p">:</span> <span class="bp">self</span><span class="o">.</span><span class="n">_tick</span><span class="p">},</span> <span class="n">indent</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">"</span>
+            <span class="p">)</span>
+        <span class="k">return</span> <span class="n">out</span></div>
+
+
+<div class="viewcode-block" id="Pack.write">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.Pack.write">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">write</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">datapacks_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Write the pack as ``&lt;datapacks_dir&gt;/&lt;name&gt;``.</span>
+
+<span class="sd">        An older copy of this pack is replaced. Nothing else in the folder</span>
+<span class="sd">        is touched.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            datapacks_dir: The world's ``datapacks`` folder, which must</span>
+<span class="sd">                exist.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The pack's folder.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            PackError: If *datapacks_dir* is not a folder, or the pack's</span>
+<span class="sd">                folder is there already and is not a datapack (see</span>
+<span class="sd">                :func:`~mciwb.datapack.remove_folder`).</span>
+<span class="sd">        """</span>
+        <span class="n">folder</span> <span class="o">=</span> <span class="n">pack_folder</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="p">)</span>
+        <span class="n">remove_folder</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+        <span class="k">for</span> <span class="n">path</span><span class="p">,</span> <span class="n">text</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">files</span><span class="p">()</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+            <span class="n">target</span> <span class="o">=</span> <span class="n">folder</span> <span class="o">/</span> <span class="n">path</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">mkdir</span><span class="p">(</span><span class="n">parents</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+            <span class="n">target</span><span class="o">.</span><span class="n">write_text</span><span class="p">(</span><span class="n">text</span><span class="p">,</span> <span class="n">encoding</span><span class="o">=</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="n">newline</span><span class="o">=</span><span class="s2">"</span><span class="se">\n</span><span class="s2">"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">folder</span></div>
+</div>
+
+
+
+<div class="viewcode-block" id="pack_folder">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.pack_folder">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">pack_folder</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Get the folder of a pack in a world's ``datapacks`` folder.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        datapacks_dir: The world's ``datapacks`` folder.</span>
+<span class="sd">        name: The pack's name.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The pack's folder, which need not exist.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If *datapacks_dir* is not a folder, or the name is bad.</span>
+<span class="sd">    """</span>
+    <span class="n">root</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">root</span><span class="o">.</span><span class="n">is_dir</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"no such datapacks folder: </span><span class="si">{</span><span class="n">root</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">_NAMESPACE</span><span class="o">.</span><span class="n">match</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"bad pack name: </span><span class="si">{</span><span class="n">name</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">root</span> <span class="o">/</span> <span class="n">name</span></div>
+
+
+
+<div class="viewcode-block" id="remove_folder">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.remove_folder">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">remove_folder</span><span class="p">(</span><span class="n">folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Delete a pack's folder, if it is there.</span>
+
+<span class="sd">    Anything that is not a datapack's folder is refused, so that a wrong</span>
+<span class="sd">    path cannot delete something else.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        folder: The pack's folder.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        True if there was a folder to delete.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If the folder is a symbolic link, or has no</span>
+<span class="sd">            ``pack.mcmeta`` file. It is left alone.</span>
+<span class="sd">    """</span>
+    <span class="k">if</span> <span class="n">folder</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">()</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">folder</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+        <span class="k">if</span> <span class="n">folder</span><span class="o">.</span><span class="n">is_symlink</span><span class="p">():</span>
+            <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2"> is a link, not a pack folder"</span><span class="p">)</span>
+        <span class="k">return</span> <span class="kc">False</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="p">(</span><span class="n">folder</span> <span class="o">/</span> <span class="s2">"pack.mcmeta"</span><span class="p">)</span><span class="o">.</span><span class="n">is_file</span><span class="p">():</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">folder</span><span class="si">}</span><span class="s2"> is not a datapack (no pack.mcmeta): left alone"</span><span class="p">)</span>
+    <span class="n">shutil</span><span class="o">.</span><span class="n">rmtree</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span>
+    <span class="k">return</span> <span class="kc">True</span></div>
+
+
+
+<span class="k">def</span><span class="w"> </span><span class="nf">_wait</span><span class="p">(</span><span class="n">world</span><span class="p">:</span> <span class="n">CommandRunner</span><span class="p">,</span> <span class="n">done</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[],</span> <span class="nb">bool</span><span class="p">],</span> <span class="n">tries</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">40</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""poll ``done()``; the server may be paused with nobody online, and</span>
+<span class="sd">    then finishes a reload only when made to tick"""</span>
+    <span class="k">for</span> <span class="n">n</span> <span class="ow">in</span> <span class="nb">range</span><span class="p">(</span><span class="n">tries</span><span class="p">):</span>
+        <span class="k">if</span> <span class="n">done</span><span class="p">():</span>
+            <span class="k">return</span> <span class="kc">True</span>
+        <span class="k">if</span> <span class="n">n</span> <span class="o">%</span> <span class="mi">4</span> <span class="o">==</span> <span class="mi">3</span><span class="p">:</span>
+            <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"tick sprint 2"</span><span class="p">)</span>
+        <span class="n">time</span><span class="o">.</span><span class="n">sleep</span><span class="p">(</span><span class="mf">0.25</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">done</span><span class="p">()</span>
+
+
+<div class="viewcode-block" id="enabled_packs">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.enabled_packs">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">enabled_packs</span><span class="p">(</span><span class="n">world</span><span class="p">:</span> <span class="n">CommandRunner</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    List the data packs that are enabled in a world.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        world: The world to ask, such as an :class:`~mciwb.Iwb`.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The names of the enabled packs, as the game gives them: a pack in</span>
+<span class="sd">        the world's ``datapacks`` folder is ``file/&lt;name&gt;``.</span>
+<span class="sd">    """</span>
+    <span class="n">reply</span> <span class="o">=</span> <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"datapack list enabled"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">re</span><span class="o">.</span><span class="n">findall</span><span class="p">(</span><span class="sa">r</span><span class="s2">"\[([^\]\s]+)(?: \([^)]*\))?\]"</span><span class="p">,</span> <span class="n">reply</span><span class="p">)</span></div>
+
+
+
+<div class="viewcode-block" id="server_log">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.server_log">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">server_log</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Find the server's log from a world's ``datapacks`` folder.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        datapacks_dir: The world's ``datapacks`` folder.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The log, if it is where a plain server keeps it:</span>
+<span class="sd">        ``logs/latest.log`` beside the world folder that holds</span>
+<span class="sd">        *datapacks_dir*. Otherwise None.</span>
+<span class="sd">    """</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">)</span><span class="o">.</span><span class="n">resolve</span><span class="p">()</span><span class="o">.</span><span class="n">parent</span><span class="o">.</span><span class="n">parent</span> <span class="o">/</span> <span class="s2">"logs"</span> <span class="o">/</span> <span class="s2">"latest.log"</span>
+    <span class="k">return</span> <span class="n">log</span> <span class="k">if</span> <span class="n">log</span><span class="o">.</span><span class="n">is_file</span><span class="p">()</span> <span class="k">else</span> <span class="kc">None</span></div>
+
+
+
+<div class="viewcode-block" id="install">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.install">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">install</span><span class="p">(</span>
+    <span class="n">world</span><span class="p">:</span> <span class="n">CommandRunner</span><span class="p">,</span>
+    <span class="n">pack</span><span class="p">:</span> <span class="n">Pack</span><span class="p">,</span>
+    <span class="n">datapacks_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">log_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Write a pack into a world's ``datapacks`` folder and load it.</span>
+
+<span class="sd">    The pack is written (replacing an older copy of it), the world is told</span>
+<span class="sd">    to ``reload``, and the reload is checked: the game must have enabled</span>
+<span class="sd">    the pack and run this build's load function, which is seen by the</span>
+<span class="sd">    pack's stamp. That is polled for up to about 10 seconds. A pack that</span>
+<span class="sd">    was disabled by hand is enabled, and given as long again.</span>
+
+<span class="sd">    The game loads what it can of a pack and says nothing over RCON about</span>
+<span class="sd">    the rest: a function with a bad line is left out, and the whole load or</span>
+<span class="sd">    tick tag with it if the tag names it. Only the server's log tells, so</span>
+<span class="sd">    it is read too, and any error in it that names this pack raises</span>
+<span class="sd">    :exc:`~mciwb.datapack.PackError`.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        world: The world to load the pack into, such as an</span>
+<span class="sd">            :class:`~mciwb.Iwb`.</span>
+<span class="sd">        pack: The pack.</span>
+<span class="sd">        datapacks_dir: The world's ``datapacks`` folder. It must be a</span>
+<span class="sd">            folder that this process can write, so the script runs where</span>
+<span class="sd">            the world's files are.</span>
+<span class="sd">        log_file: The server's log. By default it is found with</span>
+<span class="sd">            :func:`~mciwb.datapack.server_log`. If there is no log, only</span>
+<span class="sd">            the stamp is checked.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The pack's folder.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If the pack did not load whole. The message has the</span>
+<span class="sd">            lines of the server's log that say why. The pack's folder</span>
+<span class="sd">            stays in place.</span>
+
+<span class="sd">    Example::</span>
+
+<span class="sd">        from mciwb import datapack</span>
+
+<span class="sd">        pack = datapack.Pack("hello")</span>
+<span class="sd">        pack.function("hi", ["say hello"])</span>
+<span class="sd">        datapack.install(world, pack, world.world_folder / "datapacks")</span>
+<span class="sd">        world.cmd(f"function {pack.id('hi')}")</span>
+<span class="sd">    """</span>
+    <span class="n">log</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">log_file</span><span class="p">)</span> <span class="k">if</span> <span class="n">log_file</span> <span class="k">else</span> <span class="n">server_log</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">)</span>
+    <span class="n">size</span> <span class="o">=</span> <span class="n">log</span><span class="o">.</span><span class="n">stat</span><span class="p">()</span><span class="o">.</span><span class="n">st_size</span> <span class="k">if</span> <span class="n">log</span> <span class="k">else</span> <span class="mi">0</span>
+    <span class="n">folder</span> <span class="o">=</span> <span class="n">pack</span><span class="o">.</span><span class="n">write</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">)</span>
+    <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"reload"</span><span class="p">)</span>
+    <span class="n">wanted</span> <span class="o">=</span> <span class="sa">f</span><span class="s1">'"</span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">stamp</span><span class="si">}</span><span class="s1">"'</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">loaded</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">wanted</span> <span class="ow">in</span> <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s2">"data get storage </span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">storage</span><span class="si">}</span><span class="s2"> stamp"</span><span class="p">)</span>
+
+    <span class="n">ok</span> <span class="o">=</span> <span class="n">_wait</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">loaded</span><span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="n">ok</span> <span class="ow">and</span> <span class="sa">f</span><span class="s2">"file/</span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">enabled_packs</span><span class="p">(</span><span class="n">world</span><span class="p">):</span>
+        <span class="c1"># a new pack is enabled by reload; one disabled by hand is not</span>
+        <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="sa">f</span><span class="s1">'datapack enable "file/</span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">"'</span><span class="p">)</span>
+        <span class="n">ok</span> <span class="o">=</span> <span class="n">_wait</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">loaded</span><span class="p">)</span>
+    <span class="n">errors</span> <span class="o">=</span> <span class="p">[]</span>
+    <span class="k">if</span> <span class="n">log</span><span class="p">:</span>
+        <span class="n">marks</span> <span class="o">=</span> <span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">namespace</span><span class="si">}</span><span class="s2">:"</span><span class="p">,</span> <span class="sa">f</span><span class="s2">"file/</span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+        <span class="n">errors</span> <span class="o">=</span> <span class="p">[</span><span class="n">e</span> <span class="k">for</span> <span class="n">e</span> <span class="ow">in</span> <span class="n">load_errors</span><span class="p">(</span><span class="n">log</span><span class="p">,</span> <span class="n">size</span><span class="p">)</span> <span class="k">if</span> <span class="nb">any</span><span class="p">(</span><span class="n">m</span> <span class="ow">in</span> <span class="n">e</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="p">)]</span>
+    <span class="k">if</span> <span class="n">errors</span> <span class="ow">or</span> <span class="ow">not</span> <span class="n">ok</span><span class="p">:</span>
+        <span class="k">raise</span> <span class="n">PackError</span><span class="p">(</span>
+            <span class="sa">f</span><span class="s2">"datapack </span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2"> did not load whole:</span><span class="se">\n</span><span class="s2">  "</span>
+            <span class="o">+</span> <span class="s2">"</span><span class="se">\n</span><span class="s2">  "</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">errors</span> <span class="ow">or</span> <span class="p">[</span><span class="s2">"its load function did not run: see the log"</span><span class="p">])</span>
+        <span class="p">)</span>
+    <span class="k">return</span> <span class="n">folder</span></div>
+
+
+
+<div class="viewcode-block" id="uninstall">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.uninstall">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">uninstall</span><span class="p">(</span><span class="n">world</span><span class="p">:</span> <span class="n">CommandRunner</span><span class="p">,</span> <span class="n">pack</span><span class="p">:</span> <span class="n">Pack</span><span class="p">,</span> <span class="n">datapacks_dir</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Remove a pack from a world.</span>
+
+<span class="sd">    The pack's objectives (with their scores) and its stamp are removed,</span>
+<span class="sd">    its folder is deleted, and the world is told to ``reload``, so that</span>
+<span class="sd">    its functions stop.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        world: The world, such as an :class:`~mciwb.Iwb`.</span>
+<span class="sd">        pack: The pack. It needs the same name, namespace and objectives</span>
+<span class="sd">            as the one that was installed, but not its functions.</span>
+<span class="sd">        datapacks_dir: The world's ``datapacks`` folder.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        True if there was a folder to delete.</span>
+
+<span class="sd">    Raises:</span>
+<span class="sd">        PackError: If *datapacks_dir* is not a folder, or the pack's</span>
+<span class="sd">            folder is not a datapack (see</span>
+<span class="sd">            :func:`~mciwb.datapack.remove_folder`).</span>
+<span class="sd">    """</span>
+    <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">pack</span><span class="o">.</span><span class="n">teardown_lines</span><span class="p">():</span>
+        <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="n">line</span><span class="p">)</span>
+    <span class="n">removed</span> <span class="o">=</span> <span class="n">remove_folder</span><span class="p">(</span><span class="n">pack_folder</span><span class="p">(</span><span class="n">datapacks_dir</span><span class="p">,</span> <span class="n">pack</span><span class="o">.</span><span class="n">name</span><span class="p">))</span>
+    <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"reload"</span><span class="p">)</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">gone</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"file/</span><span class="si">{</span><span class="n">pack</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s2">"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"datapack list"</span><span class="p">)</span>
+
+    <span class="n">_wait</span><span class="p">(</span><span class="n">world</span><span class="p">,</span> <span class="n">gone</span><span class="p">)</span>
+    <span class="k">return</span> <span class="n">removed</span></div>
+
+
+
+<div class="viewcode-block" id="load_errors">
+<a class="viewcode-back" href="../../reference/api/datapack.html#mciwb.datapack.load_errors">[docs]</a>
+<span class="k">def</span><span class="w"> </span><span class="nf">load_errors</span><span class="p">(</span><span class="n">log_file</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">,</span> <span class="n">since</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">0</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    Find the data pack problems that a server's log reports.</span>
+
+<span class="sd">    These are a function that did not parse, and a tag that names a</span>
+<span class="sd">    function that is missing. Every line at the ``ERROR`` level counts,</span>
+<span class="sd">    whatever it is about.</span>
+
+<span class="sd">    Args:</span>
+<span class="sd">        log_file: The server's log.</span>
+<span class="sd">        since: The byte of the log to read from. Take the log's size</span>
+<span class="sd">            before the ``reload``, to see only what that reload reported.</span>
+
+<span class="sd">    Returns:</span>
+<span class="sd">        The lines of the log that report a problem.</span>
+<span class="sd">    """</span>
+    <span class="k">with</span> <span class="nb">open</span><span class="p">(</span><span class="n">log_file</span><span class="p">,</span> <span class="s2">"rb"</span><span class="p">)</span> <span class="k">as</span> <span class="n">f</span><span class="p">:</span>
+        <span class="n">f</span><span class="o">.</span><span class="n">seek</span><span class="p">(</span><span class="n">since</span><span class="p">)</span>
+        <span class="n">text</span> <span class="o">=</span> <span class="n">f</span><span class="o">.</span><span class="n">read</span><span class="p">()</span><span class="o">.</span><span class="n">decode</span><span class="p">(</span><span class="s2">"utf-8"</span><span class="p">,</span> <span class="s2">"replace"</span><span class="p">)</span>
+    <span class="n">marks</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"Failed to load function"</span><span class="p">,</span> <span class="s2">"Couldn't load tag"</span><span class="p">,</span> <span class="s2">"Failed to load"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="p">[</span>
+        <span class="n">line</span>
+        <span class="k">for</span> <span class="n">line</span> <span class="ow">in</span> <span class="n">text</span><span class="o">.</span><span class="n">splitlines</span><span class="p">()</span>
+        <span class="k">if</span> <span class="s2">"/ERROR]"</span> <span class="ow">in</span> <span class="n">line</span> <span class="ow">or</span> <span class="nb">any</span><span class="p">(</span><span class="n">m</span> <span class="ow">in</span> <span class="n">line</span> <span class="k">for</span> <span class="n">m</span> <span class="ow">in</span> <span class="n">marks</span><span class="p">)</span>
+    <span class="p">]</span></div>
+
+</pre></div>
+
+                </article>
+              
+              
+              
+              
+              
+                <footer class="prev-next-footer d-print-none">
+                  
+<div class="prev-next-area">
+</div>
+                </footer>
+              
+            </div>
+            
+            
+              
+            
+          </div>
+          <footer class="bd-footer-content">
+            
+          </footer>
+        
+      </main>
+    </div>
+  </div>
+  
+  <!-- Scripts loaded after <body> so the DOM is not blocked -->
+  <script defer src="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be"></script>
+<script defer src="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be"></script>
+
+  <footer class="bd-footer">
+<div class="bd-footer__inner bd-page-width">
+  
+  
+  
+    <div class="footer-items__end">
+      
+        <div class="footer-item">
+<p class="theme-version">
+  <!-- # L10n: Setting the PST URL as an argument as this does not need to be localized -->
+  Built with the <a href="https://pydata-sphinx-theme.readthedocs.io/en/stable/index.html">PyData Sphinx Theme</a> 0.23.0.
+</p></div>
+      
+    </div>
+  
+</div>
+
+  </footer>
+  </body>
+</html>
