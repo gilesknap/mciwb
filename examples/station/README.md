@@ -63,7 +63,7 @@ game logic. Pass `--server` and `--port` for a server that is not the
 Only one live run at a time should change the world. If more than one
 person or agent builds into it, give every live run the same lock file:
 `mciwb run --lock /tmp/station.lock build_station.py`, or set
-`MCIWB_LOCK=/tmp/station.lock` once. A run waits for the one that holds the
+`export MCIWB_LOCK=/tmp/station.lock` once. A run waits for the one that holds the
 lock. The lock is per host, so start every run on the same machine.
 `mciwb cmd --lock /tmp/station.lock "..."` sends a one-off command under the
 same lock.

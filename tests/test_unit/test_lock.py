@@ -6,6 +6,7 @@ import logging
 import subprocess
 import sys
 import threading
+import time
 from pathlib import Path
 
 import pytest
@@ -45,20 +46,23 @@ def test_second_lock_waits(tmp_path: Path, caplog: pytest.LogCaptureFixture):
     lock = tmp_path / "world.lock"
     caplog.set_level(logging.INFO, logger="mciwb")
     order: list[str] = []
-    trying = threading.Event()
+    waiting = f"waiting for lock {lock}"
 
     def second():
-        trying.set()
         with run_lock(lock):
             order.append("second")
 
     thread = threading.Thread(target=second)
     with run_lock(lock):
-        assert f"waiting for lock {lock}" not in caplog.text
+        assert waiting not in caplog.text
         thread.start()
-        assert trying.wait(10)
-        # the second run stays blocked for as long as the first holds the lock
-        thread.join(0.5)
+        # the second run logs that it waits, then stays blocked for as long as
+        # the first holds the lock
+        deadline = time.monotonic() + 10
+        while waiting not in caplog.text and time.monotonic() < deadline:
+            time.sleep(0.01)
+        assert waiting in caplog.text
+        thread.join(0.2)
         assert thread.is_alive()
         assert order == []
         order.append("first")
@@ -66,7 +70,6 @@ def test_second_lock_waits(tmp_path: Path, caplog: pytest.LogCaptureFixture):
 
     assert not thread.is_alive()
     assert order == ["first", "second"]
-    assert f"waiting for lock {lock}" in caplog.text
 
 
 def test_lock_between_processes(tmp_path: Path):

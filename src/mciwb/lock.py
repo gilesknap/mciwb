@@ -50,6 +50,10 @@ def run_lock(path: str | Path, wait: bool = True) -> Iterator[Path]:
     operating system if the process dies. The file is created if it is
     missing, is left empty, and is not deleted afterwards.
 
+    The lock is not re-entrant: a second ``run_lock`` of the same file in
+    the same process, such as a script that ``mciwb run --lock`` started
+    with that file, waits for ever.
+
     Args:
         path: The lock file. Every run that should wait for the others
             names the same file.

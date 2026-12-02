@@ -185,6 +185,10 @@ def test_harmful_repeats_are_not_retried(
     # other modes are retried
     client.fill(Vec3(0, 0, 0), Vec3(1, 1, 1), stone, FillMode.KEEP)
     assert len(server.sent) == 2 + len(CloneMode) + RCON_ATTEMPTS
+    # loot give hands out its items each time it is sent
+    sent = len(server.sent)
+    assert client.run_raw("loot give @p loot minecraft:chests/simple_dungeon") == ""
+    assert len(server.sent) == sent + 1
 
 
 def test_appended_output_is_not_merged(monkeypatch: pytest.MonkeyPatch, client: Client):
