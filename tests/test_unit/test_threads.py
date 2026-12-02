@@ -88,6 +88,19 @@ def test_lost_reply_is_retried(monkeypatch: pytest.MonkeyPatch, client: Client):
     assert len(server.sent) == 4
 
 
+def test_small_numbers_are_sent_without_an_exponent(
+    monkeypatch: pytest.MonkeyPatch, client: Client
+):
+    """gilesknap/mciwb#207: Minecraft rejects a coordinate such as 1e-05"""
+    server = FakeServer(monkeypatch, "Summoned new TNT")
+    client.summon("minecraft:tnt", Vec3(0.00001, 64.5, -0.00002))
+    client.run("tp", "georgeTest", 1e-7)  # type: ignore
+    assert server.sent == [
+        "summon minecraft:tnt 0.00001 64.5 -0.00002",
+        "tp georgeTest 0.0000001",
+    ]
+
+
 def test_polluted_reply_gives_own_output(
     monkeypatch: pytest.MonkeyPatch, client: Client
 ):
