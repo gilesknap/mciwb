@@ -257,6 +257,7 @@ def _extrude(
     length: int = 1,
     direction: Vec3 = Direction.UP,
     mode: FillMode = FillMode.KEEP,
+    origin: tuple[int, int] | None = None,
 ) -> None:
     """
     Extrude a 2D profile of blocks along *direction*, with one ``/fill``
@@ -264,13 +265,15 @@ def _extrude(
 
     Args:
         client: The RCON client.
-        profile: The 2D array of items. ``None`` means air. Its middle cell
-            goes at *start*, and row 0 is the top.
-        start: The position of the middle of the profile at the start.
+        profile: The 2D array of items. ``None`` means air. Its *origin*
+            cell goes at *start*, and row 0 is the top.
+        start: The position of the profile's *origin* cell at the start.
         length: How many blocks long to make the shape.
         direction: Which way to extrude. It is not checked for being a
             unit vector.
         mode: What to do with the blocks that are already there.
+        origin: The row and column of the cell that goes at *start*. The
+            default is the middle cell.
 
     Raises:
         ValueError: If *profile* is not 2D, if *direction* is falsy or all
@@ -291,9 +294,8 @@ def _extrude(
         [Item.AIR if cell is None else Item(cell) for cell in row] for row in profile
     ]
 
-    # the middle cell of the profile goes on the line from start to end
-    mid_row = int(len(profile) / 2)
-    mid_col = int(len(profile[0]) / 2)
+    # this cell of the profile goes on the line from start to end
+    mid_row, mid_col = origin or (len(profile) // 2, len(profile[0]) // 2)
 
     for row_idx, row in enumerate(blocks):
         for col_idx, block in enumerate(row):
@@ -360,4 +362,15 @@ def polygon(
     profile = poly_profile(
         sides=sides, diameter=diameter, item=item, offset=offset, fill_item=fill_item
     )
-    _extrude(client, profile, center, length=height, direction=direction, mode=mode)
+    # the polygon's centre is not the middle cell of the profile when its
+    # corners are not symmetrical about it, as with an odd number of sides
+    x_points, z_points = poly_points(diameter=diameter, sides=sides, offset=offset)
+    _extrude(
+        client,
+        profile,
+        center,
+        length=height,
+        direction=direction,
+        mode=mode,
+        origin=(-min(x_points), -min(z_points)),
+    )
