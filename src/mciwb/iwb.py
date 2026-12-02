@@ -91,14 +91,13 @@ class Iwb:
     (:meth:`~mciwb.Iwb.save`, :meth:`~mciwb.Iwb.load`), and read and draw
     what was built (:meth:`~mciwb.Iwb.scan`, :meth:`~mciwb.Iwb.render`).
 
-    The members for interactive play are frozen: they still work, but are no
-    longer developed. They are :attr:`~mciwb.Iwb.player`,
-    :attr:`~mciwb.Iwb.copier`, :attr:`~mciwb.Iwb.signs`,
-    :meth:`~mciwb.Iwb.add_player`, :meth:`~mciwb.Iwb.get_player` and
-    :attr:`~mciwb.Iwb.players`, which follow a player in the game with the
-    :class:`~mciwb.Player`, :class:`~mciwb.CopyPaste`,
-    :class:`~mciwb.Signs` and :class:`~mciwb.Monitor` classes. Call
-    :meth:`~mciwb.Iwb.stop` when finished, to stop their monitoring threads.
+    :meth:`~mciwb.Iwb.add_player` adds a player in the game, for
+    :attr:`~mciwb.Iwb.player`, :meth:`~mciwb.Iwb.get_player` and
+    :attr:`~mciwb.Iwb.players`. It also sets up the members for building
+    by hand, :attr:`~mciwb.Iwb.copier` and :attr:`~mciwb.Iwb.signs`
+    (:class:`~mciwb.CopyPaste` and :class:`~mciwb.Signs`), which are
+    frozen: they still work, but are no longer developed. Call
+    :meth:`~mciwb.Iwb.stop` when finished, to stop the monitoring threads.
 
     Connecting also turns off the ``send_command_feedback`` game rule, so
     that operators in the game are not told of every RCON command.
@@ -268,7 +267,7 @@ class Iwb:
     @property
     def player(self) -> Player:
         """
-        The default :class:`~mciwb.Player` (frozen interactive feature).
+        The default :class:`~mciwb.Player`.
 
         There is none until :meth:`~mciwb.Iwb.add_player` is called, which
         ``mciwb run`` and ``mciwb shell`` do when given ``--player``. Check
@@ -299,10 +298,10 @@ class Iwb:
         """
         Add a player to the world object, for interactive play.
 
-        This is a frozen interactive feature. It starts a background
-        :class:`~mciwb.Monitor` thread that watches for the action signs
-        that the player places (see :class:`~mciwb.Signs`), and gives the
-        player a set of those signs.
+        It also starts a background :class:`~mciwb.Monitor` thread that
+        watches for the action signs that the player places (see
+        :class:`~mciwb.Signs`), and gives the player a set of those signs.
+        The signs and the copier are frozen interactive features.
 
         The default player is then available as ``world.player``, with its
         ``world.copier`` and ``world.signs``. Every added player is

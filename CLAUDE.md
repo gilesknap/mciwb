@@ -252,5 +252,22 @@ page in the API reference.
 ## Examples
 
 The idiomatic examples are the tutorial scripts in `docs/tutorials/scripts`
-(small and tested) and the large builds in `examples/`. The demos in
-`src/mciwb/demo` are frozen with the interactive classes: do not copy them.
+(small and tested) and the large builds in `examples/`.
+
+The demos in `src/mciwb/demo` are older and untested. The behaviour demos
+(`snowball`, `arrows`, `bat`, `follow`, `gate`, `gateway`) and the small
+building demos (`pagoda`, `village`, `walls`) are fair examples of what can
+be done: prefer the tutorial scripts for how to write it.
+
+## Live Python and datapacks
+
+`Monitor`, `Switch` and `Player` let a script react to players while it
+stays connected (`mciwb run` or `mciwb shell`): the tutorial scripts
+`snowballs.py`, `lever.py` and `bridge.py` show how, and
+`docs/how-to/interactive-worlds.rst` has the rules (one client per thread:
+call `get_client()` inside a monitored function; the script must wait while
+its monitors run). This is supported, and it is a specialist tool: the
+behaviour does not travel with the world. A world that is to be shared
+gets a datapack instead. The Drowned Station (`examples/station`) has no
+Python behind it and must stay that way. Only `Signs`, `CopyPaste` and
+`WallMaker` (building by hand in the game) are frozen.

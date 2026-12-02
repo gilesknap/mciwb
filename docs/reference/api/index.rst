@@ -63,8 +63,9 @@ the package that defines it, on the pages below. The names of
     * - :doc:`server`
       - Running a Minecraft server in a container, and world backups.
     * - :doc:`interactive`
-      - The classes for building by hand from ``mciwb shell``. They are
-        frozen.
+      - :class:`~mciwb.Monitor`, :class:`~mciwb.Switch` and
+        :class:`~mciwb.Player`, for Python that reacts to players. Also
+        the frozen classes for building by hand.
     * - :doc:`cuboids`
       - :class:`~mciwb.cuboids.Blocks`, :func:`~mciwb.cuboids.grab` and
         the JSON files of items. They are frozen:

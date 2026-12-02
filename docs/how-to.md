@@ -9,7 +9,7 @@ how-to/run-server
 how-to/backup
 how-to/render
 how-to/claude-skill
-how-to/interactive-shell
+how-to/interactive-worlds
 how-to/troubleshooting
 how-to/contribute
 ```

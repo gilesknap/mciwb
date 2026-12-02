@@ -9,8 +9,9 @@ from math import floor
 from typing import Any
 
 import numpy as np
-from mcipc.rcon.enumerations import CloneMode, FillMode, MaskMode
+from mcipc.rcon.enumerations import CloneMode, FillMode, MaskMode, SetblockMode
 from mcipc.rcon.errors import check_result
+from mcipc.rcon.functions import str_until_none
 
 from mciwb.geometry import Items
 from mciwb.imports import Item, Player, Vec3, Volume
@@ -132,6 +133,8 @@ class MockClient:
         key = (int(pos.x), int(pos.y), int(pos.z))
         self.block_commands.append(f"setblock {key[0]} {key[1]} {key[2]} {block}")
         name = split_block(str(block))[0]
+        if mode == SetblockMode.KEEP and self.world[key] != Item.AIR:
+            return "Could not set the block"
         changed = self.world[key] != Item(name)
         self._set(key, str(block))
         # like Minecraft, a lower door half breaks when the block above it
@@ -266,6 +269,9 @@ class MockClient:
         """
         # for simplicity, assume 'georgeTest' was summoned at 0,-16,-60, rotation=0
         # the data property below will deliver these values
+        words = str_until_none("summon", entity_type, pos, properties)
+        self.commands.append(" ".join(words))
+        return "Summoned new entity"
 
     @property
     def players(self):

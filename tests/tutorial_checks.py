@@ -1,14 +1,19 @@
 """
-What the scripts of the two tutorials (docs/tutorials/scripts) print and
-build. tests/test_system runs them against the test server, and
-tests/test_unit against the mock world
+What the scripts of the tutorials (docs/tutorials/scripts) print and build,
+and how to run the ones that keep running. tests/test_system runs them
+against the test server, and tests/test_unit against the mock world
 """
 
+import threading
 from collections.abc import Callable
 from pathlib import Path
+from time import monotonic, sleep
 
+from typer.testing import CliRunner, Result
+
+from mciwb.__main__ import cli
 from mciwb.blockgrid import BlockGrid
-from mciwb.imports import Vec3
+from mciwb.imports import Monitor, Vec3
 
 SCRIPTS = Path(__file__).parents[1] / "docs" / "tutorials" / "scripts"
 # the line of a script that the tests change, to move its build
@@ -17,14 +22,76 @@ ORIGIN_LINE = "ORIGIN = Vec3(632, 73, -1658)"
 Check = Callable[[Vec3, str, BlockGrid, Path], None]
 
 
+def edit_script(script: Path, target: Path, old: str, new: str) -> Path:
+    """Copy a script to target, with its line *old* changed to *new*"""
+    text = script.read_text()
+    assert f"\n{old}\n" in text, f"{script} has no line {old!r}"
+    target.write_text(text.replace(old, new))
+    return target
+
+
 def move_script(script: Path, site: Vec3, target: Path) -> Path:
     """Copy a script to target, with its ORIGIN line changed to site"""
-    text = script.read_text()
-    assert ORIGIN_LINE in text, f"{script} has no line {ORIGIN_LINE!r}"
-    target.write_text(
-        text.replace(ORIGIN_LINE, f"ORIGIN = Vec3({site.x}, {site.y}, {site.z})")
-    )
-    return target
+    new = f"ORIGIN = Vec3({site.x}, {site.y}, {site.z})"
+    return edit_script(script, target, ORIGIN_LINE, new)
+
+
+class LiveScript:
+    """
+    A script of the "Python integration" tutorials, running under ``mciwb
+    run`` in a background thread as it would in a reader's terminal. These
+    scripts run until their monitor stops, or Ctrl-C.
+
+    Running it in this process, not a new one, means that its commands and
+    the test's go one at a time (see mciwb.threads), so neither can garble
+    the other's replies. Use it as a context manager::
+
+        with LiveScript(script, "--port", "20400", monitor="snowballs") as live:
+            ...  # the script's monitor is running
+            out = live.stop()
+
+    :param script: the script to run
+    :param options: more arguments for ``mciwb run``, e.g. the server
+    :param monitor: the name of the Monitor whose thread the script waits on
+    """
+
+    def __init__(self, script: Path, *options: str, monitor: str) -> None:
+        self.monitor = monitor
+        self.result: Result | None = None
+        self._args = ["run", str(script), *options]
+        self._thread = threading.Thread(target=self._run, daemon=True)
+
+    def _run(self) -> None:
+        self.result = CliRunner().invoke(cli, self._args)
+
+    def _report(self) -> object:
+        return self.result and (self.result.output, self.result.exception)
+
+    def __enter__(self) -> "LiveScript":
+        self._thread.start()
+        deadline = monotonic() + 30
+        while not any(m.name == self.monitor for m in Monitor.monitors):
+            started = self._thread.is_alive() and monotonic() < deadline
+            assert started, f"no monitor {self.monitor}: {self._report()}"
+            sleep(0.05)
+        return self
+
+    def stop(self) -> str:
+        """
+        Stop the script's monitor, which ends the script, and wait for it:
+        what it printed
+        """
+        Monitor.stop_named(self.monitor)
+        self._thread.join(30)
+        assert not self._thread.is_alive(), "the script did not end"
+        assert self.result is not None
+        assert self.result.exit_code == 0, self._report()
+        return self.result.output
+
+    def __exit__(self, *exc_info: object) -> None:
+        # after a failed test too, never leave the script running
+        Monitor.stop_named(self.monitor)
+        self._thread.join(30)
 
 
 def check_first_build(site: Vec3, out: str, grid: BlockGrid, folder: Path) -> None:

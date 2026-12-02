@@ -39,6 +39,12 @@ class Switch:
     state. A lever calls it once for on and once for off. A button or a
     pressure plate calls it when pressed and again when it springs back.
 
+    The switch only works while the script that made it is running (see
+    :class:`~mciwb.Monitor`), and it is not read while *callback* runs: a
+    change that comes and goes in that time is missed. The callback is in
+    the monitor's thread, so it gets its client from
+    :func:`~mciwb.get_client`, as everything in mciwb does.
+
     The block is placed with the properties in
     :data:`~mciwb.switch.item_types`: a lever or button always sits on top
     of the block below it, facing north.

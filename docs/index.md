@@ -22,7 +22,7 @@ Documentation is split into [four categories](https://diataxis.fr), also accessi
 tutorials
 ```
 +++
-Two tutorials: a first build, then the builders. New users start here.
+A first build, the builders, then Python that reacts to players. New users start here.
 :::
 
 :::{grid-item-card} {material-regular}`directions;2em`
@@ -31,7 +31,7 @@ Two tutorials: a first build, then the builders. New users start here.
 how-to
 ```
 +++
-Short guides to one task each: servers, backups, renders, Claude.
+Short guides to one task each: servers, backups, renders, Claude, interactive worlds.
 :::
 
 :::{grid-item-card} {material-regular}`info;2em`

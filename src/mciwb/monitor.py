@@ -44,8 +44,13 @@ class Monitor:
 
     The threads are daemon threads, so they do not keep a script running:
     a script that only starts monitors exits at once, and must wait for as
-    long as it wants them to run. Call :meth:`~mciwb.Monitor.stop_all`
-    before exiting.
+    long as it wants them to run, for example with ``while
+    monitor.poll_thread: sleep(1)``. Call :meth:`~mciwb.Monitor.stop_all`
+    before exiting (``mciwb run`` and ``mciwb shell`` do).
+
+    The functions of one monitor are called one after another, so a
+    function that takes a long time delays the rest. Functions that must
+    not wait for each other go in separate monitors.
 
     Args:
         func: A function to call in the monitor's thread. If None, the

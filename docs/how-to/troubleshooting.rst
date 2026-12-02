@@ -90,7 +90,7 @@ mciwb cannot find a player
     ``--player`` names a player who is not in the game. Check the spelling
     and that they have joined. mciwb keeps looking: once they are in, give
     them the action signs with ``world.signs.give_signs()`` (see
-    `interactive_shell`).
+    `interactive_worlds`).
 
 ``no player has been added``
     The script or shell used ``world.player`` (or ``world.player.pos``)
