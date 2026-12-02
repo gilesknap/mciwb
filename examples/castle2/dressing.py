@@ -583,8 +583,6 @@ class Dresser:
         medium = self.dry(c)
         if medium not in (AIR, WATER):
             return False
-        if medium == WATER and "waterlogged" not in state and "[" not in state:
-            pass  # (a full block, or a plant of the water)
         self.plan.adds[c] = (medium, state, 0 if support else 1)
         self.now[c] = state
         self.plan.part[c] = self.part
@@ -2244,7 +2242,12 @@ def checks(check) -> None:
     step = max(1, len(cells) // SAMPLE)
     wrong = [(c, p.swaps[c][1]) for c in cells[::step] if not at(c, p.swaps[c][1])]
     # (a bank that is the hill's own earth here: see weathering.checks)
-    earth = [w for w in wrong if L.is_block(C.V(*w[0]), "#minecraft:dirt")]
+    earth = [
+        w
+        for w in wrong
+        if base(p.swaps[w[0]][0] or "") == L.STONE
+        and L.is_block(C.V(*w[0]), "#minecraft:dirt")
+    ]
     wrong = [w for w in wrong if w not in earth]
     check(
         f"dressing: {len(cells[::step])} of the {len(cells)} swapped blocks of"

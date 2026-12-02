@@ -464,7 +464,7 @@ def _moss(f: Face, rng: random.Random) -> str:
     return L.MOSSY_COBBLE if r < 0.8 else L.COBBLE
 
 
-def _crack(f: Face, rng: random.Random) -> str:
+def _crack(f: Face) -> str:
     return {"brick": L.CRACKED, "dark": COBBLED_DARK, "stone": L.COBBLE}[f.kind]
 
 
@@ -529,7 +529,7 @@ def make_plan(faces_of: Faces | None = None) -> Plan:
             if len(cells) < 2:
                 continue
             for q in cells:
-                plan.changes[q] = (_plain(faces[q]), _crack(faces[q], rng))
+                plan.changes[q] = (_plain(faces[q]), _crack(faces[q]))
             plan.patches["cracks"] += 1
         elif r < moss + crack + repair:
             (w1, w2), (h1, h2) = REPAIR_SIZE

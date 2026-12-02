@@ -92,12 +92,12 @@ tall towers where the bailey meets the cliff carry timber hoardings, and
 the keep's lantern tower a copper spire.
 
 By night the village is lit by lanterns hanging under the jetties, the
-gates and the towers' doors by torches, and braziers burn on the corner
-towers, by the bridge and by the keep's door (blue soul fire by the
-chapel and the dungeon's hut): keep off them. There is an orchard
-north-east of the grand stair, a herb garden by the chapel, and a jetty
-with a boat west of the bridge; cod and salmon swim in the moat. The
-brambles in the dry ditch scratch.
+gates and the towers' doors by torches, and braziers burn on the six
+wall towers under slate or tile, by the bridge and by the keep's door
+(blue soul fire by the chapel and the dungeon's hut): keep off them.
+There is an orchard north-east of the grand stair, a herb garden by the
+chapel, and a jetty with a boat west of the bridge; cod and salmon swim
+in the moat. The brambles in the dry ditch scratch.
 
 ## The pens and the allotments
 
