@@ -78,6 +78,16 @@ STATION_DATAPACKS_DIR=<world>/datapacks STAGES=site,datapack,dome_3_inside \
 CHECKS=cargo_hold,displays mciwb run verify_station.py
 ```
 
+The datapack generator and the fake client are mciwb's own modules,
+`mciwb.datapack` and `mciwb.fake` (see their pages in the API reference).
+The station's `datapack.py` and `fake_client.py` only give them again with
+the station's defaults: `Pack()` is the station's pack, and `Recorder` and
+`World` are `FakeClient` (with the station's seed) and `FakeWorld`. Change
+how packs are built or what the fake simulates in `src/mciwb`, where it has
+unit tests (`tests/test_unit/test_datapack.py`, `test_fake.py`), and keep
+the generated pack and the offline build byte for byte the same unless the
+change is meant to alter them.
+
 Stage names come from `build_station.py` (`dome_<n>_inside`,
 `start_dome_inside` for the Pump House, `tunnel_<n>`, `seabed`, ...). A
 change to functions only needs the `datapack` stage; a change to blocks

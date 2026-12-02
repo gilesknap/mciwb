@@ -74,13 +74,8 @@ import station_layout  # noqa: E402
 import tunnels  # noqa: E402
 from fake_client import Recorder, World  # noqa: E402
 
-from mciwb.threads import (  # noqa: E402
-    get_client,
-    reply_matches,
-    retry_command,
-    set_client,
-    thread_local,
-)
+from mciwb.fake import offline  # noqa: E402
+from mciwb.threads import get_client, reply_matches, retry_command  # noqa: E402
 
 # RCON drops a command longer than this (the connection breaks, and a build
 # that dies then leaves the site forceloaded): found by examples/castle2
@@ -702,14 +697,9 @@ def offline_build(
     after a build that fails. The thread's real client, if any, is put
     back afterwards.
     """
-    try:
-        real = get_client()
-    except AttributeError:
-        real = None
     rec = recorder or Recorder(World(*station_box()))
     rec.datapacks_dir = Path(datapacks_dir) if datapacks_dir else None
-    set_client(rec)  # type: ignore[arg-type]
-    try:
+    with offline(rec):
         build(
             stages=stages,
             force=force,
@@ -717,11 +707,6 @@ def offline_build(
             pause=lambda _s: None,
             stamp="offline",  # (not the time: two builds must compare equal)
         )
-    finally:
-        if real is not None:
-            set_client(real)
-        else:
-            del thread_local.client
     return rec
 
 

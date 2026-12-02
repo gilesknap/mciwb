@@ -65,7 +65,7 @@ game logic. Pass `--server` and `--port` for a server that is not the
 | File | What |
 | --- | --- |
 | `station_layout.py` | where everything is: the shore, the dock, the lift, the domes, the tunnels, the station's box. Plain data, and its own check |
-| `datapack.py` | the datapack generator: a pack built in memory, written to a folder, installed in a world |
+| `datapack.py` | the datapack generator: a pack built in memory, written to a folder, installed in a world. The generator is mciwb's, `mciwb.datapack`; this file gives it again with the station's names as its defaults (`Pack()` is the station's pack) |
 | `domes.py` | a dome's cells, the build of its shell, its mouths and entrance, and the check that it is dry and whole |
 | `tunnels.py` | a tunnel's cells, its build, its drain, refill and pump event as functions, and its check |
 | `seabed.py`, `render_seabed.py` | the sea floor round the station dressed (lights, coral, seagrass, the water's biome): its plan, stages and checks, and the plan drawn (`seabed_plan.png`) |
@@ -78,7 +78,7 @@ game logic. Pass `--server` and `--port` for a server that is not the
 | `build_station.py` | the build, stage by stage |
 | `resite.py` | what the build takes away when the ring changes under a station already built (the ring of eight before round 3), and the rollback to it |
 | `verify_station.py` | the checks: offline ones, and live ones over RCON |
-| `fake_client.py` | a fake RCON client and a simulated box of blocks, for building with no server |
+| `fake_client.py` | a fake RCON client and a simulated box of blocks, for building with no server. They are mciwb's, `mciwb.fake` (`FakeClient`, `FakeWorld`); this file gives them again as `Recorder`, which answers `seed` with the station's, and `World` |
 | `survey_site.py`, `render_layout.py`, `rig_mechanisms.py` | the tools of stage 0: the survey of the ocean, the plan drawn, each mechanism proved in a rig |
 | `rig_domes.py` | the rig's second round: the mechanics the later domes rest on, each worked on a live server away from the station, and the hand test bench |
 | `render_start.py` | the Pump House drawn from its plan, with no server |

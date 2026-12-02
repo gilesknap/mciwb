@@ -15,6 +15,8 @@ API
     shapes
     builders
     render
+    datapack
+    fake
     server
     interactive
     cuboids
@@ -23,7 +25,9 @@ Where each name is documented
 -----------------------------
 
 Import names from :mod:`mciwb.imports`. Each name is documented once, under
-the package that defines it, on the pages below.
+the package that defines it, on the pages below. The names of
+:mod:`mciwb.datapack` and :mod:`mciwb.fake` are not in
+:mod:`mciwb.imports`: import them from their own modules.
 
 .. list-table::
     :header-rows: 1
@@ -50,6 +54,12 @@ the package that defines it, on the pages below.
         roads, foundations, block states and schematics.
     * - :doc:`render`
       - Reading the blocks of a region and drawing them, to check a build.
+    * - :doc:`datapack`
+      - :class:`~mciwb.datapack.Pack`: a datapack built from Python, and
+        :func:`~mciwb.datapack.install` to load it into a world.
+    * - :doc:`fake`
+      - :class:`~mciwb.fake.FakeClient`, a fake RCON client for running a
+        build with no server.
     * - :doc:`server`
       - Running a Minecraft server in a container, and world backups.
     * - :doc:`interactive`
