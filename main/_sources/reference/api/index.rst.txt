@@ -42,8 +42,8 @@ own modules.
       - Every name that ``mciwb.imports`` provides, with a link to its
         documentation, including the two names that come from mcipc.
     * - :doc:`world`
-      - :class:`~mciwb.Iwb`, the connection to a world, and the RCON client
-        of each thread.
+      - :class:`~mciwb.Iwb`, the connection to a world, snapshots of a
+        region to undo a build, and the RCON client of each thread.
     * - :doc:`geometry`
       - :class:`~mciwb.geometry.Vec3`, :class:`~mciwb.geometry.Direction`,
         :class:`~mciwb.geometry.Volume` and the anchors.

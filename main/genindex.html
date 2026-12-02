@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Index &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+    <title>Index &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="_static/documentation_options.js?v=5b3b2525"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -822,8 +822,12 @@
 </li>
       <li><a href="reference/api/fake.html#mciwb.fake.FILLBIOME_LIMIT">FILLBIOME_LIMIT (in module mciwb.fake)</a>
 </li>
-      <li><a href="reference/api/server.html#mciwb.Backup.find">find() (mciwb.Backup method)</a>
+      <li><a href="reference/api/world.html#mciwb.undo.find">find() (in module mciwb.undo)</a>
+
+      <ul>
+        <li><a href="reference/api/server.html#mciwb.Backup.find">(mciwb.Backup method)</a>
 </li>
+      </ul></li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/builders/roofs.html#mciwb.builders.flat_roof">flat_roof() (in module mciwb.builders)</a>
@@ -1228,6 +1232,13 @@
         <li><a href="reference/api/world.html#module-mciwb.threads">module</a>
 </li>
       </ul></li>
+      <li>
+    mciwb.undo
+
+      <ul>
+        <li><a href="reference/api/world.html#module-mciwb.undo">module</a>
+</li>
+      </ul></li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.metadata">metadata (mciwb.builders.Schematic attribute)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Anchor3.MIDDLE">MIDDLE (mciwb.geometry.Anchor3 attribute)</a>
@@ -1304,6 +1315,8 @@
 </li>
         <li><a href="reference/api/world.html#module-mciwb.threads">mciwb.threads</a>
 </li>
+        <li><a href="reference/api/world.html#module-mciwb.undo">mciwb.undo</a>
+</li>
       </ul></li>
       <li><a href="reference/api/interactive.html#mciwb.Monitor">Monitor (class in mciwb)</a>
 </li>
@@ -1346,15 +1359,17 @@
 </li>
         <li><a href="reference/api/interactive.html#mciwb.Switch.name">(mciwb.Switch attribute)</a>
 </li>
+        <li><a href="reference/api/world.html#mciwb.undo.Snapshot.name">(mciwb.undo.Snapshot property)</a>
+</li>
       </ul></li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.name">name() (mciwb.geometry.Direction class method)</a>
 </li>
       <li><a href="reference/api/fake.html#mciwb.fake.FakeWorld.name_at">name_at() (mciwb.fake.FakeWorld method)</a>
 </li>
-      <li><a href="reference/api/checks.html#mciwb.checks.name_problems">name_problems() (in module mciwb.checks)</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/checks.html#mciwb.checks.name_problems">name_problems() (in module mciwb.checks)</a>
+</li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.names">names (mciwb.BlockGrid attribute)</a>
 </li>
       <li><a href="reference/api/checks.html#mciwb.checks.names_in">names_in() (in module mciwb.checks)</a>
@@ -1438,7 +1453,11 @@
       <li><a href="reference/api/interactive.html#mciwb.CopyPaste.paste_safe">paste_safe() (mciwb.CopyPaste method)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.anvil.RegionFile.path">path (mciwb.anvil.RegionFile attribute)</a>
+
+      <ul>
+        <li><a href="reference/api/world.html#mciwb.undo.Snapshot.path">(mciwb.undo.Snapshot attribute)</a>
 </li>
+      </ul></li>
       <li><a href="reference/api/builders/paths.html#mciwb.builders.PathStep">PathStep (class in mciwb.builders)</a>
 </li>
       <li><a href="reference/api/world.html#mciwb.Iwb.place_door">place_door() (mciwb.Iwb method)</a>
@@ -1459,10 +1478,10 @@
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Monitor.player_missing_backoff">player_missing_backoff (mciwb.Monitor attribute)</a>
 </li>
-      <li><a href="reference/api/interactive.html#mciwb.PlayerNotInWorldError">PlayerNotInWorldError</a>
-</li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/interactive.html#mciwb.PlayerNotInWorldError">PlayerNotInWorldError</a>
+</li>
       <li><a href="reference/api/fake.html#mciwb.fake.FakeClient.players">players (mciwb.fake.FakeClient attribute)</a>
 
       <ul>
@@ -1683,8 +1702,6 @@
 </li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.nbtfile.Short">Short (class in mciwb.builders.nbtfile)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/interactive.html#mciwb.Signs.sign_block">sign_block() (mciwb.Signs class method)</a>
 </li>
       <li><a href="reference/api/interactive.html#mciwb.Signs.sign_item">sign_item() (mciwb.Signs class method)</a>
@@ -1697,6 +1714,8 @@
         <li><a href="reference/api/interactive.html#mciwb.Signs.signs">(mciwb.Signs attribute)</a>
 </li>
       </ul></li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.size">size (mciwb.BlockGrid property)</a>
 
       <ul>
@@ -1708,6 +1727,24 @@
 </li>
       </ul></li>
       <li><a href="reference/api/builders/blockstate.html#mciwb.builders.slab_of">slab_of() (in module mciwb.builders)</a>
+</li>
+      <li><a href="reference/api/world.html#mciwb.undo.Snapshot">Snapshot (class in mciwb.undo)</a>
+</li>
+      <li><a href="reference/api/world.html#mciwb.undo.snapshot">snapshot() (in module mciwb.undo)</a>
+
+      <ul>
+        <li><a href="reference/api/world.html#mciwb.Iwb.snapshot">(mciwb.Iwb method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/api/world.html#mciwb.undo.snapshot_folder_default">snapshot_folder_default (in module mciwb.undo)</a>
+</li>
+      <li><a href="reference/api/world.html#mciwb.undo.snapshots">snapshots() (in module mciwb.undo)</a>
+
+      <ul>
+        <li><a href="reference/api/world.html#mciwb.Iwb.snapshots">(mciwb.Iwb method)</a>
+</li>
+      </ul></li>
+      <li><a href="reference/api/world.html#mciwb.undo.Snapshot.source">source (mciwb.undo.Snapshot attribute)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.SOUTH">SOUTH (mciwb.geometry.Direction attribute)</a>
 </li>
@@ -1785,6 +1822,8 @@
 </li>
       <li><a href="reference/api/commands.html#mciwb.commands.tick">tick() (in module mciwb.commands)</a>
 </li>
+      <li><a href="reference/api/world.html#mciwb.undo.Snapshot.time">time (mciwb.undo.Snapshot attribute)</a>
+</li>
       <li><a href="reference/api/builders/schematic.html#mciwb.builders.Schematic.to_cuboid">to_cuboid() (mciwb.builders.Schematic method)</a>
 
       <ul>
@@ -1823,12 +1862,18 @@
 <h2 id="U">U</h2>
 <table style="width: 100%" class="indextable genindextable"><tr>
   <td style="width: 33%; vertical-align: top;"><ul>
-      <li><a href="reference/api/commands.html#mciwb.commands.unforceload">unforceload() (in module mciwb.commands)</a>
+      <li><a href="reference/api/world.html#mciwb.undo.undo">undo() (in module mciwb.undo)</a>
+
+      <ul>
+        <li><a href="reference/api/world.html#mciwb.Iwb.undo">(mciwb.Iwb method)</a>
 </li>
-      <li><a href="reference/api/datapack.html#mciwb.datapack.uninstall">uninstall() (in module mciwb.datapack)</a>
+      </ul></li>
+      <li><a href="reference/api/commands.html#mciwb.commands.unforceload">unforceload() (in module mciwb.commands)</a>
 </li>
   </ul></td>
   <td style="width: 33%; vertical-align: top;"><ul>
+      <li><a href="reference/api/datapack.html#mciwb.datapack.uninstall">uninstall() (in module mciwb.datapack)</a>
+</li>
       <li><a href="reference/api/commands.html#mciwb.commands.unloaded">unloaded() (in module mciwb.commands)</a>
 </li>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Direction.UP">UP (mciwb.geometry.Direction attribute)</a>
@@ -1849,10 +1894,10 @@
 </li>
       <li><a href="reference/api/server.html#mciwb.MinecraftServer.version">version (mciwb.MinecraftServer attribute)</a>
 </li>
-  </ul></td>
-  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/render.html#mciwb.render.VIEWS">VIEWS (in module mciwb.render)</a>
 </li>
+  </ul></td>
+  <td style="width: 33%; vertical-align: top;"><ul>
       <li><a href="reference/api/geometry.html#mciwb.geometry.Volume">Volume (class in mciwb.geometry)</a>
 </li>
       <li><a href="reference/api/render.html#mciwb.BlockGrid.volume">volume (mciwb.BlockGrid property)</a>
@@ -1861,6 +1906,8 @@
         <li><a href="reference/api/builders/placer.html#mciwb.builders.Placer.volume">(mciwb.builders.Placer property)</a>
 </li>
         <li><a href="reference/api/geometry.html#mciwb.geometry.Vec3.volume">(mciwb.geometry.Vec3 property)</a>
+</li>
+        <li><a href="reference/api/world.html#mciwb.undo.Snapshot.volume">(mciwb.undo.Snapshot attribute)</a>
 </li>
       </ul></li>
   </ul></td>

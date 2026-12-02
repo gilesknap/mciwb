@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Back up and restore &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+    <title>Back up and restore &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="../_static/documentation_options.js?v=5b3b2525"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -57,7 +57,7 @@
     <link rel="icon" href="../_static/logo.png"/>
     <link rel="index" title="Index" href="../genindex.html" />
     <link rel="search" title="Search" href="../search.html" />
-    <link rel="next" title="Render a Build to an Image" href="render.html" />
+    <link rel="next" title="Undo a build" href="undo.html" />
     <link rel="prev" title="Run a server" href="run-server.html" />
   <meta name="viewport" content="width=device-width, initial-scale=1"/>
   <meta name="color-scheme" content="light dark"/>
@@ -423,6 +423,7 @@
   <div class="bd-toc-item navbar-nav"><ul class="current nav bd-sidenav">
 <li class="toctree-l1"><a class="reference internal" href="run-server.html">Run a server</a></li>
 <li class="toctree-l1 current active"><a aria-current="page" class="current reference internal" href="#">Back up and restore</a></li>
+<li class="toctree-l1"><a class="reference internal" href="undo.html">Undo a build</a></li>
 <li class="toctree-l1"><a class="reference internal" href="render.html">Render a Build to an Image</a></li>
 <li class="toctree-l1"><a class="reference internal" href="claude-skill.html">Build with Claude Code</a></li>
 <li class="toctree-l1"><a class="reference internal" href="interactive-worlds.html">Interactive worlds</a></li>
@@ -491,7 +492,8 @@
   <section id="back-up-and-restore">
 <span id="backups"></span><h1>Back up and restore<a class="headerlink" href="#back-up-and-restore" title="Link to this heading">#</a></h1>
 <p>Back up the world before a build that could spoil it, and restore the
-backup if it does.</p>
+backup if it does. To put back just one region, without restarting the
+server, see <a class="reference internal" href="undo.html#undo-howto"><span class="std std-ref">Undo a build</span></a>.</p>
 <section id="back-up">
 <h2>Back up<a class="headerlink" href="#back-up" title="Link to this heading">#</a></h2>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ mciwb backup --backup-name before-castle
@@ -562,11 +564,11 @@ machine.</p>
       </div>
     </a>
     <a class="right-next"
-       href="render.html"
+       href="undo.html"
        title="next page">
       <div class="prev-next-info">
         <p class="prev-next-subtitle">next</p>
-        <p class="prev-next-title">Render a Build to an Image</p>
+        <p class="prev-next-title">Undo a build</p>
       </div>
       <i class="fa-solid fa-angle-right"></i>
     </a>

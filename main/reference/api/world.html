@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Connect and world &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+    <title>Connect and world &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -526,19 +526,28 @@ standalone script makes its own.</p>
 <tr class="row-even"><td><p><a class="reference internal" href="#mciwb.get_world" title="mciwb.get_world"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_world</span></code></a></p></td>
 <td><p>Return the current world object: the most recently created one.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Client" title="mciwb.Client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Client</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.undo.snapshot</span></code></a></p></td>
+<td><p>Save the blocks of a region, to put back later with <a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo()</span></code></a>.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.undo.undo</span></code></a></p></td>
+<td><p>Put the blocks of a snapshot back where they were.</p></td>
+</tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.undo.snapshots" title="mciwb.undo.snapshots"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.undo.snapshots</span></code></a></p></td>
+<td><p>List the snapshots in a folder.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Client" title="mciwb.Client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Client</span></code></a></p></td>
 <td><p>An RCON client for Minecraft Java Edition that copes with the server's other RCON clients.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_client</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">get_client</span></code></a></p></td>
 <td><p>Get the RCON client of the current thread.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.set_client" title="mciwb.set_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_client</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.set_client" title="mciwb.set_client"><code class="xref py py-obj docutils literal notranslate"><span class="pre">set_client</span></code></a></p></td>
 <td><p>Set the client for the current thread.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-obj docutils literal notranslate"><span class="pre">new_thread</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-obj docutils literal notranslate"><span class="pre">new_thread</span></code></a></p></td>
 <td><p>Start a thread that has its own RCON connection to the server.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.logging.init_logging" title="mciwb.logging.init_logging"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init_logging</span></code></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.logging.init_logging" title="mciwb.logging.init_logging"><code class="xref py py-obj docutils literal notranslate"><span class="pre">init_logging</span></code></a></p></td>
 <td><p>Set up the mciwb log, which writes to stderr.</p></td>
 </tr>
 </tbody>
@@ -559,7 +568,9 @@ and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <s
 (<a class="reference internal" href="#mciwb.Iwb.set_block" title="mciwb.Iwb.set_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">set_block()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.get_block" title="mciwb.Iwb.get_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_block()</span></code></a>), run any
 command (<a class="reference internal" href="#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">cmd()</span></code></a>), save and load regions
 (<a class="reference internal" href="#mciwb.Iwb.save" title="mciwb.Iwb.save"><code class="xref py py-meth docutils literal notranslate"><span class="pre">save()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.load" title="mciwb.Iwb.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>), and read and draw
-what was built (<a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.render" title="mciwb.Iwb.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a>).</p>
+what was built (<a class="reference internal" href="#mciwb.Iwb.scan" title="mciwb.Iwb.scan"><code class="xref py py-meth docutils literal notranslate"><span class="pre">scan()</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.render" title="mciwb.Iwb.render"><code class="xref py py-meth docutils literal notranslate"><span class="pre">render()</span></code></a>). Before
+a risky build, <a class="reference internal" href="#mciwb.Iwb.snapshot" title="mciwb.Iwb.snapshot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">snapshot()</span></code></a> saves a region, for
+<a class="reference internal" href="#mciwb.Iwb.undo" title="mciwb.Iwb.undo"><code class="xref py py-meth docutils literal notranslate"><span class="pre">undo()</span></code></a> to put back.</p>
 <p><a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a> adds a player in the game, for
 <a class="reference internal" href="#mciwb.Iwb.player" title="mciwb.Iwb.player"><code class="xref py py-attr docutils literal notranslate"><span class="pre">player</span></code></a>, <a class="reference internal" href="#mciwb.Iwb.get_player" title="mciwb.Iwb.get_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">get_player()</span></code></a> and
 <a class="reference internal" href="#mciwb.Iwb.players" title="mciwb.Iwb.players"><code class="xref py py-attr docutils literal notranslate"><span class="pre">players</span></code></a>. It also sets up the members for building
@@ -884,7 +895,7 @@ blocks.</p>
 <a class="reference internal" href="cuboids.html#mciwb.cuboids.save_items" title="mciwb.cuboids.save_items"><code class="xref py py-func docutils literal notranslate"><span class="pre">save_items()</span></code></a>, which is a JSON file containing a
 3D array of <a class="reference internal" href="item.html#mciwb.item.Item" title="mciwb.item.Item"><code class="xref py py-class docutils literal notranslate"><span class="pre">Item</span></code></a> names. If the filename ends in
 <code class="docutils literal notranslate"><span class="pre">.schem</span></code> it is saved as a Sponge schematic instead, with
-the block states of stairs, slabs and logs (see
+the block states of stairs, slabs, doors, beds and logs (see
 <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">from_world()</span></code></a>), which other Minecraft
 tools such as WorldEdit can load.</p>
 <p>The file can be loaded into a world with <a class="reference internal" href="#mciwb.Iwb.load" title="mciwb.Iwb.load"><code class="xref py py-meth docutils literal notranslate"><span class="pre">load()</span></code></a>.</p>
@@ -1070,6 +1081,97 @@ matched, or the whole response if it never matched.</p>
 </div>
 </dd></dl>
 
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.snapshot">
+<span class="sig-name descname"><span class="pre">snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">start</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">end</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.snapshot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.snapshot" title="Link to this definition">#</a></dt>
+<dd><p>Save the region between two opposite corners, to undo a build.</p>
+<p>Call this before a build that could spoil what is there, and
+<a class="reference internal" href="#mciwb.Iwb.undo" title="mciwb.Iwb.undo"><code class="xref py py-meth docutils literal notranslate"><span class="pre">undo()</span></code></a> to put the region back. The snapshot is a
+<code class="docutils literal notranslate"><span class="pre">.schem</span></code> file in <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>, so it outlasts the script.</p>
+<p>If <code class="docutils literal notranslate"><span class="pre">world_folder</span></code> is set the blocks are read from the world’s
+files, with every block state. Otherwise they are read over RCON,
+which is slow, limited to 32768 blocks, and reads only the states of
+stairs, slabs, doors, beds and logs. No snapshot holds block entity data (the
+contents of a chest, the text of a sign) or entities: use
+<a class="reference internal" href="#mciwb.Iwb.backup" title="mciwb.Iwb.backup"><code class="xref py py-meth docutils literal notranslate"><span class="pre">backup()</span></code></a> for those. See <a class="reference internal" href="#module-mciwb.undo" title="mciwb.undo"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.undo</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>start</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- A corner of the region.</p></li>
+<li><p><strong>end</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The opposite corner of the region.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the snapshot. Defaults to the date and time.</p></li>
+<li><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The folder to save in. Defaults to <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The path of the snapshot file.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If there is already a snapshot called <em>name</em>, or the
+    region cannot be read: see <a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.undo.snapshot()</span></code></a>.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">a</span><span class="p">,</span> <span class="n">b</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">)</span>
+<span class="n">world</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">a</span><span class="p">,</span> <span class="n">b</span><span class="p">)</span>
+<span class="n">build_tower</span><span class="p">(</span><span class="n">a</span><span class="p">)</span>      <span class="c1"># oh no</span>
+<span class="n">world</span><span class="o">.</span><span class="n">undo</span><span class="p">()</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.undo">
+<span class="sig-name descname"><span class="pre">undo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.undo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.undo" title="Link to this definition">#</a></dt>
+<dd><p>Put back the blocks of a snapshot made by <a class="reference internal" href="#mciwb.Iwb.snapshot" title="mciwb.Iwb.snapshot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">snapshot()</span></code></a>.</p>
+<p>Only the blocks that differ from the snapshot are placed, air
+included. The region must be in loaded chunks. The snapshot is
+kept. See <a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">mciwb.undo.undo()</span></code></a>, and <a class="reference internal" href="#module-mciwb.undo" title="mciwb.undo"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.undo</span></code></a> for what
+is not restored.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the snapshot. Defaults to the newest one.</p></li>
+<li><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The snapshots folder. Defaults to <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The region that was restored.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If there is no such snapshot, or the region cannot
+    be read.</p></li>
+<li><p><a class="reference internal" href="builders/placer.html#mciwb.builders.BuildError" title="mciwb.builders.BuildError"><strong>BuildError</strong></a> -- If the server rejects a command.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.snapshots">
+<span class="sig-name descname"><span class="pre">snapshots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.snapshots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.snapshots" title="Link to this definition">#</a></dt>
+<dd><p>List the snapshots made by <a class="reference internal" href="#mciwb.Iwb.snapshot" title="mciwb.Iwb.snapshot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">snapshot()</span></code></a>, oldest first.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The snapshots folder. Defaults to <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>A <a class="reference internal" href="#mciwb.undo.Snapshot" title="mciwb.undo.Snapshot"><code class="xref py py-class docutils literal notranslate"><span class="pre">Snapshot</span></code></a> for each one -- print it for its
+name, time and region.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="#mciwb.undo.Snapshot" title="mciwb.undo.Snapshot"><em>Snapshot</em></a>]</p>
+</dd>
+</dl>
+</dd></dl>
+
 </dd></dl>
 
 <dl class="py function">
@@ -1095,6 +1197,249 @@ been created yet in this process.</p>
     <span class="n">get_world</span><span class="p">()</span><span class="o">.</span><span class="n">set_block</span><span class="p">(</span><span class="n">pos</span><span class="p">,</span> <span class="n">Item</span><span class="o">.</span><span class="n">GOLD_BLOCK</span><span class="p">)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+</section>
+<section id="module-mciwb.undo">
+<span id="snapshots-and-undo"></span><h2>Snapshots and undo<a class="headerlink" href="#module-mciwb.undo" title="Link to this heading">#</a></h2>
+<p>Snapshots of a region of the world, to undo a build that went wrong.</p>
+<p><a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshot()</span></code></a> saves the blocks of a region to a Sponge
+schematic file (<code class="docutils literal notranslate"><span class="pre">.schem</span></code>, see <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a>) in a
+snapshots folder, with the position that they came from.
+<a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo()</span></code></a> puts the blocks of a snapshot back where they were,
+air included. <a class="reference internal" href="#mciwb.undo.snapshots" title="mciwb.undo.snapshots"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshots()</span></code></a> lists the snapshots. They are
+files, so they are still there after the script, and the server, have
+stopped. <a class="reference internal" href="#mciwb.Iwb.snapshot" title="mciwb.Iwb.snapshot"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Iwb.snapshot</span></code></a>,
+<a class="reference internal" href="#mciwb.Iwb.undo" title="mciwb.Iwb.undo"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Iwb.undo</span></code></a> and
+<a class="reference internal" href="#mciwb.Iwb.snapshots" title="mciwb.Iwb.snapshots"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Iwb.snapshots</span></code></a> call these for the world of a
+script, and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshot</span></code>, <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">undo</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshots</span></code> from
+the command line.</p>
+<p>How much a snapshot holds depends on how the blocks are read:</p>
+<ul class="simple">
+<li><p>From the world’s files, when the world folder is on this machine: every
+block with all of its block state properties (which way a door, a torch
+or a furnace faces, whether a trapdoor is open, how full a cauldron is).
+A region of any size is read in well under a second.</p></li>
+<li><p>Over RCON, otherwise: the block names, plus the <code class="docutils literal notranslate"><span class="pre">facing</span></code>, <code class="docutils literal notranslate"><span class="pre">half</span></code> and
+<code class="docutils literal notranslate"><span class="pre">shape</span></code> of stairs, the <code class="docutils literal notranslate"><span class="pre">type</span></code> of slabs, the <code class="docutils literal notranslate"><span class="pre">axis</span></code> of logs and
+pillars, the <code class="docutils literal notranslate"><span class="pre">half</span></code>, <code class="docutils literal notranslate"><span class="pre">facing</span></code>, <code class="docutils literal notranslate"><span class="pre">hinge</span></code> and <code class="docutils literal notranslate"><span class="pre">open</span></code> of doors, and
+the <code class="docutils literal notranslate"><span class="pre">part</span></code> and <code class="docutils literal notranslate"><span class="pre">facing</span></code> of beds and the <code class="docutils literal notranslate"><span class="pre">half</span></code> of two block high
+plants (see <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Schematic.from_world</span></code></a>). Every other block is restored
+in its default state, whichever way it faced, and a wall torch or wall
+sign comes back as a standing one. One command is sent for each block,
+so regions of more than <a class="reference internal" href="render.html#mciwb.render.MAX_RCON_BLOCKS" title="mciwb.render.MAX_RCON_BLOCKS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_RCON_BLOCKS</span></code></a> blocks are
+refused.</p></li>
+</ul>
+<p>Neither way saves block entity data (the contents of a chest, the text of
+a sign, the command of a command block) or entities (mobs, item frames,
+armour stands, paintings, minecarts). <a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo()</span></code></a> only places
+the blocks that differ from the snapshot, so a chest that the build did not
+touch keeps its contents, but one that the build removed comes back empty.
+For an exact copy of everything, back up the whole world first:
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">backup</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">restore</span></code> (see <a class="reference internal" href="server.html#mciwb.Backup" title="mciwb.Backup"><code class="xref py py-class docutils literal notranslate"><span class="pre">Backup</span></code></a>).</p>
+<p>Only the overworld is supported.</p>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.undo.snapshot">
+<span class="sig-prename descclassname"><span class="pre">mciwb.undo.</span></span><span class="sig-name descname"><span class="pre">snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">volume</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/undo.html#snapshot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.undo.snapshot" title="Link to this definition">#</a></dt>
+<dd><p>Save the blocks of a region, to put back later with <a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo()</span></code></a>.</p>
+<p>The blocks are read from the world’s files if <em>world_folder</em> is a world
+(after asking the server to save its changes), otherwise over RCON: see
+<a class="reference internal" href="#module-mciwb.undo" title="mciwb.undo"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.undo</span></code></a> for what each way keeps, and for what no snapshot
+holds (block entity data and entities).</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>volume</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a>) -- The region to save. Make it large enough to hold everything
+that the build could change.</p></li>
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the snapshot, which becomes its file name:
+<code class="docutils literal notranslate"><span class="pre">.schem</span></code> is added, and any character other than a letter, a
+digit, <code class="docutils literal notranslate"><span class="pre">-</span></code>, <code class="docutils literal notranslate"><span class="pre">_</span></code> or <code class="docutils literal notranslate"><span class="pre">.</span></code> becomes <code class="docutils literal notranslate"><span class="pre">_</span></code>. Defaults to the
+current date and time, as <code class="docutils literal notranslate"><span class="pre">yy-mm-dd.HH.MM.SS</span></code>.</p></li>
+<li><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The folder to save in, created if it does not exist.
+Defaults to <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>.</p></li>
+<li><p><strong>world_folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><em>None</em>) -- The server’s world folder, if it is on this machine.</p></li>
+<li><p><strong>client</strong> (<a class="reference internal" href="#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a><em> | </em><em>None</em>) -- The RCON client. Defaults to the client of the current
+thread, from <a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The path of the snapshot file.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If there is already a snapshot called <em>name</em> (a
+    snapshot is never replaced, as the new one might be of the
+    damage); if the region has more than
+    <a class="reference internal" href="render.html#mciwb.render.MAX_RCON_BLOCKS" title="mciwb.render.MAX_RCON_BLOCKS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_RCON_BLOCKS</span></code></a> blocks and has to be read
+    over RCON; or if it cannot be read (see
+    <a class="reference internal" href="render.html#mciwb.anvil.read_world_blocks" title="mciwb.anvil.read_world_blocks"><code class="xref py py-func docutils literal notranslate"><span class="pre">read_world_blocks()</span></code></a> and
+    <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Schematic.from_world</span></code></a>).</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.imports</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">get_world</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.undo</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshot</span><span class="p">,</span> <span class="n">undo</span>
+
+<span class="n">world</span> <span class="o">=</span> <span class="n">get_world</span><span class="p">()</span>
+<span class="n">site</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">60</span><span class="p">,</span> <span class="mi">0</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="mi">30</span><span class="p">,</span> <span class="mi">90</span><span class="p">,</span> <span class="mi">30</span><span class="p">))</span>
+<span class="n">snapshot</span><span class="p">(</span><span class="n">site</span><span class="p">,</span> <span class="s2">"before-tower"</span><span class="p">,</span> <span class="n">world_folder</span><span class="o">=</span><span class="n">world</span><span class="o">.</span><span class="n">world_folder</span><span class="p">)</span>
+<span class="o">...</span>  <span class="c1"># build</span>
+<span class="n">undo</span><span class="p">(</span><span class="s2">"before-tower"</span><span class="p">,</span> <span class="n">world_folder</span><span class="o">=</span><span class="n">world</span><span class="o">.</span><span class="n">world_folder</span><span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.undo.undo">
+<span class="sig-prename descclassname"><span class="pre">mciwb.undo.</span></span><span class="sig-name descname"><span class="pre">undo</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">world_folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">client</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/undo.html#undo"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.undo.undo" title="Link to this definition">#</a></dt>
+<dd><p>Put the blocks of a snapshot back where they were.</p>
+<p>The region is read again, as <a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshot()</span></code></a> read it, and
+only the blocks that differ from the snapshot are placed, bottom layer
+first: air where the snapshot has air. Blocks that the build did not
+change are left alone, with their contents. When the world’s files are
+read, the region is then read once more, and anything that still
+differs is placed again (a torch, say, that fell off because its wall
+was put back after it).</p>
+<p>The snapshot file is kept, so undoing twice is harmless. Block entity
+data and entities are not restored: see <a class="reference internal" href="#module-mciwb.undo" title="mciwb.undo"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.undo</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the snapshot, with or without <code class="docutils literal notranslate"><span class="pre">.schem</span></code>.
+Defaults to the newest snapshot in the folder.</p></li>
+<li><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The snapshots folder. Defaults to <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>.</p></li>
+<li><p><strong>world_folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><em>None</em>) -- The server’s world folder, if it is on this machine.</p></li>
+<li><p><strong>client</strong> (<a class="reference internal" href="#mciwb.Client" title="mciwb.threads.Client"><em>Client</em></a><em> | </em><em>None</em>) -- The RCON client. Defaults to the client of the current
+thread, from <a class="reference internal" href="#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The region that the snapshot covers.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the snapshot is not found (see
+    <a class="reference internal" href="#mciwb.undo.find" title="mciwb.undo.find"><code class="xref py py-func docutils literal notranslate"><span class="pre">find()</span></code></a>), or the region cannot be read (see
+    <a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshot()</span></code></a>).</p></li>
+<li><p><a class="reference internal" href="builders/placer.html#mciwb.builders.BuildError" title="mciwb.builders.BuildError"><strong>BuildError</strong></a> -- If the server rejects a command, for
+    example because the region is not in loaded chunks. The blocks
+    placed before it stay: load the chunks
+    (<code class="docutils literal notranslate"><span class="pre">forceload</span> <span class="pre">add</span> <span class="pre">X1</span> <span class="pre">Z1</span> <span class="pre">X2</span> <span class="pre">Z2</span></code>) and undo again.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><em>Volume</em></a></p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.undo</span><span class="w"> </span><span class="kn">import</span> <span class="n">undo</span>
+
+<span class="n">undo</span><span class="p">()</span>                  <span class="c1"># the newest snapshot</span>
+<span class="n">undo</span><span class="p">(</span><span class="s2">"before-tower"</span><span class="p">)</span>    <span class="c1"># a named one</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.undo.snapshots">
+<span class="sig-prename descclassname"><span class="pre">mciwb.undo.</span></span><span class="sig-name descname"><span class="pre">snapshots</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/undo.html#snapshots"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.undo.snapshots" title="Link to this definition">#</a></dt>
+<dd><p>List the snapshots in a folder.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The snapshots folder. Defaults to <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The snapshots, oldest first, so that the last one is the one that
+<a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo()</span></code></a> restores by default. Files that
+<a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshot()</span></code></a> did not make are left out. A folder
+that does not exist has no snapshots.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="#mciwb.undo.Snapshot" title="mciwb.undo.Snapshot"><em>Snapshot</em></a>]</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.undo</span><span class="w"> </span><span class="kn">import</span> <span class="n">snapshots</span>
+
+<span class="k">for</span> <span class="n">snap</span> <span class="ow">in</span> <span class="n">snapshots</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="n">snap</span><span class="p">)</span>   <span class="c1"># name, time, region and how it was read</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.undo.find">
+<span class="sig-prename descclassname"><span class="pre">mciwb.undo.</span></span><span class="sig-name descname"><span class="pre">find</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">folder</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/undo.html#find"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.undo.find" title="Link to this definition">#</a></dt>
+<dd><p>Find a snapshot by name, or the newest one.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><ul class="simple">
+<li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The name of the snapshot, with or without <code class="docutils literal notranslate"><span class="pre">.schem</span></code>.
+Defaults to the newest snapshot in the folder.</p></li>
+<li><p><strong>folder</strong> (<a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><em>Path</em></a><em> | </em><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a><em> | </em><em>None</em>) -- The snapshots folder. Defaults to <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code>.</p></li>
+</ul>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The snapshot.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If there is no snapshot of that name, the file is not
+    one that <a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshot()</span></code></a> made, or the folder has
+    no snapshots.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference internal" href="#mciwb.undo.Snapshot" title="mciwb.undo.Snapshot"><em>Snapshot</em></a></p>
+</dd>
+</dl>
+</dd></dl>
+
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.undo.Snapshot">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.undo.</span></span><span class="sig-name descname"><span class="pre">Snapshot</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">path</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">volume</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">time</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">source</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/undo.html#Snapshot"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.undo.Snapshot" title="Link to this definition">#</a></dt>
+<dd><p>A snapshot file, as listed by <a class="reference internal" href="#mciwb.undo.snapshots" title="mciwb.undo.snapshots"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshots()</span></code></a>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">str(snapshot)</span></code> is a one line description: its name, when it was
+made, the region and how it was read.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.undo.Snapshot.path">
+<span class="sig-name descname"><span class="pre">path</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/pathlib.html#pathlib.Path" title="(in Python v3.15)"><span class="pre">Path</span></a></span><a class="headerlink" href="#mciwb.undo.Snapshot.path" title="Link to this definition">#</a></dt>
+<dd><p>The <code class="docutils literal notranslate"><span class="pre">.schem</span></code> file of the snapshot.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.undo.Snapshot.volume">
+<span class="sig-name descname"><span class="pre">volume</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Volume" title="mciwb.geometry.Volume"><span class="pre">Volume</span></a></span><a class="headerlink" href="#mciwb.undo.Snapshot.volume" title="Link to this definition">#</a></dt>
+<dd><p>The region of the world that the snapshot holds.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.undo.Snapshot.time">
+<span class="sig-name descname"><span class="pre">time</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/library/datetime.html#datetime.datetime" title="(in Python v3.15)"><span class="pre">datetime</span></a></span><a class="headerlink" href="#mciwb.undo.Snapshot.time" title="Link to this definition">#</a></dt>
+<dd><p>When the snapshot was made.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.undo.Snapshot.source">
+<span class="sig-name descname"><span class="pre">source</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mciwb.undo.Snapshot.source" title="Link to this definition">#</a></dt>
+<dd><p>How the blocks were read, which is <code class="docutils literal notranslate"><span class="pre">&quot;world</span> <span class="pre">files&quot;</span></code> (every block
+state) or <code class="docutils literal notranslate"><span class="pre">&quot;RCON&quot;</span></code> (the states of stairs, slabs, doors, beds and logs only).</p>
+</dd></dl>
+
+<dl class="py property">
+<dt class="sig sig-object py" id="mciwb.undo.Snapshot.name">
+<span class="property"><span class="k"><span class="pre">property</span></span><span class="w"> </span></span><span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mciwb.undo.Snapshot.name" title="Link to this definition">#</a></dt>
+<dd><p>The name of the snapshot, which is its file name without <code class="docutils literal notranslate"><span class="pre">.schem</span></code>.</p>
+</dd></dl>
+
+</dd></dl>
+
+<dl class="py data">
+<dt class="sig sig-object py" id="mciwb.undo.snapshot_folder_default">
+<span class="sig-prename descclassname"><span class="pre">mciwb.undo.</span></span><span class="sig-name descname"><span class="pre">snapshot_folder_default</span></span><a class="headerlink" href="#mciwb.undo.snapshot_folder_default" title="Link to this definition">#</a></dt>
+<dd><p>The folder that snapshots are saved in, <code class="docutils literal notranslate"><span class="pre">~/mciwb-snapshots</span></code></p>
 </dd></dl>
 
 </section>
@@ -1524,9 +1869,28 @@ the file, line number and function that logged it.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.scan"><code class="docutils literal notranslate"><span class="pre">Iwb.scan()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.render"><code class="docutils literal notranslate"><span class="pre">Iwb.render()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.cmd"><code class="docutils literal notranslate"><span class="pre">Iwb.cmd()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.snapshot"><code class="docutils literal notranslate"><span class="pre">Iwb.snapshot()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.undo"><code class="docutils literal notranslate"><span class="pre">Iwb.undo()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.snapshots"><code class="docutils literal notranslate"><span class="pre">Iwb.snapshots()</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.get_world"><code class="docutils literal notranslate"><span class="pre">get_world()</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mciwb.undo">Snapshots and undo</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.snapshot"><code class="docutils literal notranslate"><span class="pre">snapshot()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.undo"><code class="docutils literal notranslate"><span class="pre">undo()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.snapshots"><code class="docutils literal notranslate"><span class="pre">snapshots()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.find"><code class="docutils literal notranslate"><span class="pre">find()</span></code></a></li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.Snapshot"><code class="docutils literal notranslate"><span class="pre">Snapshot</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.Snapshot.path"><code class="docutils literal notranslate"><span class="pre">Snapshot.path</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.Snapshot.volume"><code class="docutils literal notranslate"><span class="pre">Snapshot.volume</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.Snapshot.time"><code class="docutils literal notranslate"><span class="pre">Snapshot.time</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.Snapshot.source"><code class="docutils literal notranslate"><span class="pre">Snapshot.source</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.Snapshot.name"><code class="docutils literal notranslate"><span class="pre">Snapshot.name</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.undo.snapshot_folder_default"><code class="docutils literal notranslate"><span class="pre">snapshot_folder_default</span></code></a></li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#module-mciwb.threads">RCON clients and threads</a><ul class="nav section-nav flex-column">

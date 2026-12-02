@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.builders.schematic &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+    <title>mciwb.builders.schematic &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../../_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="../../../_static/documentation_options.js?v=5b3b2525"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -467,8 +467,8 @@
 <span class="sd">:class:`~mciwb.cuboids.Blocks` renders. It can be read from the world, pasted into</span>
 <span class="sd">it, converted to and from those cuboids, rotated and mirrored, and loaded</span>
 <span class="sd">from and saved to files. Unlike a cuboid of :class:`~mciwb.item.Item`, it keeps</span>
-<span class="sd">block states, so stairs, slabs and logs still face the right way after a</span>
-<span class="sd">copy or a turn.</span>
+<span class="sd">block states, so stairs, slabs, doors and logs still face the right way</span>
+<span class="sd">after a copy or a turn.</span>
 
 <span class="sd">The files are Sponge schematics (``.schem``): the format that WorldEdit,</span>
 <span class="sd">Litematica and most other Minecraft tools exchange structures in. The</span>
@@ -519,6 +519,29 @@
 <span class="p">]</span>
 <span class="n">_SLAB</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"type"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"bottom"</span><span class="p">,</span> <span class="s2">"top"</span><span class="p">,</span> <span class="s2">"double"</span><span class="p">])]</span>
 <span class="n">_AXIS</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"axis"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"y"</span><span class="p">,</span> <span class="s2">"x"</span><span class="p">,</span> <span class="s2">"z"</span><span class="p">])]</span>
+<span class="c1"># without its half a door cannot be put back: two lower halves break each</span>
+<span class="c1"># other, and so do the two parts of a bed</span>
+<span class="n">_BED</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"part"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"foot"</span><span class="p">,</span> <span class="s2">"head"</span><span class="p">]),</span> <span class="p">(</span><span class="s2">"facing"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"north"</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">,</span> <span class="s2">"west"</span><span class="p">])]</span>
+<span class="c1"># plants that are two blocks high: like a door, each has a lower and an upper</span>
+<span class="c1"># half, and two lower halves break each other</span>
+<span class="n">_HALF</span> <span class="o">=</span> <span class="p">[(</span><span class="s2">"half"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"lower"</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">])]</span>
+<span class="n">_TALL_PLANTS</span> <span class="o">=</span> <span class="p">{</span>
+    <span class="s2">"large_fern"</span><span class="p">,</span>
+    <span class="s2">"lilac"</span><span class="p">,</span>
+    <span class="s2">"peony"</span><span class="p">,</span>
+    <span class="s2">"pitcher_plant"</span><span class="p">,</span>
+    <span class="s2">"rose_bush"</span><span class="p">,</span>
+    <span class="s2">"small_dripleaf"</span><span class="p">,</span>
+    <span class="s2">"sunflower"</span><span class="p">,</span>
+    <span class="s2">"tall_grass"</span><span class="p">,</span>
+    <span class="s2">"tall_seagrass"</span><span class="p">,</span>
+<span class="p">}</span>
+<span class="n">_DOOR</span> <span class="o">=</span> <span class="p">[</span>
+    <span class="p">(</span><span class="s2">"half"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"lower"</span><span class="p">,</span> <span class="s2">"upper"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"facing"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"north"</span><span class="p">,</span> <span class="s2">"south"</span><span class="p">,</span> <span class="s2">"east"</span><span class="p">,</span> <span class="s2">"west"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"hinge"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"left"</span><span class="p">,</span> <span class="s2">"right"</span><span class="p">]),</span>
+    <span class="p">(</span><span class="s2">"open"</span><span class="p">,</span> <span class="p">[</span><span class="s2">"false"</span><span class="p">,</span> <span class="s2">"true"</span><span class="p">]),</span>
+<span class="p">]</span>
 <span class="n">_AXIS_SUFFIXES</span> <span class="o">=</span> <span class="p">(</span><span class="s2">"_log"</span><span class="p">,</span> <span class="s2">"_wood"</span><span class="p">,</span> <span class="s2">"_stem"</span><span class="p">,</span> <span class="s2">"_hyphae"</span><span class="p">,</span> <span class="s2">"_pillar"</span><span class="p">,</span> <span class="s2">"_chain"</span><span class="p">)</span>
 <span class="n">_AXIS_BLOCKS</span> <span class="o">=</span> <span class="p">{</span>
     <span class="s2">"bamboo_block"</span><span class="p">,</span>
@@ -543,6 +566,12 @@
         <span class="k">return</span> <span class="n">_STAIRS</span>
     <span class="k">if</span> <span class="n">short</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"_slab"</span><span class="p">):</span>
         <span class="k">return</span> <span class="n">_SLAB</span>
+    <span class="k">if</span> <span class="n">short</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"_door"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_DOOR</span>
+    <span class="k">if</span> <span class="n">short</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="s2">"_bed"</span><span class="p">):</span>
+        <span class="k">return</span> <span class="n">_BED</span>
+    <span class="k">if</span> <span class="n">short</span> <span class="ow">in</span> <span class="n">_TALL_PLANTS</span><span class="p">:</span>
+        <span class="k">return</span> <span class="n">_HALF</span>
     <span class="k">if</span> <span class="n">short</span><span class="o">.</span><span class="n">endswith</span><span class="p">(</span><span class="n">_AXIS_SUFFIXES</span><span class="p">)</span> <span class="ow">or</span> <span class="n">short</span> <span class="ow">in</span> <span class="n">_AXIS_BLOCKS</span><span class="p">:</span>
         <span class="k">return</span> <span class="n">_AXIS</span>
     <span class="k">return</span> <span class="p">[]</span>
@@ -759,10 +788,12 @@
 <span class="sd">        Read the blocks in a box of the world.</span>
 
 <span class="sd">        Reading is slow: one RCON command for each block, and when *states*</span>
-<span class="sd">        is True a few more for each stairs, slab and log-like block, to find</span>
-<span class="sd">        its ``facing``, ``half``, ``shape``, ``type`` or ``axis``. Other</span>
-<span class="sd">        block states, such as the facing of a door or a furnace, cannot be</span>
-<span class="sd">        read back, and those blocks take their default state. Block entity</span>
+<span class="sd">        is True a few more for each stairs, slab, door, bed, two block high</span>
+<span class="sd">        plant (such as a sunflower) and log-like block, to find its</span>
+<span class="sd">        ``facing``, ``half``, ``shape``, ``type``, ``hinge``, ``open``,</span>
+<span class="sd">        ``part`` or ``axis``. Other block states, such</span>
+<span class="sd">        as the facing of a torch or a furnace, are not read back, and those</span>
+<span class="sd">        blocks take their default state. Block entity</span>
 <span class="sd">        data, such as the contents of a chest, is not read either. Some</span>
 <span class="sd">        blocks read back as a related block: a wall torch as a torch, and a</span>
 <span class="sd">        wall sign as a sign.</span>
@@ -772,8 +803,8 @@
 
 <span class="sd">        Args:</span>
 <span class="sd">            volume: The box of the world to read.</span>
-<span class="sd">            states: Whether to read the block states of stairs, slabs and</span>
-<span class="sd">                log-like blocks. If False, every block takes its default</span>
+<span class="sd">            states: Whether to read the block states of stairs, slabs,</span>
+<span class="sd">                doors, beds and log-like blocks. If False, every block takes its default</span>
 <span class="sd">                state, which is quicker.</span>
 
 <span class="sd">        Returns:</span>

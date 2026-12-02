@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.anvil &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+    <title>mciwb.anvil &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -768,17 +768,48 @@
     <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unexpected block palette entry </span><span class="si">{</span><span class="n">entry</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
 
 
+<span class="k">def</span><span class="w"> </span><span class="nf">_palette_state</span><span class="p">(</span><span class="n">entry</span><span class="p">:</span> <span class="n">Any</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
+<span class="w">    </span><span class="sd">"""</span>
+<span class="sd">    The block state string of a palette entry (see ``_palette_name``), with</span>
+<span class="sd">    its properties in alphabetical order: ``minecraft:oak_stairs[facing=east]``.</span>
+<span class="sd">    An entry with no properties is the block's default state</span>
+<span class="sd">    """</span>
+    <span class="n">props</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+    <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">dict</span><span class="p">):</span>
+        <span class="n">props</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"properties"</span><span class="p">)</span> <span class="ow">or</span> <span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"Properties"</span><span class="p">)</span> <span class="ow">or</span> <span class="p">{}</span>
+        <span class="n">entry</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span>
+            <span class="p">(</span>
+                <span class="n">entry</span><span class="p">[</span><span class="n">key</span><span class="p">]</span>
+                <span class="k">for</span> <span class="n">key</span> <span class="ow">in</span> <span class="p">(</span><span class="s2">"id"</span><span class="p">,</span> <span class="s2">"Name"</span><span class="p">,</span> <span class="s2">""</span><span class="p">)</span>
+                <span class="k">if</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">key</span><span class="p">),</span> <span class="nb">str</span><span class="p">)</span>
+            <span class="p">),</span>
+            <span class="n">entry</span><span class="p">,</span>
+        <span class="p">)</span>
+    <span class="k">if</span> <span class="ow">not</span> <span class="nb">isinstance</span><span class="p">(</span><span class="n">entry</span><span class="p">,</span> <span class="nb">str</span><span class="p">):</span>
+        <span class="k">raise</span> <span class="ne">ValueError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"unexpected block palette entry </span><span class="si">{</span><span class="n">entry</span><span class="si">!r}</span><span class="s2">"</span><span class="p">)</span>
+    <span class="n">name</span><span class="p">,</span> <span class="n">bracket</span><span class="p">,</span> <span class="n">rest</span> <span class="o">=</span> <span class="n">entry</span><span class="o">.</span><span class="n">partition</span><span class="p">(</span><span class="s2">"["</span><span class="p">)</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">block_name</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+    <span class="k">if</span> <span class="n">props</span><span class="p">:</span>
+        <span class="n">pairs</span> <span class="o">=</span> <span class="s2">","</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">key</span><span class="si">}</span><span class="s2">=</span><span class="si">{</span><span class="n">value</span><span class="si">}</span><span class="s2">"</span> <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">value</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">props</span><span class="o">.</span><span class="n">items</span><span class="p">()))</span>
+        <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2">[</span><span class="si">{</span><span class="n">pairs</span><span class="si">}</span><span class="s2">]"</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}{</span><span class="n">bracket</span><span class="si">}{</span><span class="n">rest</span><span class="si">}</span><span class="s2">"</span>
+
+
 <div class="viewcode-block" id="read_world_blocks">
 <a class="viewcode-back" href="../../reference/api/render.html#mciwb.anvil.read_world_blocks">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">read_world_blocks</span><span class="p">(</span>
-    <span class="n">world_folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span><span class="p">,</span> <span class="n">dimension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"overworld"</span>
+    <span class="n">world_folder</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span>
+    <span class="n">vol</span><span class="p">:</span> <span class="n">Volume</span><span class="p">,</span>
+    <span class="n">dimension</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"overworld"</span><span class="p">,</span>
+    <span class="n">states</span><span class="p">:</span> <span class="nb">bool</span> <span class="o">=</span> <span class="kc">False</span><span class="p">,</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">BlockGrid</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Read a region of a world from its region files.</span>
 
 <span class="sd">    Chunks that have not been generated read as air, with a warning in the</span>
 <span class="sd">    log. Block states (such as which way stairs face) are not read, just the</span>
-<span class="sd">    block names.</span>
+<span class="sd">    block names, unless *states* is True. Block entity data (the contents of</span>
+<span class="sd">    a chest, the text of a sign) is never read.</span>
 
 <span class="sd">    The files hold what the server last saved: for a running server, use</span>
 <span class="sd">    :func:`mciwb.render.scan`, which asks it to save first.</span>
@@ -787,6 +818,12 @@
 <span class="sd">        world_folder: The world folder (containing ``level.dat``).</span>
 <span class="sd">        vol: The region to read.</span>
 <span class="sd">        dimension: ``"overworld"``, ``"the_nether"`` or ``"the_end"``.</span>
+<span class="sd">        states: Read every block state property too. The</span>
+<span class="sd">            :attr:`~mciwb.BlockGrid.names` of the grid are then block state</span>
+<span class="sd">            strings, such as ``minecraft:oak_stairs[facing=east,half=top]``,</span>
+<span class="sd">            with the properties in alphabetical order. A block in its</span>
+<span class="sd">            default state has no properties listed. :func:`mciwb.undo.snapshot`</span>
+<span class="sd">            uses this; such a grid cannot be rendered.</span>
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The blocks of the region, with *vol*'s start as the origin.</span>
@@ -811,6 +848,7 @@
     <span class="n">lx</span><span class="p">,</span> <span class="n">ly</span><span class="p">,</span> <span class="n">lz</span> <span class="o">=</span> <span class="n">vol</span><span class="o">.</span><span class="n">start</span><span class="o">.</span><span class="n">i_tuple</span>
     <span class="n">hx</span><span class="p">,</span> <span class="n">hy</span><span class="p">,</span> <span class="n">hz</span> <span class="o">=</span> <span class="n">vol</span><span class="o">.</span><span class="n">end</span><span class="o">.</span><span class="n">i_tuple</span>
 
+    <span class="n">entry_name</span> <span class="o">=</span> <span class="n">_palette_state</span> <span class="k">if</span> <span class="n">states</span> <span class="k">else</span> <span class="n">_palette_name</span>
     <span class="n">index</span> <span class="o">=</span> <span class="p">{</span><span class="n">AIR</span><span class="p">:</span> <span class="mi">0</span><span class="p">}</span>
     <span class="c1"># 2 bytes per block: there are far fewer than 65536 kinds of block</span>
     <span class="n">ids</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">zeros</span><span class="p">(</span><span class="n">vol</span><span class="o">.</span><span class="n">size</span><span class="o">.</span><span class="n">i_tuple</span><span class="p">,</span> <span class="n">dtype</span><span class="o">=</span><span class="n">np</span><span class="o">.</span><span class="n">uint16</span><span class="p">)</span>
@@ -835,16 +873,16 @@
             <span class="n">x0</span><span class="p">,</span> <span class="n">x1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">lx</span><span class="p">,</span> <span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">hx</span><span class="p">,</span> <span class="n">cx</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
             <span class="n">z0</span><span class="p">,</span> <span class="n">z1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">lz</span><span class="p">,</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">hz</span><span class="p">,</span> <span class="n">cz</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
             <span class="k">for</span> <span class="n">section</span> <span class="ow">in</span> <span class="n">chunk</span><span class="p">[</span><span class="s2">"sections"</span><span class="p">]:</span>
-                <span class="n">states</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"block_states"</span><span class="p">)</span>
+                <span class="n">block_states</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"block_states"</span><span class="p">)</span>
                 <span class="n">sy</span> <span class="o">=</span> <span class="n">section</span><span class="p">[</span><span class="s2">"Y"</span><span class="p">]</span>
                 <span class="n">y0</span><span class="p">,</span> <span class="n">y1</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">ly</span><span class="p">,</span> <span class="n">sy</span> <span class="o">*</span> <span class="mi">16</span><span class="p">),</span> <span class="nb">min</span><span class="p">(</span><span class="n">hy</span><span class="p">,</span> <span class="n">sy</span> <span class="o">*</span> <span class="mi">16</span> <span class="o">+</span> <span class="mi">15</span><span class="p">)</span>
-                <span class="k">if</span> <span class="n">states</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">y0</span> <span class="o">&gt;</span> <span class="n">y1</span><span class="p">:</span>
+                <span class="k">if</span> <span class="n">block_states</span> <span class="ow">is</span> <span class="kc">None</span> <span class="ow">or</span> <span class="n">y0</span> <span class="o">&gt;</span> <span class="n">y1</span><span class="p">:</span>
                     <span class="k">continue</span>
                 <span class="n">palette</span> <span class="o">=</span> <span class="p">[</span>
-                    <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">_palette_name</span><span class="p">(</span><span class="n">entry</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
-                    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">states</span><span class="p">[</span><span class="s2">"palette"</span><span class="p">]</span>
+                    <span class="n">index</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="n">entry_name</span><span class="p">(</span><span class="n">entry</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">index</span><span class="p">))</span>
+                    <span class="k">for</span> <span class="n">entry</span> <span class="ow">in</span> <span class="n">block_states</span><span class="p">[</span><span class="s2">"palette"</span><span class="p">]</span>
                 <span class="p">]</span>
-                <span class="n">local</span> <span class="o">=</span> <span class="n">_unpack_indices</span><span class="p">(</span><span class="n">states</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">palette</span><span class="p">))</span>
+                <span class="n">local</span> <span class="o">=</span> <span class="n">_unpack_indices</span><span class="p">(</span><span class="n">block_states</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s2">"data"</span><span class="p">),</span> <span class="nb">len</span><span class="p">(</span><span class="n">palette</span><span class="p">))</span>
                 <span class="c1"># [y][z][x] -&gt; [x][y][z]</span>
                 <span class="n">blocks</span> <span class="o">=</span> <span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">palette</span><span class="p">)[</span><span class="n">local</span><span class="p">]</span><span class="o">.</span><span class="n">reshape</span><span class="p">(</span><span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">,</span> <span class="mi">16</span><span class="p">)</span>
                 <span class="n">blocks</span> <span class="o">=</span> <span class="n">blocks</span><span class="o">.</span><span class="n">transpose</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span> <span class="mi">0</span><span class="p">,</span> <span class="mi">1</span><span class="p">)</span>

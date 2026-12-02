@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Command line &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+    <title>Command line &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="../_static/documentation_options.js?v=5b3b2525"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -513,8 +513,8 @@
   <section id="command-line">
 <h1>Command line<a class="headerlink" href="#command-line" title="Link to this heading">#</a></h1>
 <p>The <code class="docutils literal notranslate"><span class="pre">mciwb</span></code> command starts and stops a Minecraft server, runs build scripts
-against it, backs up and restores its world, and renders regions of it to
-images. This page is generated from the command’s own help, the same text
+against it, backs up and restores its world, snapshots a region and puts it
+back, and renders regions of it to images. This page is generated from the command’s own help, the same text
 that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">--help</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">COMMAND</span> <span class="pre">--help</span></code> print.</p>
 <p>Every command that talks to the server takes the RCON password from
 <code class="docutils literal notranslate"><span class="pre">--password</span></code>, else <code class="docutils literal notranslate"><span class="pre">--password-file</span></code>, else the <code class="docutils literal notranslate"><span class="pre">MCIWB_PASSWORD</span></code> environment
@@ -538,6 +538,9 @@ variable, else the default (<code class="docutils literal notranslate"><span cla
 <li><p><code class="docutils literal notranslate"><span class="pre">backup</span></code>: Backup the current state of the world.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">restore</span></code>: Restore the world from a backup, stopping…</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">render</span></code>: Render a region of the world to a PNG…</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">snapshot</span></code>: Save a region of the world to…</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">undo</span></code>: Put back the blocks of a snapshot made by…</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">snapshots</span></code>: List the snapshots in ~/mciwb-snapshots,…</p></li>
 </ul>
 <section id="mciwb-shell">
 <h2><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code><a class="headerlink" href="#mciwb-shell" title="Link to this heading">#</a></h2>
@@ -582,6 +585,8 @@ when the script ends.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">--password-file,</span> <span class="pre">--passwd-file</span> <span class="pre">&lt;path&gt;</span></code>: a file holding the RCON password on its first line; make it private with chmod 600</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--player</span> <span class="pre">&lt;str&gt;</span></code></p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--debug</span> <span class="pre">/</span> <span class="pre">--no-debug</span></code>: [default: no-debug]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--snapshot</span> <span class="pre">&lt;int</span> <span class="pre">int</span> <span class="pre">int</span> <span class="pre">int</span> <span class="pre">int</span> <span class="pre">int&gt;...</span></code>: snapshot the region X1 Y1 Z1 X2 Y2 Z2 first, for mciwb undo</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--folder</span> <span class="pre">&lt;path&gt;</span></code>: the server folder, as for mciwb start, for --snapshot to read the world files; it also sets world.world_folder for the script (default: ~/mciwb-server, if that is where the server is)</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
 </ul>
 </section>
@@ -708,6 +713,71 @@ has no world): use the --port and --password that you gave to
 <li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
 </ul>
 </section>
+<section id="mciwb-snapshot">
+<h2><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshot</span></code><a class="headerlink" href="#mciwb-snapshot" title="Link to this heading">#</a></h2>
+<p>Save a region of the world to ~/mciwb-snapshots, for <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">undo</span></code>.</p>
+<p>Do this before a build that could spoil the region. With the world files
+on this machine (see --folder) every block state is saved; otherwise the
+blocks are read over RCON, at most 32768 of them, with the states of
+stairs, slabs, doors, beds and logs only. The contents of chests, the text of signs
+and entities are never saved: use <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">backup</span></code> for an exact copy.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span>snapshot<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>corners<span class="o">}</span>...
+</pre></div>
+</div>
+<p><strong>Arguments</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">corners...</span></code>: two opposite corners of the region: X1 Y1 Z1 X2 Y2 Z2  [required]</p></li>
+</ul>
+<p><strong>Options</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--name</span> <span class="pre">&lt;str&gt;</span></code>: a name for the snapshot (default: the date and time)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--folder</span> <span class="pre">&lt;path&gt;</span></code>: the server folder, as for mciwb start, to read the world files (default: ~/mciwb-server, if that is where the server is)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--server</span> <span class="pre">&lt;str&gt;</span></code>: [default: localhost]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">&lt;int&gt;</span></code>: [default: 20100]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--password,</span> <span class="pre">--passwd</span> <span class="pre">&lt;str&gt;</span></code>: the RCON password, which other users can see with ps: prefer --password-file or $MCIWB_PASSWORD [default: $MCIWB_PASSWORD, else default_pass]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--password-file,</span> <span class="pre">--passwd-file</span> <span class="pre">&lt;path&gt;</span></code>: a file holding the RCON password on its first line; make it private with chmod 600</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--debug</span> <span class="pre">/</span> <span class="pre">--no-debug</span></code>: [default: no-debug]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
+</ul>
+</section>
+<section id="mciwb-undo">
+<h2><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">undo</span></code><a class="headerlink" href="#mciwb-undo" title="Link to this heading">#</a></h2>
+<p>Put back the blocks of a snapshot made by <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshot</span></code>.</p>
+<p>Only the blocks that differ from the snapshot are placed. The contents
+of chests, the text of signs and entities are not restored: for those,
+use <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">restore</span></code> with a backup.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span>undo<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">[</span>name<span class="o">]</span>
+</pre></div>
+</div>
+<p><strong>Arguments</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">name</span></code>: defaults to the newest snapshot</p></li>
+</ul>
+<p><strong>Options</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--folder</span> <span class="pre">&lt;path&gt;</span></code>: the server folder, as for mciwb start, to read the world files (default: ~/mciwb-server, if that is where the server is)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--server</span> <span class="pre">&lt;str&gt;</span></code>: [default: localhost]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">&lt;int&gt;</span></code>: [default: 20100]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--password,</span> <span class="pre">--passwd</span> <span class="pre">&lt;str&gt;</span></code>: the RCON password, which other users can see with ps: prefer --password-file or $MCIWB_PASSWORD [default: $MCIWB_PASSWORD, else default_pass]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--password-file,</span> <span class="pre">--passwd-file</span> <span class="pre">&lt;path&gt;</span></code>: a file holding the RCON password on its first line; make it private with chmod 600</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--debug</span> <span class="pre">/</span> <span class="pre">--no-debug</span></code>: [default: no-debug]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
+</ul>
+</section>
+<section id="mciwb-snapshots">
+<h2><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshots</span></code><a class="headerlink" href="#mciwb-snapshots" title="Link to this heading">#</a></h2>
+<p>List the snapshots in ~/mciwb-snapshots, oldest first.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span>snapshots<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span>
+</pre></div>
+</div>
+<p><strong>Options</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
+</ul>
+</section>
 </section>
 
 
@@ -764,6 +834,9 @@ has no world): use the --port and --password that you gave to
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-backup"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">backup</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-restore"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">restore</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-render"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">render</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-snapshot"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshot</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-undo"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">undo</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-snapshots"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshots</span></code></a></li>
 </ul>
   </nav></div>
 

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev240+g5217a382c documentation</title>
+    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev247+gb98e053ef documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=a7d6f890"></script>
+    <script src="../../_static/documentation_options.js?v=5b3b2525"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -469,6 +469,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">NoPlayerFound</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rcon.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">SessionTimeout</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb</span><span class="w"> </span><span class="kn">import</span> <span class="n">undo</span> <span class="k">as</span> <span class="n">_undo</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.backup</span><span class="w"> </span><span class="kn">import</span> <span class="n">Backup</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.blockgrid</span><span class="w"> </span><span class="kn">import</span> <span class="n">BlockGrid</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.schematic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span>
@@ -554,7 +555,9 @@
 <span class="sd">    (:meth:`~mciwb.Iwb.set_block`, :meth:`~mciwb.Iwb.get_block`), run any</span>
 <span class="sd">    command (:meth:`~mciwb.Iwb.cmd`), save and load regions</span>
 <span class="sd">    (:meth:`~mciwb.Iwb.save`, :meth:`~mciwb.Iwb.load`), and read and draw</span>
-<span class="sd">    what was built (:meth:`~mciwb.Iwb.scan`, :meth:`~mciwb.Iwb.render`).</span>
+<span class="sd">    what was built (:meth:`~mciwb.Iwb.scan`, :meth:`~mciwb.Iwb.render`). Before</span>
+<span class="sd">    a risky build, :meth:`~mciwb.Iwb.snapshot` saves a region, for</span>
+<span class="sd">    :meth:`~mciwb.Iwb.undo` to put back.</span>
 
 <span class="sd">    :meth:`~mciwb.Iwb.add_player` adds a player in the game, for</span>
 <span class="sd">    :attr:`~mciwb.Iwb.player`, :meth:`~mciwb.Iwb.get_player` and</span>
@@ -1036,7 +1039,7 @@
 <span class="sd">        :func:`~mciwb.cuboids.save_items`, which is a JSON file containing a</span>
 <span class="sd">        3D array of :class:`~mciwb.item.Item` names. If the filename ends in</span>
 <span class="sd">        ``.schem`` it is saved as a Sponge schematic instead, with</span>
-<span class="sd">        the block states of stairs, slabs and logs (see</span>
+<span class="sd">        the block states of stairs, slabs, doors, beds and logs (see</span>
 <span class="sd">        :meth:`~mciwb.builders.Schematic.from_world`), which other Minecraft</span>
 <span class="sd">        tools such as WorldEdit can load.</span>
 
@@ -1266,6 +1269,95 @@
         <span class="k">if</span> <span class="n">expect</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">run_raw</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">retry_command</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">client</span><span class="o">.</span><span class="n">run_raw</span><span class="p">(</span><span class="n">cmd</span><span class="p">),</span> <span class="n">reply_matches</span><span class="p">(</span><span class="n">expect</span><span class="p">),</span> <span class="n">cmd</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Iwb.snapshot">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.snapshot">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">snapshot</span><span class="p">(</span>
+        <span class="bp">self</span><span class="p">,</span>
+        <span class="n">start</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
+        <span class="n">end</span><span class="p">:</span> <span class="n">Vec3</span><span class="p">,</span>
+        <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+        <span class="n">folder</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span>
+    <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Path</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Save the region between two opposite corners, to undo a build.</span>
+
+<span class="sd">        Call this before a build that could spoil what is there, and</span>
+<span class="sd">        :meth:`~mciwb.Iwb.undo` to put the region back. The snapshot is a</span>
+<span class="sd">        ``.schem`` file in ``~/mciwb-snapshots``, so it outlasts the script.</span>
+
+<span class="sd">        If ``world_folder`` is set the blocks are read from the world's</span>
+<span class="sd">        files, with every block state. Otherwise they are read over RCON,</span>
+<span class="sd">        which is slow, limited to 32768 blocks, and reads only the states of</span>
+<span class="sd">        stairs, slabs, doors, beds and logs. No snapshot holds block entity data (the</span>
+<span class="sd">        contents of a chest, the text of a sign) or entities: use</span>
+<span class="sd">        :meth:`~mciwb.Iwb.backup` for those. See :mod:`mciwb.undo`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            start: A corner of the region.</span>
+<span class="sd">            end: The opposite corner of the region.</span>
+<span class="sd">            name: The name of the snapshot. Defaults to the date and time.</span>
+<span class="sd">            folder: The folder to save in. Defaults to ``~/mciwb-snapshots``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The path of the snapshot file.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If there is already a snapshot called *name*, or the</span>
+<span class="sd">                region cannot be read: see :func:`mciwb.undo.snapshot`.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            a, b = Vec3(0, 60, 0), Vec3(30, 90, 30)</span>
+<span class="sd">            world.snapshot(a, b)</span>
+<span class="sd">            build_tower(a)      # oh no</span>
+<span class="sd">            world.undo()</span>
+<span class="sd">        """</span>
+        <span class="n">vol</span> <span class="o">=</span> <span class="n">Volume</span><span class="o">.</span><span class="n">from_corners</span><span class="p">(</span><span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">start</span><span class="p">),</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="n">end</span><span class="p">))</span>
+        <span class="k">return</span> <span class="n">_undo</span><span class="o">.</span><span class="n">snapshot</span><span class="p">(</span><span class="n">vol</span><span class="p">,</span> <span class="n">name</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_folder</span><span class="p">,</span> <span class="n">get_client</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="Iwb.undo">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.undo">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">undo</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">,</span> <span class="n">folder</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Volume</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Put back the blocks of a snapshot made by :meth:`~mciwb.Iwb.snapshot`.</span>
+
+<span class="sd">        Only the blocks that differ from the snapshot are placed, air</span>
+<span class="sd">        included. The region must be in loaded chunks. The snapshot is</span>
+<span class="sd">        kept. See :func:`mciwb.undo.undo`, and :mod:`mciwb.undo` for what</span>
+<span class="sd">        is not restored.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the snapshot. Defaults to the newest one.</span>
+<span class="sd">            folder: The snapshots folder. Defaults to ``~/mciwb-snapshots``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            The region that was restored.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If there is no such snapshot, or the region cannot</span>
+<span class="sd">                be read.</span>
+<span class="sd">            ~mciwb.builders.BuildError: If the server rejects a command.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">_undo</span><span class="o">.</span><span class="n">undo</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">folder</span><span class="p">,</span> <span class="bp">self</span><span class="o">.</span><span class="n">world_folder</span><span class="p">,</span> <span class="n">get_client</span><span class="p">())</span></div>
+
+
+<div class="viewcode-block" id="Iwb.snapshots">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.snapshots">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">snapshots</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">folder</span><span class="p">:</span> <span class="n">Path</span> <span class="o">|</span> <span class="nb">str</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">_undo</span><span class="o">.</span><span class="n">Snapshot</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        List the snapshots made by :meth:`~mciwb.Iwb.snapshot`, oldest first.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            folder: The snapshots folder. Defaults to ``~/mciwb-snapshots``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            A :class:`~mciwb.undo.Snapshot` for each one: print it for its</span>
+<span class="sd">            name, time and region.</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">_undo</span><span class="o">.</span><span class="n">snapshots</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span></div>
 </div>
 
 </pre></div>
