@@ -56,3 +56,17 @@ def test_connected_walls(mock_client: MockClient):
 def test_draw_needs_start(mock_client: MockClient):
     with pytest.raises(ValueError):
         Wall(height=1).draw(Vec3(1, 0, 0))
+
+
+def test_draw_rejects_a_wall_with_no_length(mock_client: MockClient):
+    wall = Wall(height=2)
+    wall.set_start(Vec3(3, 0, 3))
+
+    with pytest.raises(ValueError, match="above or below the start"):
+        wall.draw(Vec3(3, 5, 3))
+
+    # nothing was drawn and the start is unchanged: the next wall still works
+    assert mock_client.block_commands == []
+    wall.draw(Vec3(4, 0, 3))
+    assert mock_client.getblock(Vec3(3, 1, 3)) == Item.STONE
+    assert mock_client.getblock(Vec3(3, 6, 3)) == Item.AIR

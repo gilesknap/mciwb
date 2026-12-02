@@ -269,3 +269,43 @@ def test_schematic_paste_merges_fills(mock_client: MockClient):
     assert mock_client.block_commands[0] == "fill 0 0 0 2 0 2 minecraft:stone"
     # one fill for the bottom layer, a ring of 4 fills around the glass
     assert len(mock_client.block_commands) == 1 + 4 + 1
+
+
+def test_schematic_version_2_block_entities(tmp_path: Path):
+    """version 2 keeps a block entity's data beside Pos and Id, version 3 in Data"""
+    file = tmp_path / "v2.schem"
+    v2 = {
+        "Version": Int(2),
+        "DataVersion": Int(3465),
+        "Width": Short(1),
+        "Height": Short(1),
+        "Length": Short(1),
+        "Palette": {"minecraft:chest": Int(0)},
+        "BlockData": ByteArray(b"\x00"),
+        "BlockEntities": TagList(
+            [
+                {
+                    "Pos": IntArray([0, 0, 0]),
+                    "Id": "minecraft:chest",
+                    "Lock": "key",
+                    "Items": TagList([{"Slot": Byte(0), "id": "minecraft:stone"}]),
+                },
+                {"Pos": IntArray([0, 0, 0]), "Id": "minecraft:bed"},
+            ]
+        ),
+    }
+    save_nbt(file, v2, "Schematic")
+
+    loaded = Schematic.load(file)
+    chest = {
+        "Pos": [0, 0, 0],
+        "Id": "minecraft:chest",
+        "Data": {"Lock": "key", "Items": [{"Slot": 0, "id": "minecraft:stone"}]},
+    }
+    bed = {"Pos": [0, 0, 0], "Id": "minecraft:bed"}
+    assert loaded.block_entities == [chest, bed]
+
+    # and so the version 3 file that save writes is well formed
+    loaded.save(file)
+    _, root = load_nbt(file)
+    assert root["Schematic"]["Blocks"]["BlockEntities"] == [chest, bed]

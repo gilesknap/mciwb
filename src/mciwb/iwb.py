@@ -141,13 +141,13 @@ class Iwb:
     def __init__(
         self, server: str = HOST, port: int = def_port, passwd: str | None = None
     ) -> None:
-        Iwb.the_world = self
-
         self._server: str = server
         self._port: int = port
         self._passwd: str = default_password() if passwd is None else passwd
 
         self.connect()
+        # only a connected world becomes the current one
+        Iwb.the_world = self
 
         self._player: Player | None = None
         #: The :class:`~mciwb.CopyPaste` of the default player (frozen

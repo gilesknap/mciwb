@@ -123,6 +123,18 @@ def _signed_short(value: int) -> Short:
     return Short(value - 0x10000 if value >= 0x8000 else value)
 
 
+def _entity_from_v2(entity: dict[str, Any]) -> dict[str, Any]:
+    """
+    A version 2 block entity in the layout of version 3: the data that
+    version 2 keeps beside ``Pos`` and ``Id`` goes into ``Data``
+    """
+    result = {key: entity[key] for key in ("Pos", "Id") if key in entity}
+    data = {key: value for key, value in entity.items() if key not in result}
+    if data:
+        result["Data"] = data
+    return result
+
+
 class Schematic:
     """
     A box of blocks with their block states.
@@ -506,7 +518,8 @@ class Schematic:
 
         Returns:
             The schematic, with the file's block entities, offset, metadata
-            and data version.
+            and data version. The block entities of a version 2 file are
+            changed to the layout of version 3, with their data in ``Data``.
 
         Raises:
             ValueError: If the file is not NBT, is not a Sponge schematic
@@ -531,7 +544,7 @@ class Schematic:
             entities = container.get("BlockEntities", [])
         elif version == 2:
             palette, data = root.get("Palette", {}), root.get("BlockData", b"")
-            entities = root.get("BlockEntities", [])
+            entities = [_entity_from_v2(e) for e in root.get("BlockEntities", [])]
         else:
             raise ValueError(f"{filename} is not a Sponge schematic version 2 or 3")
 

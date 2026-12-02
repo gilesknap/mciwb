@@ -10,7 +10,7 @@ from mcipc.rcon.enumerations import FillMode
 from mciwb.cuboids import grab, load_items
 from mciwb.geometry import Anchor3, Direction, Vec3, Volume
 from mciwb.item import Item
-from mciwb.shapes import _extrude, polygon, validate
+from mciwb.shapes import _extrude, poly_profile, polygon, validate
 from tests.mockclient import MockClient
 
 cubes_dir = Path(__file__).parent / "cubes"
@@ -234,3 +234,20 @@ RAGGED = [[S, G, S], [G, S]]
 )
 def test_validate_counts_dimensions(items, dimensions):
     assert validate(items) == dimensions
+
+
+def test_poly_profile_of_a_shape_that_is_not_symmetrical():
+    """a triangle's corners are at x = -5 and x = 2: no row wraps round"""
+    profile = poly_profile(sides=3, diameter=9, item=Item.STONE)
+
+    drawn = ["".join("#" if c == Item.STONE else "." for c in r) for r in profile]
+    assert drawn == [
+        "....#....",
+        "...#.#...",
+        "...#.#...",
+        "..#...#..",
+        "..#...#..",
+        ".#.....#.",
+        ".#.....#.",
+        "#########",
+    ]

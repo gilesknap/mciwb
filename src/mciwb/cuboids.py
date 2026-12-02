@@ -122,7 +122,7 @@ def _from_json(items: Any) -> Any:
     if isinstance(items, list):
         return [_from_json(item) for item in items]
     if isinstance(items, dict):
-        return Item(items[ITEM_KEY])
+        return Item(items.get(ITEM_KEY))
     return Item(items)
 
 
@@ -137,7 +137,7 @@ def save_items(items: Items, filename: Path | str) -> None:
 
     Raises:
         ValueError: If *items* is not a regular 1D, 2D or 3D array of
-            items.
+            items. The file is then not written.
     """
 
     if isinstance(items, np.ndarray):
@@ -146,8 +146,10 @@ def save_items(items: Items, filename: Path | str) -> None:
     if validate(items) == 0:
         raise ValueError("items is not a valid Row, Profile or Cuboid")
 
+    # convert before opening the file, so that a bad item leaves it as it was
+    converted = _to_json(items)
     with open(filename, "w", encoding="utf-8") as file:
-        json.dump(_to_json(items), file, separators=(",", ":"), indent=4)
+        json.dump(converted, file, separators=(",", ":"), indent=4)
 
 
 def load_items(filename: Path | str, dimensions: int | None = None) -> Items:
@@ -220,24 +222,19 @@ def shift(arr: np.ndarray, vec: Vec3, fill: Item = Item.AIR) -> np.ndarray:
     # this is the fastest approach in python, see 1d Benchmark at
     # https://stackoverflow.com/questions/30399534/shift-elements-in-a-numpy-array
     result: np.ndarray = np.array(np.full_like(arr, fill), dtype=Item)
-    if vec.y > 0:
-        result[:, : vec.y, :] = fill
-        result[:, vec.y :, :] = arr[:, : -vec.y, :]
-    elif vec.y < 0:
-        result[:, vec.y :, :] = fill
-        result[:, : vec.y, :] = arr[:, -vec.y :, :]
-    if vec.x > 0:
-        result[: vec.x, :, :] = fill
-        result[vec.x :, :, :] = arr[: -vec.x, :, :]
-    elif vec.x < 0:
-        result[vec.x :, :, :] = fill
-        result[: vec.x, :, :] = arr[-vec.x :, :, :]
-    if vec.z > 0:
-        result[:, :, : vec.z :] = fill
-        result[:, :, vec.z :] = arr[:, :, : -vec.z]
-    elif vec.z < 0:
-        result[:, :, vec.z :] = fill
-        result[:, :, : vec.z] = arr[:, :, -vec.z :]
+    # the cells that stay in the array: where they come from and go to
+    source, target = [], []
+    for distance in (vec.x, vec.y, vec.z):
+        if distance > 0:
+            source.append(slice(None, -distance))
+            target.append(slice(distance, None))
+        elif distance < 0:
+            source.append(slice(-distance, None))
+            target.append(slice(None, distance))
+        else:
+            source.append(slice(None))
+            target.append(slice(None))
+    result[tuple(target)] = arr[tuple(source)]
 
     return result
 
@@ -382,17 +379,15 @@ class Blocks:
 
         Args:
             position: The new position of the anchor point.
-            clear: Afterwards, fill the region that the blocks were in
-                with air. That also removes the blocks just placed
-                wherever the new region overlaps the old one.
+            clear: Fill the region that the blocks were in with air
+                first.
         """
-        old_volume = self.volume
+        if clear:
+            self.volume.fill(self._client)
+
         self.volume = Volume.from_anchor(position, Vec3(*self.ncube.shape), self.anchor)
 
         self._render()
-
-        if clear:
-            old_volume.fill(self._client)
 
     def to_cuboid(self) -> Cuboid:
         """
@@ -412,8 +407,9 @@ class Blocks:
 
     def load_blocks(self, file: Path) -> None:
         """
-        Replace the blocks with those in a JSON file, and place them at the
-        same position. The blocks that were there before are not cleared.
+        Replace the blocks with those in a JSON file, and place them where
+        the blocks are now. The blocks that were there before are not
+        cleared.
 
         Args:
             file: The file to read, as saved by :func:`save_items`.
@@ -423,5 +419,8 @@ class Blocks:
         """
         cube = load_items(file)
         self.ncube = np.array(cube, dtype=Item)
+        # where the blocks are now, which is not where they were made if
+        # they have been moved
+        self.position = self.volume.position
         self._create()
         self._render()

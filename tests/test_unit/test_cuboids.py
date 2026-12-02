@@ -182,3 +182,67 @@ def test_blocks_keeps_a_numpy_cube_and_converts_lists(mock_client: MockClient):
 
     with pytest.raises(ValueError, match="invalid cube specification"):
         Blocks(client, Vec3(0, 0, 0), PROFILE, render=False)
+
+
+def stone_at(client: MockClient, start: Vec3, size: Vec3) -> set[tuple[int, ...]]:
+    """the offsets from start, within size, of the blocks that are stone"""
+    return {
+        idx
+        for idx in np.ndindex(*size.i_tuple)
+        if client.getblock(start + Vec3(*idx)) == Item.STONE
+    }
+
+
+def test_move_to_keeps_the_blocks_where_old_and_new_overlap(mock_client: MockClient):
+    row: Cuboid = [[[Item.STONE]], [[Item.STONE]]]
+    blocks = Blocks(cast(Client, mock_client), Vec3(0, 0, 0), row)
+
+    blocks.move_to(Vec3(1, 0, 0))
+
+    assert stone_at(mock_client, Vec3(0, 0, 0), Vec3(4, 1, 1)) == {(1, 0, 0), (2, 0, 0)}
+
+
+def test_move_along_two_axes_clears_all_that_is_left_behind(mock_client: MockClient):
+    square = np.full((2, 2, 1), Item.STONE, dtype=object)
+    blocks = Blocks(cast(Client, mock_client), Vec3(5, 5, 5), square)
+
+    blocks.move(Vec3(1, 1, 0))
+
+    assert stone_at(mock_client, Vec3(5, 5, 5), Vec3(3, 3, 1)) == {
+        (1, 1, 0),
+        (2, 1, 0),
+        (1, 2, 0),
+        (2, 2, 0),
+    }
+
+
+def test_load_blocks_places_them_where_the_blocks_have_moved_to(
+    mock_client: MockClient, tmp_path
+):
+    path = tmp_path / "cube.json"
+    save_items([[[Item.STONE]]], path)
+    blocks = Blocks(cast(Client, mock_client), Vec3(0, 0, 0), [[[Item.GLASS]]])
+    blocks.move(Vec3(3, 0, 0))
+
+    blocks.load_blocks(path)
+
+    assert stone_at(mock_client, Vec3(0, 0, 0), Vec3(5, 1, 1)) == {(3, 0, 0)}
+    assert blocks.volume.start == Vec3(3, 0, 0)
+
+
+def test_save_items_keeps_the_file_when_an_item_is_bad(tmp_path):
+    path = tmp_path / "row.json"
+    save_items(ROW, path)
+
+    with pytest.raises(ValueError, match="not a valid Item"):
+        save_items([Item.STONE, "not_a_block"], path)  # type: ignore
+
+    assert load_items(path) == ROW
+
+
+def test_load_items_rejects_an_object_that_is_not_an_item(tmp_path):
+    path = tmp_path / "row.json"
+    path.write_text("[{}]")
+
+    with pytest.raises(ValueError, match="not a valid Item"):
+        load_items(path)

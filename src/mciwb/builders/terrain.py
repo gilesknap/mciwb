@@ -248,9 +248,9 @@ def foundation(
     """
     if max_depth < 0:
         raise ValueError(f"max_depth must not be negative, not {max_depth}")
-    top = int(start.y)
-    x1, x2 = sorted((int(start.x), int(end.x)))
-    z1, z2 = sorted((int(start.z), int(end.z)))
+    top = floor(start.y)
+    x1, x2 = sorted((floor(start.x), floor(end.x)))
+    z1, z2 = sorted((floor(start.z), floor(end.z)))
     columns = [(x, z) for z in range(z1, z2 + 1) for x in range(x1, x2 + 1)]
     ground = ground_heights(columns, heightmap)
 

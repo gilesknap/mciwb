@@ -5,6 +5,7 @@ from zipfile import ZipFile
 import pytest
 
 from mciwb.backup import Backup
+from mciwb.threads import thread_local
 from tests.mockclient import MockClient
 
 
@@ -109,3 +110,19 @@ def test_backup_running_failure_turns_saving_on(
 
     saves = [c for c in mock_client.commands if not c.startswith("say")]
     assert saves == ["save-off", "save-on"]
+
+
+def test_backup_running_with_no_client(world_folder: Path, tmp_path: Path):
+    """With no RCON client there is one error, not a second raised over it"""
+    previous = getattr(thread_local, "client", None)
+    if previous is not None:
+        del thread_local.client
+    try:
+        backup = Backup(world_folder, tmp_path / "backups")
+        with pytest.raises(AttributeError) as error:
+            backup.backup(name="running")
+        assert error.value.__context__ is None
+        assert not (tmp_path / "backups" / "running.zip").exists()
+    finally:
+        if previous is not None:
+            thread_local.client = previous

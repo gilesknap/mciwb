@@ -133,6 +133,8 @@ class Wall:
         self._end = end + Direction.UP if end else self._end
         if self._end is None:
             raise ValueError("no end point given for the wall")
+        if (self._end.x, self._end.z) == (self._start.x, self._start.z):
+            raise ValueError("the end of the wall is above or below the start")
         # start at the same height as the new end
         self._start = Vec3(self._start.x, self._end.y, self._start.z)
         self._render()

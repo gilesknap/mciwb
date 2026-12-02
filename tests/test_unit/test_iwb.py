@@ -370,3 +370,18 @@ def test_save_load_schematic(world: Iwb, mock_client: MockClient, tmp_path: Path
     assert mock_client.getblock(Vec3(11, 1, 1)) == Item.GLASS
     vol = world.copier.to_volume()
     assert (vol.start, vol.end) == (Vec3(10, 0, 0), Vec3(11, 1, 1))
+
+
+def test_failed_connection_does_not_become_the_world(
+    world: Iwb, monkeypatch: pytest.MonkeyPatch
+):
+    class NoServer(MockClient):
+        def connect(self, retry=True):
+            raise ConnectionRefusedError("nothing is listening")
+
+    monkeypatch.setattr(mciwb.iwb, "Client", NoServer)
+
+    with pytest.raises(ConnectionRefusedError):
+        Iwb("localhost", 1, "pass")
+
+    assert get_world() is world
