@@ -1367,5 +1367,41 @@ for level, f, r, fault in (
     problems = E.leap_problems(dome)
     assert any(fault in p for p in problems), (fault, problems)
 E.room = proved
+
+f = B.new_pack("t").functions
+base = f"dome/{E.INDEX}"
+# a marker at every pad and one for where he was, put when he comes out
+# and gone at the reset
+arm = f[f"{base}/leap/arm"]
+pads = [p for ps in place.pads for p in ps]
+assert sum(E.PAD_TAG in line for line in arm) == len(pads)
+assert all(any(E.middle(p) in line for line in arm) for p in pads)
+assert f"function station:{base}/leap/arm" in f[f"{base}/master/out"]
+assert f"kill @e[tag={E.LEAP_TAG}]" in f[f"{base}/reset"]
+# looked at in the fight only, every LEAP_EVERY steps
+looks = [k for k, lines in f.items() if any("leap/look" in line for line in lines)]
+assert looks == [f"{base}/p3"], looks
+# stuck: still for LEAP_STILL looks, the cooldown out, players in the
+# arena and none on his level
+look = f[f"{base}/leap/look"]
+assert f"#b7.still st matches {E.LEAP_STILL}.." in look[-1]
+assert "#b7.cool st matches 0" in look[-1] and "leap/try" in look[-1]
+trying = f[f"{base}/leap/try"]
+quits = [line for line in trying if line.endswith("run return 0")]
+assert len(quits) == len(E.LEVELS) and all(E.ARENA in line for line in quits)
+# the high level: the ravager does not go, and no pad of another level
+# is ever leapt to
+goes = [line for line in trying if "leap/go" in line]
+assert len(goes) == len(E.LEVELS)
+for n, line in enumerate(goes):
+    assert f"tag={E.LEVEL_TAG}{n}]" in line and f"tag={E.PAD_TAG}{n}," in line
+    assert f"distance={E.LEAP_CLEAR}.." in line
+high = len(E.LEVELS) - 1
+stays = f"run tag @e[tag={E.RAVAGER}] remove {E.LEAD_TAG}"
+assert any(f"{E.LEVEL_TAG}{high}]" in l and l.endswith(stays) for l in trying)
+go = f[f"{base}/leap/go"]
+assert f"scoreboard players set #b7.cool st {E.LEAP_COOL}" in go
+# the Master on foot is fenced out of the pavilion while Old Grinder lives
+assert any("#b7.foot st matches 1" in l and E.RIDER in l for l in f[f"{base}/fence"])
 """
     )

@@ -2705,6 +2705,9 @@ def functions(pack: dp.Pack) -> None:
             # back by himself only once he is on foot)
             f"execute unless entity @e[tag={RAVAGER}] as @e[tag={RIDER},"
             f"{box(place.fence)}] run tp @s {middle(place.back)}",
+            # (or has leapt off it)
+            f"execute {_if('foot', 1)} as @e[tag={RIDER},{box(place.fence)}] "
+            f"run tp @s {middle(place.back)}",
         ]
     pack.function(f"{base}/fence", fence)
     aim = _aim_lines(call)
@@ -3133,6 +3136,7 @@ def functions(pack: dp.Pack) -> None:
     zeroed = ("phase", "t", "shut", "amb", "pair", "next", "hatch", "n", "cast", "any")
     zeroed += ("live", "out", "down", "blink", "beat", "spin", "idle", "up", "vent")
     zeroed += ("esc", "boss", "x", "fin", "an", "open", "mus", "hiss", "fire")
+    zeroed += ("still", "cool", "foot")
     lo, hi = place.firebox
     pack.function(
         f"{base}/reset",
@@ -3154,6 +3158,7 @@ def functions(pack: dp.Pack) -> None:
                 [
                     call("fire/gone"),
                     call("casing/gone"),
+                    f"kill @e[tag={LEAP_TAG}]",
                     call("music/stop"),
                     call("lights/full"),
                 ]
@@ -3190,7 +3195,8 @@ def _phase_2(
     store = f"{game.STORE} b7"
     occ = f"#occ{INDEX}"
     fr = place.frame
-    pack.constants(OBJ, OUT)
+    high_level_n = len(LEVELS) - 1
+    pack.constants(OBJ, OUT, LEAP_EVERY)
     if not rider_is_raider():
         # a ravager fights by itself only under one of these (see RIDER_MOB)
         pack.tag("entity_type", RAIDERS_TAG, [RIDER_MOB])
@@ -3502,6 +3508,7 @@ def _phase_2(
             bar.show,
             _set("phase", 3),
             *(_set(name, 0) for name in ("t", "idle", "up", "vent", "esc")),
+            call("leap/arm"),
             # from level 6 he has an escort: one automaton, or two
             f"execute {_if('hp', f'{ESCORT_FROM}..')} run {_op('esc', '=', '#b7.form')}",
             *title("THE MASTER", "T. Marsh, on Old Grinder", "gold"),
@@ -3568,6 +3575,101 @@ def _phase_2(
             ),
         ],
     )
+    # -- the leap (the module's docstring, "No hiding from him"). Markers
+    # stand at the pads and where he was last seen to have moved; who is
+    # watched and leaps (``LEAD_TAG``) is Old Grinder while he is ridden,
+    # else the Master, else Old Grinder alone
+    lead = f"@e[tag={LEAD_TAG},limit=1]"
+    mark = f"@e[tag={MARK_TAG},limit=1]"
+    was = f"@e[type=minecraft:marker,tag={WAS_TAG}]"
+    pack.function(
+        f"{base}/leap/arm",
+        [
+            f"kill @e[tag={LEAP_TAG}]",
+            f"summon minecraft:marker {middle(place.spot)} "
+            f'{{Tags:["{LEAP_TAG}","{WAS_TAG}"]}}',
+            *(
+                f"summon minecraft:marker {middle(pad)} "
+                f'{{Tags:["{LEAP_TAG}","{PAD_TAG}{n}"]}}'
+                for n, pads in enumerate(place.pads)
+                for pad in pads
+            ),
+            *(_set(name, 0) for name in ("still", "cool", "foot")),
+        ],
+    )
+    pack.function(
+        f"{base}/leap/look",
+        [
+            f"tag @e[tag={LEAD_TAG}] remove {LEAD_TAG}",
+            f"execute as @e[tag={RIDER}] on vehicle run tag @s add {LEAD_TAG}",
+            f"execute unless entity {lead} run tag @e[tag={RIDER}] add {LEAD_TAG}",
+            f"execute unless entity {lead} run tag @e[tag={RAVAGER}] add {LEAD_TAG}",
+            f"execute {_if('cool', '1..')} run scoreboard players remove {_s('cool')} 1",
+            # he has not moved while he is within a block of the marker,
+            # which is brought to him when he is not
+            _add("still"),
+            f"execute at {was} unless entity @e[tag={LEAD_TAG},"
+            f"distance=..{LEAP_MOVED}] run {_set('still', 0)}",
+            f"execute {_if('still', 0)} run tp {was} {lead}",
+            f"execute {_if('still', f'{LEAP_STILL}..')} {_if('cool', 0)} "
+            f"run {call('leap/try')}",
+        ],
+    )
+    ready = _if("cool", 0)  # (one leap, should a player be in two levels' boxes)
+    pack.function(
+        f"{base}/leap/try",
+        [
+            call("pour/levels"),
+            # with a player in the arena on his level he is not stuck: he
+            # is fighting, or on his way
+            *(
+                f"execute if entity @e[tag={LEAD_TAG},{box(band)}] "
+                f"if entity @e[tag={ARENA},tag={LEVEL_TAG}{n}] run return 0"
+                for n, band in enumerate(place.levels)
+            ),
+            f"tag @e[tag={MARK_TAG}] remove {MARK_TAG}",
+            f"execute at {lead} run tag @e[tag={ARENA},sort=nearest,limit=1] "
+            f"add {MARK_TAG}",
+            # the high level is not for a ravager: there the Master leaps
+            # alone, off its back, and Old Grinder stays below
+            f"execute if entity @e[tag={MARK_TAG},tag={LEVEL_TAG}{high_level_n}] "
+            f"run tag @e[tag={RAVAGER}] remove {LEAD_TAG}",
+            f"execute if entity @e[tag={MARK_TAG},tag={LEVEL_TAG}{high_level_n}] "
+            f"run tag @e[tag={RIDER}] add {LEAD_TAG}",
+            f"execute if entity @e[tag={MARK_TAG},tag={LEVEL_TAG}{high_level_n}] "
+            f"if entity @e[tag={RIDER}] run {_set('foot', 1)}",
+            # to the nearest pad of the player's level that is not on top
+            # of them
+            *(
+                f"execute {ready} if entity {lead} "
+                f"at @e[tag={MARK_TAG},tag={LEVEL_TAG}{n}] "
+                f"as @e[tag={PAD_TAG}{n},distance={LEAP_CLEAR}..,sort=nearest,limit=1] "
+                f"at @s run {call('leap/go')}"
+                for n in range(len(place.pads))
+            ),
+        ],
+    )
+    pack.function(
+        f"{base}/leap/go",
+        [
+            # a roar and smoke where he was; a thump and dust where he
+            # lands, facing the player and set on them (a touch "by" them,
+            # as an automaton is aimed)
+            f"execute at {lead} run particle minecraft:large_smoke ~ ~1.5 ~ 1 1.5 1 0.05 80",
+            f"execute at {lead} run particle minecraft:flame ~ ~1 ~ 0.8 1 0.8 0.05 30",
+            f"execute at {lead} run playsound minecraft:entity.ravager.roar "
+            f"block {here} ~ ~ ~ 3 0.7",
+            f"tp {lead} ~ ~ ~ facing entity {mark}",
+            "particle minecraft:cloud ~ ~0.2 ~ 1.2 0.2 1.2 0.1 50",
+            "particle minecraft:large_smoke ~ ~1.5 ~ 0.8 1.5 0.8 0.02 40",
+            f"playsound minecraft:block.anvil.land block {here} ~ ~ ~ 3 0.5",
+            f"playsound minecraft:entity.ravager.roar block {here} ~ ~ ~ 3 0.9",
+            f"execute as @e[tag={LEAD_TAG}] at @s run damage @s 0.01 "
+            f"minecraft:generic by @a[tag={MARK_TAG},limit=1]",
+            _set("cool", LEAP_COOL),
+            _set("still", 0),
+        ],
+    )
     under = f"if score #mob.alive {OBJ} < {_s('esc')}"
     pack.function(
         f"{base}/p3/escort",
@@ -3601,6 +3703,9 @@ def _phase_2(
             f"execute {_if('na', 0)} if score {_s('idle')} >= {_s('mend')} "
             f"run effect give {boss} minecraft:regeneration 2 2 true",
             call("p3/vent"),
+            _op("look", "=", "#b7.t"),
+            _op("look", "%=", f"#{LEAP_EVERY}"),
+            f"execute {_if('look', 0)} run {call('leap/look')}",
             f"execute {_if('esc', '1..')} run {call('p3/escort')}",
             *_aim_lines(call),  # (the escort comes from the same hatches)
             call("fence"),
@@ -3656,7 +3761,13 @@ def check(ctx: Any) -> list[str]:
     raiders, their health; lost early and out again; a golem set before
     them and bitten by the ravager with the rider's blow at nothing; the
     ravager put out of the pavilion with its rider still up; Resistance
-    and mending with nobody in the arena; the steam's cycle; the ravager
+    and mending with nobody in the arena; the leap (the pair held still
+    with no AI on the floor: no leap with nobody in the arena; with the
+    stand-in on the gallery Old Grinder on that level's pad for it, the
+    Master up; no leap inside the cooldown, then to the floor's pad that is
+    not on top of the stand-in; with it on the high level the Master on
+    that level's pad, off Old Grinder, which is left; no leap while it is
+    on his level; on foot put out of the pavilion); the steam's cycle; the ravager
     dead, the Master dead, the win, the ending run to its last step and
     the lanterns back; the dome emptied in the breach (the casing put open
     at once), and he out again whole.
@@ -3689,7 +3800,11 @@ def check(ctx: Any) -> list[str]:
     size) and how dim the room is with the floor's lanterns down; the governor seen turning (its displays are only counted); the
     automatons set on the nearest player as they come and again every
     two seconds while not by one (a stand-in is no ``@a``; the re-aiming
-    is only run, to show it loads).
+    is only run, to show it loads); of the leap: that a real Master who
+    has lost his way stands as still as the rule asks (the check takes
+    his AI away), how the leap looks and sounds, that he goes for the
+    player once he has landed, that Old Grinder left below fights on,
+    and that it is fair.
 
     It refuses while a run is in progress (``game_checks.no_run``): the
     scores it puts back are the run's, not the room's or the tunnel's
@@ -4285,6 +4400,65 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         expect("nobody in the arena: mending", "regeneration" in effects, True)
         if get("hr") <= 20:
             problems.append(f"the ravager did not mend from 20: {get('hr')}")
+        # ---- the leap. The pair is held still on the floor (no AI: a
+        # stand-in is nobody to chase, and nothing here can make a mob
+        # lose its way), and the stand-in put on each level in turn
+        ctx.cmd(f"execute as @e[tag={BOSS}] run data merge entity @s {{NoAI:1b}}")
+        ctx.cmd(f"tp {ravager} {floor}")
+        stuck = (LEAP_STILL + 2) * LEAP_EVERY  # steps: a stuck Master has leapt
+        cooled = LEAP_COOL * LEAP_EVERY
+
+        def lands(who: str, level: int, cell: Cell, up: float, wait: int) -> bool:
+            """whether ``who`` is, within ``wait`` steps, on the pad for a
+            player ``up`` over the bottom of a cell of a level (within a
+            block and a half: a Master taken off his mount by the teleport
+            was read 0.8 over where he was sent, having no AI to fall by)"""
+            player = (cell[0] + 0.5, cell[1] + up, cell[2] + 0.5)
+            x, y, z = leap_pad(dome, level, player)
+            on = f"@e[tag={who},x={x + 0.5},y={y},z={z + 0.5},distance=..1.5]"
+            for _ in range(wait):
+                if ctx.count(on):
+                    break
+                steps(1)
+            return bool(ctx.count(on))
+
+        home = f"@e[tag={RAVAGER},{dp.box_selector(place.back, place.back)}]"
+        steps(stuck)
+        got = (get("still") >= LEAP_STILL, ctx.count(home))
+        expect("still, with nobody in the arena: no leap", got, (True, 1))
+        # a player on the gallery: Old Grinder leaps there with him
+        stand(S1, middle(b.stand, 0.5))
+        got = lands(RAVAGER, 1, b.stand, 0.5, stuck)
+        expect("stuck under a player on the gallery: the leap", got, True)
+        expect("the leap to the gallery: the Master still up", riding(), True)
+        # the player down again at once: no leap until the cooldown is out
+        stand(S1, floor)
+        steps(cooled - 2 * LEAP_EVERY)
+        got = (get("still") >= LEAP_STILL, get("cool") > 0)
+        got = (*got, lands(RAVAGER, 1, b.stand, 0.5, 0))
+        expect("stuck again inside the cooldown: no leap", got, (True, True, True))
+        # (the pad nearest to this player is within ``LEAP_CLEAR`` of them:
+        # the leap is to the next)
+        got = lands(RAVAGER, 0, place.back, 0, stuck)
+        expect("the cooldown out: the leap to the floor", got, True)
+        expect("the leap to the floor: the Master still up", riding(), True)
+        # a player on the high level: the Master leaps off Old Grinder,
+        # which stays where it is
+        stand(S1, middle(c.stand, 0.5))
+        got = lands(RIDER, 2, c.stand, 0.5, cooled + stuck)
+        pos = ctx.data(f"entity {rider} Pos")
+        expect(f"stuck under a player on the high level: the leap ({pos})", got, True)
+        got = (riding(), get("foot"), lands(RAVAGER, 0, place.back, 0, 0))
+        expect("the leap to the high level: Old Grinder left", got, (False, 1, True))
+        # still, but on the player's level: he is not stuck
+        steps(cooled + stuck)
+        got = (get("cool"), lands(RIDER, 2, c.stand, 0.5, 0))
+        expect("still on the player's level: no leap", got, (0, True))
+        # on foot, he is put out of the pavilion as Old Grinder is
+        ctx.cmd(f"tp {rider} {entrance}")
+        steps(2)
+        expect("the Master on foot put out of the pavilion", ctx.count(in_fence), 0)
+        ctx.cmd(f"execute as @e[tag={BOSS}] run data merge entity @s {{NoAI:0b}}")
         # a stand-in on the high level: the steam's cycle runs
         stand(S1, middle(c.stand, 0.5))
         steps(VENT_AFTER + 2)
