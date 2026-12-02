@@ -84,8 +84,11 @@ MAX_COMMANDS = 65536
 
 # scoreboard objective names are safe with these characters
 _OBJECTIVE = re.compile(r"^[A-Za-z0-9_.+-]{1,40}$")
-_NAMESPACE = re.compile(r"^[a-z0-9_.-]+$")
-_PATH = re.compile(r"^[a-z0-9_.-]+(/[a-z0-9_.-]+)*$")
+# a name or path part, but not one of only dots, such as ".." (it would
+# reach outside the pack's folder)
+_PART = r"(?!\.+(?:/|$))[a-z0-9_.-]+"
+_NAMESPACE = re.compile(rf"^{_PART}$")
+_PATH = re.compile(rf"^{_PART}(/{_PART})*$")
 _MACRO = re.compile(r"\$\([A-Za-z0-9_]+\)")
 
 Cell = tuple[int, int, int]

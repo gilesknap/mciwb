@@ -90,11 +90,13 @@ def test_pack_names():
     assert pack.id("door/open") == "demo:door/open"
     assert float(pack.stamp) > 0  # the time, when no stamp is given
     assert Pack("demo", "other").id("a") == "other:a"
-    for name, namespace in (("Demo", None), ("demo", "a b"), ("", None)):
+    for name, namespace in (("Demo", None), ("demo", "a b"), ("", None), ("..", None)):
         with pytest.raises(PackError, match="bad pack name or namespace"):
             Pack(name, namespace)
-    with pytest.raises(PackError, match="bad function name"):
-        pack.id("Door")
+    for path in ("Door", "../../outside", "door/./open", "door/.."):
+        with pytest.raises(PackError, match="bad function name"):
+            pack.id(path)
+    assert pack.id("door/.open") == "demo:door/.open"
 
 
 def test_pack_refuses():
