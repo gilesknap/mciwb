@@ -48,9 +48,11 @@ and the rest) to the server's remote console, RCON. So:
   blocks, and the castle in the examples, about 30,000 commands, takes 10
   to 15 seconds to build on the server's own machine.
 - It can do what commands can do, and no more. It cannot react to events in
-  the game except by asking the server again and again. For game logic,
-  have the script write a datapack with :mod:`mciwb.datapack`, as The
-  Drowned Station does.
+  the game except by asking the server again and again. A script that
+  stays connected can do that, and bring all of Python to a world that
+  people are playing in. For game logic that must go with the world, have
+  the script write a datapack with :mod:`mciwb.datapack`, as The Drowned
+  Station does. See `interactive_worlds` for both.
 
 What it is not
 --------------
@@ -61,5 +63,7 @@ What it is not
   zips them for backups.
 - Not a renderer of pretty pictures. Its images are for checking a build:
   each block is one flat colour, with no textures or lighting.
-- No longer a Python course. The interactive classes still work, but they
-  are frozen (see `interactive_shell`).
+- No longer a Python course, or a way to build by hand in the game. The
+  classes for that (action signs, copy and paste) still work, but they are
+  frozen. Python that reacts to players is still supported (see
+  `interactive_worlds`).

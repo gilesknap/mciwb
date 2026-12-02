@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Tutorials &#8212; mciwb 0.9.2.dev220+g0d44a2365 documentation</title>
+    <title>Tutorials &#8212; mciwb 0.9.2.dev231+gf7e5c4be6 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="_static/documentation_options.js?v=64ea062a"></script>
+    <script src="_static/documentation_options.js?v=e43e9019"></script>
     <script src="_static/doctools.js?v=fd6eb6e6"></script>
     <script src="_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="_static/clipboard.min.js?v=a7894cd8"></script>
@@ -424,6 +424,11 @@
 <li class="toctree-l1"><a class="reference internal" href="tutorials/01-first-build.html">Setup and first build</a></li>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/02-builders.html">Builders: a small house</a></li>
 </ul>
+<ul class="nav bd-sidenav">
+<li class="toctree-l1"><a class="reference internal" href="tutorials/03-snowballs.html">Exploding snowballs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/04-lever.html">A lever that runs Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/05-bridge.html">A bridge that follows you</a></li>
+</ul>
 </div>
 </nav></div>
     </div>
@@ -482,6 +487,8 @@
                   
   <section id="tutorials">
 <h1>Tutorials<a class="headerlink" href="#tutorials" title="Link to this heading">#</a></h1>
+<section id="building">
+<h2>Building<a class="headerlink" href="#building" title="Link to this heading">#</a></h2>
 <p>Two tutorials, to do in order. The first sets everything up and runs a first
 build script. The second builds a house with the builders.</p>
 <div class="toctree-wrapper compound">
@@ -490,6 +497,24 @@ build script. The second builds a house with the builders.</p>
 <li class="toctree-l1"><a class="reference internal" href="tutorials/02-builders.html">Builders: a small house</a></li>
 </ul>
 </div>
+</section>
+<section id="python-integration">
+<h2>Python integration<a class="headerlink" href="#python-integration" title="Link to this heading">#</a></h2>
+<p>Three short tutorials in which a Python script stays connected to the
+server, and reacts to what players do. They need the setup of the first
+tutorial, and a player in the game.</p>
+<p>This is a specialist use of mciwb, and great fun. The behaviour only works
+while the script is running with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> (or in <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code>): it is
+not saved in the world. To make a world that others can play without you,
+use a datapack instead (see <a class="reference internal" href="how-to/interactive-worlds.html"><span class="doc std std-doc">Interactive worlds</span></a>).</p>
+<div class="toctree-wrapper compound">
+<ul>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/03-snowballs.html">Exploding snowballs</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/04-lever.html">A lever that runs Python</a></li>
+<li class="toctree-l1"><a class="reference internal" href="tutorials/05-bridge.html">A bridge that follows you</a></li>
+</ul>
+</div>
+</section>
 </section>
 
 
@@ -530,6 +555,19 @@ build script. The second builds a house with the builders.</p>
                 <dialog id="pst-secondary-sidebar-modal"></dialog>
                 <div id="pst-secondary-sidebar" class="bd-sidebar-secondary bd-toc"><div class="sidebar-secondary-items sidebar-secondary__inner">
 
+
+  <div class="sidebar-secondary-item">
+<div
+    id="pst-page-navigation-heading-2"
+    class="page-toc tocsection onthispage">
+    <i class="fa-solid fa-list"></i> On this page
+  </div>
+  <nav id="pst-page-toc-nav" class="page-toc" aria-labelledby="pst-page-navigation-heading-2">
+    <ul class="pst-show_toc_level nav section-nav flex-column">
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#building">Building</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#python-integration">Python integration</a></li>
+</ul>
+  </nav></div>
 
   <div class="sidebar-secondary-item">
 

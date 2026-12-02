@@ -166,3 +166,5 @@ Where next
   for you.
 - The `examples <https://github.com/gilesknap/mciwb/tree/main/examples>`_
   are much bigger builds made the same way.
+- :doc:`03-snowballs` starts the tutorials on Python that reacts to what
+  players do.

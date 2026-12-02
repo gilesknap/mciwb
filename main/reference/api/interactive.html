@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Interactive (frozen) &#8212; mciwb 0.9.2.dev220+g0d44a2365 documentation</title>
+    <title>Interactive &#8212; mciwb 0.9.2.dev231+gf7e5c4be6 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=64ea062a"></script>
+    <script src="../../_static/documentation_options.js?v=e43e9019"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -441,7 +441,7 @@
 <li class="toctree-l2"><a class="reference internal" href="datapack.html">Datapacks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fake.html">Fake client</a></li>
 <li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
-<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Interactive (frozen)</a></li>
+<li class="toctree-l2 current active"><a aria-current="page" class="current reference internal" href="#">Interactive</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
 </ul>
 </details></li>
@@ -494,7 +494,7 @@
     
     <li class="breadcrumb-item"><a href="index.html" class="nav-link">API</a></li>
     
-    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Interactive (frozen)</span></li>
+    <li class="breadcrumb-item active" aria-current="page"><span class="ellipsis">Interactive</span></li>
   </ul>
 </nav>
 </div>
@@ -511,19 +511,14 @@
 <div id="searchbox"></div>
                 <article class="bd-article">
                   
-  <section id="interactive-frozen">
-<h1>Interactive (frozen)<a class="headerlink" href="#interactive-frozen" title="Link to this heading">#</a></h1>
-<p>These classes are for building by hand: a player in the game works together
-with an IPython session started by <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code>. They place signs and
-levers that run Python functions, follow a player around, and copy and
-paste regions that the player marks out.</p>
-<div class="admonition note">
-<p class="admonition-title">Note</p>
-<p>This side of mciwb is <strong>frozen</strong>. It works and it is tested, but it is
-no longer being developed, and scripts run with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> are now
-the main way to use mciwb. For new work use <a class="reference internal" href="world.html#mciwb.Iwb" title="mciwb.Iwb"><code class="xref py py-class docutils literal notranslate"><span class="pre">Iwb</span></code></a> and the
-<a class="reference internal" href="builders.html"><span class="doc">builders</span></a>.</p>
-</div>
+  <section id="interactive">
+<h1>Interactive<a class="headerlink" href="#interactive" title="Link to this heading">#</a></h1>
+<p>These classes let a Python script react to what happens in the world while
+people play: a function that is called again and again in the background, a
+lever that calls a function, and the position of a player. The script must
+stay connected, with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> or <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code>. See
+<a class="reference internal" href="../../how-to/interactive-worlds.html#interactive-worlds"><span class="std std-ref">Interactive worlds</span></a> for how to use them and when a datapack is the better
+tool, and the <a class="reference internal" href="../../tutorials.html"><span class="doc">tutorials</span></a> for worked examples.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Player" title="mciwb.Player"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Player</span></code></a></p></td>
@@ -535,20 +530,26 @@ the main way to use mciwb. For new work use <a class="reference internal" href="
 <tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Switch" title="mciwb.Switch"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Switch</span></code></a></p></td>
 <td><p>A lever, button, pressure plate or tripwire hook that calls a function.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Signs</span></code></a></p></td>
-<td><p>Watch for command signs placed by one player, and call a function for each.</p></td>
-</tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CopyPaste</span></code></a></p></td>
-<td><p>Select a box of blocks in the world, then copy, fill or clear it.</p></td>
-</tr>
 <tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Wall" title="mciwb.Wall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Wall</span></code></a></p></td>
 <td><p>Draw walls between pairs of points in the world.</p></td>
 </tr>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.parse_nbt" title="mciwb.parse_nbt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_nbt</span></code></a></p></td>
+<td><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The classes for building by hand are here too. They are frozen:</p>
+<div class="pst-scrollable-table-container"><table class="autosummary longtable table">
+<tbody>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.Signs" title="mciwb.Signs"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Signs</span></code></a></p></td>
+<td><p>Watch for command signs placed by one player, and call a function for each.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.CopyPaste" title="mciwb.CopyPaste"><code class="xref py py-obj docutils literal notranslate"><span class="pre">CopyPaste</span></code></a></p></td>
+<td><p>Select a box of blocks in the world, then copy, fill or clear it.</p></td>
+</tr>
 <tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.WallMaker" title="mciwb.WallMaker"><code class="xref py py-obj docutils literal notranslate"><span class="pre">WallMaker</span></code></a></p></td>
 <td><p>Build walls interactively with command signs.</p></td>
-</tr>
-<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.parse_nbt" title="mciwb.parse_nbt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_nbt</span></code></a></p></td>
-<td><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p></td>
 </tr>
 </tbody>
 </table>
@@ -767,8 +768,12 @@ before the next round, as the player may come back</p></li>
 the monitor.</p>
 <p>The threads are daemon threads, so they do not keep a script running:
 a script that only starts monitors exits at once, and must wait for as
-long as it wants them to run. Call <a class="reference internal" href="#mciwb.Monitor.stop_all" title="mciwb.Monitor.stop_all"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop_all()</span></code></a>
-before exiting.</p>
+long as it wants them to run, for example with <code class="docutils literal notranslate"><span class="pre">while</span>
+<span class="pre">monitor.poll_thread:</span> <span class="pre">sleep(1)</span></code>. Call <a class="reference internal" href="#mciwb.Monitor.stop_all" title="mciwb.Monitor.stop_all"><code class="xref py py-meth docutils literal notranslate"><span class="pre">stop_all()</span></code></a>
+before exiting (<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code> do).</p>
+<p>The functions of one monitor are called one after another, so a
+function that takes a long time delays the rest. Functions that must
+not wait for each other go in separate monitors.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -934,6 +939,8 @@ monitor has the name.</p>
 
 </dd></dl>
 
+<p>Each thread has its own RCON client: see <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> and
+<a class="reference internal" href="world.html#mciwb.new_thread" title="mciwb.new_thread"><code class="xref py py-func docutils literal notranslate"><span class="pre">new_thread()</span></code></a>.</p>
 </section>
 <section id="switches">
 <h2>Switches<a class="headerlink" href="#switches" title="Link to this heading">#</a></h2>
@@ -948,6 +955,11 @@ state changes, <em>callback</em> is called in that thread with the Switch as
 its only argument, and <a class="reference internal" href="#mciwb.Switch.powered" title="mciwb.Switch.powered"><code class="xref py py-attr docutils literal notranslate"><span class="pre">powered</span></code></a> holds the new
 state. A lever calls it once for on and once for off. A button or a
 pressure plate calls it when pressed and again when it springs back.</p>
+<p>The switch only works while the script that made it is running (see
+<a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a>), and it is not read while <em>callback</em> runs: a
+change that comes and goes in that time is missed. The callback is in
+the monitor’s thread, so it gets its client from
+<a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>, as everything in mciwb does.</p>
 <p>The block is placed with the properties in
 <a class="reference internal" href="#mciwb.switch.item_types" title="mciwb.switch.item_types"><code class="xref py py-data docutils literal notranslate"><span class="pre">item_types</span></code></a>: a lever or button always sits on top
 of the block below it, facing north.</p>
@@ -1105,8 +1117,64 @@ instead.</p>
 </dd></dl>
 
 </section>
+<section id="nbt-text">
+<h2>NBT text<a class="headerlink" href="#nbt-text" title="Link to this heading">#</a></h2>
+<dl class="py function">
+<dt class="sig sig-object py" id="mciwb.parse_nbt">
+<span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">parse_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s_nbt_text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/nbt.html#parse_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.parse_nbt" title="Link to this definition">#</a></dt>
+<dd><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p>
+<p>SNBT is the text form of Minecraft’s NBT data: see
+<a class="reference external" href="https://minecraft.wiki/w/NBT_format">https://minecraft.wiki/w/NBT_format</a>. Any text before the first <code class="docutils literal notranslate"><span class="pre">[</span></code> or
+<code class="docutils literal notranslate"><span class="pre">{</span></code> is dropped, so the whole reply to a <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code> command can be
+passed in. Compounds become dictionaries, and lists and typed arrays
+become lists.</p>
+<p>This is a simple conversion made with regular expressions and
+<a class="reference external" href="https://docs.python.org/3/library/json.html#json.loads" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">json.loads()</span></code></a>, not a full SNBT parser. It only goes one way, since
+these details are lost:</p>
+<ul class="simple">
+<li><p>the difference between byte, short, int and long (the suffixes
+<code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code>, none and <code class="docutils literal notranslate"><span class="pre">l</span></code>): all become <code class="docutils literal notranslate"><span class="pre">int</span></code></p></li>
+<li><p>the difference between float and double (the suffixes <code class="docutils literal notranslate"><span class="pre">f</span></code> and
+<code class="docutils literal notranslate"><span class="pre">d</span></code>): both become <code class="docutils literal notranslate"><span class="pre">float</span></code></p></li>
+<li><p>the difference between SNBT and raw JSON held in a single quoted
+string: the JSON is parsed into objects too</p></li>
+<li><p>the difference between a number or a boolean and a string that
+holds one: <code class="docutils literal notranslate"><span class="pre">&quot;5&quot;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">5</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
+</ul>
+<p><code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code> become <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code>. Numbers with an
+upper case suffix or an exponent are left as strings, as in <code class="docutils literal notranslate"><span class="pre">&quot;10L&quot;</span></code>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>s_nbt_text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The SNBT text, with or without the words that the
+server puts before it.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>The data as dictionaries, lists, strings, ints, floats and
+booleans. If the text can not be converted (for example an error
+message from the server with no data in it), an error is logged
+and the result is None: no exception is raised.</p>
+</dd>
+<dt class="field-odd">Return type<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a></p>
+</dd>
+</dl>
+<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.nbt</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_nbt</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_nbt</span><span class="p">(</span><span class="s1">'Steve has the following entity data: [0.5d, 64.0d, -3.5d]'</span><span class="p">)</span>
+<span class="go">[0.5, 64.0, -3.5]</span>
+<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_nbt</span><span class="p">(</span><span class="s1">'{Slot: 0b, id: "minecraft:oak_sign", count: 16}'</span><span class="p">)</span>
+<span class="go">{'Slot': 0, 'id': 'minecraft:oak_sign', 'count': 16}</span>
+</pre></div>
+</div>
+</dd></dl>
+
+</section>
 <section id="signs">
 <h2>Signs<a class="headerlink" href="#signs" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">Signs</span></code> is <strong>frozen</strong>. It works and it is tested, but it is no longer
+being developed: a build script is quicker, and can be run again.</p>
+</div>
 <dl class="py class">
 <dt class="sig sig-object py" id="mciwb.Signs">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Signs</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">player</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/signs.html#Signs"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Signs" title="Link to this definition">#</a></dt>
@@ -1297,6 +1365,11 @@ placed sign is used up, call this again to hand out replacements.</p>
 </section>
 <section id="copy-and-paste">
 <h2>Copy and paste<a class="headerlink" href="#copy-and-paste" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">CopyPaste</span></code> is <strong>frozen</strong>, like <code class="docutils literal notranslate"><span class="pre">Signs</span></code>, which drives it. In a
+script use <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a>.</p>
+</div>
 <dl class="py class">
 <dt class="sig sig-object py" id="mciwb.CopyPaste">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">CopyPaste</span></span><a class="reference internal" href="../../_modules/mciwb/copier.html#CopyPaste"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.CopyPaste" title="Link to this definition">#</a></dt>
@@ -1552,6 +1625,11 @@ to the north.</p></li>
 </section>
 <section id="walls">
 <h2>Walls<a class="headerlink" href="#walls" title="Link to this heading">#</a></h2>
+<div class="admonition note">
+<p class="admonition-title">Note</p>
+<p><code class="docutils literal notranslate"><span class="pre">WallMaker</span></code>, which draws walls between signs that a player places,
+is <strong>frozen</strong>. <code class="docutils literal notranslate"><span class="pre">Wall</span></code> itself still works in a script.</p>
+</div>
 <dl class="py class">
 <dt class="sig sig-object py" id="mciwb.Wall">
 <span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Wall</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">height</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Item.STONE</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">profile</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">None</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/wall.html#Wall"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Wall" title="Link to this definition">#</a></dt>
@@ -1728,57 +1806,6 @@ wall 3 blocks high.</p>
 </dd></dl>
 
 </section>
-<section id="nbt-text">
-<h2>NBT text<a class="headerlink" href="#nbt-text" title="Link to this heading">#</a></h2>
-<dl class="py function">
-<dt class="sig sig-object py" id="mciwb.parse_nbt">
-<span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">parse_nbt</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">s_nbt_text</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/nbt.html#parse_nbt"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.parse_nbt" title="Link to this definition">#</a></dt>
-<dd><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p>
-<p>SNBT is the text form of Minecraft’s NBT data: see
-<a class="reference external" href="https://minecraft.wiki/w/NBT_format">https://minecraft.wiki/w/NBT_format</a>. Any text before the first <code class="docutils literal notranslate"><span class="pre">[</span></code> or
-<code class="docutils literal notranslate"><span class="pre">{</span></code> is dropped, so the whole reply to a <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code> command can be
-passed in. Compounds become dictionaries, and lists and typed arrays
-become lists.</p>
-<p>This is a simple conversion made with regular expressions and
-<a class="reference external" href="https://docs.python.org/3/library/json.html#json.loads" title="(in Python v3.15)"><code class="xref py py-func docutils literal notranslate"><span class="pre">json.loads()</span></code></a>, not a full SNBT parser. It only goes one way, since
-these details are lost:</p>
-<ul class="simple">
-<li><p>the difference between byte, short, int and long (the suffixes
-<code class="docutils literal notranslate"><span class="pre">b</span></code>, <code class="docutils literal notranslate"><span class="pre">s</span></code>, none and <code class="docutils literal notranslate"><span class="pre">l</span></code>): all become <code class="docutils literal notranslate"><span class="pre">int</span></code></p></li>
-<li><p>the difference between float and double (the suffixes <code class="docutils literal notranslate"><span class="pre">f</span></code> and
-<code class="docutils literal notranslate"><span class="pre">d</span></code>): both become <code class="docutils literal notranslate"><span class="pre">float</span></code></p></li>
-<li><p>the difference between SNBT and raw JSON held in a single quoted
-string: the JSON is parsed into objects too</p></li>
-<li><p>the difference between a number or a boolean and a string that
-holds one: <code class="docutils literal notranslate"><span class="pre">&quot;5&quot;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">5</span></code> and <code class="docutils literal notranslate"><span class="pre">&quot;true&quot;</span></code> becomes <code class="docutils literal notranslate"><span class="pre">True</span></code></p></li>
-</ul>
-<p><code class="docutils literal notranslate"><span class="pre">true</span></code> and <code class="docutils literal notranslate"><span class="pre">false</span></code> become <code class="docutils literal notranslate"><span class="pre">True</span></code> and <code class="docutils literal notranslate"><span class="pre">False</span></code>. Numbers with an
-upper case suffix or an exponent are left as strings, as in <code class="docutils literal notranslate"><span class="pre">&quot;10L&quot;</span></code>.</p>
-<dl class="field-list simple">
-<dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>s_nbt_text</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The SNBT text, with or without the words that the
-server puts before it.</p>
-</dd>
-<dt class="field-even">Returns<span class="colon">:</span></dt>
-<dd class="field-even"><p>The data as dictionaries, lists, strings, ints, floats and
-booleans. If the text can not be converted (for example an error
-message from the server with no data in it), an error is logged
-and the result is None: no exception is raised.</p>
-</dd>
-<dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/functions.html#object" title="(in Python v3.15)"><em>object</em></a></p>
-</dd>
-</dl>
-<div class="doctest highlight-default notranslate"><div class="highlight"><pre><span></span><span class="gp">&gt;&gt;&gt; </span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.nbt</span><span class="w"> </span><span class="kn">import</span> <span class="n">parse_nbt</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_nbt</span><span class="p">(</span><span class="s1">'Steve has the following entity data: [0.5d, 64.0d, -3.5d]'</span><span class="p">)</span>
-<span class="go">[0.5, 64.0, -3.5]</span>
-<span class="gp">&gt;&gt;&gt; </span><span class="n">parse_nbt</span><span class="p">(</span><span class="s1">'{Slot: 0b, id: "minecraft:oak_sign", count: 16}'</span><span class="p">)</span>
-<span class="go">{'Slot': 0, 'id': 'minecraft:oak_sign', 'count': 16}</span>
-</pre></div>
-</div>
-</dd></dl>
-
-</section>
 </section>
 
 
@@ -1883,6 +1910,10 @@ and the result is None: no exception is raised.</p>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.switch.item_types"><code class="docutils literal notranslate"><span class="pre">item_types</span></code></a></li>
 </ul>
 </li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nbt-text">NBT text</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.parse_nbt"><code class="docutils literal notranslate"><span class="pre">parse_nbt()</span></code></a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#signs">Signs</a><ul class="nav section-nav flex-column">
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs"><code class="docutils literal notranslate"><span class="pre">Signs</span></code></a><ul class="nav section-nav flex-column">
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Signs.player"><code class="docutils literal notranslate"><span class="pre">Signs.player</span></code></a></li>
@@ -1937,10 +1968,6 @@ and the result is None: no exception is raised.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.WallMaker.remove"><code class="docutils literal notranslate"><span class="pre">WallMaker.remove()</span></code></a></li>
 </ul>
 </li>
-</ul>
-</li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nbt-text">NBT text</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.parse_nbt"><code class="docutils literal notranslate"><span class="pre">parse_nbt()</span></code></a></li>
 </ul>
 </li>
 </ul>
