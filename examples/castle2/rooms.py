@@ -54,7 +54,7 @@ from build_inner import (
     item_frame,
     table,
 )
-from castle2_layout import BANNER, BANNER2, CHAPEL, V
+from castle2_layout import ARMS_PATTERNS, BANNER, BANNER2, CHAPEL, V
 
 from mciwb.builders import column
 from mciwb.imports import Vec3
@@ -221,7 +221,7 @@ def great_hall() -> None:
     for z in (24, 30):
         L.set_block(V(IX1 + 2, d + 1, z), "minecraft:decorated_pot[facing=east]")
     for z in (26, 28):
-        L.set_block(V(IX1, d + 1, z), f"minecraft:{BANNER}_wall_banner[facing=east]")
+        L.set_block(V(IX1, d + 1, z), L.wall_banner(BANNER, "east"))
     L.set_block(V(IX1, d + 2, 27), "minecraft:gold_block")
     # the aisle from the great door to the dais step
     carpet(IX1 + 5, 26, 61, 28, y, "red")
@@ -263,7 +263,7 @@ def great_hall() -> None:
     hound(V(55, y, IZ1 + 1), "north", "woods")
     # tapestries on the south, north and west walls, between the windows
     designs = [
-        (BANNER, [("border", "yellow"), ("cross", "white"), ("circle", "yellow")]),
+        (BANNER, ARMS_PATTERNS),  # the castle's arms
         (
             BANNER2,
             [
@@ -550,7 +550,7 @@ def armoury() -> None:
     chest(V(72, y, 26), "north", [("iron_spear", 2), ("crossbow", 1), ("arrow", 32)])
     # the gallery between library and armoury: x 63..66, carpet and banners
     for z in range(IZ1 + 1, IZ2, 4):
-        L.set_block(V(66, y + 3, z), f"minecraft:{BANNER}_wall_banner[facing=west]")
+        L.set_block(V(66, y + 3, z), L.wall_banner(BANNER, "west"))
     carpet(63, IZ1, 66, IZ2, F2 + 1, "red")
     # the gallery's portraits (on the library's partition) and pots on plinths
     for z, variant in ((17, "kebab"), (25, "aztec"), (29, "bomb"), (37, "wasteland")):

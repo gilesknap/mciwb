@@ -267,7 +267,7 @@ def great_hall() -> None:
     # thrones on the dais, looking down the hall
     for z in (26, 28):
         L.seat(V(IX1 + 1, y + 1, z), "east")
-        L.set_block(V(IX1, y + 2, z), f"minecraft:{BANNER}_wall_banner[facing=east]")
+        L.set_block(V(IX1, y + 2, z), L.wall_banner(BANNER, "east"))
     L.set_block(V(IX1, y + 3, 27), "minecraft:gold_block")
     # two long tables with benches, and candles; each in two pieces, either
     # side of the aisle the carpet runs down from the door (XG-1..XG+1)
@@ -296,7 +296,7 @@ def great_hall() -> None:
             )
     # banners along the south wall between the windows, and the carpet from the door
     for x in range(IX1 + 2, 67, 6):
-        L.set_block(V(x, y + 4, IZ2), f"minecraft:{BANNER2}_wall_banner[facing=north]")
+        L.set_block(V(x, y + 4, IZ2), L.wall_banner(BANNER2, "north"))
     carpet(XG - 1, 24, XG + 1, IZ2, F1 + 1)
     carpet(IX1 + 5, 26, XG + 1, 28, F1 + 1)  # up to the dais's step at IX1+4
 
@@ -418,7 +418,7 @@ def armoury() -> None:
     L.set_block(V(x1, y, 26), "minecraft:chest[facing=east]")
     # the gallery between library and armoury: x 63..66, with the windows and banners
     for z in range(IZ1 + 1, IZ2, 4):
-        L.set_block(V(66, y + 3, z), f"minecraft:{BANNER}_wall_banner[facing=west]")
+        L.set_block(V(66, y + 3, z), L.wall_banner(BANNER, "west"))
     carpet(63, IZ1, 66, IZ2, F2 + 1, "red")
 
 
@@ -458,7 +458,7 @@ def chambers() -> None:
     L.set_block(V(53, y + 1, 18), "minecraft:white_candle[candles=4,lit=true]")
     L.seat(V(53, y, 19), "north")
     L.set_block(V(50, y, 36), "minecraft:jukebox")
-    L.set_block(V(IX1, y + 3, 27), f"minecraft:{BANNER2}_wall_banner[facing=east]")
+    L.set_block(V(IX1, y + 3, 27), L.wall_banner(BANNER2, "east"))
     # the map room, x 59..66
     carpet(59, IZ1, 66, IZ2, F3 + 1, "green")
     table(V(61, y, 22), V(64, y, 31))
@@ -1348,11 +1348,11 @@ def details_fixtures() -> None:
     """banners, lights, the garden and the signs"""
     # banners along the bailey and upper walls
     for x in range(10, W - 10, 20):
-        L.set_block(V(x, 8, ZS - 3), f"minecraft:{BANNER}_wall_banner[facing=north]")
-        L.set_block(V(x, YU + 8, 3), f"minecraft:{BANNER2}_wall_banner[facing=south]")
+        L.set_block(V(x, 8, ZS - 3), L.wall_banner(BANNER, "north"))
+        L.set_block(V(x, YU + 8, 3), L.wall_banner(BANNER2, "south"))
     for z in range(UD + 10, ZS - 10, 20):
-        L.set_block(V(3, 8, z), f"minecraft:{BANNER}_wall_banner[facing=east]")
-        L.set_block(V(W - 4, 8, z), f"minecraft:{BANNER}_wall_banner[facing=west]")
+        L.set_block(V(3, 8, z), L.wall_banner(BANNER, "east"))
+        L.set_block(V(W - 4, 8, z), L.wall_banner(BANNER, "west"))
     lighting()
     # a garden in the upper ward, south-west of the keep
     for x, z in ((12, 40), (20, 48), (30, 56), (8, 56)):

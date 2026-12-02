@@ -144,8 +144,12 @@ The state of the work on castle2 (gilesknap/mciwb#173, plan in
   - Books back in chests (row `notes`): a book of the trail missing from
     slot 13 of its chest is copied from the chest's master.
   - Emeralds: `people.BUYS` (nine buying trades) and three tools sold
-    for 1 emerald; the purse (row `purse`: tellraw, give, tag, for
-    players in `PURSE_BOX` without `PURSE_TAG`).
+    for 1 emerald; the purse (row `purse`: for players in `PURSE_BOX`
+    without `PURSE_TAG`, the welcome, a green line for the purse, give,
+    a sound, `VISIT_TAG`, `PURSE_TAG`; for those with `PURSE_TAG` and
+    without `VISIT_TAG`, a welcome back and `VISIT_TAG`; `VISIT_TAG`
+    comes off out of the zone's box or in another dimension, so Hal
+    greets once for each visit).
   - Feedback (rows `organ`, `archery`, `lectern`). The commands read
     the redstone and do not drive it: the organ's reset dust and advance
     dust at 15 (a timer for each sign keeps the rest of the pulse, and
@@ -177,6 +181,128 @@ The state of the work on castle2 (gilesknap/mciwb#173, plan in
     build that dies then leaves the site forceloaded: run any stage
     again to unload it). Mercator's summon, with the whole chart in his
     trades, is 1370: the chart's pages must stay short.
+- **Weathering** (branch `examples/castle2-weathering`): `weathering.py`,
+  stage `weathering` (after `protect`) and check `weathering`. The plan
+  is made offline: `dry_world` runs every other stage against the fake
+  client (4 s), `Faces` finds the plain stone bricks, deepslate bricks
+  and stone with open air beside them (under the sky, or one cell in
+  from it: under an eave) and drops those with a fitting beside them,
+  within 3 of a mechanism (`MECHANISM`), in the command bank or inside
+  the bailey (`in_scope`); `make_plan` grows patches over what is left
+  (31120 face blocks) from `random.Random(SEED)`: 643 patches, 3602
+  blocks (11.6%; 18% in the lowest three courses, 23% by the water, 8%
+  mid-wall), 23 glow lichen and 19 moss carpets. `problems` checks a
+  plan offline (tests/test_castle2_example.py runs it). Not used, on
+  purpose: vines (`VineBlock` has a random tick and spreads; glow
+  lichen spreads only with bone meal), cracked deepslate bricks (the
+  prospector's) and cracked deepslate tiles (too like them), stairs or
+  slabs set into a face, hanging roots (they burn, as glow lichen does:
+  no lichen within 6 of fire or lava). To change how it looks, edit the
+  `*_SEED`, `*_SIZE` and `*_SHARE` constants and `_chances`; run
+  `WEATHERING=clear STAGES=weathering` with the OLD code first, since a
+  new plan does not know the old one's cells.
+- **Variety** (same branch, 2026-11-25): house colours, tower variety
+  and heraldry. `house.medieval_house` takes `infill`, `wood`, `door`
+  and `chimney_block` (`house.INFILLS`, `WOODS`, `CHIMNEYS`: full blocks
+  that neither fall nor burn for the plaster); `castle2_layout.LOOKS`
+  assigns them and window boxes (16 of 32) to the houses. castle's
+  `round_tower` gained `canopy`, `hoarding`, `band`, `plinth_block`,
+  `arms` and `pennant` (the cone is now `castle_lib.cone`, the gallery
+  `castle_lib.hoard`), `build_outer.tower` merges
+  `castle_layout.TOWER_STYLE[name]` over its arguments, and every wall
+  banner castle hangs goes through `castle_lib.wall_banner`, which adds
+  `castle_layout.ARMS[colour]`. Both dicts are empty in castle: its
+  default build is unchanged (`record_build.py ../castle` before and
+  after: the commands, in order, and the blocks are identical). castle2
+  fills them (the table in the README). A battlemented tower stays one
+  in `TOWER_LEVELS` (its top is still a walk, 3 high under the canopy),
+  so reach and the stair checks are as they were; a canopy that flies a
+  banner is added to `ROOFED_TOWERS` at y_top + 2, so castle's banner
+  check reads it. The keep's lantern tower is 6 taller
+  (`LANTERN_RISE`): only its `TOWER_LEVELS` top and its `ROOFED_TOWERS`
+  entry change, its floor, door and ladder do not. `heraldry.py` has
+  what is not a tower's: the keep's two banners, the guilds', the middle
+  gate's hip roofs, and the `heraldry` check. Wall banners hang on a
+  stone brick wall post (the masts, the market cross's arms, the
+  guilds' posts): they stay (read back by the check). Weathering: a
+  hoarding's 3 blocks of overhang would hide the whole shaft under it
+  from the sky, so `Faces` counts a hoarding as open air; the new roof
+  blocks are in `INERT`. The plan is now 3491 of 30281 faces. A tower
+  whose style changes leaves its old top standing where the new one
+  does not cover it (round_tower clears only 5 above its top floor):
+  rebuild from `earthworks`, as was done here.
+- **Dressing** (same branch, 2026-11-25): `dressing.py`, stage `dressing`
+  (after `play`, before `protect`: it adds no command block, and the
+  weathering, which comes last, plans from a dry build that includes it)
+  and check `dressing`. `Scene` is a dry build of every stage before it
+  (with castle's lantern posts, which `fake_client` leaves out: its block
+  test says "air" to everything; `dressing.dry_world` stands them from
+  the fake's own blocks, and the 54 it finds are exactly the world's),
+  read through `weathering.Faces`. `Dresser.make` plans, each part from
+  its own `random.Random(SEED:part)`: braziers, door lights, torches,
+  candles, trees, the herb garden, hedges and beds, ground, moat, ditch,
+  then castle's posts, then `light_report`. The plan at the default
+  site: 1824 swapped blocks, 3387 added; lights: 28 hanging lanterns by
+  doors, 7 on chains under upper jetties, 29 torches, 10 braziers and 3
+  soul braziers, 10 candles, a jetty lantern, and of castle's 54 posts
+  11 left alone (in the pens or beside a machine), 6 that could not
+  move, 1 taken away, 36 moved and reshaped (plain post, crook, stone
+  post, low post), and 3 low lights added where a tree's trunk shaded a
+  cell; 37 trees (10
+  apple, 7 pear, 3 cherry, 8 birch, 4 oak, 5 spruce); 205 plants, 70
+  hedge blocks; 38 lane patches, 45 trodden patches, 30 stepping stones,
+  96 kerb stones, 13 patches in the square; in the moat 54 bed patches,
+  178 seagrass, 56 lily pads, 15 reed beds, 30 bank patches, 3 sunken
+  timbers, the jetty and boat, the grille, 7 cod and 5 salmon; in the
+  ditch 34 patches, 93 brambles, 26 dead bushes and ferns, 18 stakes, 8
+  rubble, a puddle of 9.
+  - **Light.** `Light` floods block light from every source over the
+    blocks (each step 1 less; stairs and slabs taken as solid, so it
+    reads a little low). Of 28321 cells that can be walked on out of
+    doors inside the walls, 2807 were at light 0 before (the middle of
+    every square of castle's 16-block grid: a lantern 3 up lights the
+    ground 11 blocks off, counted along the axes) and 1904 are after;
+    under light 4: 8419 before, 6041 after; the mean 5.9 before, 6.7
+    after. No cell lit before is under `DARK` (2) after; where a post
+    was moved, none under `SAFE` (4) that had it. So the darkest cell
+    is 0 before and after: the dressing does not cure castle's dark
+    spots, it only leaves none new. Thinning found one post to spare.
+  - **The excluded volume.** Everything keeps out of `Faces.excluded`
+    (3 round every `MECHANISM` block, hanging entity and piston line,
+    and the bank), except the parts on the house fronts (`SOFT_PARTS`:
+    door lights, candles, beds, trodden earth, stepping stones, the
+    buildings' torches): every house has chests, barrels or shelves
+    within 3 of its door, so there the rule is `Scene.soft`: 3 round
+    every machine part, but only "not beside" for plain storage
+    (`STORAGE`: chest, barrel, shelf). `problems` checks both.
+  - **Plants.** A rig of each in the forceloaded chunk's air, ticked
+    40000 times (`tick sprint`), then counted: the flowers, ferns, bush,
+    short grass, dead bush, berry bushes, leaves, lily pads, seagrass
+    and a 3-high sugar cane were as planted; a campfire and candles set
+    nothing alight (planks, wool, leaves, hay beside them). Found on the
+    way: mud is 14/16 high, so seagrass will not root on it (none is
+    planned there) and it is in no ward's ground; a lantern does not
+    hang under an upside-down stair (a jetty's joists), it does under
+    the log between them; a kelp stalk placed block by block turns its
+    lower blocks into heads of any age (they grow): no kelp.
+  - **Cold.** Water freezes where block light is under 10, and ice
+    melts only above 11. Sugar cane needs water beside its foot, so
+    reeds stand only on shoals beside a bank lantern, where the model
+    gives 10+ (`problems`: "reeds in the dark"). In the first build one
+    shoal's top cell had frozen before castle's `details` stood the
+    lantern: the stage now also places into ice what it planned for
+    water, and thaws the cells beside the reeds. Lily pads stay on
+    ice. The fish live under it and are seen only where the water is
+    open. The puddle in the ditch freezes (the check takes ice). Snow
+    cannot settle on a cell the stage filled; on swapped ground it lies
+    as on any block.
+  - Left out: kelp (above); a boat entity (it could be rowed away and
+    the build counts what it summons: the boat is blocks); desire paths
+    of `dirt_path` over the lawns (it is 1/16 lower: nothing is
+    lowered); candles inside windows (nothing stands at sill height
+    inside but barrels and seats: they are on sills outside); braziers
+    on the six timber-roofed towers and inside the gate (the notice
+    board, the crier and the portcullis's works take the room).
 - **Docs**: README.md; `guide2.py` (castle's guide for castle2, plus the
   village, shops and keepers, pens and people); castle2's teleports are
   added to castle's `TELEPORTS` (checked by castle's verify, listed in the
@@ -219,6 +345,40 @@ and the bailey, and castle's checks that wanted air at a visitor's feet
 (the wall stairs' walks, a teleport) failed; they and castle2's `free`
 now take snow at the feet (`verify_castle.feet_free`).
 
+The weathering pass (2026-11-25): stage `weathering` run in place (5 s on
+the server's own host, 4 of them the dry run; 2300 commands), then the
+full verify: **303/303 passed** (the 300, and weathering's three).
+Nobody has looked at it in the game: it was judged from `mciwb render`
+pictures, which draw mossy and cracked bricks in nearly the colour of
+plain ones.
+
+The variety pass (2026-11-25): the old weathering plan taken off with
+the old code (`WEATHERING=clear`; a full build does not rebuild the
+banks, so the old plan's patches on them would have stayed), a full
+build (72 s), and the full verify: **306/306 passed** (the 303, and
+heraldry's three). `house_rig.py` built its 13 variants in the air and
+read them back. The weathering check found one sampled cell of a bank
+that is earth in this world (18 of the plan's 3491 cells are: the real
+ground stands higher there than the dry build's; the old plan had such
+cells too, its sample missed them): it now counts those apart. Judged
+from `mciwb render` pictures only, which draw a patterned banner as a
+block of its field's colour: nobody has seen the arms in the game.
+
+The dressing pass (2026-11-25): the weathering taken off with the old
+code, a full build with the `dressing` stage (83 s; the stage 11 s),
+then, after the plan changed (the bridge's braziers), both stages
+cleared with the code that placed them and built again. All 5215 planned
+cells were compared with the world's region files: none differs. Full
+verify: **314/314 passed** (the 306, the weathering's and heraldry's
+included, and dressing's six). The full run before it gave 313/314: one
+cod of 7 was outside the moat's box when counted; a minute later all 12
+fish were in the moat, and the count is now read again before it fails
+(not explained). Judged from `mciwb render` pictures only: trees,
+hedges, the orchard, ground patches, the jetty and the ditch's brambles
+show; lanterns, torches, candles, flowers and lily pads are a pixel or
+nothing, and fire, light and fish are not drawn at all. Nobody has seen
+it in the game, by day or by night.
+
 ### What adventure mode allows: not yet tried by a player
 
 Nobody was online, and RCON cannot act as a player, so **none of these
@@ -243,7 +403,7 @@ The play stage adds these, none tried by a player either:
 | Action | Tried | What is known |
 | --- | --- | --- |
 | Break a weak wall with the prospector's pick, in adventure mode | no | the pick's `can_break` names cracked deepslate bricks and nothing else (read back from the reliquary); the four walls are that block (read back). Also try it on another block: it must not break |
-| Get the purse at the gate | no | the selector was tried on an armour stand (in the box and untagged: taken; tagged: not; outside: not). `give` and `tellraw` take players only |
+| Get the purse at the gate, and a welcome back on a later visit | no | the selectors were tried on an armour stand (in the box and untagged: a newcomer, once; with the purse's tag: a welcome back once for each visit; the visit's tag comes off out of the zone's box; outside the gate's box: neither). `give`, `tellraw` and the sound take players only |
 | Turn the Book of Hours to page 13 and wait | no | verify sets the lectern `powered` by command, as the game does for two ticks on a page turn (`LecternBlock.signalPageChange`), and the door then waits 4 seconds and opens. That a hand-turned page powers it was not seen |
 | Hear the organ's sour note and chime, see the smoke and sparks | no | their timers start for the right keys (read back); `playsound` and `particle` do nothing without a player |
 | Sell wool, eggs, milk, fish to the keepers | no | the trades are in the villagers' offers (read back). That a static (`NoAI`) villager trades was not tried here |

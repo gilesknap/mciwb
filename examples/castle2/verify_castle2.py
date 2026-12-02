@@ -79,7 +79,7 @@ on castle2's layout, then castle2's own:
 
 ``CHECKS=seats,pens`` runs only some of them (strays, castle, seats,
 signs, rooms, houses, pens, people, roam, gate, reach, bailey_machines,
-machines, clues, play, protect).
+machines, clues, play, protect, dressing, weathering, heraldry).
 Refuses to run while a player is within 200 blocks of the site, unless
 FORCE=1. Exits non-zero if any check fails.
 """
@@ -783,6 +783,30 @@ def play_check() -> None:
     play.checks(check, lambda: build_outer.forceload(True), weak)
 
 
+def weathering_check() -> None:
+    """the weathering stage (weathering.py): a sample of its patches read
+    back, its plants, and the prospector's block nowhere but in the caches"""
+    import weathering
+
+    weathering.checks(check)
+
+
+def dressing_check() -> None:
+    """the dressing stage (dressing.py): samples of its ground and its
+    added blocks, every light, the fish in the moat, castle's posts gone"""
+    import dressing
+
+    dressing.checks(check)
+
+
+def heraldry_check() -> None:
+    """the castle's arms, the towers' pennants, the guilds' banners and the
+    middle gate's roofs, read back (heraldry.py)"""
+    import heraldry
+
+    heraldry.checks(check)
+
+
 # the groups of checks, in order (CHECKS=... picks some)
 def bailey_machines_check() -> None:
     """the bailey's machines (machines_bailey), each worked in place and
@@ -813,6 +837,9 @@ GROUPS = {
     "clues": clues_check,
     "play": play_check,
     "protect": protect_check,
+    "dressing": dressing_check,
+    "weathering": weathering_check,
+    "heraldry": heraldry_check,
 }
 
 

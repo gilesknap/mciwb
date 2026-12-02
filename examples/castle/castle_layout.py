@@ -449,6 +449,17 @@ TOWER_LEVELS: dict[str, tuple[int, list[int], int, bool, bool]] = {
     ),
 }  # fmt: skip
 
+# how each round tower differs from the plain one, by name: keyword
+# arguments for castle_lib.round_tower (roof, canopy, hoarding, band,
+# plinth_block, pennant ...), over what the build stages pass. None here:
+# a layout built on this one (castle2) fills it in
+TOWER_STYLE: dict[str, dict] = {}
+# the castle's arms: a banner colour -> the NBT of every banner of that
+# colour that the castle flies or hangs (its patterns), e.g.
+# {"red": '{patterns:[{color:"yellow",pattern:"minecraft:rhombus"}]}'}.
+# None here: plain banners
+ARMS: dict[str, str] = {}
+
 # every round tower standing on a ward's ground, for `layout_problems`
 ROUND_TOWERS = {
     **BAILEY_TOWERS,

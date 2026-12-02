@@ -27,7 +27,14 @@ behind weak walls, the main vault's lesser hoard; rebuild it after
 ``vault``, ``gatehouse``, ``dungeons`` or ``bailey_machines``),
 and last ``protect`` (protect.py: the command bank with every hidden
 command block, the adventure zone's, the books' and play's; the engine's
-locks; rebuild it after ``machines``, ``clues``, ``play`` or ``alchemist``). The stages, the site's forceload,
+locks; rebuild it after ``machines``, ``clues``, ``play`` or ``alchemist``),
+with ``dressing`` before it (dressing.py: lights of several kinds for castle's
+grid of lantern posts, trees, beds, worn ground, the moat's and the ditch's
+life; rebuild it after ``earthworks``, ``bailey_buildings``, ``village``,
+``pens`` or ``details``),
+and after it ``weathering`` (weathering.py: patches of moss, cracks and old
+repairs on the big stone faces; any stage that builds walls again leaves
+them plain, so run it again after any other stage). The stages, the site's forceload,
 the player check and the entity checks are castle's (see its README),
 except that the command bank's chunk stays forceloaded once ``protect`` has
 built it. The defaults (site, name, banner) are in castle2_layout.DEFAULTS;
@@ -47,6 +54,8 @@ import build_inner  # noqa: E402
 import build_outer  # noqa: E402
 import castle_lib as L  # noqa: E402
 import clues  # noqa: E402
+import dressing  # noqa: E402
+import heraldry  # noqa: E402
 import machines_bailey  # noqa: E402
 import machines_upper  # noqa: E402
 import main_gate  # noqa: E402
@@ -56,6 +65,7 @@ import play  # noqa: E402
 import protect  # noqa: E402
 import rooms  # noqa: E402
 import village  # noqa: E402
+import weathering  # noqa: E402
 from fake_client import summon_counts  # noqa: E402
 
 from mciwb.imports import Vec3  # noqa: E402
@@ -120,7 +130,22 @@ def gatehouse() -> dict:
     return g
 
 
+def keep() -> None:
+    """the keep (castle's), the castle's arms either side of its door"""
+    build_outer.keep_shell()
+    heraldry.keep_arms()
+
+
+def stair() -> dict:
+    """the grand stair and the middle gate (castle's), its towers roofed"""
+    g = build_outer.grand_stair()
+    heraldry.gate_roofs()
+    return g
+
+
 build_castle.STAGES["gatehouse"] = gatehouse
+build_castle.STAGES["keep"] = keep
+build_castle.STAGES["stair"] = stair
 build_castle.STAGES["interiors"] = interiors
 build_castle.STAGES["chapel"] = chapel
 build_castle.STAGES["bailey_buildings"] = bailey_buildings
@@ -147,6 +172,16 @@ _insert_after("clues", "play", play.play)
 # lecterns and castle's engine, and places the command bank, play's rows
 # included
 _insert_after("play", "protect", protect.protect)
+# the dressing stage (dressing.py), before the bank is placed and the walls
+# are weathered: lights of several kinds in place of castle's grid of
+# lantern posts, trees, beds, worn ground, the moat's and the ditch's life.
+# It plans from a dry run of the stages above; the weathering plans from a
+# dry run that includes it, so its patches keep clear of the dressing
+_insert_after("play", "dressing", dressing.dressing)
+# the weathering stage (weathering.py), over the finished masonry: patches
+# of moss, cracks and repairs on the big stone faces, planned from a dry
+# run of all the stages above, so it keeps clear of everything they build
+_insert_after("protect", "weathering", weathering.weathering)
 
 # castle unloads the whole site when a build or a verify ends: the command
 # bank's chunk must stay loaded (its command blocks run the adventure zone

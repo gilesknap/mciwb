@@ -10,6 +10,7 @@ from collections.abc import Callable, Iterable
 
 import castle_lib as L
 from castle_layout import (
+    ARMS,
     BAILEY_TOWERS,
     BANNER,
     BANNER2,
@@ -33,6 +34,7 @@ from castle_layout import (
     SPAWN,
     TOWER_DOORS,
     TOWER_LEVELS,
+    TOWER_STYLE,
     UD,
     UPPER_TOWERS,
     WALL_H,
@@ -83,6 +85,8 @@ def tower(name: str, **kwargs) -> None:
     levels of TOWER_LEVELS (local)"""
     cx, cz, r, wall, doors = TOWER_DOORS[name]
     y_bottom, floors, y_top, roofed, stair = TOWER_LEVELS[name]
+    kwargs = {**kwargs, **TOWER_STYLE.get(name, {})}
+    kwargs.setdefault("arms", ARMS.get(kwargs.get("banner") or "", ""))
     if (kwargs.get("roof") is not None) != roofed:
         raise ValueError(f"{name}: TOWER_LEVELS says roofed={roofed}")
     L.round_tower(
@@ -371,7 +375,7 @@ def gatehouse() -> dict:
         tower(name, banner=BANNER)
     # a lamp and banners over the arch (clear of the drawbridge chains at XG +- 4)
     for x in (XG - GATE_BANNER_DX, XG + GATE_BANNER_DX):
-        L.set_block(V(x, 5, z2 + 1), f"minecraft:{BANNER}_wall_banner[facing=south]")
+        L.set_block(V(x, 5, z2 + 1), L.wall_banner(BANNER, "south"))
     L.set_block(V(XG, 6, z2 + 1), f"{L.LANTERN}[hanging=true]")
     L.set_block(V(XG, 7, z2 + 1), L.CHAIN)
     L.set_block(V(XG, 8, z2 + 1), L.CHAIN)
@@ -605,7 +609,7 @@ def grand_stair() -> dict:
         )
         L.set_block(
             V(x1 + 2, YU + WALL_H + 7, UD + 2),
-            f"minecraft:{BANNER2}_wall_banner[facing=south]",
+            L.wall_banner(BANNER2, "south"),
         )
     # the gate passage through the south wall and its portcullis
     L.fill(V(GATE_X1, YU, UD - 4), V(GATE_X2, YU + 1, UD), L.AIR)

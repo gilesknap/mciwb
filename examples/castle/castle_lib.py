@@ -13,7 +13,7 @@ import random
 import re
 from collections.abc import Iterable
 
-from castle_layout import TAG, seat_facing
+from castle_layout import ARMS, TAG, seat_facing
 from mcipc.rcon.enumerations import FillMode
 
 from mciwb.builders.paths import stairway, trace_path
@@ -95,6 +95,12 @@ def set_block(pos: Vec3, block: str) -> None:
 
 def cmd(command: str) -> str:
     return get_client().run(command)
+
+
+def wall_banner(colour: str, facing: str) -> str:
+    """a wall banner's block state, with the arms the layout gives banners
+    of that colour (castle_layout.ARMS; none: a plain banner)"""
+    return f"minecraft:{colour}_wall_banner[facing={facing}]{ARMS.get(colour, '')}"
 
 
 def snbt_string(text: str) -> str:
@@ -626,6 +632,12 @@ def round_tower(
     roof: str | None = None,
     banner: str | None = None,
     plinth: bool = True,
+    plinth_block: str = DARK_BRICK,
+    band: str | None = None,
+    canopy: str | None = None,
+    hoarding: str | None = None,
+    arms: str = "",
+    pennant: int = 1,
 ) -> None:
     """
     A hollow round tower. ``y_top`` is the top floor's standing level: the
@@ -642,14 +654,31 @@ def round_tower(
     :param banner: a banner block to fly from the top
     :param plinth: a splayed plinth round the foot (not for a tower standing
         on a roof, where it would be a kerb in front of the door)
+    :param plinth_block: the plinth's block
+    :param band: a block for a string course round the wall, two below the
+        top floor's level (under the parapet or the eaves)
+    :param canopy: for a tower with battlements, a block for a stepped
+        conical roof standing on its merlons: the top stays a walk, 3 high
+        under the roof, the crenels its windows; the banner flies from the
+        roof's top as a roofed tower's does (`cone_banner`, from y_top + 2)
+    :param hoarding: for a tower with battlements, a wood ("spruce",
+        "dark_oak" ...) for a timber gallery hung outside the parapet: a
+        plank walk on struts with a boarded front, 2 beyond the wall
+    :param arms: NBT for the banner (its patterns)
+    :param pennant: how many banners a roof flies, one over the other from
+        a mast on its top: 2 or 3 make a long pennant
     """
     floors = sorted(floors)
     doors = list(doors)
+    if roof is not None and (canopy or hoarding):
+        raise ValueError("a canopy or a hoarding is for a tower with battlements")
     outer = disc(cx, cz, r)
     inner = disc(cx, cz, r - wall)
     fill_cells(outer, y_bottom, y_top - 1, block)
+    if band:
+        fill_cells(ring(cx, cz, r, 1), y_top - 2, y_top - 2, band)
     if plinth:
-        fill_cells(disc(cx, cz, r + 1) - outer, y_bottom, y_bottom + 1, DARK_BRICK)
+        fill_cells(disc(cx, cz, r + 1) - outer, y_bottom, y_bottom + 1, plinth_block)
     # the cells each floor's doorways run through: no lantern goes there
     in_doorway: dict[int, Cells] = {}
     for dy, direction, offset in doors:
@@ -724,40 +753,107 @@ def round_tower(
         fill_cells(ring(cx, cz, r, 1), y_top, y_top, block)
         merlons(perimeter_order(ring(cx, cz, r, 1)), y_top + 1, block)
         set_block(Vec3(cx + 1, y_top, cz), f"{LANTERN}[hanging=false]")
-        if banner:
-            set_block(Vec3(cx, y_top, cz), f"minecraft:{banner}_banner[rotation=0]")
+        if banner and not canopy:
+            set_block(
+                Vec3(cx, y_top, cz), f"minecraft:{banner}_banner[rotation=0]{arms}"
+            )
         if up is not None and up["rail"]:
             # a rail round the opening over the stair, open at its top step
             fill_cells(up["rail"], y_top, y_top, BRICK_WALL)
-    else:
-        fill_cells(ring(cx, cz, r + 1, 1), y_top, y_top, roof)  # eaves
-        level = y_top
-        rr = r
-        steps = []
-        while rr >= 0:
-            fill_cells(disc(cx, cz, rr), level, level + 1, roof)
-            steps.append((level, rr))
-            level += 2
-            rr -= 1
-        set_block(Vec3(cx, level, cz), "minecraft:lightning_rod")
-        # lanterns standing on the eaves (one block high) and on every other
-        # step (two high), at the compass points: the steps are ledges a mob
-        # could spawn on in the dark. Not the top step: the rod is there.
-        ledges = [(y_top + 1, r + 1)] + [
-            (lv + 2, rr) for lv, rr in steps[1::2] if rr > 0
-        ]
-        flag = cone_banner(cx, cz, r, y_top) if banner else None
-        for stand, step_r in ledges:
-            for dx, dz in ((step_r, 0), (-step_r, 0), (0, step_r), (0, -step_r)):
-                q = Vec3(cx + dx, stand, cz + dz)
-                if flag is not None and q == flag - Vec3(0, 1, 0):
-                    continue  # the banner's cloth hangs here; the others light it
-                set_block(q, f"{LANTERN}[hanging=false]")
-        if banner:
-            set_block(
-                cone_banner(cx, cz, r, y_top),
-                f"minecraft:{banner}_wall_banner[facing=east]",
+        if hoarding:
+            hoard(cx, cz, r, y_top, hoarding, roofed=canopy is None)
+        if canopy:
+            cone(
+                cx,
+                cz,
+                r,
+                y_top + 2,
+                canopy,
+                banner,
+                arms=arms,
+                pennant=pennant,
+                hollow=True,
+                eaves=3 if hoarding else 1,
             )
+    else:
+        cone(cx, cz, r, y_top, roof, banner, arms=arms, pennant=pennant)
+
+
+def cone(
+    cx: int,
+    cz: int,
+    r: int,
+    y: int,
+    roof: str,
+    banner: str | None = None,
+    *,
+    arms: str = "",
+    pennant: int = 1,
+    hollow: bool = False,
+    eaves: int = 1,
+) -> None:
+    """
+    A stepped conical roof on a round tower of radius r, its eaves at y:
+    steps two blocks high, each one narrower, a lightning rod on top and
+    lanterns on the ledges. ``hollow`` leaves the lowest level open inside
+    its rim (a roof over a walk); ``eaves`` is how far the eaves overhang.
+    The banner hangs at `cone_banner`; with ``pennant`` n, n - 1 more hang
+    over it from a mast under the rod.
+    """
+    fill_cells(ring(cx, cz, r + eaves, eaves), y, y, roof)  # eaves
+    level = y
+    rr = r
+    steps = []
+    while rr >= 0:
+        if hollow and level == y:
+            fill_cells(ring(cx, cz, rr, 1), level, level, roof)
+            fill_cells(disc(cx, cz, rr), level + 1, level + 1, roof)
+        else:
+            fill_cells(disc(cx, cz, rr), level, level + 1, roof)
+        steps.append((level, rr))
+        level += 2
+        rr -= 1
+    mast = 2 * (pennant - 1) if banner else 0
+    if mast:
+        fill(Vec3(cx, level, cz), Vec3(cx, level + mast - 1, cz), BRICK_WALL)
+    set_block(Vec3(cx, level + mast, cz), "minecraft:lightning_rod")
+    # lanterns standing on the eaves (one block high) and on every other
+    # step (two high), at the compass points: the steps are ledges a mob
+    # could spawn on in the dark. Not the top step: the rod is there.
+    ledges = [(y + 1, r + 1)] + [(lv + 2, rr) for lv, rr in steps[1::2] if rr > 0]
+    flag = cone_banner(cx, cz, r, y) if banner else None
+    for stand, step_r in ledges:
+        for dx, dz in ((step_r, 0), (-step_r, 0), (0, step_r), (0, -step_r)):
+            q = Vec3(cx + dx, stand, cz + dz)
+            if flag is not None and q == flag - Vec3(0, 1, 0):
+                continue  # the banner's cloth hangs here; the others light it
+            set_block(q, f"{LANTERN}[hanging=false]")
+    if flag is not None:
+        for k in range(pennant):
+            set_block(
+                flag + Vec3(0, 2 * k, 0),
+                f"minecraft:{banner}_wall_banner[facing=east]{arms}",
+            )
+
+
+def hoard(cx: int, cz: int, r: int, y_top: int, wood: str, roofed: bool = True) -> None:
+    """
+    A hoarding round the top of a tower with battlements (top floor at
+    y_top): a plank walk outside the parapet on struts, a boarded front
+    with openings, and (``roofed``) a roof of slabs over it. Nothing joins
+    it to the tower's top: it is for show.
+    """
+    planks = f"minecraft:{wood}_planks"
+    walk = ring(cx, cz, r + 1, 1)
+    front = ring(cx, cz, r + 2, 1)
+    merlons(perimeter_order(walk), y_top - 2, f"minecraft:{wood}_fence")
+    fill_cells(walk | front, y_top - 1, y_top - 1, planks)
+    fill_cells(front, y_top, y_top, planks)
+    merlons(perimeter_order(front), y_top + 1, planks)
+    if roofed:
+        fill_cells(
+            walk | front, y_top + 2, y_top + 2, f"minecraft:{wood}_slab[type=bottom]"
+        )
 
 
 # ---------------------------------------------------------------- mechanisms

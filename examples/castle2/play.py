@@ -29,7 +29,9 @@ fail, and so stay silent, while there is nothing to do:
 - ``notes``: a trail's book missing from its chest's middle slot is copied
   back from the chest's master copy in the bank;
 - ``purse``: a player who comes in at the gate for the first time is given
-  `PURSE` emeralds, a word from the crier and the tag `PURSE_TAG`;
+  a welcome from the crier, `PURSE` emeralds (a line of their own, with a
+  sound) and the tag `PURSE_TAG`; after that a shorter welcome back, once
+  for each visit (the tag `VISIT_TAG`, lost on leaving the zone);
 - ``organ``: a key that does not move the tune on gives a sour low note
   and smoke, a key in its turn a chime and green sparks;
 - ``archery``: three lamps on the butt for a hit, a hit in the inner half
@@ -477,23 +479,65 @@ def purse_selector(pos=V) -> str:
     return f"{box(*purse_box(pos))},tag=!{C.PURSE_TAG}"
 
 
+def return_selector(pos=V) -> str:
+    """the players due a welcome back: in the gate's box, who have had the
+    purse and have not been greeted on this visit"""
+    return f"{box(*purse_box(pos))},tag={C.PURSE_TAG},tag=!{C.VISIT_TAG}"
+
+
 CRIER_SAYS = (
-    f"Welcome to Castle {C.NAME}! Here is a purse of {C.PURSE} emeralds. "
-    "Nothing here can be broken: pull, press, ring and read. For secrets, "
-    "begin at the tavern west of the market square, and buy Mercator's chart."
+    f"Welcome to Castle {C.NAME}! Nothing here can be broken: pull, press, "
+    "ring and read. For secrets, begin at the tavern west of the market "
+    "square, and buy Mercator's chart."
 )
+PURSE_SAYS = (
+    f"Hal the Crier hands you a purse: {C.PURSE} emeralds. "
+    "Spend them in the shops (the chart costs 2)."
+)
+RETURN_SAYS = (
+    f"Welcome back to Castle {C.NAME}! The shops pay emeralds for wool, eggs, "
+    "milk and fish."
+)
+PURSE_SOUND = "minecraft:entity.experience_orb.pickup"
+
+
+def crier_line(says: str) -> str:
+    return (
+        f'[{{text:"Hal the Crier: ",color:"gold"}},'
+        f'{{text:{L.snbt_string(says)},color:"white"}}]'
+    )
+
+
+def visit_end_commands(who: str = "@a") -> list[str]:
+    """a visit ends when its player is no longer in the zone's box, or is
+    in another dimension (as protect.zone_commands lets its players go)"""
+    tagged = (
+        f"{who[:-1]},tag={C.VISIT_TAG}]" if "[" in who else f"{who}[tag={C.VISIT_TAG}]"
+    )
+    return [
+        f"execute as {tagged} unless entity @s[{C.zone_selector()}]"
+        f" run tag @s remove {C.VISIT_TAG}",
+        f"execute as {tagged} at @s unless dimension {C.DIMENSION}"
+        f" run tag @s remove {C.VISIT_TAG}",
+    ]
 
 
 def purse_commands(pos=V) -> list[str]:
-    sel = f"@a[{purse_selector(pos)}]"
-    said = (
-        f'[{{text:"Hal the Crier: ",color:"gold"}},'
-        f'{{text:{L.snbt_string(CRIER_SAYS)},color:"white"}}]'
-    )
+    """the crier's row: a newcomer's welcome and purse (once for each
+    player), a welcome back (once for each visit), and the visit's end"""
+    new = f"@a[{purse_selector(pos)}]"
+    back = f"@a[{return_selector(pos)}]"
     return [
-        f"tellraw {sel} {said}",
-        f"give {sel} minecraft:emerald {C.PURSE}",
-        f"tag {sel} add {C.PURSE_TAG}",  # last: it ends what the others match
+        f"tellraw {new} {crier_line(CRIER_SAYS)}",
+        f'tellraw {new} {{text:{L.snbt_string(PURSE_SAYS)},color:"green"}}',
+        f"give {new} minecraft:emerald {C.PURSE}",
+        f"execute as {new} at @s run playsound {PURSE_SOUND} player @s",
+        # (a newcomer is on a visit too: no welcome back in the same tick)
+        f"tag {new} add {C.VISIT_TAG}",
+        f"tag {new} add {C.PURSE_TAG}",  # last: it ends what the others match
+        f"tellraw {back} {crier_line(RETURN_SAYS)}",
+        f"tag {back} add {C.VISIT_TAG}",  # last, likewise
+        *visit_end_commands(),
     ]
 
 
@@ -954,35 +998,58 @@ def check_trades(check) -> None:
 
 
 def check_purse(check) -> None:
-    """the purse's selector, tried on an armour stand (the commands take
-    players only): in the gate's box and untagged it matches, tagged it
-    does not, and outside the box it does not"""
+    """the crier's selectors, tried on an armour stand (the commands take
+    players only): in the gate's box and untagged it is a newcomer, once;
+    with the purse's tag it is welcomed back once for each visit; a visit
+    ends out of the zone's box (above it: the chunk stays loaded)"""
     a, b = purse_box()
     x, y, z = C.CRIER
     inside = V(x + 2, y, z) + Vec3(0.5, 0, 0.5)
     outside = Vec3(inside.x, inside.y, a.z - 6)
+    above = Vec3(inside.x, 400, inside.z)
     stand = "type=minecraft:armor_stand,tag=castle_verify_purse"
-    sel = f"{stand},{purse_selector()}"
+    new = f"{stand},{purse_selector()}"
+    back = f"{stand},{return_selector()}"
+    visiting = f"{stand},tag={C.VISIT_TAG}"
+    ends = visit_end_commands(f"@e[{stand}]")
     try:
         L.cmd(
             f"summon minecraft:armor_stand {xyz(inside)} "
             '{Tags:["castle_verify","castle_verify_purse"],Marker:1b,Invisible:1b}'
         )
-        first = count(sel)
-        L.cmd(f"tag @e[{sel}] add {C.PURSE_TAG}")
-        again = count(sel)
+        first = (count(new), count(back))
+        # (the row's tags, in its order)
+        L.cmd(f"tag @e[{new}] add {C.VISIT_TAG}")
+        L.cmd(f"tag @e[{new}] add {C.PURSE_TAG}")
+        after = (count(new), count(back))
+        for command in ends:
+            L.cmd(command)
+        stays = count(visiting)
+        L.cmd(f"tp @e[{stand}] {xyz(above)}")
+        for command in ends:
+            L.cmd(command)
+        left = count(visiting)
+        L.cmd(f"tp @e[{stand}] {xyz(inside)}")
+        returns = (count(new), count(back))
+        L.cmd(f"tag @e[{back}] add {C.VISIT_TAG}")
+        greeted = (count(new), count(back))
         L.cmd(f"tag @e[{stand}] remove {C.PURSE_TAG}")
+        L.cmd(f"tag @e[{stand}] remove {C.VISIT_TAG}")
         L.cmd(f"tp @e[{stand}] {xyz(outside)}")
-        away = count(sel)
+        away = (count(new), count(back))
     finally:
         L.cmd(f"kill @e[{stand}]")
     check(
-        f"purse: the selector takes a newcomer at the gate once (untagged in"
-        f" the box {first}, tagged {again}, untagged outside it {away}); the"
-        f" tag is {C.PURSE_TAG}",
-        (first, again, away) == (1, 0, 0),
+        f"purse: the selectors (newcomer, welcome back) take a newcomer at the"
+        f" gate once {first}, then neither {after}; the visit lasts in the"
+        f" zone ({stays}) and ends out of it ({left}); back at the gate it is"
+        f" a welcome back {returns}, once {greeted}; untagged outside the"
+        f" gate's box neither {away}; the tags are {C.PURSE_TAG} and"
+        f" {C.VISIT_TAG}",
+        (first, after, stays, left, returns, greeted, away)
+        == ((1, 0), (0, 0), 1, 0, (0, 1), (0, 0), (0, 0)),
     )
-    print("INFO purse: the gift itself needs a player: not tested")
+    print("INFO purse: the gift, the sound and what Hal says need a player: not tested")
 
 
 def check_organ(check) -> None:
