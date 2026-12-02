@@ -39,8 +39,8 @@ class Monitor:
     - a timeout of the connection is logged as a warning
     - anything else is logged as an error with its traceback
 
-    Only a lost connection to the server (a :exc:`BrokenPipeError`) stops
-    the monitor.
+    Only a lost connection to the server (a :exc:`ConnectionError`, such as
+    a :exc:`BrokenPipeError`) stops the monitor.
 
     The threads are daemon threads, so they do not keep a script running:
     a script that only starts monitors exits at once, and must wait for as
@@ -158,7 +158,7 @@ class Monitor:
                 for func, params in list(self.pollers):
                     func(*params)
                 sleep(self.poll_rate)
-            except BrokenPipeError:
+            except ConnectionError:
                 log.error(
                     f"Connection to Minecraft Server lost, "
                     f"polling terminated in {get_thread_name()}"
