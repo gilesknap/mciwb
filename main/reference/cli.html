@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Command line &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
+    <title>Command line &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=7f755af7"></script>
+    <script src="../_static/documentation_options.js?v=c400f38d"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="api/commands.html">Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/checks.html">Checks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/fake.html">Fake client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="api/lock.html">Lock file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/interactive.html">Interactive</a></li>
 <li class="toctree-l2"><a class="reference internal" href="api/cuboids.html">Cuboids (frozen)</a></li>
@@ -513,12 +514,18 @@
   <section id="command-line">
 <h1>Command line<a class="headerlink" href="#command-line" title="Link to this heading">#</a></h1>
 <p>The <code class="docutils literal notranslate"><span class="pre">mciwb</span></code> command starts and stops a Minecraft server, runs build scripts
-against it, backs up and restores its world, snapshots a region and puts it
-back, and renders regions of it to images. This page is generated from the command’s own help, the same text
+against it, sends it console commands, backs up and restores its world,
+snapshots a region and puts it back, and renders regions of it to images.
+This page is generated from the command’s own help, the same text
 that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">--help</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">COMMAND</span> <span class="pre">--help</span></code> print.</p>
 <p>Every command that talks to the server takes the RCON password from
 <code class="docutils literal notranslate"><span class="pre">--password</span></code>, else <code class="docutils literal notranslate"><span class="pre">--password-file</span></code>, else the <code class="docutils literal notranslate"><span class="pre">MCIWB_PASSWORD</span></code> environment
 variable, else the default (<code class="docutils literal notranslate"><span class="pre">default_pass</span></code>).</p>
+<p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code> take a lock file from <code class="docutils literal notranslate"><span class="pre">--lock</span></code>, else the
+<code class="docutils literal notranslate"><span class="pre">MCIWB_LOCK</span></code> environment variable. With one, the command waits for any
+other command that holds the same file, so that one run at a time changes
+the world. The lock is per host: it only serialises commands that are
+started on the same machine (see <a class="reference internal" href="api/lock.html#module-mciwb.lock" title="mciwb.lock"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.lock</span></code></a>).</p>
 <p>Minecraft Interactive World Builder</p>
 <p><strong>Usage</strong>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
@@ -533,6 +540,7 @@ variable, else the default (<code class="docutils literal notranslate"><span cla
 <ul class="simple">
 <li><p><code class="docutils literal notranslate"><span class="pre">shell</span></code>: Start an interactive iPython shell with a…</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">run</span></code>: Run a Python build script against your…</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">cmd</span></code>: Send console commands to your Minecraft…</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">start</span></code>: Start a minecraft server in the background.</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">stop</span></code>: Stop the minecraft server started by…</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">backup</span></code>: Backup the current state of the world.</p></li>
@@ -569,6 +577,8 @@ connected to your Minecraft server.</p>
 <code class="docutils literal notranslate"><span class="pre">world</span></code> object connected to the server, plus everything in mciwb.imports
 (Item, Vec3, Direction, polygon …). Background monitors are stopped
 when the script ends.</p>
+<p>With --lock, the run waits for any other run that holds the same lock
+file, and holds it until the script ends.</p>
 <p><strong>Usage</strong>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span>run<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>script<span class="o">}</span>
 </pre></div>
@@ -584,9 +594,36 @@ when the script ends.</p>
 <li><p><code class="docutils literal notranslate"><span class="pre">--password,</span> <span class="pre">--passwd</span> <span class="pre">&lt;str&gt;</span></code>: the RCON password, which other users can see with ps: prefer --password-file or $MCIWB_PASSWORD [default: $MCIWB_PASSWORD, else default_pass]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--password-file,</span> <span class="pre">--passwd-file</span> <span class="pre">&lt;path&gt;</span></code>: a file holding the RCON password on its first line; make it private with chmod 600</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--player</span> <span class="pre">&lt;str&gt;</span></code></p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--lock</span> <span class="pre">&lt;path&gt;</span></code>: a lock file to hold for the whole command, waiting until it is free, so that one run at a time changes the world. It only serialises runs from this machine  [env var: MCIWB_LOCK]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--debug</span> <span class="pre">/</span> <span class="pre">--no-debug</span></code>: [default: no-debug]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--snapshot</span> <span class="pre">&lt;int</span> <span class="pre">int</span> <span class="pre">int</span> <span class="pre">int</span> <span class="pre">int</span> <span class="pre">int&gt;...</span></code>: snapshot the region X1 Y1 Z1 X2 Y2 Z2 first, for mciwb undo</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--folder</span> <span class="pre">&lt;path&gt;</span></code>: the server folder, as for mciwb start, for --snapshot to read the world files; it also sets world.world_folder for the script (default: ~/mciwb-server, if that is where the server is)</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
+</ul>
+</section>
+<section id="mciwb-cmd">
+<h2><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code><a class="headerlink" href="#mciwb-cmd" title="Link to this heading">#</a></h2>
+<p>Send console commands to your Minecraft server and print each reply.</p>
+<p>Each argument is one command, sent in order over RCON, e.g.
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span> <span class="pre">&quot;time</span> <span class="pre">set</span> <span class="pre">day&quot;</span> <span class="pre">&quot;say</span> <span class="pre">hello&quot;</span></code>. A reply is printed as the server
+sent it, also when it is an error message. A command that is too long
+for RCON is not sent, and stops the rest.</p>
+<p><strong>Usage</strong>:</p>
+<div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span>cmd<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>command<span class="o">}</span>...
+</pre></div>
+</div>
+<p><strong>Arguments</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">command...</span></code>: a console command with no leading slash; quote each one  [required]</p></li>
+</ul>
+<p><strong>Options</strong>:</p>
+<ul class="simple">
+<li><p><code class="docutils literal notranslate"><span class="pre">--server</span> <span class="pre">&lt;str&gt;</span></code>: [default: localhost]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">&lt;int&gt;</span></code>: [default: 20100]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--password,</span> <span class="pre">--passwd</span> <span class="pre">&lt;str&gt;</span></code>: the RCON password, which other users can see with ps: prefer --password-file or $MCIWB_PASSWORD [default: $MCIWB_PASSWORD, else default_pass]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--password-file,</span> <span class="pre">--passwd-file</span> <span class="pre">&lt;path&gt;</span></code>: a file holding the RCON password on its first line; make it private with chmod 600</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--lock</span> <span class="pre">&lt;path&gt;</span></code>: a lock file to hold for the whole command, waiting until it is free, so that one run at a time changes the world. It only serialises runs from this machine  [env var: MCIWB_LOCK]</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--debug</span> <span class="pre">/</span> <span class="pre">--no-debug</span></code>: [default: no-debug]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
 </ul>
 </section>
@@ -829,6 +866,7 @@ use <code class="docutils literal notranslate"><span class="pre">mciwb</span> <s
     <ul class="pst-show_toc_level nav section-nav flex-column">
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-shell"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">shell</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-run"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code></a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-cmd"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-start"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">start</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-stop"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">stop</span></code></a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb-backup"><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">backup</span></code></a></li>

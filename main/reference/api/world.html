@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Connect and world &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
+    <title>Connect and world &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=7f755af7"></script>
+    <script src="../../_static/documentation_options.js?v=c400f38d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="commands.html">Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="checks.html">Checks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fake.html">Fake client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lock.html">Lock file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
@@ -1474,7 +1475,7 @@ output, or none. Within one process, mciwb sends one command at a time,
 whatever the thread, which prevents that. It can not stop another process
 (a second script, or a dashboard that polls the server) from running a
 command at the same moment. So the client checks the replies of
-<code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and <code class="docutils literal notranslate"><span class="pre">loot</span></code>, which are safe to send twice, and
+<code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and <code class="docutils literal notranslate"><span class="pre">loot</span> <span class="pre">spawn</span> <span class="pre">...</span> <span class="pre">mine</span></code>, which are safe to send twice, and
 sends the command again, up to <a class="reference internal" href="#mciwb.threads.RCON_ATTEMPTS" title="mciwb.threads.RCON_ATTEMPTS"><code class="xref py py-data docutils literal notranslate"><span class="pre">RCON_ATTEMPTS</span></code></a> times
 in all, until the reply is the command’s own. Every other command is sent
 once: for one that is safe to repeat, pass <em>expect</em> to
@@ -1497,7 +1498,7 @@ command only.</p>
 <p>Other processes can still run commands at the same moment, which can
 empty our reply or add theirs to it (about 1 in 10000 commands while
 another client polls the server). So the replies of <code class="docutils literal notranslate"><span class="pre">setblock</span></code> and
-<code class="docutils literal notranslate"><span class="pre">fill</span></code> (except in <code class="docutils literal notranslate"><span class="pre">destroy</span></code> mode) and <code class="docutils literal notranslate"><span class="pre">loot</span></code> (as used by
+<code class="docutils literal notranslate"><span class="pre">fill</span></code> (except in <code class="docutils literal notranslate"><span class="pre">destroy</span></code> mode) and <code class="docutils literal notranslate"><span class="pre">loot</span> <span class="pre">spawn</span> <span class="pre">...</span> <span class="pre">mine</span></code> (as used by
 <a class="reference internal" href="cuboids.html#mciwb.cuboids.get_block" title="mciwb.cuboids.get_block"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_block()</span></code></a>) are checked, the command is sent again
 if the reply is lost, and only the command’s own output is returned. Other commands,
 including <code class="docutils literal notranslate"><span class="pre">clone</span></code>, are sent once: use

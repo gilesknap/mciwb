@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>API &#8212; mciwb 0.9.2.dev258+g9366d4853 documentation</title>
+    <title>API &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=7f755af7"></script>
+    <script src="../../_static/documentation_options.js?v=c400f38d"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -442,6 +442,7 @@
 <li class="toctree-l2"><a class="reference internal" href="commands.html">Commands</a></li>
 <li class="toctree-l2"><a class="reference internal" href="checks.html">Checks</a></li>
 <li class="toctree-l2"><a class="reference internal" href="fake.html">Fake client</a></li>
+<li class="toctree-l2"><a class="reference internal" href="lock.html">Lock file</a></li>
 <li class="toctree-l2"><a class="reference internal" href="server.html">Server and backups</a></li>
 <li class="toctree-l2"><a class="reference internal" href="interactive.html">Interactive</a></li>
 <li class="toctree-l2"><a class="reference internal" href="cuboids.html">Cuboids (frozen)</a></li>
@@ -542,9 +543,9 @@ and are imported from <code class="docutils literal notranslate"><span class="pr
 <h2>Where each name is documented<a class="headerlink" href="#where-each-name-is-documented" title="Link to this heading">#</a></h2>
 <p>Import names from <a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>. Each name is documented once, under
 the package that defines it, on the pages below. The names of
-<a class="reference internal" href="datapack.html#module-mciwb.datapack" title="mciwb.datapack"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.datapack</span></code></a>, <a class="reference internal" href="commands.html#module-mciwb.commands" title="mciwb.commands"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.commands</span></code></a>, <a class="reference internal" href="checks.html#module-mciwb.checks" title="mciwb.checks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.checks</span></code></a> and
-<a class="reference internal" href="fake.html#module-mciwb.fake" title="mciwb.fake"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.fake</span></code></a> are not in <a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>: import them from their
-own modules.</p>
+<a class="reference internal" href="datapack.html#module-mciwb.datapack" title="mciwb.datapack"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.datapack</span></code></a>, <a class="reference internal" href="commands.html#module-mciwb.commands" title="mciwb.commands"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.commands</span></code></a>, <a class="reference internal" href="checks.html#module-mciwb.checks" title="mciwb.checks"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.checks</span></code></a>,
+<a class="reference internal" href="fake.html#module-mciwb.fake" title="mciwb.fake"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.fake</span></code></a> and <a class="reference internal" href="lock.html#module-mciwb.lock" title="mciwb.lock"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.lock</span></code></a> are not in <a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>:
+import them from their own modules.</p>
 <div class="pst-scrollable-table-container"><table class="table">
 <colgroup>
 <col style="width: 30.0%" />
@@ -599,15 +600,19 @@ functions and of the block names in commands.</p></td>
 <td><p><a class="reference internal" href="fake.html#mciwb.fake.FakeClient" title="mciwb.fake.FakeClient"><code class="xref py py-class docutils literal notranslate"><span class="pre">FakeClient</span></code></a>, a fake RCON client for running a
 build with no server.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="server.html"><span class="doc">Server and backups</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="lock.html"><span class="doc">Lock file</span></a></p></td>
+<td><p><a class="reference internal" href="lock.html#mciwb.lock.run_lock" title="mciwb.lock.run_lock"><code class="xref py py-func docutils literal notranslate"><span class="pre">run_lock()</span></code></a>, a lock file so that one run at a
+time changes a world. It is what <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span> <span class="pre">--lock</span></code> holds.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="server.html"><span class="doc">Server and backups</span></a></p></td>
 <td><p>Running a Minecraft server in a container, and world backups.</p></td>
 </tr>
-<tr class="row-even"><td><p><a class="reference internal" href="interactive.html"><span class="doc">Interactive</span></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="interactive.html"><span class="doc">Interactive</span></a></p></td>
 <td><p><a class="reference internal" href="interactive.html#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a>, <a class="reference internal" href="interactive.html#mciwb.Switch" title="mciwb.Switch"><code class="xref py py-class docutils literal notranslate"><span class="pre">Switch</span></code></a> and
 <a class="reference internal" href="interactive.html#mciwb.Player" title="mciwb.Player"><code class="xref py py-class docutils literal notranslate"><span class="pre">Player</span></code></a>, for Python that reacts to players. Also
 the frozen classes for building by hand.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="cuboids.html"><span class="doc">Cuboids (frozen)</span></a></p></td>
+<tr class="row-even"><td><p><a class="reference internal" href="cuboids.html"><span class="doc">Cuboids (frozen)</span></a></p></td>
 <td><p><a class="reference internal" href="cuboids.html#mciwb.cuboids.Blocks" title="mciwb.cuboids.Blocks"><code class="xref py py-class docutils literal notranslate"><span class="pre">Blocks</span></code></a>, <a class="reference internal" href="cuboids.html#mciwb.cuboids.grab" title="mciwb.cuboids.grab"><code class="xref py py-func docutils literal notranslate"><span class="pre">grab()</span></code></a> and
 the JSON files of items. They are frozen:
 <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic" title="mciwb.builders.Schematic"><code class="xref py py-class docutils literal notranslate"><span class="pre">Schematic</span></code></a> is their successor.</p></td>
