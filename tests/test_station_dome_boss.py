@@ -443,8 +443,8 @@ for phase_2 in (False, True):
     assert gone in f[f"dome/{N}/reset"]
     # nothing reads, sets or kills the cylinders but their clocks' torches,
     # taken out at the win and put back by the reset; nothing kills by
-    # position, and nothing kills but the casing's own displays and the
-    # label of the fire door's lever, by tag
+    # position, and nothing kills but the casing's own displays, the label
+    # of the fire door's lever and the leap's markers, by tag
     torches = D.clock_torches(place)
     assert len(torches) == 2
     machine = set()
@@ -455,11 +455,12 @@ for phase_2 in (False, True):
         for line in lines:
             assert not any(f" {xyz} " in f"{line} " for xyz in cells), (name, line)
             if line.startswith("kill"):
-                assert phase_2 and ("/casing/" in name or "/fire/" in name), (
-                    name, line)
+                own = ("/casing/", "/fire/", "/leap/")
+                assert phase_2 and any(part in name for part in own), (name, line)
                 assert line in (
                     "kill @e[type=minecraft:block_display,tag=" + D.CASE_TAG + "]",
                     "kill @e[type=minecraft:text_display,tag=" + D.FIRE_TAG + "]",
+                    "kill @e[type=minecraft:marker,tag=" + D.LEAP_TAG + "]",
                 ), line
             touched = any(f" {D._xyz(c)} " in f"{line} " for c in torches)
             allowed = (f"dome/{N}/won", f"dome/{N}/reset")
@@ -585,7 +586,8 @@ for phase_2 in (False, True):
 off, on = packs[False].functions, packs[True].functions
 # phase 2 is in the pack only with the switch on
 extra = sorted(set(on) - set(off))
-parts = ("breach/", "master/", "p3", "p4", "lights/", "casing/", "music/", "fire/")
+parts = ("breach/", "master/", "p3", "p4", "lights/", "casing/", "music/", "fire/",
+         "leap/")
 assert extra
 assert all(n.startswith(tuple(f"dome/{N}/" + p for p in parts)) for n in extra)
 assert off[f"dome/{N}/all_shut"] == [f"function station:dome/{N}/won"]
@@ -893,6 +895,7 @@ class Sim:
         self.said = []
         self.called = []
         self.difficulty = 1
+        self.where = None  # where a command runs, if not at who runs it
         self.raiders = ()  # (the script gives it the game's own)
         self.stubs = {
             "station:mob/remove": lambda me, args: self.drop(me),
@@ -936,7 +939,7 @@ class Sim:
             found = [e for e in found if e["type"] == "minecraft:player"]
         elif kind == "@s":
             found = [me]
-        box, limit = {}, None
+        box, limit, nearest = {}, None, False
         for part in re.findall(r"(\w+)=((?:\{[^}]*\})|[^,]*)", args):
             key, value = part
             if key == "tag" and value.startswith("!"):
@@ -955,18 +958,25 @@ class Sim:
                              if obj in e["scores"] and in_range(e["scores"][obj], spec)]
             elif key == "limit":
                 limit = int(value)
+            elif key == "sort":
+                assert value == "nearest", selector
+                nearest = True
             elif key in ("x", "y", "z", "dx", "dy", "dz", "distance"):
                 box[key] = value
             else:
                 raise ValueError(f"selector argument {key} in {selector}")
-        if "distance" in box:
-            reach = float(box["distance"].lstrip("."))
-            # (no x, y, z: where the command runs, which here is always
-            # ``at @s`` of the entity it runs as)
-            at = tuple(float(box[k]) if k in box else me["pos"][i]
+        if "distance" in box or nearest:
+            # (no x, y, z: where the command runs, which is ``at @s`` of the
+            # entity it runs as unless an ``at`` of another has set it)
+            here = self.where if self.where is not None else (me or {}).get("pos")
+            at = tuple(float(box[k]) if k in box else here[i]
                        for i, k in enumerate("xyz"))
+            far = lambda e: math.dist(e["pos"], at)
+            lo, _, hi = box.get("distance", "..").partition("..")
             found = [e for e in found
-                     if sum((a - b) ** 2 for a, b in zip(e["pos"], at)) <= reach**2]
+                     if float(lo or 0) <= far(e) <= float(hi or "inf")]
+            if nearest:
+                found.sort(key=far)
         elif box:
             for i, k in enumerate("xyz"):
                 lo = float(box[k])
@@ -1101,14 +1111,30 @@ class Sim:
                         self.execute(tail, e)
                 return None
             elif word == "at":
-                rest = tail.partition(" ")[2]
+                # (of one entity: the game runs the rest once at each)
+                selector, rest = split_selector(tail)
+                found = self.select(selector, me)
+                if not found:
+                    return None
+                assert len(found) == 1, f"execute at {selector}: {len(found)}"
+                self.where = found[0]["pos"]
+            elif word == "on":
+                relation, _, rest = tail.partition(" ")
+                assert relation == "vehicle", rest
+                me = me.get("vehicle") if me else None
+                if not any(me is other for other in self.entities):
+                    return None
             else:
                 raise ValueError(f"execute {word}: {rest}")
 
     def command(self, line, me):
         word, _, rest = line.partition(" ")
         if word == "execute":
-            return self.execute(rest, me)
+            where = self.where
+            try:
+                return self.execute(rest, me)
+            finally:
+                self.where = where
         if word == "return":
             return "return"
         if word == "function":
@@ -1167,14 +1193,31 @@ class Sim:
                              set(tags.replace('"', "").split(",")),
                              team=team.group(1) if team else None, health=1, nbt=nbt,
                              yaw=float(turn.group(1)) if turn else 0.0)
+                if first:
+                    mount = e
+                else:  # a passenger
+                    e["vehicle"] = mount
                 first = False
             return 1
         if word == "tp":
             selector, tail = split_selector(rest)
             parts = tail.split(" ")
+            to = None
+            if parts[0].startswith("@"):  # to an entity
+                to = self.select(parts[0], me)[0]["pos"]
+            elif parts[:3] == ["~", "~", "~"] and (me or self.where):
+                to = self.where if self.where is not None else me["pos"]
+            elif "~" not in "".join(parts[:3]):
+                to = tuple(float(v) for v in parts[:3])
             for e in self.select(selector, me):
-                if "~" not in "".join(parts[:3]):
-                    e["pos"] = tuple(float(v) for v in parts[:3])
+                if to is not None and to != e["pos"]:
+                    # a mount carries its rider; a rider sent by himself
+                    # is taken off it
+                    e["pos"] = to
+                    e["vehicle"] = None
+                    for other in self.entities:
+                        if other.get("vehicle") is e:
+                            other["pos"] = to
                 if len(parts) == 5 and parts[3].startswith("~"):  # a turn
                     e["yaw"] = e.get("yaw", 0.0) + float(parts[3][1:] or 0)
                 elif len(parts) == 5:
@@ -2282,7 +2325,9 @@ class Ctx:
         return {
             "Rotation[0]": str(e.get("yaw", 0.0)) + "f",
             "Pos[1]": str(e["pos"][1]) + "d",
-            "Passengers": nbt,
+            "Passengers": nbt if any(o.get("vehicle") is e for o in sim.entities)
+            else "",
+            "Pos": str(list(e["pos"])),
             "active_effects": effects,
             "equipment": nbt[nbt.find("equipment:"):],
             "CustomName": name.group(1) if name else "",

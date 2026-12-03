@@ -2756,7 +2756,7 @@ def functions(pack: dp.Pack) -> None:
             # lights come back and the way home is shown by ``end/step``
             *([call("music/stop"), dp.fill(*place.fire, COOL)] if PHASE_2 else []),
             # (the leap's markers go with him)
-            *([f"kill @e[tag={LEAP_TAG}]"] if PHASE_2 else []),
+            *([call("leap/gone")] if PHASE_2 else []),
             *(_setblock(cell, f"{BULB}[lit=false]") for cell in place.eyes),
             *(_setblock(cell, AIR) for cell in torches),
             sound("block.beacon.deactivate", heart, 3, 0.5),
@@ -3160,7 +3160,7 @@ def functions(pack: dp.Pack) -> None:
                 [
                     call("fire/gone"),
                     call("casing/gone"),
-                    f"kill @e[tag={LEAP_TAG}]",
+                    call("leap/gone"),
                     call("music/stop"),
                     call("lights/full"),
                 ]
@@ -3585,9 +3585,12 @@ def _phase_2(
     mark = f"@e[tag={MARK_TAG},limit=1]"
     was = f"@e[type=minecraft:marker,tag={WAS_TAG}]"
     pack.function(
+        f"{base}/leap/gone", [f"kill @e[type=minecraft:marker,tag={LEAP_TAG}]"]
+    )
+    pack.function(
         f"{base}/leap/arm",
         [
-            f"kill @e[tag={LEAP_TAG}]",
+            call("leap/gone"),
             f"summon minecraft:marker {middle(place.spot)} "
             f'{{Tags:["{LEAP_TAG}","{WAS_TAG}"]}}',
             *(
@@ -3667,7 +3670,7 @@ def _phase_2(
             f"playsound minecraft:block.anvil.land block {here} ~ ~ ~ 3 0.5",
             f"playsound minecraft:entity.ravager.roar block {here} ~ ~ ~ 3 0.9",
             f"execute as @e[tag={LEAD_TAG}] at @s run damage @s 0.01 "
-            f"minecraft:generic by @a[tag={MARK_TAG},limit=1]",
+            f"minecraft:generic by @a[tag=st.in,tag={MARK_TAG},limit=1]",
             _set("cool", LEAP_COOL),
             _set("still", 0),
         ],

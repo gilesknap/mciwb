@@ -1377,8 +1377,10 @@ pads = [p for ps in place.pads for p in ps]
 assert sum(E.PAD_TAG in line for line in arm) == len(pads)
 assert all(any(E.middle(p) in line for line in arm) for p in pads)
 assert f"function station:{base}/leap/arm" in f[f"{base}/master/out"]
-assert f"kill @e[tag={E.LEAP_TAG}]" in f[f"{base}/reset"]
-assert f"kill @e[tag={E.LEAP_TAG}]" in f[f"{base}/won"]
+gone = f"kill @e[type=minecraft:marker,tag={E.LEAP_TAG}]"
+assert f[f"{base}/leap/gone"] == [gone]
+for name in ("leap/arm", "won", "reset"):
+    assert f"function station:{base}/leap/gone" in f[f"{base}/{name}"], name
 # looked at in the fight only, every LEAP_EVERY steps
 looks = [k for k, lines in f.items() if any("leap/look" in line for line in lines)]
 assert looks == [f"{base}/p3"], looks
