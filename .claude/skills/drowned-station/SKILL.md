@@ -73,9 +73,11 @@ Minecraft 26.x pitfalls see the `minecraft-26-datapack` skill.
 uv run pytest -q -m "not system" tests/test_station_*.py   # ~10 min
 python examples/station/verify_station.py
 # live, from wherever the mciwb client can reach the server
+export MCIWB_LOCK=<lockfile>   # one live run at a time: see Live discipline
 STATION_DATAPACKS_DIR=<world>/datapacks STAGES=site,datapack,dome_3_inside \
   mciwb run build_station.py
 CHECKS=cargo_hold,displays mciwb run verify_station.py
+mciwb cmd "scoreboard players get #level st"   # a one-off command
 ```
 
 The datapack generator and the fake client are mciwb's own modules,
@@ -112,8 +114,12 @@ needs that dome's inside stage too. The whole verify takes about 10 minutes.
   build with a player in the world. A *datapack-only* reload is safe with a
   player online (no block changes, a few seconds' pause) but still needs the
   owner's OK each time.
-- **One writer at a time.** Wrap every live run in a lock shared by all
-  agents (e.g. `flock <lockfile> ...`), and check who is online just before.
+- **One writer at a time.** Give every live run the lock file that all the
+  agents share: `mciwb run --lock <lockfile> ...`, and `mciwb cmd --lock
+  <lockfile> "..."` for one-off commands (or set `$MCIWB_LOCK` once). A run
+  waits for the one that holds the lock. The lock is per host, so it only
+  works if every agent starts its runs on the same machine. Check who is
+  online just before.
 - **Sync a clean copy.** When other agents have uncommitted work in a
   worktree, sync from `git archive HEAD examples` (plus any one file you mean
   to try), not the working tree.
@@ -131,7 +137,8 @@ needs that dome's inside stage too. The whole verify takes about 10 minutes.
 
 ## Play-testing with the owner
 
-Useful RCON one-liners while the owner plays (they're in the game; keep to
+Useful RCON one-liners while the owner plays, sent with `mciwb cmd "..."`
+(they're in the game; keep to
 commands that touch only them or what they asked for):
 
 - **Test mode:** `effect give <player> minecraft:resistance infinite 255 true`

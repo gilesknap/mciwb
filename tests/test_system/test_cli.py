@@ -1,5 +1,6 @@
 import logging
 import os
+import re
 import shutil
 
 import pytest
@@ -30,6 +31,18 @@ def test_repr(minecraft_player):
     result = run_cli(*args, "--passwd", RCON_P, "--player", "georgeTest")
 
     assert "player: georgeTest" in result.stdout
+
+
+def test_cmd(tmp_path):
+    """send two console commands to the test server, holding a lock file"""
+    lock = tmp_path / "world.lock"
+    args = ["cmd", "seed", "time query gametime", "--lock", lock]
+    result = run_cli(*args, "--server", HOST, "--port", RCON_PORT, "--passwd", RCON_P)
+
+    seed, gametime = result.stdout.splitlines()
+    assert re.fullmatch(r"Seed: \[-?\d+\]", seed)
+    assert re.fullmatch(r"The game time is \d+ tick\(s\)", gametime)
+    assert lock.exists()
 
 
 def test_backup(caplog: pytest.LogCaptureFixture):

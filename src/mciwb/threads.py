@@ -20,7 +20,7 @@ output, or none. Within one process, mciwb sends one command at a time,
 whatever the thread, which prevents that. It can not stop another process
 (a second script, or a dashboard that polls the server) from running a
 command at the same moment. So the client checks the replies of
-``setblock``, ``fill`` and ``loot``, which are safe to send twice, and
+``setblock``, ``fill`` and ``loot spawn ... mine``, which are safe to send twice, and
 sends the command again, up to :data:`~mciwb.threads.RCON_ATTEMPTS` times
 in all, until the reply is the command's own. Every other command is sent
 once: for one that is safe to repeat, pass *expect* to
@@ -194,6 +194,10 @@ _REPLIES: dict[str, ReplyCheck] = {
 # destroy the block just placed: such commands are sent once
 _destroy = re.compile(r" destroy(?= |$)")
 
+# only get_block's 'loot spawn ... mine ...' is checked: other loot commands,
+# such as 'loot give', hand out items again each time they are sent
+_loot_mine = re.compile(r"loot spawn .* mine ")
+
 _setblock_at = re.compile(r"setblock (-?\d+) (-?\d+) (-?\d+) ")
 _changed_at = re.compile(r"Changed the block at (-?\d+), (-?\d+), (-?\d+)(?!\d)")
 _could_not_set = "Could not set the block"
@@ -201,8 +205,11 @@ _could_not_set = "Could not set the block"
 
 def _reply_check(command: str) -> ReplyCheck | None:
     """the check for the reply to *command*, or None to send it just once"""
-    check = _REPLIES.get(command.partition(" ")[0])
+    word = command.partition(" ")[0]
+    check = _REPLIES.get(word)
     if check is not None and _destroy.search(command):
+        return None
+    if word == "loot" and not _loot_mine.match(command):
         return None
     if check is None or not (at := _setblock_at.match(command)):
         return check
@@ -251,7 +258,7 @@ class Client(_McipcClient):
     Other processes can still run commands at the same moment, which can
     empty our reply or add theirs to it (about 1 in 10000 commands while
     another client polls the server). So the replies of ``setblock`` and
-    ``fill`` (except in ``destroy`` mode) and ``loot`` (as used by
+    ``fill`` (except in ``destroy`` mode) and ``loot spawn ... mine`` (as used by
     :func:`~mciwb.cuboids.get_block`) are checked, the command is sent again
     if the reply is lost, and only the command's own output is returned. Other commands,
     including ``clone``, are sent once: use
