@@ -92,6 +92,8 @@ the image to check every step.
   each reply. If other agents or scripts build in the same world, give every
   `mciwb run` and `mciwb cmd` the same `--lock FILE` (or `$MCIWB_LOCK`), so
   that one runs at a time; the lock only works between runs on one machine.
+  Inside a locked run use `world.cmd`, not `mciwb cmd --lock` of the same
+  file, which would wait for the lock its own run holds.
 - Safety: never build where a player is without checking (the survey and
   the template report players in the site). Never clear or fill a region you
   have not surveyed. Keep builds inside chunks near a player, or
