@@ -1538,9 +1538,9 @@ def leap_problems(dome: Dome) -> list[str]:
     (``pad_cells``) inside the dome and clear, so in no wall, rail or
     deck, with a block or the floor under every one; on its level, out of
     the pavilion, out of the porch and the firebox and off every main's
-    deck; walked to from the entrance, and its level's main from it; and
-    with him standing on it every walk of the room still clear, so that he
-    shuts nobody in. Every level has at least two, each more than twice
+    deck; walked to from the entrance (as its level's main is: ``walks``);
+    and with him standing on it every walk of the room still clear, so that
+    he shuts nobody in. Every level has at least two, each more than twice
     ``LEAP_CLEAR`` from the next: wherever a player stands, one is not on
     top of them"""
     place = room(dome)
@@ -1575,10 +1575,18 @@ def leap_problems(dome: Dome) -> list[str]:
                 )
             if cell not in from_door:
                 problems.append(f"{what} is not walked to from the entrance")
-            if main.stand not in rooms.reach(dome, cell, solid, blocked):
-                problems.append(f"no walk from {what} to main {main.name}'s deck")
+    # (a walk with several pads taken at once proves each of them, and is
+    # much the quicker: the pads in two lots, every other one of each level.
+    # Only if a lot fails are its pads tried one by one, to name the pad)
+    every = [(cell, level) for level, pads in enumerate(place.pads) for cell in pads]
+    for lot in (every[0::2], every[1::2]):
+        taken = blocked.union(*(pad_cells(cell, level)[0] for cell, level in lot))
+        if not rooms.walk_problems(dome, solid, targets, taken):
+            continue
+        for cell, level in lot:
+            feet = pad_cells(cell, level)[0]
             problems += [
-                f"the Master on {what}: {p}"
+                f"the Master on the landing pad at {cell}: {p}"
                 for p in rooms.walk_problems(dome, solid, targets, blocked | feet)
             ]
     return problems
