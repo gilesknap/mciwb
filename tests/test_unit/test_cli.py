@@ -260,6 +260,18 @@ def test_run_missing_script(
     assert f"{script} not found" in caplog.text
 
 
+def test_run_one_letter_module(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """x:main names a function in module x, not a missing file"""
+
+    def connect(server, port, passwd, player):
+        raise typer.Exit(3)
+
+    monkeypatch.setattr(mciwb.__main__, "_connect", connect)
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(cli, ["run", "x:main"])
+    assert result.exit_code == 3, (result.output, result.exception)
+
+
 def test_shell_test_mode(mock_iwb: MockClient):
     args = ["shell", "--test", "--server", "localhost", "--port", "20400"]
     result = runner.invoke(cli, args)
