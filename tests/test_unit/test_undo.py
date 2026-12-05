@@ -236,6 +236,17 @@ def test_mixed_sources(mock_client: MockClient, folder: Path, tmp_path: Path):
         "setblock 5 3 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]"
     ]
 
+    # a wall torch reads over RCON as a torch (get_block), and from the
+    # world files as itself: it is the same block, and is left alone
+    wall_torch = {(2, 3, 4): "minecraft:wall_torch[facing=south]"}
+    write_world(tmp_path / "world", BEFORE | wall_torch)
+    mock_client.setblock(Vec3(2, 3, 4), "minecraft:torch")
+    snapshot(ROW, "torch")
+    mock_client.block_commands.clear()
+    undo("torch", world_folder=world_folder)
+    assert "torch" not in " ".join(mock_client.block_commands)
+    write_world(tmp_path / "world", BEFORE)
+
     # saved from the world files, undone without them: everything is placed
     snapshot(ROW, "files", world_folder=world_folder)
     mock_client.block_commands.clear()

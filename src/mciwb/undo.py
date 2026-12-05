@@ -26,7 +26,8 @@ How much a snapshot holds depends on how the blocks are read:
   plants (see :meth:`Schematic.from_world
   <mciwb.builders.Schematic.from_world>`). Every other block is restored
   in its default state, whichever way it faced, and a wall torch or wall
-  sign comes back as a standing one. One command is sent for each block,
+  sign comes back as a standing one (one that the build did not touch is
+  left as it is). One command is sent for each block,
   so regions of more than :data:`~mciwb.render.MAX_RCON_BLOCKS` blocks are
   refused.
 
@@ -314,11 +315,11 @@ def find(name: str | None = None, folder: Path | str | None = None) -> Snapshot:
 def _differ(saved: BlockState, current: BlockState) -> bool:
     """
     Whether a block differs from one saved over RCON, where the properties
-    that could not be read are missing from the saved state
+    that could not be read are missing from the saved state, and a wall
+    torch, sign, banner or head was saved as the standing one
     """
-    return not (
-        saved.name == current.name and saved.props.items() <= current.props.items()
-    )
+    names = (current.name, current.name.replace("wall_", "", 1))
+    return not (saved.name in names and saved.props.items() <= current.props.items())
 
 
 def undo(
