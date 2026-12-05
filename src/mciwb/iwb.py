@@ -603,12 +603,14 @@ class Iwb:
 
     def __repr__(self) -> str:
         report = "Minecraft Interactive World Builder status:\n"
-        if self._copier is not None:
+        # read once: the monitor of a player who leaves may clear it
+        copier = self._copier
+        if copier is not None:
             report += (
-                "  copy buffer start: {o.copier.start_pos}\n"
-                "  copy buffer stop: {o.copier.stop_pos}\n"
-                "  copy buffer size: {o.copier.size}\n"
-                "  paste point: {o.copier.paste_pos}\n"
+                "  copy buffer start: {c.start_pos}\n"
+                "  copy buffer stop: {c.stop_pos}\n"
+                "  copy buffer size: {c.size}\n"
+                "  paste point: {c.paste_pos}\n"
             )
         # a copy: the monitor of a player who leaves changes the dictionary
         for name, player in list(self._players.items()):
@@ -621,7 +623,7 @@ class Iwb:
         if len(self._players.items()) == 0:
             report += "  no players\n"
 
-        return report.format(o=self)
+        return report.format(c=copier)
 
     def save(self, filename: str | Path, vol: Volume | None = None):
         """

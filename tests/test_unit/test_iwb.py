@@ -236,7 +236,8 @@ def test_player_who_left_is_removed(world: Iwb, monkeypatch: pytest.MonkeyPatch)
 
     # the default player leaves: the last one added before them takes over
     _leave(monkeypatch, "carol")
-    assert wait_until(lambda: world.players == ["alice", "bob"])
+    assert wait_until(lambda: world.player.name == "bob")
+    assert world.players == ["alice", "bob"]
     assert world.player is world.get_player("bob")
     assert world.signs.player is world.player
     assert world.copier is world.signs.copy
@@ -249,7 +250,8 @@ def test_player_who_left_is_removed(world: Iwb, monkeypatch: pytest.MonkeyPatch)
 
     # the last player leaves: there is no default player
     _leave(monkeypatch, "carol", "alice", "bob")
-    assert wait_until(lambda: world.players == [])
+    assert wait_until(lambda: world._player is None)
+    assert world.players == []
     with pytest.raises(AttributeError, match="no player has been added"):
         _ = world.player
     with pytest.raises(AttributeError, match="no player has been added"):

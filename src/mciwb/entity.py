@@ -21,10 +21,10 @@ def _top_level(regex: re.Pattern[str], data: str) -> re.Match[str] | None:
     of a passenger or a vehicle, which is nested in it and may come first
     """
     depth, quote, escaped = 0, "", False
-    # how deeply nested each character of the data is, strings left out
+    # how deeply nested each character of the data is: -1 inside a string
     depths = []
     for char in data:
-        depths.append(depth)
+        depths.append(-1 if quote else depth)
         if escaped:
             escaped = False
         elif quote:

@@ -61,7 +61,8 @@ def test_error_reply(mock_client: MockClient):
 def test_passenger_is_not_the_entity(mock_client: MockClient):
     """The data of a rider is nested in its vehicle's, and comes first"""
     chicken = (
-        "Chicken has the following entity data: {Air: 300s, Passengers: "
+        "Chicken has the following entity data: {Air: 300s, "
+        'CustomName: "Pos: [8.0d, 8.0d, 8.0d] UUID: [I; 8, 8, 8, 8]", Passengers: '
         '[{Pos: [9.0d, 9.0d, 9.0d], UUID: [I; 9, 9, 9, 9], id: "minecraft:zombie", '
         'CustomName: "a } [ \' name"}], Pos: [1.5d, 64.0d, 2.5d], '
         "UUID: [I; 1, 1, 1, 1], fall_distance: 0.0d}"
