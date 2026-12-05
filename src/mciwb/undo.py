@@ -277,7 +277,7 @@ def snapshots(folder: Path | str | None = None) -> list[Snapshot]:
         if info is not None:
             found.append(info)
     # by the time saved in the file: copying a file changes its own time
-    return sorted(found, key=lambda info: (info.time, info.path.name))
+    return sorted(found, key=lambda info: (info.time.timestamp(), info.path.name))
 
 
 def find(name: str | None = None, folder: Path | str | None = None) -> Snapshot:
