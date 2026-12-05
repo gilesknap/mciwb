@@ -192,8 +192,9 @@ The Minecraft server keeps one output buffer for all its RCON connections,
 so when another client (a dashboard polling `list`, say) runs a command at
 the same moment, a reply comes back empty or with the other client's output
 in it: about one command in 10k. mciwb checks and resends the commands that
-are safe to send twice (`setblock`, `fill`, `loot` and its own
-`ground_heights`), and signs go through `Placer.setblock`, which takes
+are safe to send twice (`setblock`, `fill`, the `loot spawn ... mine` of
+`get_block`, and its own `ground_heights`; other `loot` commands are sent
+once), and signs go through `Placer.setblock`, which takes
 their text as block entity data. Two things here it does not cover:
 `castle_lib.is_block` reads a block with `execute if block`, a read that is
 safe to repeat, so it checks the reply and reads again with mciwb's
