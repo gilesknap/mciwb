@@ -4,6 +4,7 @@ world files, and through Iwb and the command line
 """
 
 import os
+import threading
 from pathlib import Path
 
 import pytest
@@ -11,9 +12,10 @@ from typer.testing import CliRunner
 
 import mciwb.iwb
 from mciwb import undo as undo_module
-from mciwb.__main__ import cli
+from mciwb.__main__ import LOCK_ENV, cli
 from mciwb.builders import BuildError, Schematic
 from mciwb.imports import Item, Iwb, Vec3, Volume
+from mciwb.lock import run_lock
 from mciwb.undo import FROM_FILES, FROM_RCON, find, snapshot, snapshots, undo
 from tests.anvil_writer import write_world
 from tests.mockclient import MockClient
@@ -313,6 +315,32 @@ def test_cli(world: Iwb, mock_client: MockClient, folder: Path, tmp_path: Path):
     assert find("files").source == FROM_FILES
     palette = Schematic.load(find("files").path).palette
     assert "minecraft:lever[powered=true]" in [str(state) for state in palette]
+
+
+def test_cli_lock(world: Iwb, mock_client: MockClient, folder: Path, tmp_path: Path):
+    """snapshot and undo hold the lock file of --lock, or of $MCIWB_LOCK"""
+    corners = [str(n) for n in (*START, *END)]
+    lock, env_lock = tmp_path / "world.lock", tmp_path / "env.lock"
+
+    with run_lock(lock):
+        # the lock is held by another run, so the snapshot would wait
+        args = ["snapshot", *corners, "--name", "locked", *ARGS]
+        thread = threading.Thread(
+            target=runner.invoke, args=(cli, [*args, "--lock", str(lock)])
+        )
+        thread.start()
+        thread.join(0.3)
+        assert thread.is_alive()
+        assert snapshots() == []
+    thread.join(10)
+    assert [s.name for s in snapshots()] == ["locked"]
+
+    result = runner.invoke(cli, ["undo", *ARGS], env={LOCK_ENV: str(env_lock)})
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert env_lock.exists()
+    # the lock is free again afterwards
+    with run_lock(lock, wait=False), run_lock(env_lock, wait=False):
+        pass
 
 
 def test_cli_run_snapshot(

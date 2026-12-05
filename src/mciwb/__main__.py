@@ -677,6 +677,7 @@ def snapshot_cmd(
     port: int = def_port,
     password: PasswordOption = None,
     password_file: PasswordFileOption = None,
+    lock: LockOption = None,
     debug: bool = False,
 ):
     """
@@ -689,11 +690,14 @@ def snapshot_cmd(
     and entities are never saved: use `mciwb backup` for an exact copy.
     """
     init_logging(debug)
-    world = _connect_world(server, port, _password(password, password_file), folder)
-    try:
-        _snapshot(world, corners, name)
-    finally:
-        world.stop()
+    passwd = _password(password, password_file)
+    with ExitStack() as stack:
+        _hold_lock(stack, lock)
+        world = _connect_world(server, port, passwd, folder)
+        try:
+            _snapshot(world, corners, name)
+        finally:
+            world.stop()
 
 
 @cli.command("undo")
@@ -704,6 +708,7 @@ def undo_cmd(
     port: int = def_port,
     password: PasswordOption = None,
     password_file: PasswordFileOption = None,
+    lock: LockOption = None,
     debug: bool = False,
 ):
     """
@@ -714,14 +719,17 @@ def undo_cmd(
     use `mciwb restore` with a backup.
     """
     init_logging(debug)
-    world = _connect_world(server, port, _password(password, password_file), folder)
-    try:
-        world.undo(name or None)
-    except (ValueError, BuildError) as e:
-        log.error(e)
-        raise typer.Exit(1) from None
-    finally:
-        world.stop()
+    passwd = _password(password, password_file)
+    with ExitStack() as stack:
+        _hold_lock(stack, lock)
+        world = _connect_world(server, port, passwd, folder)
+        try:
+            world.undo(name or None)
+        except (ValueError, BuildError) as e:
+            log.error(e)
+            raise typer.Exit(1) from None
+        finally:
+            world.stop()
 
 
 @cli.command("snapshots")

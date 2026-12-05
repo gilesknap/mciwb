@@ -95,14 +95,20 @@ def test_run_lock_env(mock_iwb: MockClient, tmp_path: Path):
     assert env_lock.exists()
 
 
-@pytest.mark.parametrize("command", ["run", "cmd"])
+@pytest.mark.parametrize("command", ["run", "cmd", "snapshot", "undo"])
 def test_lock_error(command: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """a lock file that cannot be locked is one error line, before connecting"""
     monkeypatch.setattr(mciwb.__main__, "_connect", None)
     monkeypatch.setattr(mciwb.__main__, "Client", None)
     script = tmp_path / "build.py"
     script.write_text("")
-    args = [command, str(script) if command == "run" else "seed"]
+    arguments = {
+        "run": [str(script)],
+        "cmd": ["seed"],
+        "snapshot": ["0", "0", "0", "1", "1", "1"],
+        "undo": [],
+    }
+    args = [command, *arguments[command]]
     lock = tmp_path / "missing" / "world.lock"
     result = runner.invoke(cli, [*args, "--lock", str(lock)])
 

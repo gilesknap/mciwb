@@ -11,8 +11,9 @@ other's work, and garble each other's replies (see :mod:`mciwb.threads`).
         ...  # the only run that holds this lock file
 
 ``mciwb run --lock FILE`` and ``mciwb cmd --lock FILE`` hold the lock for
-the whole command, and take the file from the ``MCIWB_LOCK`` environment
-variable when it is set. None of this module is in :mod:`mciwb.imports`.
+the whole command, as do ``mciwb snapshot`` and ``mciwb undo``, and take
+the file from the ``MCIWB_LOCK`` environment variable when it is set. None
+of this module is in :mod:`mciwb.imports`.
 
 **The lock is per host.** It is a ``flock`` on a file of this machine, so
 it serialises the runs that are started on one machine and that name the
