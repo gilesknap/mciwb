@@ -69,9 +69,13 @@ standalone script's `Iwb()` also uses `$MCIWB_PASSWORD`, else `default_pass`
 (it reads no password file: pass `Iwb(passwd=...)` for that).
 
 `mciwb cmd "time set day" "say hello"` sends one-off console commands and
-prints each reply. `mciwb run`, `mciwb cmd`, `mciwb snapshot` and
-`mciwb undo` take `--lock FILE` (or `$MCIWB_LOCK`): the command waits for any other that holds the same lock
-file, so one run at a time changes the world. The lock is per host: it only
+prints each reply. It exits with 1 if a reply is an error message that mcipc
+recognises (unknown command, incorrect argument and the like), after
+sending the rest; other failure replies still exit with 0.
+
+`mciwb run`, `mciwb cmd`, `mciwb snapshot` and `mciwb undo` take
+`--lock FILE` (or `$MCIWB_LOCK`): the command waits for any other that holds
+the same lock file, so one run at a time changes the world. The lock is per host: it only
 serialises runs started on the same machine. A script takes it itself with
 `with run_lock(FILE):` from `mciwb.lock`, but not under `mciwb run --lock`
 of the same file: the script would wait for the lock that its own run holds.

@@ -10,6 +10,8 @@ from typing import Annotated
 
 import typer
 from IPython.terminal.embed import InteractiveShellEmbed
+from mcipc.rcon.errors import check_result
+from mcipc.rcon.exceptions import CommandError
 from rcon.exceptions import WrongPassword
 
 from mciwb import __version__, commands, imports
@@ -303,6 +305,12 @@ def cmd(
     `mciwb cmd "time set day" "say hello"`. A reply is printed as the server
     sent it, also when it is an error message. A command that is too long
     for RCON is not sent, and stops the rest.
+
+    The exit code is 1 if a reply is one of the error messages that mciwb
+    recognises (an unknown or incomplete command, an incorrect argument, an
+    invalid integer or name, trailing data, no player found); the commands
+    after it are still sent. Other failures, such as "That position is not
+    loaded", are not recognised, and exit with 0: read the replies.
     """
     init_logging(debug)
 
@@ -321,12 +329,21 @@ def cmd(
             raise typer.Exit(1) from None
         stack.callback(client.close)
         set_client(client)
+        failed = False
         try:
             for one in command:
-                typer.echo(commands.cmd(one, raw=True))
+                reply = commands.cmd(one, raw=True)
+                typer.echo(reply)
+                try:
+                    # the errors that Client.run raises an exception for
+                    check_result(reply)
+                except CommandError:
+                    failed = True
         except ValueError as e:
             log.error(e)
             raise typer.Exit(1) from None
+        if failed:
+            raise typer.Exit(1)
 
 
 @cli.command()
