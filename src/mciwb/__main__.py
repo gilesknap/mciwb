@@ -10,6 +10,8 @@ from typing import Annotated
 
 import typer
 from IPython.terminal.embed import InteractiveShellEmbed
+from mcipc.rcon.errors import check_result
+from mcipc.rcon.exceptions import CommandError
 from rcon.exceptions import WrongPassword
 
 from mciwb import __version__, commands, imports
@@ -280,6 +282,19 @@ def run(
             world.stop()
 
 
+def _is_error(reply: str) -> bool:
+    """Whether a reply is an error message that mciwb recognises"""
+    # the server ends every command that it could not parse with this mark
+    if reply.rstrip().endswith("<--[HERE]"):
+        return True
+    try:
+        # the errors that Client.run raises an exception for
+        check_result(reply)
+    except CommandError:
+        return True
+    return False
+
+
 @cli.command("cmd")
 def cmd(
     command: Annotated[
@@ -303,6 +318,13 @@ def cmd(
     `mciwb cmd "time set day" "say hello"`. A reply is printed as the server
     sent it, also when it is an error message. A command that is too long
     for RCON is not sent, and stops the rest.
+
+    The exit code is 1 if a reply is an error message that mciwb recognises:
+    a command that the server could not parse (an unknown or incomplete
+    command, an incorrect argument, an unknown block; these replies end with
+    `<--[HERE]`), or "No player was found". The commands after it are still
+    sent. Other failures, such as "That position is not loaded", are not
+    recognised, and exit with 0: read the replies.
     """
     init_logging(debug)
 
@@ -321,12 +343,17 @@ def cmd(
             raise typer.Exit(1) from None
         stack.callback(client.close)
         set_client(client)
+        failed = False
         try:
             for one in command:
-                typer.echo(commands.cmd(one, raw=True))
+                reply = commands.cmd(one, raw=True)
+                typer.echo(reply)
+                failed = failed or _is_error(reply)
         except ValueError as e:
             log.error(e)
             raise typer.Exit(1) from None
+        if failed:
+            raise typer.Exit(1)
 
 
 @cli.command()
@@ -677,6 +704,7 @@ def snapshot_cmd(
     port: int = def_port,
     password: PasswordOption = None,
     password_file: PasswordFileOption = None,
+    lock: LockOption = None,
     debug: bool = False,
 ):
     """
@@ -689,11 +717,14 @@ def snapshot_cmd(
     and entities are never saved: use `mciwb backup` for an exact copy.
     """
     init_logging(debug)
-    world = _connect_world(server, port, _password(password, password_file), folder)
-    try:
-        _snapshot(world, corners, name)
-    finally:
-        world.stop()
+    passwd = _password(password, password_file)
+    with ExitStack() as stack:
+        _hold_lock(stack, lock)
+        world = _connect_world(server, port, passwd, folder)
+        try:
+            _snapshot(world, corners, name)
+        finally:
+            world.stop()
 
 
 @cli.command("undo")
@@ -704,6 +735,7 @@ def undo_cmd(
     port: int = def_port,
     password: PasswordOption = None,
     password_file: PasswordFileOption = None,
+    lock: LockOption = None,
     debug: bool = False,
 ):
     """
@@ -714,14 +746,17 @@ def undo_cmd(
     use `mciwb restore` with a backup.
     """
     init_logging(debug)
-    world = _connect_world(server, port, _password(password, password_file), folder)
-    try:
-        world.undo(name or None)
-    except (ValueError, BuildError) as e:
-        log.error(e)
-        raise typer.Exit(1) from None
-    finally:
-        world.stop()
+    passwd = _password(password, password_file)
+    with ExitStack() as stack:
+        _hold_lock(stack, lock)
+        world = _connect_world(server, port, passwd, folder)
+        try:
+            world.undo(name or None)
+        except (ValueError, BuildError) as e:
+            log.error(e)
+            raise typer.Exit(1) from None
+        finally:
+            world.stop()
 
 
 @cli.command("snapshots")

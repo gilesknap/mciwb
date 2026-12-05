@@ -4,6 +4,7 @@ world files, and through Iwb and the command line
 """
 
 import os
+import threading
 from pathlib import Path
 
 import pytest
@@ -11,9 +12,10 @@ from typer.testing import CliRunner
 
 import mciwb.iwb
 from mciwb import undo as undo_module
-from mciwb.__main__ import cli
+from mciwb.__main__ import LOCK_ENV, cli
 from mciwb.builders import BuildError, Schematic
 from mciwb.imports import Item, Iwb, Vec3, Volume
+from mciwb.lock import run_lock
 from mciwb.undo import FROM_FILES, FROM_RCON, find, snapshot, snapshots, undo
 from tests.anvil_writer import write_world
 from tests.mockclient import MockClient
@@ -117,7 +119,9 @@ def test_undo_newest_by_default(mock_client: MockClient, folder: Path):
     first = snapshot(SITE)
     build(mock_client)
     second = snapshot(SITE)
-    os.utime(first, (1, 1))  # make sure that the first is the older file
+    # a copied or restored file has a new modification time: the newest
+    # snapshot is the one that was made last
+    os.utime(first, (2**31, 2**31))
     # default names are the date and time, and never clash
     assert first.parent == folder and first != second
     assert [s.path for s in snapshots()] == [first, second]
@@ -232,6 +236,17 @@ def test_mixed_sources(mock_client: MockClient, folder: Path, tmp_path: Path):
         "setblock 5 3 4 minecraft:oak_stairs[facing=west,half=top,shape=inner_right]"
     ]
 
+    # a wall torch reads over RCON as a torch (get_block), and from the
+    # world files as itself: it is the same block, and is left alone
+    wall_torch = {(2, 3, 4): "minecraft:wall_torch[facing=south]"}
+    write_world(tmp_path / "world", BEFORE | wall_torch)
+    mock_client.setblock(Vec3(2, 3, 4), "minecraft:torch")
+    snapshot(ROW, "torch")
+    mock_client.block_commands.clear()
+    undo("torch", world_folder=world_folder)
+    assert "torch" not in " ".join(mock_client.block_commands)
+    write_world(tmp_path / "world", BEFORE)
+
     # saved from the world files, undone without them: everything is placed
     snapshot(ROW, "files", world_folder=world_folder)
     mock_client.block_commands.clear()
@@ -313,6 +328,32 @@ def test_cli(world: Iwb, mock_client: MockClient, folder: Path, tmp_path: Path):
     assert find("files").source == FROM_FILES
     palette = Schematic.load(find("files").path).palette
     assert "minecraft:lever[powered=true]" in [str(state) for state in palette]
+
+
+def test_cli_lock(world: Iwb, mock_client: MockClient, folder: Path, tmp_path: Path):
+    """snapshot and undo hold the lock file of --lock, or of $MCIWB_LOCK"""
+    corners = [str(n) for n in (*START, *END)]
+    lock, env_lock = tmp_path / "world.lock", tmp_path / "env.lock"
+
+    with run_lock(lock):
+        # the lock is held by another run, so the snapshot would wait
+        args = ["snapshot", *corners, "--name", "locked", *ARGS]
+        thread = threading.Thread(
+            target=runner.invoke, args=(cli, [*args, "--lock", str(lock)])
+        )
+        thread.start()
+        thread.join(0.3)
+        assert thread.is_alive()
+        assert snapshots() == []
+    thread.join(10)
+    assert [s.name for s in snapshots()] == ["locked"]
+
+    result = runner.invoke(cli, ["undo", *ARGS], env={LOCK_ENV: str(env_lock)})
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert env_lock.exists()
+    # the lock is free again afterwards
+    with run_lock(lock, wait=False), run_lock(env_lock, wait=False):
+        pass
 
 
 def test_cli_run_snapshot(

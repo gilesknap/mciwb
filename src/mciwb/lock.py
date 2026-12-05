@@ -11,8 +11,9 @@ other's work, and garble each other's replies (see :mod:`mciwb.threads`).
         ...  # the only run that holds this lock file
 
 ``mciwb run --lock FILE`` and ``mciwb cmd --lock FILE`` hold the lock for
-the whole command, and take the file from the ``MCIWB_LOCK`` environment
-variable when it is set. None of this module is in :mod:`mciwb.imports`.
+the whole command, as do ``mciwb snapshot`` and ``mciwb undo``, and take
+the file from the ``MCIWB_LOCK`` environment variable when it is set. None
+of this module is in :mod:`mciwb.imports`.
 
 **The lock is per host.** It is a ``flock`` on a file of this machine, so
 it serialises the runs that are started on one machine and that name the
@@ -20,6 +21,12 @@ same file. It does not stop a run on another machine, a player, or an RCON
 client that does not take the lock. The ``flock`` command takes the same
 lock: ``flock FILE COMMAND`` and ``mciwb run --lock FILE`` wait for each
 other.
+
+**The lock does not nest.** A command that takes a lock file which its own
+run already holds waits for ever, after logging "waiting for lock FILE". So
+once ``MCIWB_LOCK`` is set, do not wrap ``mciwb run`` in ``flock FILE``, and
+do not call ``mciwb cmd`` or ``mciwb run`` from inside a locked run: send
+the command with :meth:`world.cmd <mciwb.Iwb.cmd>`.
 """
 
 from __future__ import annotations
@@ -48,11 +55,17 @@ def run_lock(path: str | Path, wait: bool = True) -> Iterator[Path]:
     The lock is per host: it serialises runs from one machine only (see
     :mod:`mciwb.lock`). It is released at the end of the block, and by the
     operating system if the process dies. The file is created if it is
-    missing, is left empty, and is not deleted afterwards.
+    missing, is left empty, and is not deleted afterwards. A file that
+    exists only has to be readable, as for the ``flock`` command, so runs
+    of several users can share a lock file that one of them made.
 
     The lock is not re-entrant: a second ``run_lock`` of the same file in
     the same process, such as a script that ``mciwb run --lock`` started
-    with that file, waits for ever.
+    with that file, waits for ever. So does one in a process that the
+    holder started and waits for: once ``MCIWB_LOCK`` is set, do not wrap
+    ``mciwb run`` in ``flock FILE``, and do not call ``mciwb cmd`` or
+    ``mciwb run`` from inside a locked run (use
+    :meth:`world.cmd <mciwb.Iwb.cmd>`).
 
     Args:
         path: The lock file. Every run that should wait for the others
@@ -88,7 +101,11 @@ def run_lock(path: str | Path, wait: bool = True) -> Iterator[Path]:
 
     path = Path(path)
     try:
-        file = path.open("a")
+        try:
+            file = path.open("a")
+        except PermissionError:
+            # another user's lock file: reading it is enough to lock it
+            file = path.open("r")
     except OSError as e:
         raise LockError(f"cannot open the lock file {path}: {e.strerror}") from None
     with file:

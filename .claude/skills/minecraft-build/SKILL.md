@@ -89,9 +89,12 @@ the image to check every step.
   copies with `world.load("piece.schem", pos)`, or `Schematic.load(...)`
   `.rotate(1)` / `.mirror("x")` then `.paste(pos)` for turned copies.
 - One-off console commands: `mciwb cmd "time set day" "say hello"` prints
-  each reply. If other agents or scripts build in the same world, give every
-  `mciwb run` and `mciwb cmd` the same `--lock FILE` (or `$MCIWB_LOCK`), so
-  that one runs at a time; the lock only works between runs on one machine.
+  each reply, and exits with 1 if one is an error message that mciwb
+  recognises (a command the server could not parse, or "No player was
+  found"); other failures exit with 0, so read the replies. If other agents or scripts build in the same world, give every
+  `mciwb run`, `mciwb cmd`, `mciwb snapshot` and `mciwb undo` the same
+  `--lock FILE` (or `$MCIWB_LOCK`), so that one runs at a time; the lock
+  only works between runs on one machine.
   Inside a locked run use `world.cmd`, not `mciwb cmd --lock` of the same
   file, which would wait for the lock its own run holds.
 - Safety: never build where a player is without checking (the survey and

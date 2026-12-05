@@ -26,7 +26,8 @@ How much a snapshot holds depends on how the blocks are read:
   plants (see :meth:`Schematic.from_world
   <mciwb.builders.Schematic.from_world>`). Every other block is restored
   in its default state, whichever way it faced, and a wall torch or wall
-  sign comes back as a standing one. One command is sent for each block,
+  sign comes back as a standing one (one that the build did not touch is
+  left as it is). One command is sent for each block,
   so regions of more than :data:`~mciwb.render.MAX_RCON_BLOCKS` blocks are
   refused.
 
@@ -43,7 +44,6 @@ Only the overworld is supported.
 
 from __future__ import annotations
 
-import os
 from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
@@ -255,7 +255,9 @@ def snapshots(folder: Path | str | None = None) -> list[Snapshot]:
 
     Returns:
         The snapshots, oldest first, so that the last one is the one that
-        :func:`~mciwb.undo.undo` restores by default. Files that
+        :func:`~mciwb.undo.undo` restores by default. The order is that of
+        the time each one was made, which is saved in the file, not the
+        modification time of the file. Files that
         :func:`~mciwb.undo.snapshot` did not make are left out. A folder
         that does not exist has no snapshots.
 
@@ -267,15 +269,15 @@ def snapshots(folder: Path | str | None = None) -> list[Snapshot]:
             print(snap)   # name, time, region and how it was read
     """
     found = []
-    paths = _folder(folder).glob("*.schem")
-    for path in sorted(paths, key=lambda p: (os.path.getmtime(p), p.name)):
+    for path in _folder(folder).glob("*.schem"):
         try:
             info = _info(path, load_nbt(path)[1])
         except (ValueError, OSError):
             info = None
         if info is not None:
             found.append(info)
-    return found
+    # by the time saved in the file: copying a file changes its own time
+    return sorted(found, key=lambda info: (info.time.timestamp(), info.path.name))
 
 
 def find(name: str | None = None, folder: Path | str | None = None) -> Snapshot:
@@ -313,11 +315,11 @@ def find(name: str | None = None, folder: Path | str | None = None) -> Snapshot:
 def _differ(saved: BlockState, current: BlockState) -> bool:
     """
     Whether a block differs from one saved over RCON, where the properties
-    that could not be read are missing from the saved state
+    that could not be read are missing from the saved state, and a wall
+    torch, sign, banner or head was saved as the standing one
     """
-    return not (
-        saved.name == current.name and saved.props.items() <= current.props.items()
-    )
+    names = (current.name, current.name.replace("wall_", "", 1))
+    return not (saved.name in names and saved.props.items() <= current.props.items())
 
 
 def undo(

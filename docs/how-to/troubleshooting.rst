@@ -67,9 +67,12 @@ program uses RCON at the same moment as mciwb (a server dashboard that polls
 ``list``, say), a reply can come back empty or with the other program's
 output in it. This is rare: about one command in 10000.
 
-mciwb checks the replies to ``setblock``, ``fill`` and ``loot``, and sends
-the command again if the reply is wrong, with a warning in the log. Other
-commands are sent once, because some are not safe to send twice. For a
+mciwb checks the replies to ``setblock``, ``fill`` and the
+``loot spawn ... mine`` that reads a block (see
+:py:meth:`world.get_block <mciwb.Iwb.get_block>`), and sends the command
+again if the reply is wrong, with a warning in the log. Other commands,
+the other ``loot`` commands among them, are sent once, because some are not
+safe to send twice (``loot give`` would hand out its items again). For a
 command of your own that is safe to repeat, give
 :py:meth:`world.cmd <mciwb.Iwb.cmd>` the reply that you expect::
 

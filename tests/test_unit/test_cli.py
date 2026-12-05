@@ -95,14 +95,20 @@ def test_run_lock_env(mock_iwb: MockClient, tmp_path: Path):
     assert env_lock.exists()
 
 
-@pytest.mark.parametrize("command", ["run", "cmd"])
+@pytest.mark.parametrize("command", ["run", "cmd", "snapshot", "undo"])
 def test_lock_error(command: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """a lock file that cannot be locked is one error line, before connecting"""
     monkeypatch.setattr(mciwb.__main__, "_connect", None)
     monkeypatch.setattr(mciwb.__main__, "Client", None)
     script = tmp_path / "build.py"
     script.write_text("")
-    args = [command, str(script) if command == "run" else "seed"]
+    arguments = {
+        "run": [str(script)],
+        "cmd": ["seed"],
+        "snapshot": ["0", "0", "0", "1", "1", "1"],
+        "undo": [],
+    }
+    args = [command, *arguments[command]]
     lock = tmp_path / "missing" / "world.lock"
     result = runner.invoke(cli, [*args, "--lock", str(lock)])
 
@@ -120,8 +126,9 @@ def mock_cmd(mock_client: MockClient, monkeypatch: pytest.MonkeyPatch):
 
 def test_cmd(mock_cmd: MockClient, tmp_path: Path):
     """each argument is sent as one command, and each reply is printed"""
+    port = ["--port", "20400"]
     args = ["cmd", "time set day", "gamerule keep_inventory true"]
-    result = runner.invoke(cli, [*args, "--port", "20400"])
+    result = runner.invoke(cli, [*args, *port])
 
     assert result.exit_code == 0, (result.output, result.exception)
     assert mock_cmd.commands == ["time set day", "gamerule keep_inventory true"]
@@ -130,16 +137,46 @@ def test_cmd(mock_cmd: MockClient, tmp_path: Path):
         "Game rule keep_inventory is now set to true",
     ]
 
-    # an error message from the server is printed like any other reply
-    result = runner.invoke(cli, ["cmd", "gamerule keepInventory", "--port", "20400"])
+    # a reply that is not a known error message is not an error
+    result = runner.invoke(cli, ["cmd", "say No player was found here", *port])
     assert result.exit_code == 0, (result.output, result.exception)
-    assert "Incorrect argument for command" in result.output
 
     # --lock takes the lock file
     lock = tmp_path / "world.lock"
     result = runner.invoke(cli, ["cmd", "seed", "--port", "20400", "--lock", str(lock)])
     assert result.exit_code == 0, (result.output, result.exception)
     assert lock.exists()
+
+
+def test_cmd_server_error(mock_cmd: MockClient):
+    """an error message from the server is printed, and the exit code is 1"""
+    args = ["cmd", "seed", "gamerule keepInventory", "time set day"]
+    result = runner.invoke(cli, [*args, "--port", "20400"])
+
+    assert result.exit_code == 1, (result.output, result.exception)
+    # the error is printed like any other reply, and the rest are still sent
+    assert mock_cmd.commands == args[1:]
+    replies = result.output.splitlines()
+    assert replies[1].startswith("Incorrect argument for command")
+    assert replies[2] == "ran time set day"
+
+
+@pytest.mark.parametrize(
+    "reply",
+    [
+        # the wording of Minecraft 26.3, which mcipc's patterns do not match
+        "Unknown or incomplete command. See below for errortiem set day<--[HERE]",
+        "Unknown or incomplete command. See below for error\ntiem<--[HERE]\n",
+        "Unknown block type 'minecraft:stoen'...~ ~ ~ stoen<--[HERE]",
+        "Unknown item 'minecraft:appel'...give @p appel<--[HERE]",
+        "No player was found",
+    ],
+)
+def test_cmd_error_replies(mock_cmd: MockClient, reply: str):
+    mock_cmd.garble("tiem", reply)
+    result = runner.invoke(cli, ["cmd", "tiem set day", "--port", "20400"])
+    assert result.exit_code == 1, (result.output, result.exception)
+    assert result.output.strip() == reply.strip()
 
 
 def test_cmd_too_long(mock_cmd: MockClient):
