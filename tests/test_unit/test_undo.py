@@ -119,7 +119,9 @@ def test_undo_newest_by_default(mock_client: MockClient, folder: Path):
     first = snapshot(SITE)
     build(mock_client)
     second = snapshot(SITE)
-    os.utime(first, (1, 1))  # make sure that the first is the older file
+    # a copied or restored file has a new modification time: the newest
+    # snapshot is the one that was made last
+    os.utime(first, (2**31, 2**31))
     # default names are the date and time, and never clash
     assert first.parent == folder and first != second
     assert [s.path for s in snapshots()] == [first, second]
