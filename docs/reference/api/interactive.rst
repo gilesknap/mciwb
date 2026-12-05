@@ -15,6 +15,7 @@ tool, and the :doc:`tutorials </tutorials>` for worked examples.
     ~mciwb.Monitor
     ~mciwb.Switch
     ~mciwb.Wall
+    ~mciwb.entity.Entity
     ~mciwb.parse_nbt
 
 The classes for building by hand are here too. They are frozen:
@@ -50,6 +51,15 @@ Switches
     :members:
 
 .. autodata:: mciwb.switch.item_types
+
+Entities
+--------
+
+:meth:`world.entities() <mciwb.Iwb.entities>` lists the entities that match
+a selector.
+
+.. autoclass:: mciwb.entity.Entity
+    :members:
 
 NBT text
 --------

@@ -15,6 +15,7 @@ from mciwb.blockgrid import BlockGrid
 from mciwb.builders.schematic import Schematic
 from mciwb.copier import CopyPaste
 from mciwb.cuboids import Blocks, grab, load_items, save_items
+from mciwb.entity import Entity, entities
 from mciwb.geometry import Anchor3, Direction, Vec3, Volume
 from mciwb.item import Item
 from mciwb.logging import init_logging, log
@@ -846,6 +847,35 @@ class Iwb:
         if expect is None:
             return client.run_raw(cmd)
         return retry_command(lambda: client.run_raw(cmd), reply_matches(expect), cmd)
+
+    def entities(self, selector: str) -> list[Entity]:
+        """
+        List the entities that match a target selector, with their positions.
+
+        One command asks the server for the data of every entity that
+        matches, so the positions are all from the same moment. Like every
+        command, it only finds entities in loaded chunks: near a player, or
+        force loaded.
+
+        Args:
+            selector: A Minecraft target selector, such as
+                ``"@e[type=snowball]"``, ``"@e[type=!player,distance=..10]"``
+                or ``"@a"``.
+
+        Returns:
+            An :class:`~mciwb.entity.Entity` for each one: its name, its UUID
+            and its position. The list is empty if nothing matches.
+
+        Raises:
+            ValueError: If the server rejects the selector. The message is
+                the server's reply.
+
+        Example::
+
+            for name, uuid, pos in world.entities("@e[type=item]"):
+                print(f"{name} at {tuple(pos.with_ints())}")
+        """
+        return entities(selector)
 
     def snapshot(
         self,
