@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.lock &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
+    <title>mciwb.lock &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=c400f38d"></script>
+    <script src="../../_static/documentation_options.js?v=3f698541"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -471,8 +471,9 @@
 <span class="sd">        ...  # the only run that holds this lock file</span>
 
 <span class="sd">``mciwb run --lock FILE`` and ``mciwb cmd --lock FILE`` hold the lock for</span>
-<span class="sd">the whole command, and take the file from the ``MCIWB_LOCK`` environment</span>
-<span class="sd">variable when it is set. None of this module is in :mod:`mciwb.imports`.</span>
+<span class="sd">the whole command, as do ``mciwb snapshot`` and ``mciwb undo``, and take</span>
+<span class="sd">the file from the ``MCIWB_LOCK`` environment variable when it is set. None</span>
+<span class="sd">of this module is in :mod:`mciwb.imports`.</span>
 
 <span class="sd">**The lock is per host.** It is a ``flock`` on a file of this machine, so</span>
 <span class="sd">it serialises the runs that are started on one machine and that name the</span>
@@ -480,6 +481,12 @@
 <span class="sd">client that does not take the lock. The ``flock`` command takes the same</span>
 <span class="sd">lock: ``flock FILE COMMAND`` and ``mciwb run --lock FILE`` wait for each</span>
 <span class="sd">other.</span>
+
+<span class="sd">**The lock does not nest.** A command that takes a lock file which its own</span>
+<span class="sd">run already holds waits for ever, after logging "waiting for lock FILE". So</span>
+<span class="sd">once ``MCIWB_LOCK`` is set, do not wrap ``mciwb run`` in ``flock FILE``, and</span>
+<span class="sd">do not call ``mciwb cmd`` or ``mciwb run`` from inside a locked run: send</span>
+<span class="sd">the command with :meth:`world.cmd &lt;mciwb.Iwb.cmd&gt;`.</span>
 <span class="sd">"""</span>
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
@@ -513,11 +520,17 @@
 <span class="sd">    The lock is per host: it serialises runs from one machine only (see</span>
 <span class="sd">    :mod:`mciwb.lock`). It is released at the end of the block, and by the</span>
 <span class="sd">    operating system if the process dies. The file is created if it is</span>
-<span class="sd">    missing, is left empty, and is not deleted afterwards.</span>
+<span class="sd">    missing, is left empty, and is not deleted afterwards. A file that</span>
+<span class="sd">    exists only has to be readable, as for the ``flock`` command, so runs</span>
+<span class="sd">    of several users can share a lock file that one of them made.</span>
 
 <span class="sd">    The lock is not re-entrant: a second ``run_lock`` of the same file in</span>
 <span class="sd">    the same process, such as a script that ``mciwb run --lock`` started</span>
-<span class="sd">    with that file, waits for ever.</span>
+<span class="sd">    with that file, waits for ever. So does one in a process that the</span>
+<span class="sd">    holder started and waits for: once ``MCIWB_LOCK`` is set, do not wrap</span>
+<span class="sd">    ``mciwb run`` in ``flock FILE``, and do not call ``mciwb cmd`` or</span>
+<span class="sd">    ``mciwb run`` from inside a locked run (use</span>
+<span class="sd">    :meth:`world.cmd &lt;mciwb.Iwb.cmd&gt;`).</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        path: The lock file. Every run that should wait for the others</span>
@@ -553,7 +566,11 @@
 
     <span class="n">path</span> <span class="o">=</span> <span class="n">Path</span><span class="p">(</span><span class="n">path</span><span class="p">)</span>
     <span class="k">try</span><span class="p">:</span>
-        <span class="n">file</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"a"</span><span class="p">)</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">file</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"a"</span><span class="p">)</span>
+        <span class="k">except</span> <span class="ne">PermissionError</span><span class="p">:</span>
+            <span class="c1"># another user's lock file: reading it is enough to lock it</span>
+            <span class="n">file</span> <span class="o">=</span> <span class="n">path</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="s2">"r"</span><span class="p">)</span>
     <span class="k">except</span> <span class="ne">OSError</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
         <span class="k">raise</span> <span class="n">LockError</span><span class="p">(</span><span class="sa">f</span><span class="s2">"cannot open the lock file </span><span class="si">{</span><span class="n">path</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">e</span><span class="o">.</span><span class="n">strerror</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span> <span class="kn">from</span><span class="w"> </span><span class="kc">None</span>
     <span class="k">with</span> <span class="n">file</span><span class="p">:</span>

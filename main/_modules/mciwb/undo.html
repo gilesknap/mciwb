@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.undo &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
+    <title>mciwb.undo &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=c400f38d"></script>
+    <script src="../../_static/documentation_options.js?v=3f698541"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -486,7 +486,8 @@
 <span class="sd">  plants (see :meth:`Schematic.from_world</span>
 <span class="sd">  &lt;mciwb.builders.Schematic.from_world&gt;`). Every other block is restored</span>
 <span class="sd">  in its default state, whichever way it faced, and a wall torch or wall</span>
-<span class="sd">  sign comes back as a standing one. One command is sent for each block,</span>
+<span class="sd">  sign comes back as a standing one (one that the build did not touch is</span>
+<span class="sd">  left as it is). One command is sent for each block,</span>
 <span class="sd">  so regions of more than :data:`~mciwb.render.MAX_RCON_BLOCKS` blocks are</span>
 <span class="sd">  refused.</span>
 
@@ -503,7 +504,6 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">__future__</span><span class="w"> </span><span class="kn">import</span> <span class="n">annotations</span>
 
-<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">dataclasses</span><span class="w"> </span><span class="kn">import</span> <span class="n">dataclass</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">datetime</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
@@ -723,7 +723,9 @@
 
 <span class="sd">    Returns:</span>
 <span class="sd">        The snapshots, oldest first, so that the last one is the one that</span>
-<span class="sd">        :func:`~mciwb.undo.undo` restores by default. Files that</span>
+<span class="sd">        :func:`~mciwb.undo.undo` restores by default. The order is that of</span>
+<span class="sd">        the time each one was made, which is saved in the file, not the</span>
+<span class="sd">        modification time of the file. Files that</span>
 <span class="sd">        :func:`~mciwb.undo.snapshot` did not make are left out. A folder</span>
 <span class="sd">        that does not exist has no snapshots.</span>
 
@@ -735,15 +737,15 @@
 <span class="sd">            print(snap)   # name, time, region and how it was read</span>
 <span class="sd">    """</span>
     <span class="n">found</span> <span class="o">=</span> <span class="p">[]</span>
-    <span class="n">paths</span> <span class="o">=</span> <span class="n">_folder</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.schem"</span><span class="p">)</span>
-    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">paths</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">p</span><span class="p">:</span> <span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">getmtime</span><span class="p">(</span><span class="n">p</span><span class="p">),</span> <span class="n">p</span><span class="o">.</span><span class="n">name</span><span class="p">)):</span>
+    <span class="k">for</span> <span class="n">path</span> <span class="ow">in</span> <span class="n">_folder</span><span class="p">(</span><span class="n">folder</span><span class="p">)</span><span class="o">.</span><span class="n">glob</span><span class="p">(</span><span class="s2">"*.schem"</span><span class="p">):</span>
         <span class="k">try</span><span class="p">:</span>
             <span class="n">info</span> <span class="o">=</span> <span class="n">_info</span><span class="p">(</span><span class="n">path</span><span class="p">,</span> <span class="n">load_nbt</span><span class="p">(</span><span class="n">path</span><span class="p">)[</span><span class="mi">1</span><span class="p">])</span>
         <span class="k">except</span> <span class="p">(</span><span class="ne">ValueError</span><span class="p">,</span> <span class="ne">OSError</span><span class="p">):</span>
             <span class="n">info</span> <span class="o">=</span> <span class="kc">None</span>
         <span class="k">if</span> <span class="n">info</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">found</span><span class="o">.</span><span class="n">append</span><span class="p">(</span><span class="n">info</span><span class="p">)</span>
-    <span class="k">return</span> <span class="n">found</span></div>
+    <span class="c1"># by the time saved in the file: copying a file changes its own time</span>
+    <span class="k">return</span> <span class="nb">sorted</span><span class="p">(</span><span class="n">found</span><span class="p">,</span> <span class="n">key</span><span class="o">=</span><span class="k">lambda</span> <span class="n">info</span><span class="p">:</span> <span class="p">(</span><span class="n">info</span><span class="o">.</span><span class="n">time</span><span class="o">.</span><span class="n">timestamp</span><span class="p">(),</span> <span class="n">info</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">name</span><span class="p">))</span></div>
 
 
 
@@ -785,11 +787,11 @@
 <span class="k">def</span><span class="w"> </span><span class="nf">_differ</span><span class="p">(</span><span class="n">saved</span><span class="p">:</span> <span class="n">BlockState</span><span class="p">,</span> <span class="n">current</span><span class="p">:</span> <span class="n">BlockState</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">bool</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">"""</span>
 <span class="sd">    Whether a block differs from one saved over RCON, where the properties</span>
-<span class="sd">    that could not be read are missing from the saved state</span>
+<span class="sd">    that could not be read are missing from the saved state, and a wall</span>
+<span class="sd">    torch, sign, banner or head was saved as the standing one</span>
 <span class="sd">    """</span>
-    <span class="k">return</span> <span class="ow">not</span> <span class="p">(</span>
-        <span class="n">saved</span><span class="o">.</span><span class="n">name</span> <span class="o">==</span> <span class="n">current</span><span class="o">.</span><span class="n">name</span> <span class="ow">and</span> <span class="n">saved</span><span class="o">.</span><span class="n">props</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">current</span><span class="o">.</span><span class="n">props</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
-    <span class="p">)</span>
+    <span class="n">names</span> <span class="o">=</span> <span class="p">(</span><span class="n">current</span><span class="o">.</span><span class="n">name</span><span class="p">,</span> <span class="n">current</span><span class="o">.</span><span class="n">name</span><span class="o">.</span><span class="n">replace</span><span class="p">(</span><span class="s2">"wall_"</span><span class="p">,</span> <span class="s2">""</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="k">return</span> <span class="ow">not</span> <span class="p">(</span><span class="n">saved</span><span class="o">.</span><span class="n">name</span> <span class="ow">in</span> <span class="n">names</span> <span class="ow">and</span> <span class="n">saved</span><span class="o">.</span><span class="n">props</span><span class="o">.</span><span class="n">items</span><span class="p">()</span> <span class="o">&lt;=</span> <span class="n">current</span><span class="o">.</span><span class="n">props</span><span class="o">.</span><span class="n">items</span><span class="p">())</span>
 
 
 <div class="viewcode-block" id="undo">

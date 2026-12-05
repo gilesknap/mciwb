@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Command line &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
+    <title>Command line &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=c400f38d"></script>
+    <script src="../_static/documentation_options.js?v=3f698541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -521,11 +521,16 @@ that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <
 <p>Every command that talks to the server takes the RCON password from
 <code class="docutils literal notranslate"><span class="pre">--password</span></code>, else <code class="docutils literal notranslate"><span class="pre">--password-file</span></code>, else the <code class="docutils literal notranslate"><span class="pre">MCIWB_PASSWORD</span></code> environment
 variable, else the default (<code class="docutils literal notranslate"><span class="pre">default_pass</span></code>).</p>
-<p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code> take a lock file from <code class="docutils literal notranslate"><span class="pre">--lock</span></code>, else the
+<p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code>, <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code>, <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshot</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">undo</span></code> take a lock
+file from <code class="docutils literal notranslate"><span class="pre">--lock</span></code>, else the
 <code class="docutils literal notranslate"><span class="pre">MCIWB_LOCK</span></code> environment variable. With one, the command waits for any
 other command that holds the same file, so that one run at a time changes
 the world. The lock is per host: it only serialises commands that are
-started on the same machine (see <a class="reference internal" href="api/lock.html#module-mciwb.lock" title="mciwb.lock"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.lock</span></code></a>).</p>
+started on the same machine (see <a class="reference internal" href="api/lock.html#module-mciwb.lock" title="mciwb.lock"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.lock</span></code></a>). The lock does not
+nest: once <code class="docutils literal notranslate"><span class="pre">MCIWB_LOCK</span></code> is set, do not wrap <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> in <code class="docutils literal notranslate"><span class="pre">flock</span> <span class="pre">FILE</span></code>, and
+do not call <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code> or <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> from inside a locked run (use
+<code class="docutils literal notranslate"><span class="pre">world.cmd</span></code>), because the inner command would wait for ever for the lock
+that the outer one holds.</p>
 <p>Minecraft Interactive World Builder</p>
 <p><strong>Usage</strong>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span>COMMAND<span class="w"> </span><span class="o">[</span>ARGS<span class="o">]</span>...
@@ -608,6 +613,12 @@ file, and holds it until the script ends.</p>
 <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span> <span class="pre">&quot;time</span> <span class="pre">set</span> <span class="pre">day&quot;</span> <span class="pre">&quot;say</span> <span class="pre">hello&quot;</span></code>. A reply is printed as the server
 sent it, also when it is an error message. A command that is too long
 for RCON is not sent, and stops the rest.</p>
+<p>The exit code is 1 if a reply is an error message that mciwb recognises:
+a command that the server could not parse (an unknown or incomplete
+command, an incorrect argument, an unknown block; these replies end with
+<code class="docutils literal notranslate"><span class="pre">&lt;--[HERE]</span></code>), or “No player was found”. The commands after it are still
+sent. Other failures, such as “That position is not loaded”, are not
+recognised, and exit with 0: read the replies.</p>
 <p><strong>Usage</strong>:</p>
 <div class="highlight-console notranslate"><div class="highlight"><pre><span></span><span class="gp">$ </span>mciwb<span class="w"> </span>cmd<span class="w"> </span><span class="o">[</span>OPTIONS<span class="o">]</span><span class="w"> </span><span class="o">{</span>command<span class="o">}</span>...
 </pre></div>
@@ -774,6 +785,7 @@ and entities are never saved: use <code class="docutils literal notranslate"><sp
 <li><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">&lt;int&gt;</span></code>: [default: 20100]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--password,</span> <span class="pre">--passwd</span> <span class="pre">&lt;str&gt;</span></code>: the RCON password, which other users can see with ps: prefer --password-file or $MCIWB_PASSWORD [default: $MCIWB_PASSWORD, else default_pass]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--password-file,</span> <span class="pre">--passwd-file</span> <span class="pre">&lt;path&gt;</span></code>: a file holding the RCON password on its first line; make it private with chmod 600</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--lock</span> <span class="pre">&lt;path&gt;</span></code>: a lock file to hold for the whole command, waiting until it is free, so that one run at a time changes the world. It only serialises runs from this machine  [env var: MCIWB_LOCK]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--debug</span> <span class="pre">/</span> <span class="pre">--no-debug</span></code>: [default: no-debug]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
 </ul>
@@ -799,6 +811,7 @@ use <code class="docutils literal notranslate"><span class="pre">mciwb</span> <s
 <li><p><code class="docutils literal notranslate"><span class="pre">--port</span> <span class="pre">&lt;int&gt;</span></code>: [default: 20100]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--password,</span> <span class="pre">--passwd</span> <span class="pre">&lt;str&gt;</span></code>: the RCON password, which other users can see with ps: prefer --password-file or $MCIWB_PASSWORD [default: $MCIWB_PASSWORD, else default_pass]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--password-file,</span> <span class="pre">--passwd-file</span> <span class="pre">&lt;path&gt;</span></code>: a file holding the RCON password on its first line; make it private with chmod 600</p></li>
+<li><p><code class="docutils literal notranslate"><span class="pre">--lock</span> <span class="pre">&lt;path&gt;</span></code>: a lock file to hold for the whole command, waiting until it is free, so that one run at a time changes the world. It only serialises runs from this machine  [env var: MCIWB_LOCK]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--debug</span> <span class="pre">/</span> <span class="pre">--no-debug</span></code>: [default: no-debug]</p></li>
 <li><p><code class="docutils literal notranslate"><span class="pre">--help</span></code>: Show this message and exit.</p></li>
 </ul>

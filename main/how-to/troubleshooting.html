@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Troubleshooting &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
+    <title>Troubleshooting &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=c400f38d"></script>
+    <script src="../_static/documentation_options.js?v=3f698541"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -548,9 +548,12 @@ the same corners lets them unload again.</p>
 program uses RCON at the same moment as mciwb (a server dashboard that polls
 <code class="docutils literal notranslate"><span class="pre">list</span></code>, say), a reply can come back empty or with the other program’s
 output in it. This is rare: about one command in 10000.</p>
-<p>mciwb checks the replies to <code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and <code class="docutils literal notranslate"><span class="pre">loot</span></code>, and sends
-the command again if the reply is wrong, with a warning in the log. Other
-commands are sent once, because some are not safe to send twice. For a
+<p>mciwb checks the replies to <code class="docutils literal notranslate"><span class="pre">setblock</span></code>, <code class="docutils literal notranslate"><span class="pre">fill</span></code> and the
+<code class="docutils literal notranslate"><span class="pre">loot</span> <span class="pre">spawn</span> <span class="pre">...</span> <span class="pre">mine</span></code> that reads a block (see
+<a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.get_block" title="mciwb.Iwb.get_block"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.get_block</span></code></a>), and sends the command
+again if the reply is wrong, with a warning in the log. Other commands,
+the other <code class="docutils literal notranslate"><span class="pre">loot</span></code> commands among them, are sent once, because some are not
+safe to send twice (<code class="docutils literal notranslate"><span class="pre">loot</span> <span class="pre">give</span></code> would hand out its items again). For a
 command of your own that is safe to repeat, give
 <a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.cmd</span></code></a> the reply that you expect:</p>
 <div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="n">world</span><span class="o">.</span><span class="n">cmd</span><span class="p">(</span><span class="s2">"gamerule advance_time"</span><span class="p">,</span> <span class="n">expect</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Game rule \S+ is currently set to \S+"</span><span class="p">)</span>

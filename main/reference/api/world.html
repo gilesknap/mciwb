@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Connect and world &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
+    <title>Connect and world &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=c400f38d"></script>
+    <script src="../../_static/documentation_options.js?v=3f698541"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -1237,7 +1237,8 @@ pillars, the <code class="docutils literal notranslate"><span class="pre">half</
 the <code class="docutils literal notranslate"><span class="pre">part</span></code> and <code class="docutils literal notranslate"><span class="pre">facing</span></code> of beds and the <code class="docutils literal notranslate"><span class="pre">half</span></code> of two block high
 plants (see <a class="reference internal" href="builders/schematic.html#mciwb.builders.Schematic.from_world" title="mciwb.builders.Schematic.from_world"><code class="xref py py-meth docutils literal notranslate"><span class="pre">Schematic.from_world</span></code></a>). Every other block is restored
 in its default state, whichever way it faced, and a wall torch or wall
-sign comes back as a standing one. One command is sent for each block,
+sign comes back as a standing one (one that the build did not touch is
+left as it is). One command is sent for each block,
 so regions of more than <a class="reference internal" href="render.html#mciwb.render.MAX_RCON_BLOCKS" title="mciwb.render.MAX_RCON_BLOCKS"><code class="xref py py-data docutils literal notranslate"><span class="pre">MAX_RCON_BLOCKS</span></code></a> blocks are
 refused.</p></li>
 </ul>
@@ -1363,7 +1364,9 @@ thread, from <a class="reference internal" href="#mciwb.get_client" title="mciwb
 </dd>
 <dt class="field-even">Returns<span class="colon">:</span></dt>
 <dd class="field-even"><p>The snapshots, oldest first, so that the last one is the one that
-<a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo()</span></code></a> restores by default. Files that
+<a class="reference internal" href="#mciwb.undo.undo" title="mciwb.undo.undo"><code class="xref py py-func docutils literal notranslate"><span class="pre">undo()</span></code></a> restores by default. The order is that of
+the time each one was made, which is saved in the file, not the
+modification time of the file. Files that
 <a class="reference internal" href="#mciwb.undo.snapshot" title="mciwb.undo.snapshot"><code class="xref py py-func docutils literal notranslate"><span class="pre">snapshot()</span></code></a> did not make are left out. A folder
 that does not exist has no snapshots.</p>
 </dd>

@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Lock file &#8212; mciwb 0.9.2.dev265+g1e54db333 documentation</title>
+    <title>Lock file &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=c400f38d"></script>
+    <script src="../../_static/documentation_options.js?v=3f698541"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -527,14 +527,20 @@ other’s work, and garble each other’s replies (see <a class="reference inter
 </pre></div>
 </div>
 <p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span> <span class="pre">--lock</span> <span class="pre">FILE</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span> <span class="pre">--lock</span> <span class="pre">FILE</span></code> hold the lock for
-the whole command, and take the file from the <code class="docutils literal notranslate"><span class="pre">MCIWB_LOCK</span></code> environment
-variable when it is set. None of this module is in <a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>.</p>
+the whole command, as do <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">snapshot</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">undo</span></code>, and take
+the file from the <code class="docutils literal notranslate"><span class="pre">MCIWB_LOCK</span></code> environment variable when it is set. None
+of this module is in <a class="reference internal" href="imports.html#module-mciwb.imports" title="mciwb.imports"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.imports</span></code></a>.</p>
 <p><strong>The lock is per host.</strong> It is a <code class="docutils literal notranslate"><span class="pre">flock</span></code> on a file of this machine, so
 it serialises the runs that are started on one machine and that name the
 same file. It does not stop a run on another machine, a player, or an RCON
 client that does not take the lock. The <code class="docutils literal notranslate"><span class="pre">flock</span></code> command takes the same
 lock: <code class="docutils literal notranslate"><span class="pre">flock</span> <span class="pre">FILE</span> <span class="pre">COMMAND</span></code> and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span> <span class="pre">--lock</span> <span class="pre">FILE</span></code> wait for each
 other.</p>
+<p><strong>The lock does not nest.</strong> A command that takes a lock file which its own
+run already holds waits for ever, after logging “waiting for lock FILE”. So
+once <code class="docutils literal notranslate"><span class="pre">MCIWB_LOCK</span></code> is set, do not wrap <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> in <code class="docutils literal notranslate"><span class="pre">flock</span> <span class="pre">FILE</span></code>, and
+do not call <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code> or <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> from inside a locked run: send
+the command with <a class="reference internal" href="world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.cmd</span></code></a>.</p>
 <div class="pst-scrollable-table-container"><table class="autosummary longtable table">
 <tbody>
 <tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.lock.run_lock" title="mciwb.lock.run_lock"><code class="xref py py-obj docutils literal notranslate"><span class="pre">mciwb.lock.run_lock</span></code></a></p></td>
@@ -553,10 +559,16 @@ other.</p>
 <p>The lock is per host: it serialises runs from one machine only (see
 <a class="reference internal" href="#module-mciwb.lock" title="mciwb.lock"><code class="xref py py-mod docutils literal notranslate"><span class="pre">mciwb.lock</span></code></a>). It is released at the end of the block, and by the
 operating system if the process dies. The file is created if it is
-missing, is left empty, and is not deleted afterwards.</p>
+missing, is left empty, and is not deleted afterwards. A file that
+exists only has to be readable, as for the <code class="docutils literal notranslate"><span class="pre">flock</span></code> command, so runs
+of several users can share a lock file that one of them made.</p>
 <p>The lock is not re-entrant: a second <code class="docutils literal notranslate"><span class="pre">run_lock</span></code> of the same file in
 the same process, such as a script that <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span> <span class="pre">--lock</span></code> started
-with that file, waits for ever.</p>
+with that file, waits for ever. So does one in a process that the
+holder started and waits for: once <code class="docutils literal notranslate"><span class="pre">MCIWB_LOCK</span></code> is set, do not wrap
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> in <code class="docutils literal notranslate"><span class="pre">flock</span> <span class="pre">FILE</span></code>, and do not call <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">cmd</span></code> or
+<code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> from inside a locked run (use
+<a class="reference internal" href="world.html#mciwb.Iwb.cmd" title="mciwb.Iwb.cmd"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.cmd</span></code></a>).</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
