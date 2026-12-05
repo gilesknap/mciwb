@@ -161,6 +161,24 @@ def test_cmd_server_error(mock_cmd: MockClient):
     assert replies[2] == "ran time set day"
 
 
+@pytest.mark.parametrize(
+    "reply",
+    [
+        # the wording of Minecraft 26.3, which mcipc's patterns do not match
+        "Unknown or incomplete command. See below for errortiem set day<--[HERE]",
+        "Unknown or incomplete command. See below for error\ntiem<--[HERE]\n",
+        "Unknown block type 'minecraft:stoen'...~ ~ ~ stoen<--[HERE]",
+        "Unknown item 'minecraft:appel'...give @p appel<--[HERE]",
+        "No player was found",
+    ],
+)
+def test_cmd_error_replies(mock_cmd: MockClient, reply: str):
+    mock_cmd.garble("tiem", reply)
+    result = runner.invoke(cli, ["cmd", "tiem set day", "--port", "20400"])
+    assert result.exit_code == 1, (result.output, result.exception)
+    assert result.output.strip() == reply.strip()
+
+
 def test_cmd_too_long(mock_cmd: MockClient):
     """a command too long for RCON is not sent, nor are those after it"""
     long = "say " + "x" * MAX_RCON_COMMAND

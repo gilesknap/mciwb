@@ -282,6 +282,19 @@ def run(
             world.stop()
 
 
+def _is_error(reply: str) -> bool:
+    """Whether a reply is an error message that mciwb recognises"""
+    # the server ends every command that it could not parse with this mark
+    if reply.rstrip().endswith("<--[HERE]"):
+        return True
+    try:
+        # the errors that Client.run raises an exception for
+        check_result(reply)
+    except CommandError:
+        return True
+    return False
+
+
 @cli.command("cmd")
 def cmd(
     command: Annotated[
@@ -306,11 +319,12 @@ def cmd(
     sent it, also when it is an error message. A command that is too long
     for RCON is not sent, and stops the rest.
 
-    The exit code is 1 if a reply is one of the error messages that mciwb
-    recognises (an unknown or incomplete command, an incorrect argument, an
-    invalid integer or name, trailing data, no player found); the commands
-    after it are still sent. Other failures, such as "That position is not
-    loaded", are not recognised, and exit with 0: read the replies.
+    The exit code is 1 if a reply is an error message that mciwb recognises:
+    a command that the server could not parse (an unknown or incomplete
+    command, an incorrect argument, an unknown block; these replies end with
+    `<--[HERE]`), or "No player was found". The commands after it are still
+    sent. Other failures, such as "That position is not loaded", are not
+    recognised, and exit with 0: read the replies.
     """
     init_logging(debug)
 
@@ -334,11 +348,7 @@ def cmd(
             for one in command:
                 reply = commands.cmd(one, raw=True)
                 typer.echo(reply)
-                try:
-                    # the errors that Client.run raises an exception for
-                    check_result(reply)
-                except CommandError:
-                    failed = True
+                failed = failed or _is_error(reply)
         except ValueError as e:
             log.error(e)
             raise typer.Exit(1) from None

@@ -69,9 +69,10 @@ standalone script's `Iwb()` also uses `$MCIWB_PASSWORD`, else `default_pass`
 (it reads no password file: pass `Iwb(passwd=...)` for that).
 
 `mciwb cmd "time set day" "say hello"` sends one-off console commands and
-prints each reply. It exits with 1 if a reply is an error message that mcipc
-recognises (unknown command, incorrect argument and the like), after
-sending the rest; other failure replies still exit with 0.
+prints each reply. It exits with 1 if a reply is an error message that mciwb
+recognises (a command the server could not parse, which ends with
+`<--[HERE]`, or "No player was found"), after sending the rest; other
+failure replies still exit with 0.
 
 `mciwb run`, `mciwb cmd`, `mciwb snapshot` and `mciwb undo` take
 `--lock FILE` (or `$MCIWB_LOCK`): the command waits for any other that holds

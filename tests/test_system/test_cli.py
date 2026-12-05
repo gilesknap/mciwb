@@ -45,6 +45,20 @@ def test_cmd(tmp_path):
     assert lock.exists()
 
 
+def test_cmd_error():
+    """a command that the server cannot parse gives exit code 1"""
+    server = ["--server", HOST, "--port", str(RCON_PORT), "--passwd", RCON_P]
+    result = runner.invoke(cli, ["cmd", "tiem set day", "seed", *server])
+    assert result.exit_code == 1, (result.output, result.exception)
+    # the reply of Minecraft 26.3, and the next command was still sent
+    assert "Unknown or incomplete command" in result.output
+    assert "<--[HERE]" in result.output
+    assert "Seed: [" in result.output
+
+    result = runner.invoke(cli, ["cmd", "seed", *server])
+    assert result.exit_code == 0, (result.output, result.exception)
+
+
 def test_backup(caplog: pytest.LogCaptureFixture):
     """start a server, back it up, change it, restore it and stop it"""
     server_name = "mciwb-test-backup"
