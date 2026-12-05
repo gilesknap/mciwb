@@ -15,7 +15,7 @@ exploding = "exploding_arrows"
 arrow_entity = "limit=1, type=arrow, nbt={inGround:1b}"
 
 
-def enable_explosions(power=1):
+def enable_explosions(power=1) -> Monitor:
     def explosion_test():
         c = get_client()
         result = c.data.get(entity=f"@e[{arrow_entity}]")
@@ -31,4 +31,9 @@ def enable_explosions(power=1):
                 c.summon(str(Item.TNT), pos + Direction.NORTH * (i - power // 2))
 
     Monitor.stop_named(exploding)
-    Monitor(explosion_test, name=exploding)
+    return Monitor(explosion_test, name=exploding)
+
+
+def main():
+    """Run the demo until Ctrl-C: ``mciwb run mciwb.demo.arrows:main``"""
+    enable_explosions().join()

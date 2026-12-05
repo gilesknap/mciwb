@@ -5,10 +5,18 @@ Make a pet bat follow you around floating over your head
 from mciwb.imports import Direction, Monitor, get_client, get_world
 
 
-def enable_bat():
+def enable_bat() -> Monitor:
     name = "bat"
     Monitor.stop_named(name)
-    Monitor(do_bat, name=name, poll_rate=0.1)
+    return Monitor(do_bat, name=name, poll_rate=0.1)
+
+
+def main():
+    """
+    Run the demo until Ctrl-C:
+    ``mciwb run mciwb.demo.bat:main --player NAME``
+    """
+    enable_bat().join()
 
 
 def do_bat():

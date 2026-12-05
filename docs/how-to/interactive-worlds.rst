@@ -196,22 +196,24 @@ enable_snowballs``) and call, from the shell or from a script.
       - A gateway with a portcullis and a drawbridge on one lever
       - ``make_gate()``
 
-``bat`` and ``follow`` need a player: start with ``--player NAME``. To run
-one from a script, call it and then wait as above. For example, save this
-as ``arrows.py``::
+``bat`` and ``follow`` need a player: start with ``--player NAME``.
 
-    from time import sleep
+``mciwb run`` takes a function in place of a script, as
+``MODULE:FUNCTION``. ``snowball``, ``arrows`` and ``bat`` each have a
+``main`` function that starts the demo and waits, so this runs one until
+Ctrl-C::
+
+    $ mciwb run mciwb.demo.arrows:main
+
+To run a demo from a script of your own, call it and then wait, with the
+:py:meth:`~mciwb.Monitor.join` of the monitor that it returns. For example,
+save this as ``arrows.py`` and run it with ``mciwb run arrows.py``::
 
     from mciwb.demo.arrows import enable_explosions
 
-    enable_explosions()
-    try:
-        while True:
-            sleep(1)
-    except KeyboardInterrupt:
-        pass
+    enable_explosions(power=2).join()
 
-and run it with ``mciwb run arrows.py``. Ctrl-C stops it.
+Ctrl-C stops it.
 
 Three more demos are small building examples: ``pagoda``
 (``build_pagoda(pos, width=20)``), ``walls`` (``make_walls()``) and

@@ -2,6 +2,7 @@
 The mciwb command line interface
 """
 
+import importlib
 import runpy
 import sys
 from contextlib import ExitStack
@@ -218,7 +219,15 @@ def _connect(server: str, port: int, passwd: str, player: str) -> Iwb:
 
 @cli.command()
 def run(
-    script: Annotated[Path, typer.Argument(help="the Python script to run")],
+    script: Annotated[
+        Path,
+        typer.Argument(
+            help=(
+                "the Python script to run, or MODULE:FUNCTION for a function "
+                "with no arguments, e.g. mciwb.demo.snowball:main"
+            )
+        ),
+    ],
     server: str = HOST,
     port: int = def_port,
     password: PasswordOption = None,
@@ -259,7 +268,9 @@ def run(
     """
     init_logging(debug)
 
-    if not script.is_file():
+    # not a file: MODULE:FUNCTION names a function to call
+    module, _, function = str(script).partition(":")
+    if not script.is_file() and not function:
         log.error(f"{script} not found")
         raise typer.Exit(1)
     # let the script import modules that sit beside it
@@ -277,7 +288,10 @@ def run(
                 world.world_folder = folder / "world"
             if snapshot:
                 _snapshot(world, list(snapshot), "")
-            runpy.run_path(str(script), init_globals=namespace, run_name="__main__")
+            if script.is_file():
+                runpy.run_path(str(script), init_globals=namespace, run_name="__main__")
+            else:
+                getattr(importlib.import_module(module), function)()
         finally:
             world.stop()
 
