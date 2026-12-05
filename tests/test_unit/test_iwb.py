@@ -296,6 +296,15 @@ def test_remove_player(world: Iwb):
         world.remove_player("alice")
 
 
+def test_player_added_again_is_the_most_recent(world: Iwb):
+    """remove_player hands the default to the player added most recently"""
+    for name in ("alice", "bob", "carol"):
+        world.add_player(name, setup=False)
+    world.add_player("alice", me=False, setup=False)
+    world.remove_player("carol")
+    assert world.player.name == "alice"
+
+
 def test_add_player_not_a_real_player(
     world: Iwb, mock_client: MockClient, monkeypatch: pytest.MonkeyPatch
 ):

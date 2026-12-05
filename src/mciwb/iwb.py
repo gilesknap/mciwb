@@ -364,6 +364,8 @@ class Iwb:
             print(world.player.pos)
         """
         player = Player(name)
+        # a name added again counts as the most recent, for remove_player
+        self._players.pop(name, None)
         self._players[name] = player
         signs = Signs(player)
         self._player_signs[name] = signs
@@ -435,12 +437,13 @@ class Iwb:
 
         if was_default:
             # work out the new default first, so that another thread never
-            # sees no default player while one remains
+            # sees no default player while one remains; the player goes last,
+            # so whoever sees it change sees its signs and copier too
             last = next(reversed(self._players), None)
             signs = None if last is None else self._player_signs[last]
-            self._player = None if last is None else self._players[last]
             self._signs = signs
             self._copier = None if signs is None else signs.copy
+            self._player = None if last is None else self._players[last]
 
     def stop(self):
         """
