@@ -442,6 +442,9 @@ class MockClient:
             if self.markers.pop(match.group(1), None) is None:
                 return "No entity was found"
             return "Killed Marker"
+        if re.fullmatch(r"execute as \S+ run data get entity @s", command):
+            # the mock world has no entities to describe
+            return ""
         return f"ran {command}"
 
     def garble(self, pattern: str, reply: str = "", times: int = 1):

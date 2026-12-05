@@ -22,9 +22,11 @@ from mciwb.imports import (
 from mciwb.monitor import Monitor
 from mciwb.player import Player, PlayerNotInWorldError
 from mciwb.server import PASSWORD_ENV, def_pass
+from mciwb.signs import Signs
 from tests.anvil_writer import write_world
 from tests.conftest import ENTITY_NAME
 from tests.mockclient import MockClient
+from tests.test_unit.test_monitor import wait_until
 
 
 @pytest.fixture()
@@ -205,6 +207,112 @@ def test_repr_after_a_player_left(world: Iwb, monkeypatch: pytest.MonkeyPatch):
     monkeypatch.setattr(Player, "_get_entity_data", left)
 
     assert f"player: {ENTITY_NAME}\n    not in the world\n" in repr(world)
+
+
+def _leave(monkeypatch: pytest.MonkeyPatch, *names: str) -> None:
+    """Make the named players impossible to find, as when they leave the game"""
+    found = Player._get_entity_data
+
+    def get(self, path, regex):
+        if self.name in names:
+            raise PlayerNotInWorldError(f"player {self.name} left")
+        return found(self, path, regex)
+
+    monkeypatch.setattr(Player, "_get_entity_data", get)
+
+
+def _add_players(world: Iwb, *names: str) -> None:
+    """Add players, and wait until the monitor of each has seen its player"""
+    for name in names:
+        world.add_player(name, setup=False)
+    assert wait_until(lambda: world._seen >= set(names))
+
+
+def test_player_who_left_is_removed(world: Iwb, monkeypatch: pytest.MonkeyPatch):
+    """gilesknap/mciwb#205: a player who leaves is forgotten, monitor and all"""
+    monkeypatch.setattr(Monitor, "player_missing_backoff", 0.01)
+    _add_players(world, "alice", "bob", "carol")
+    assert world.player.name == "carol"
+
+    # the default player leaves: the last one added before them takes over
+    _leave(monkeypatch, "carol")
+    assert wait_until(lambda: world.player.name == "bob")
+    assert world.players == ["alice", "bob"]
+    assert world.player is world.get_player("bob")
+    assert world.signs.player is world.player
+    assert world.copier is world.signs.copy
+    assert wait_until(lambda: "carol" not in [m.name for m in Monitor.monitors])
+
+    # a player who was not the default leaves: the default stays
+    _leave(monkeypatch, "carol", "alice")
+    assert wait_until(lambda: world.players == ["bob"])
+    assert world.player.name == "bob"
+
+    # the last player leaves: there is no default player
+    _leave(monkeypatch, "carol", "alice", "bob")
+    assert wait_until(lambda: world._player is None)
+    assert world.players == []
+    with pytest.raises(AttributeError, match="no player has been added"):
+        _ = world.player
+    with pytest.raises(AttributeError, match="no player has been added"):
+        _ = world.signs
+    assert "no players" in repr(world)
+
+
+def test_missing_player_who_is_online_is_kept(
+    world: Iwb, monkeypatch: pytest.MonkeyPatch
+):
+    """A player in the server's list is respawning, not gone"""
+    monkeypatch.setattr(Monitor, "player_missing_backoff", 0.01)
+    # the mock server lists this one player as online
+    _add_players(world, ENTITY_NAME)
+    polls = []
+    monkeypatch.setattr(Signs, "poll", lambda self: polls.append(1) or _left(self))
+
+    assert wait_until(lambda: len(polls) > 2)
+    assert world.players == [ENTITY_NAME]
+
+
+def test_player_never_seen_is_kept(world: Iwb, monkeypatch: pytest.MonkeyPatch):
+    """A player added before they join the game is waited for"""
+    monkeypatch.setattr(Monitor, "player_missing_backoff", 0.01)
+    polls = []
+    monkeypatch.setattr(Signs, "poll", lambda self: polls.append(1) or _left(self))
+    world.add_player("bob", setup=False)
+
+    assert wait_until(lambda: len(polls) > 2)
+    assert world.players == ["bob"]
+
+
+def _left(signs: Signs) -> None:
+    raise PlayerNotInWorldError(f"player {signs.player.name} left")
+
+
+def test_remove_player(world: Iwb):
+    world.add_player("alice", setup=False)
+    world.remove_player("alice")
+    assert world.players == []
+    with pytest.raises(KeyError):
+        world.remove_player("alice")
+
+
+def test_player_added_again_is_the_most_recent(world: Iwb):
+    """remove_player hands the default to the player added most recently"""
+    for name in ("alice", "bob", "carol"):
+        world.add_player(name, setup=False)
+    world.add_player("alice", me=False, setup=False)
+    assert wait_until(lambda: [m.name for m in Monitor.monitors].count("alice") == 1)
+    world.remove_player("carol")
+    assert world.player.name == "alice"
+
+
+def test_default_player_added_again(world: Iwb):
+    """the default player added again is not left as a stale default"""
+    world.add_player("alice", setup=False)
+    world.add_player("alice", me=False, setup=False)
+    assert world.player is world.get_player("alice")
+    world.remove_player("alice")
+    assert world._player is None
 
 
 def test_add_player_not_a_real_player(

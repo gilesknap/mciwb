@@ -47,6 +47,23 @@ def test_run(mock_iwb: MockClient, tmp_path: Path):
     assert mock_iwb.getblock(Vec3(1, 2, 3)) == Item.GOLD_BLOCK
 
 
+def test_run_function(
+    mock_iwb: MockClient, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """gilesknap/mciwb#207: MODULE:FUNCTION runs a function, e.g. a demo's main"""
+    (tmp_path / "my_build.py").write_text(
+        "from mciwb.imports import Item, Vec3, get_world\n"
+        "def gold():\n"
+        "    get_world().set_block(Vec3(1, 2, 3), Item.GOLD_BLOCK)\n"
+    )
+    monkeypatch.chdir(tmp_path)
+    args = ["run", "my_build:gold", "--server", "localhost", "--port", "20400"]
+    result = runner.invoke(cli, args)
+
+    assert result.exit_code == 0, (result.output, result.exception)
+    assert mock_iwb.getblock(Vec3(1, 2, 3)) == Item.GOLD_BLOCK
+
+
 def test_run_lock(mock_iwb: MockClient, tmp_path: Path):
     """--lock holds the lock file while the script runs, and no longer"""
     lock = tmp_path / "world.lock"
@@ -232,9 +249,27 @@ def test_password_option(
     assert seen["passwd"] == "secret"
 
 
-def test_run_missing_script(tmp_path: Path):
-    result = runner.invoke(cli, ["run", str(tmp_path / "missing.py")])
+@pytest.mark.parametrize("script", ["missing.py", "C:\\missing.py", "a b:main"])
+def test_run_missing_script(
+    script: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog
+):
+    """A missing file is not a MODULE:FUNCTION, even with a drive letter"""
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(cli, ["run", script])
     assert result.exit_code == 1
+    assert f"{script} not found" in caplog.text
+
+
+def test_run_one_letter_module(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """x:main names a function in module x, not a missing file"""
+
+    def connect(server, port, passwd, player):
+        raise typer.Exit(3)
+
+    monkeypatch.setattr(mciwb.__main__, "_connect", connect)
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(cli, ["run", "x:main"])
+    assert result.exit_code == 3, (result.output, result.exception)
 
 
 def test_shell_test_mode(mock_iwb: MockClient):

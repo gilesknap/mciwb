@@ -13,9 +13,14 @@ from mciwb.imports import Item, Monitor, Vec3, get_client, parse_nbt
 exploding = "exploding_snowballs"
 
 
-def enable_snowballs():
+def enable_snowballs() -> Monitor:
     Monitor.stop_named(exploding)
-    Monitor(monitor_snowballs, name=exploding, poll_rate=0.1)
+    return Monitor(monitor_snowballs, name=exploding, poll_rate=0.1)
+
+
+def main():
+    """Run the demo until Ctrl-C: ``mciwb run mciwb.demo.snowball:main``"""
+    enable_snowballs().join()
 
 
 def uuid_str(nbt: dict):

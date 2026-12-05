@@ -15,6 +15,7 @@ from mciwb.blockgrid import BlockGrid
 from mciwb.builders.schematic import Schematic
 from mciwb.copier import CopyPaste
 from mciwb.cuboids import Blocks, grab, load_items, save_items
+from mciwb.entity import Entity, entities
 from mciwb.geometry import Anchor3, Direction, Vec3, Volume
 from mciwb.item import Item
 from mciwb.logging import init_logging, log
@@ -161,7 +162,11 @@ class Iwb:
         self._signs: Signs | None = None
 
         self._players: dict[str, Player] = {}
-        self._copiers: dict[str, CopyPaste] = {}
+        # the Signs and the sign Monitor of each added player
+        self._player_signs: dict[str, Signs] = {}
+        self._monitors: dict[str, Monitor] = {}
+        # the players that their monitors have found in the world
+        self._seen: set[str] = set()
 
         # if we are using the server created by mciwb start (with its default
         # folder) then we know where the folders are for doing backups
@@ -339,6 +344,16 @@ class Iwb:
         a warning is logged: the player is still added, but has not been
         set up or given signs.
 
+        Adding a player again replaces the earlier one, as if it were
+        removed first.
+
+        A player who leaves the game is removed again, as by
+        :meth:`~mciwb.Iwb.remove_player`. Their monitor does it, the first
+        time that it cannot find them in the world after it has found them
+        once, if the server's ``list`` of players does not have them
+        either. So a player who is respawning stays, and so does one added
+        before they join the game.
+
         Args:
             name: The name of the player.
             me: Make this player the default player. The first player
@@ -351,11 +366,17 @@ class Iwb:
             world.add_player("Steve")
             print(world.player.pos)
         """
+        if name in self._players:
+            # added again: forget the old one, monitor and all, so that the
+            # new one counts as the most recently added
+            self.remove_player(name)
         player = Player(name)
         self._players[name] = player
         signs = Signs(player)
-        Monitor(signs.poll, name=name)
-        self._copiers[name] = signs.copy
+        self._player_signs[name] = signs
+        self._monitors[name] = Monitor(
+            self._poll_player, params=(name, signs), name=name
+        )
 
         if me or self._player is None:
             self.player = player
@@ -381,6 +402,53 @@ class Iwb:
             )
         else:
             log.info(f"Monitoring player {name} enabled for sign commands")
+
+    def _poll_player(self, name: str, signs: Signs) -> None:
+        """The function of a player's monitor: use their signs, until they leave"""
+        try:
+            signs.poll()
+            self._seen.add(name)
+        except PlayerNotInWorldError:
+            online = [p.name for p in get_client().players.players]
+            if name not in self._seen or name in online:
+                # not yet in the game, or respawning: the monitor tries again
+                raise
+            log.warning(f"player {name} has left the game")
+            self.remove_player(name)
+
+    def remove_player(self, name: str) -> None:
+        """
+        Forget a player added with :meth:`~mciwb.Iwb.add_player`.
+
+        The player is taken out of :attr:`~mciwb.Iwb.players` and their
+        monitor is stopped. If they were the default player, the default
+        (``world.player``, with its ``world.copier`` and ``world.signs``)
+        becomes the player added most recently of those that remain, or
+        none. Nothing changes for the player in the game.
+
+        This is called for a player who leaves the game: see
+        :meth:`~mciwb.Iwb.add_player`.
+
+        Args:
+            name: The name of the player.
+
+        Raises:
+            KeyError: If no player of that name has been added.
+        """
+        was_default = self._players.pop(name) is self._player
+        del self._player_signs[name]
+        self._seen.discard(name)
+        self._monitors.pop(name).stop()
+
+        if was_default:
+            # work out the new default first, so that another thread never
+            # sees no default player while one remains; the player goes last,
+            # so whoever sees it change sees its signs and copier too
+            last = next(reversed(self._players), None)
+            signs = None if last is None else self._player_signs[last]
+            self._signs = signs
+            self._copier = None if signs is None else signs.copy
+            self._player = None if last is None else self._players[last]
 
     def stop(self):
         """
@@ -543,14 +611,17 @@ class Iwb:
 
     def __repr__(self) -> str:
         report = "Minecraft Interactive World Builder status:\n"
-        if self._copier is not None:
+        # read once: the monitor of a player who leaves may clear it
+        copier = self._copier
+        if copier is not None:
             report += (
-                "  copy buffer start: {o.copier.start_pos}\n"
-                "  copy buffer stop: {o.copier.stop_pos}\n"
-                "  copy buffer size: {o.copier.size}\n"
-                "  paste point: {o.copier.paste_pos}\n"
+                "  copy buffer start: {c.start_pos}\n"
+                "  copy buffer stop: {c.stop_pos}\n"
+                "  copy buffer size: {c.size}\n"
+                "  paste point: {c.paste_pos}\n"
             )
-        for name, player in self._players.items():
+        # a copy: the monitor of a player who leaves changes the dictionary
+        for name, player in list(self._players.items()):
             report += f"  player: {name}\n"
             try:
                 report += f"    position: {player.pos}\n    facing: {player.facing}\n"
@@ -560,7 +631,7 @@ class Iwb:
         if len(self._players.items()) == 0:
             report += "  no players\n"
 
-        return report.format(o=self)
+        return report.format(c=copier)
 
     def save(self, filename: str | Path, vol: Volume | None = None):
         """
@@ -788,6 +859,35 @@ class Iwb:
         if expect is None:
             return client.run_raw(cmd)
         return retry_command(lambda: client.run_raw(cmd), reply_matches(expect), cmd)
+
+    def entities(self, selector: str) -> list[Entity]:
+        """
+        List the entities that match a target selector, with their positions.
+
+        One command asks the server for the data of every entity that
+        matches, so the positions are all from the same moment. Like every
+        command, it only finds entities in loaded chunks: near a player, or
+        force loaded.
+
+        Args:
+            selector: A Minecraft target selector, such as
+                ``"@e[type=snowball]"``, ``"@e[type=!player,distance=..10]"``
+                or ``"@a"``.
+
+        Returns:
+            An :class:`~mciwb.entity.Entity` for each one: its name, its UUID
+            and its position. The list is empty if nothing matches.
+
+        Raises:
+            ValueError: If the server rejects the selector. The message is
+                the server's reply.
+
+        Example::
+
+            for name, uuid, pos in world.entities("@e[type=item]"):
+                print(f"{name} at {tuple(pos.with_ints())}")
+        """
+        return entities(selector)
 
     def snapshot(
         self,

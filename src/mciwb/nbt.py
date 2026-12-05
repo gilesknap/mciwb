@@ -13,7 +13,7 @@ preamble_re = re.compile(r"[^\[{]*(.*)")
 # extract list type identifiers
 list_types_re = re.compile(r"[LBI];")
 # regex to extract all unquoted items
-unquoted_re = re.compile(r'([-.A-Za-z0-9]+)(?=([^"]*"[^"]*")*[^"]*$)')
+unquoted_re = re.compile(r'([-._A-Za-z0-9]+)(?=([^"]*"[^"]*")*[^"]*$)')
 # regex to extract numeric values
 integers_re = re.compile(r'"(-?\d+)[bsl]?"')
 no_decimal_floats_re = re.compile(r'"(-?[0-9]+)[fd]"')

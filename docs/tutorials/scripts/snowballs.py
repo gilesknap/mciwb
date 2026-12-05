@@ -8,28 +8,17 @@ Run it with::
 then throw snowballs in the game. Ctrl-C stops it.
 """
 
-import re
 from time import sleep
 
-from mciwb.imports import Item, Monitor, Vec3, get_client
+from mciwb.imports import Item, Monitor, Vec3, get_client, get_world
+
 
 # -- find --
-# the two parts of the server's description of a snowball that matter here:
-# where it is, and the id that tells it from every other snowball
-POS = re.compile(r"Pos: \[(\S+)d, (\S+)d, (\S+)d\]")
-UUID = re.compile(r"UUID: \[I;[^]]+\]")
-
-
 def find_snowballs() -> dict[str, Vec3]:
     """The position of every snowball in flight, by the snowball's id"""
-    reply = get_client().run("execute as @e[type=snowball] run data get entity @s")
-    found = {}
-    # the reply has one description for each snowball, and is empty with none
-    for data in reply.split("has the following entity data")[1:]:
-        pos, uuid = POS.search(data), UUID.search(data)
-        if pos and uuid:
-            found[uuid.group()] = Vec3(*map(float, pos.groups()))
-    return found
+    snowballs = get_world().entities("@e[type=snowball]")
+    # the UUID is the id that tells a snowball from every other one
+    return {snowball.uuid: snowball.pos for snowball in snowballs}
 
 
 # -- watch --
