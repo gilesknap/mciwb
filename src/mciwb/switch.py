@@ -7,7 +7,7 @@ from collections.abc import Callable
 
 from mcipc.rcon.enumerations import SetblockMode
 
-from mciwb.geometry import Vec3
+from mciwb.geometry import Direction, Vec3
 from mciwb.item import Item
 from mciwb.logging import log
 from mciwb.monitor import Monitor
@@ -17,13 +17,14 @@ SwitchCallback = Callable[["Switch"], None]
 
 
 item_types = {
-    "BUTTON": "[face=floor, facing=north]",
-    "LEVER": "[face=floor, facing=north]",
-    "TRIPWIRE_HOOK": "[]",
-    "PRESSURE_PLATE": "[]",
+    "BUTTON": "[face={face}, facing={facing}]",
+    "LEVER": "[face={face}, facing={facing}]",
+    "TRIPWIRE_HOOK": "[facing={facing}]",
+    "PRESSURE_PLATE": "",
 }
 """
-supported switch types and the properties to set on them
+supported switch types and the properties to set on them. ``{face}`` and
+``{facing}`` stand for the *face* and *facing* of the :class:`~mciwb.Switch`
 """
 
 
@@ -46,8 +47,9 @@ class Switch:
     :func:`~mciwb.get_client`, as everything in mciwb does.
 
     The block is placed with the properties in
-    :data:`~mciwb.switch.item_types`: a lever or button always sits on top
-    of the block below it, facing north.
+    :data:`~mciwb.switch.item_types`. By default a lever or button sits on
+    top of the block below it, facing north: *face* and *facing* put it on
+    a wall or a ceiling, or turn it.
 
     Args:
         position: Where to place the switch.
@@ -60,6 +62,14 @@ class Switch:
         name: A name for the switch and its monitor thread, for
             :meth:`~mciwb.Switch.remove_named`. Defaults to ``"switch"``
             followed by :attr:`~mciwb.Switch.id`.
+        face: Where a lever or button is attached: ``"floor"`` (on top of
+            the block below), ``"wall"`` or ``"ceiling"``. Other switches
+            ignore it.
+        facing: The ``facing`` state of a lever, button or tripwire hook:
+            one of the horizontal :class:`~mciwb.geometry.Direction`
+            values. On a wall, the block points this way, away from the
+            wall that it is on. On a floor or ceiling, it turns the block.
+            A pressure plate ignores it.
 
     Raises:
         ValueError: If *item* is not a supported kind of switch. Nothing
@@ -93,6 +103,8 @@ class Switch:
         item: Item,
         callback: SwitchCallback,
         name: str = "",
+        face: str = "floor",
+        facing: Vec3 = Direction.NORTH,
     ) -> None:
         #: The position of the switch in the world.
         self.pos = position
@@ -123,8 +135,9 @@ class Switch:
         #: ``minecraft:lever[powered=false]``.
         self.off = str(item) + "[powered=false]"
 
-        # TODO pass properties for orientation to the constructor
-        full_item = str(item) + properties
+        full_item = str(item) + properties.format(
+            face=face, facing=Direction.name(facing)
+        )
         res = get_client().setblock(position, full_item, mode=SetblockMode.REPLACE)
         if "Changed the block" not in res:
             log.warning(res)

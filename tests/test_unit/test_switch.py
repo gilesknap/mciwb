@@ -2,7 +2,7 @@ from time import monotonic, sleep
 
 import pytest
 
-from mciwb.imports import Item, Switch, Vec3
+from mciwb.imports import Direction, Item, Switch, Vec3
 from tests.mockclient import MockClient
 
 
@@ -32,6 +32,29 @@ def test_switch(mock_client: MockClient):
     Switch.remove_named(switch.name)
     assert switch not in Switch.switches
     assert mock_client.getblock(pos) == Item.AIR
+
+
+def test_default_orientation(mock_client: MockClient):
+    """A lever or button sits on the floor facing north, as it always has"""
+    pos = Vec3(1, 0, 1)
+    Switch(pos, Item.LEVER, lambda s: None)
+    assert mock_client.state_at(pos) == "minecraft:lever[face=floor, facing=north]"
+
+
+def test_orientation(mock_client: MockClient):
+    """gilesknap/mciwb#207: face and facing orient the block"""
+    button, hook, plate = Vec3(1, 0, 1), Vec3(2, 0, 1), Vec3(3, 0, 1)
+    Switch(
+        button, Item.STONE_BUTTON, lambda s: None, face="wall", facing=Direction.EAST
+    )
+    Switch(hook, Item.TRIPWIRE_HOOK, lambda s: None, facing=Direction.SOUTH)
+    # a pressure plate has no orientation: the arguments are ignored
+    Switch(plate, Item.STONE_PRESSURE_PLATE, lambda s: None, facing=Direction.WEST)
+
+    state = mock_client.state_at
+    assert state(button) == "minecraft:stone_button[face=wall, facing=east]"
+    assert state(hook) == "minecraft:tripwire_hook[facing=south]"
+    assert state(plate) == "minecraft:stone_pressure_plate"
 
 
 def test_unsupported_switch(mock_client: MockClient):
