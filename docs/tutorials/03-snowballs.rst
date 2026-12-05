@@ -29,21 +29,14 @@ landed. It asks where every snowball in flight is, and remembers the
 answers. A snowball that was there last time and is not there now has
 landed, near the last place that it was seen.
 
-No mciwb function lists the snowballs, so ``find_snowballs`` sends a
-Minecraft command: ``data get entity`` for every snowball. The reply
-describes each one, and two regular expressions pick out its position and
-its UUID, the id that tells it from the others:
+``find_snowballs`` asks for them with :py:meth:`world.entities()
+<mciwb.Iwb.entities>`, which lists the entities that match a Minecraft
+selector. Each one has a name, a position and a UUID, the id that tells it
+from the others:
 
 .. literalinclude:: scripts/snowballs.py
     :start-after: # -- find --
     :end-before: # -- watch --
-
-It calls :py:func:`~mciwb.get_client` for the client to send the command
-with, and does so inside the function, each time it is called. Each thread
-has its own connection to the server, and ``get_client()`` returns the one
-that belongs to the thread that calls it. So a function that a monitor
-calls never keeps a client from the main script in a variable (see
-`interactive_worlds`).
 
 ``watch_snowballs`` is the function that the monitor calls. It compares
 the snowballs with those of the last call, and summons TNT with no fuse
@@ -52,6 +45,13 @@ where each missing one was:
 .. literalinclude:: scripts/snowballs.py
     :start-after: # -- watch --
     :end-before: # -- run --
+
+It calls :py:func:`~mciwb.get_client` for the client to send the command
+with, and does so inside the function, each time it is called. Each thread
+has its own connection to the server, and ``get_client()`` returns the one
+that belongs to the thread that calls it. So a function that a monitor
+calls never keeps a client from the main script in a variable (see
+`interactive_worlds`).
 
 The last part starts the monitor, with a name and the time to sleep between
 calls. Then it waits. A monitor's thread does not keep a script running,
