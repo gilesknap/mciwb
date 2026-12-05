@@ -165,8 +165,9 @@ More examples
 -------------
 
 The demos in `src/mciwb/demo
-<https://github.com/gilesknap/mciwb/tree/main/src/mciwb/demo>`_ are older
-and have no tests, but they show more of what live Python can do. Each is
+<https://github.com/gilesknap/mciwb/tree/main/src/mciwb/demo>`_ are older,
+and only the six below are tested, but they show more of what live Python
+can do. Each is
 a function to import from its module (``from mciwb.demo.snowball import
 enable_snowballs``) and call, from the shell or from a script.
 
