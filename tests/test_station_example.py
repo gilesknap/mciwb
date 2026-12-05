@@ -1333,6 +1333,7 @@ def test_station_master_leap():
     run(
         """
 import dataclasses
+import math
 
 import build_station as B
 import dome_boss as E
@@ -1349,7 +1350,10 @@ for level, pads in enumerate(place.pads):
     for pad in pads:
         there = E.leap_pads(dome, level, (pad[0] + 0.5, pad[1], pad[2] + 0.5))
         assert pad not in there
-        assert all(len(there) - (p in there) >= 1 for p in pads)
+        # (``leap/try`` also leaves out every pad within LEAP_CLEAR of him)
+        for him in pads:
+            near = lambda q: math.dist(q, him) < E.LEAP_CLEAR  # noqa: E731
+            assert any(not near(q) for q in there), (pad, him)
 # the proof finds a pad in the pavilion, in the Engine, on a main's deck,
 # in a rail, in a wall of the dome and one that shuts a main in
 proved = E.room

@@ -2736,14 +2736,14 @@ the cooldown, then to the floor's pad that is not on top of the stand-in;
 with it on main C's deck the Master on the high level's pad, off Old
 Grinder, which is left where it was; no leap while the stand-in is on
 his level; the Master on foot put out of the pavilion. (Run before the
-rule became "nobody within 3 blocks"; that step now stands the stand-in
-beside him.) Found live: a
-Master taken off his mount by the teleport is 0.8 of a block over the
-pad with no AI to fall by.
+play-test of 5 Dec, when a player on his level kept him from leaping;
+that step now stands the stand-in beside him and expects a leap.) Found
+live: a Master taken off his mount by the teleport is 0.8 of a block
+over the pad with no AI to fall by.
 
 ### Not proven live
 
-- That a real Master who has lost his way stands within a block for 6 s
+- That a real Master who has lost his way stands within a block for 3 s
   (the check takes his AI away to hold him still). If he paces under a
   player he is never "stuck".
 - Not handled: a player on a ramp or the stair to main C, between two
@@ -2751,11 +2751,23 @@ pad with no AI to fall by.
 - How it looks and sounds, that he goes for the player once landed, that
   Old Grinder left below fights on, and whether it is fair.
 
+### Stranded automatons (play-test of 5 Dec)
+
+Automatons cast on the floor while a player was at A could not follow
+them up to B and C, and filled the cap: the upper mains were too easy.
+After each re-aiming (`pour/strand`) one with nobody on its level nor
+within `STRAND_NEAR` (8) of it is counted; three in a row (about 6 s) and
+it goes down in smoke and comes up through the hatch of the nearest
+player's level (`pour/up`): the gallery's, or the crown deck's while fewer
+than `STRAND_HIGH` (3) are on the high level (all of them at C was too
+hard). With that player on the floor it stays: from a deck it can drop.
+Played on a test world and approved by the owner.
+
 ### For the owner's play-test (the leap)
 
 - On the gallery (over the way out, by main B's lever, is where Old
   Grinder stuck before): once the pair stands still under you, within
-  about 6 s they should land on the gallery some blocks from you. Is the
+  about 3 to 4 s they should land on the gallery some blocks from you. Is the
   warning (roar, smoke) enough?
 - On main C's platform: the Master alone should land on the catwalk to
   it, and Old Grinder stay below. Does he fight well on foot up there,
