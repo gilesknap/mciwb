@@ -106,6 +106,33 @@ def test_cannot_open(tmp_path: Path):
             pass
 
 
+def test_read_only_lock_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """a lock file that another user owns, and that this one may only read"""
+    lock = tmp_path / "world.lock"
+    lock.touch()
+    lock.chmod(0o444)
+    # root may write to any file, so refuse the open for writing here
+    path_open = Path.open
+
+    def no_writing(self: Path, mode: str = "r", *args, **kwargs):
+        if mode == "a":
+            raise PermissionError(13, "Permission denied")
+        return path_open(self, mode, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "open", no_writing)
+
+    with run_lock(lock):
+        with pytest.raises(LockError, match="is locked by another run"):
+            with run_lock(lock, wait=False):
+                pass
+    assert lock.read_bytes() == b""
+
+    # a file that is missing cannot be made, which is still an error
+    with pytest.raises(LockError, match="cannot open the lock file"):
+        with run_lock(tmp_path / "missing.lock"):
+            pass
+
+
 def test_no_fcntl(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     """a platform with no fcntl module (Windows) gets a clear error"""
     monkeypatch.setitem(sys.modules, "fcntl", None)

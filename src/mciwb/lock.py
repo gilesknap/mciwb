@@ -48,7 +48,9 @@ def run_lock(path: str | Path, wait: bool = True) -> Iterator[Path]:
     The lock is per host: it serialises runs from one machine only (see
     :mod:`mciwb.lock`). It is released at the end of the block, and by the
     operating system if the process dies. The file is created if it is
-    missing, is left empty, and is not deleted afterwards.
+    missing, is left empty, and is not deleted afterwards. A file that
+    exists only has to be readable, as for the ``flock`` command, so runs
+    of several users can share a lock file that one of them made.
 
     The lock is not re-entrant: a second ``run_lock`` of the same file in
     the same process, such as a script that ``mciwb run --lock`` started
@@ -88,7 +90,11 @@ def run_lock(path: str | Path, wait: bool = True) -> Iterator[Path]:
 
     path = Path(path)
     try:
-        file = path.open("a")
+        try:
+            file = path.open("a")
+        except PermissionError:
+            # another user's lock file: reading it is enough to lock it
+            file = path.open("r")
     except OSError as e:
         raise LockError(f"cannot open the lock file {path}: {e.strerror}") from None
     with file:
