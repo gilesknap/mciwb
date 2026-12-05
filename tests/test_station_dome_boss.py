@@ -556,6 +556,26 @@ for phase_2 in (False, True):
         assert line.endswith(f"run tag @s add {D.AIM_TAG}")
     touches = [l for l in aim if "damage" in l]
     assert len(touches) == len(D.LEVELS) + 1
+    # after each re-aiming the stranded are counted, and brought up through
+    # the hatch of the nearest player's upper level (never a floor hatch)
+    after = f"if score #b7.aim st matches 0 run function station:dome/{N}/pour/"
+    callers = [p for p, ls in f.items() if any(l.endswith(after + "aim") for l in ls)]
+    assert callers and all(
+        any(l.endswith(after + "strand") for l in f[p]) for p in callers
+    )
+    strand = f[f"dome/{N}/pour/strand"]
+    last = f"{D.LONE_TAG}{D.STRAND_AIMS - 1}]"
+    assert any(last in l and l.endswith(f"dome/{N}/pour/up") for l in strand)
+    assert any(f"distance=..{D.STRAND_NEAR}]" in l for l in strand)
+    up = f[f"dome/{N}/pour/up"]
+    tps = [l for l in up if "run tp @s" in l]
+    uppers = [h for h in place.hatches if h[1] > place.hatches[0][1]]
+    assert len(tps) == len(uppers) == 2
+    for line, hatch in zip(tps, uppers):
+        assert line.endswith(f"run tp @s {domes.middle(hatch)}")
+    # to the high level only while fewer than STRAND_HIGH are there
+    assert f"#b7.hmob st matches ..{D.STRAND_HIGH - 1}" in tps[-1]
+    assert f"#b7.hmob st matches" not in tps[0]
     for n, line in enumerate(touches[:-1]):
         assert f"minecraft:generic by @a[tag=st.in,tag={D.ARENA}," in line
         assert f"tag={D.LEVEL_TAG}{n},sort=nearest,limit=1]" in line
@@ -641,8 +661,9 @@ for name, lines in off.items():
     if name.startswith(f"dome/{N}/"):
         text = " ".join(lines)
         assert "ravager" not in text, name
-        # (the steam's hurt; the re-aiming's touch is phase 1's own)
-        if name != f"dome/{N}/pour/aim":
+        # (the steam's hurt; the re-aiming's and the bringing up's touch
+        # are phase 1's own)
+        if name not in (f"dome/{N}/pour/aim", f"dome/{N}/pour/up"):
             assert "minecraft:generic" not in text, name
         assert "block_display,tag=" + D.CASE_TAG not in text and D.MUSIC not in text
 # the pair: summoned here with the core's rules, on the automatons' team,
@@ -752,7 +773,8 @@ assert turned == {leaf.tag: leaf.swing * D.OPEN for leaf in halves}
 SOUNDS = {
     "block.anvil.land", "block.beacon.deactivate", "block.bell.use",
     "block.copper_bulb.turn_on", "block.fire.extinguish", "block.iron_door.close",
-    "block.iron_door.open", "block.iron_trapdoor.open", "block.lava.extinguish",
+    "block.iron_door.open", "block.iron_trapdoor.close", "block.iron_trapdoor.open",
+    "block.lava.extinguish",
     "block.note_block.bass", "block.note_block.bell", "block.note_block.chime",
     "block.note_block.didgeridoo", "block.piston.extend", "entity.generic.explode",
     "entity.iron_golem.damage", "entity.iron_golem.step", "entity.ravager.roar",
@@ -959,8 +981,10 @@ class Sim:
             elif key == "limit":
                 limit = int(value)
             elif key == "sort":
-                assert value == "nearest", selector
-                nearest = True
+                # (random: the sim takes them in order, which is one of
+                # the game's picks)
+                assert value in ("nearest", "random"), selector
+                nearest = value == "nearest"
             elif key in ("x", "y", "z", "dx", "dy", "dz", "distance"):
                 box[key] = value
             else:

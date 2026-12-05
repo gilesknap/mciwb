@@ -1342,12 +1342,14 @@ dome = L.DOMES[E.INDEX]
 place = E.room(dome)
 fr = place.frame
 assert E.leap_problems(dome) == []
-# wherever a player stands on a level, a pad of it is not on top of them
+# wherever a player stands on a level, and wherever he is stuck on it, a
+# pad of it is neither on top of them nor where he is
 for level, pads in enumerate(place.pads):
-    assert len(pads) >= 2
+    assert len(pads) >= 3
     for pad in pads:
-        there = E.leap_pad(dome, level, (pad[0] + 0.5, pad[1], pad[2] + 0.5))
-        assert there in pads and there != pad
+        there = E.leap_pads(dome, level, (pad[0] + 0.5, pad[1], pad[2] + 0.5))
+        assert pad not in there
+        assert all(len(there) - (p in there) >= 1 for p in pads)
 # the proof finds a pad in the pavilion, in the Engine, on a main's deck,
 # in a rail, in a wall of the dome and one that shuts a main in
 proved = E.room
@@ -1385,13 +1387,12 @@ for name in ("leap/arm", "won", "reset"):
 looks = [k for k, lines in f.items() if any("leap/look" in line for line in lines)]
 assert looks == [f"{base}/p3"], looks
 # stuck: still for LEAP_STILL looks, the cooldown out, players in the
-# arena and none on his level
+# arena, wherever they are (no way out of the leap but moving him)
 look = f[f"{base}/leap/look"]
 assert f"#b7.still st matches {E.LEAP_STILL}.." in look[-1]
 assert "#b7.cool st matches 0" in look[-1] and "leap/try" in look[-1]
 trying = f[f"{base}/leap/try"]
-quits = [line for line in trying if line.endswith("run return 0")]
-assert len(quits) == len(E.LEVELS) and all(E.ARENA in line for line in quits)
+assert not [line for line in trying if line.endswith("run return 0")]
 # the high level: the ravager does not go, and no pad of another level
 # is ever leapt to
 goes = [line for line in trying if "leap/go" in line]
@@ -1399,6 +1400,8 @@ assert len(goes) == len(E.LEVELS)
 for n, line in enumerate(goes):
     assert f"tag={E.LEVEL_TAG}{n}]" in line and f"tag={E.PAD_TAG}{n}," in line
     assert f"distance={E.LEAP_CLEAR}.." in line
+    assert f"tag=!{E.HERE_TAG}," in line and "sort=random,limit=1]" in line
+assert any(f"distance=..{E.LEAP_CLEAR}] add {E.HERE_TAG}" in l for l in trying)
 high = len(E.LEVELS) - 1
 stays = f"run tag @e[tag={E.RAVAGER}] remove {E.LEAD_TAG}"
 assert any(f"{E.LEVEL_TAG}{high}]" in l and l.endswith(stays) for l in trying)

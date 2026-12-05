@@ -2701,12 +2701,16 @@ gallery or the high level the Master, on Old Grinder, could stop under
 them and stand, and the fight was too easy. All of it is in the datapack
 (`dome_boss.py`, `leap/`): no build stage is needed, only `datapack`.
 
-- **Stuck:** every 2 s his place is looked at (Old Grinder's while he
-  rides). Not a block from where he was for 4 s, with players in the
-  arena and none on his level: he is stuck.
+- **Stuck:** every 1 s his place is looked at (Old Grinder's while he
+  rides). Not a block from where he was for 3 s, with players in the
+  arena: he is stuck, whatever level the players are on and however near
+  (owner's play-test, 5 Dec: stood still he was shot from out of his
+  reach, and cut down from beside him).
 - **The leap:** a roar and smoke where he stands, and he is teleported
-  to a landing pad on the level of the nearest player: the nearest pad
-  to them that is not within 4 blocks of them, facing them, with a thump
+  to a landing pad on the level of the nearest player: one at random
+  that is not within 4 blocks of them nor of him (the nearest pad to
+  them, the play-test of 5 Dec found, he could stick at again at once),
+  facing them, with a thump
   and dust. Four pads on the floor, five on the gallery, five on the high
   level (`LEAP_PADS`); `leap_problems` proves each clear (3 by 3 and 5
   high where Old Grinder lands, one cell and 3 high on the high level),
@@ -2731,17 +2735,18 @@ Grinder on the gallery's pad for it, the Master still up; no leap inside
 the cooldown, then to the floor's pad that is not on top of the stand-in;
 with it on main C's deck the Master on the high level's pad, off Old
 Grinder, which is left where it was; no leap while the stand-in is on
-his level; the Master on foot put out of the pavilion. Found live: a
+his level; the Master on foot put out of the pavilion. (Run before the
+rule became "nobody within 3 blocks"; that step now stands the stand-in
+beside him.) Found live: a
 Master taken off his mount by the teleport is 0.8 of a block over the
 pad with no AI to fall by.
 
 ### Not proven live
 
-- That a real Master who has lost his way stands within a block for 4 s
+- That a real Master who has lost his way stands within a block for 6 s
   (the check takes his AI away to hold him still). If he paces under a
   player he is never "stuck".
-- Not handled: stuck with a player on his own level (out of sight round
-  the Engine); a player on a ramp or the stair to main C, between two
+- Not handled: a player on a ramp or the stair to main C, between two
   levels; Old Grinder stuck by himself after the Master has leapt off.
 - How it looks and sounds, that he goes for the player once landed, that
   Old Grinder left below fights on, and whether it is fair.

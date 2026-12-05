@@ -83,12 +83,14 @@ with three blocks between them, the plates land on open floor).
   pavilion) the pair cannot be hurt, and after ``mend`` they mend about
   two points a second. The high level, where the ravager cannot follow,
   is steamed seven seconds in fourteen once a player has been up for five.
-- *No hiding from him on another level* (``leap/``). Every two seconds
+- *No hiding from him on another level* (``leap/``). Every second
   his place is looked at (Old Grinder's while he rides). If he has not
-  moved a block in four seconds while there are players in the arena and
-  none on his level, he is stuck: a roar, a burst of smoke, and he lands
-  (a teleport) on the level of the nearest player, at the nearest landing
-  pad to them that is not within four blocks of them (``LEAP_PADS``:
+  moved a block in three seconds while there are players in the arena, he
+  is stuck, whatever level they are on and however near him: a roar, a burst of smoke, and he lands
+  (a teleport) on the level of the nearest player, at a landing pad of
+  it picked at random that is not within four blocks of them nor of him
+  (the nearest one, the play-test found, could be a place he stuck at
+  again) (``LEAP_PADS``:
   a few on each level, proved by ``leap_problems``), facing them. To the
   floor and the gallery Old Grinder leaps under him. The high level is
   not for a ravager: he leaps off its back and fights on on foot, and
@@ -159,7 +161,13 @@ two come up twice in it), and one is used only with a player in reach
 (``NEAR``) who is on its level (``LEVELS``, ``pour/levels``); if the whole
 round finds none (a player on a deck far from its hatch) any hatch with a
 player in reach is used. Any automaton that gets into the pavilion is put
-back at its hatch. None is cast while the fire door's lever stands. Each is
+back at its hatch. One stranded, with nobody on its level nor within
+``STRAND_NEAR`` of it for ``STRAND_AIMS`` re-aimings (about 6 s), goes
+down in smoke and comes up through the hatch of the nearest player's upper
+level, set on them, though to the high level only while fewer than
+``STRAND_HIGH`` are there (``pour/strand``, ``pour/up``; the play-test of
+5 Dec: those cast on the floor filled the cap while the player was at B
+and C; all of them at C was too hard). None is cast while the fire door's lever stands. Each is
 set on the nearest player in the arena as it comes, and again every two
 seconds while it is not by one, in phase 1 and in the escort of phase 3
 (``pour/aim``): on the nearest player on its own level, or with nobody
@@ -342,6 +350,13 @@ AIM = 4
 #: how close to a player in the arena an automaton of each kind must be not
 #: to be re-aimed: a Riveter shoots from up to 15 blocks off
 AIM_NEAR = {"stoker": 6, "riveter": 16, "husk": 6}
+#: an automaton stranded (``pour/up``): re-aimings in a row with no player on
+#: its level, nor within ``STRAND_NEAR`` of it, before it goes down its
+#: hatch and comes up through the hatch of the nearest player's upper level
+STRAND_AIMS, STRAND_NEAR = 3, 8
+#: the most automatons on the high level that one is brought up to (its
+#: deck is small: with all of them there, main C was too hard, 5 Dec)
+STRAND_HIGH = 3
 RIVETERS = {1: 2, 2: 3}  # the most Riveters alive, by form
 MEND = 10  # steps with nobody in the arena before the Master mends
 # phase 2
@@ -402,8 +417,9 @@ VENT_AFTER, VENT_CYCLE, VENT_WARN, VENT_BLOW = 10, 28, 6, 14  # steps
 ESCORT_FROM = 110  # ``#diff.health`` from which the Master has an escort
 #: the Master's leap: the steps between looks at where he is, the looks he
 #: has not moved (by ``LEAP_MOVED`` blocks) before he is stuck, the looks
-#: before he may leap again, and how near a player a pad is not used
-LEAP_EVERY, LEAP_STILL, LEAP_COOL = 4, 2, 5
+#: before he may leap again, and how near a player a pad is not used (a
+#: look a second, stuck after 3 s, 10 s between leaps: the play-test of 5 Dec)
+LEAP_EVERY, LEAP_STILL, LEAP_COOL = 2, 3, 10
 LEAP_MOVED, LEAP_CLEAR = 1, 4
 #: what must be clear at a pad, by level: cells each way from its middle,
 #: and cells up. On the floor and the gallery it is Old Grinder who lands,
@@ -466,6 +482,10 @@ GOVERNOR_TAG = "st.b7.gov"
 ARENA = "st.b7.arena"  # a player or stand-in in the dome and out of the pavilion
 LEVEL_TAG = "st.b7.lv"  # and the level they are on: ``st.b7.lv0`` the floor, ...
 AIM_TAG = "st.b7.aim"  # an automaton to be re-aimed, while ``pour/aim`` runs
+#: an automaton with nobody on its level (``pour/strand``), for how many
+#: re-aimings (``st.b7.lone1``, ...), and the player it goes up to
+LONE_TAG, PICK_TAG = "st.b7.lone", "st.b7.pick"
+HERE_TAG = "st.b7.here"  # a leap's marker within ``LEAP_CLEAR`` of him, in ``leap/try``
 FIRE_TAG = "st.b7.fire"  # the label of the fire door's lever
 BOSS, RAVAGER, RIDER = "st.b7.boss", "st.b7.rav", "st.b7.rider"
 LEAP_TAG = "st.b7.leap"  # the leap's markers: the pads, and where he last was
@@ -1520,15 +1540,18 @@ def pad_cells(cell: Cell, level: int) -> tuple[set[Cell], set[Cell]]:
     return feet, {_up(c, h) for c in feet for h in range(tall)}
 
 
-def leap_pad(dome: Dome, level: int, at: tuple[float, float, float]) -> Cell:
-    """the pad the Master leaps to for a player at ``at`` on a level, as
-    the function ``leap/try`` picks it: the nearest that is not within
-    ``LEAP_CLEAR`` of them"""
+def leap_pads(
+    dome: Dome, level: int, at: tuple[float, float, float]
+) -> tuple[Cell, ...]:
+    """the pads the Master may leap to for a player at ``at`` on a level,
+    of which the function ``leap/try`` picks one at random: those not
+    within ``LEAP_CLEAR`` of them (nor of him, which ``leap/try`` also
+    leaves out)"""
 
     def far(pad: Cell) -> float:
         return math.dist(at, (pad[0] + 0.5, pad[1], pad[2] + 0.5))
 
-    return min((p for p in room(dome).pads[level] if far(p) >= LEAP_CLEAR), key=far)
+    return tuple(p for p in room(dome).pads[level] if far(p) >= LEAP_CLEAR)
 
 
 def leap_problems(dome: Dome) -> list[str]:
@@ -2070,6 +2093,7 @@ def _aim_lines(call: Any) -> list[str]:
         _op("aim", "=", "#b7.t"),
         _op("aim", "%=", f"#{AIM}"),
         f"execute {_if('aim', 0)} run {call('pour/aim')}",
+        f"execute {_if('aim', 0)} run {call('pour/strand')}",
     ]
 
 
@@ -2616,6 +2640,80 @@ def functions(pack: dp.Pack) -> None:
             f"tag @e[tag={AIM_TAG}] remove {AIM_TAG}",
         ],
     )
+    pack.function(
+        f"{base}/pour/strand",
+        [
+            # stranded (run after each re-aiming, ``pour/aim``, the level
+            # tags fresh): cast below a player who has since gone up, it can
+            # neither follow nor be killed, and fills a place under the
+            # cap. With nobody on its level or near it for STRAND_AIMS
+            # re-aimings in a row it is brought up (``pour/up``)
+            f"tag {automatons.selector(INDEX)} add {LONE_TAG}",
+            *(
+                f"execute as @e[tag={LONE_TAG},{box(band)}] "
+                f"if entity @e[tag={ARENA},tag={LEVEL_TAG}{n}] "
+                f"run tag @s remove {LONE_TAG}"
+                for n, band in enumerate(place.levels)
+            ),
+            f"execute as @e[tag={LONE_TAG}] at @s "
+            f"if entity @e[tag={ARENA},distance=..{STRAND_NEAR}] "
+            f"run tag @s remove {LONE_TAG}",
+            f"execute unless entity @e[tag={ARENA}] run tag @e[tag={LONE_TAG}] "
+            f"remove {LONE_TAG}",
+            *(
+                f"tag @e[tag={automatons.dome_tag(INDEX)},tag=!{LONE_TAG}] "
+                f"remove {LONE_TAG}{k}"
+                for k in range(1, STRAND_AIMS)
+            ),
+            f"execute as @e[tag={LONE_TAG},tag={LONE_TAG}{STRAND_AIMS - 1}] "
+            f"at @s run {call('pour/up')}",
+            *(
+                f"tag @e[tag={LONE_TAG},tag={LONE_TAG}{k - 1}] add {LONE_TAG}{k}"
+                for k in range(STRAND_AIMS - 1, 1, -1)
+            ),
+            f"tag @e[tag={LONE_TAG}] add {LONE_TAG}1",
+            f"tag @e[tag={LONE_TAG}] remove {LONE_TAG}",
+        ],
+    )
+    # a stranded automaton (as and at it): down in smoke where it stands and
+    # up through the hatch of the nearest player's level, set on them; with
+    # that player on the floor it stays (from a deck it can drop to them)
+    picked = f"@e[tag={PICK_TAG},limit=1]"
+    up_lines = [
+        f"tag @e[tag={PICK_TAG}] remove {PICK_TAG}",
+        f"tag @e[tag={ARENA},sort=nearest,limit=1] add {PICK_TAG}",
+    ]
+    for hatch in place.hatches:
+        level = next(n for n, band in enumerate(place.levels) if _in_box(hatch, band))
+        if level == 0:
+            continue
+        when = f"execute if entity @e[tag={PICK_TAG},tag={LEVEL_TAG}{level}]"
+        if level == len(place.levels) - 1:
+            when = (
+                f"execute store result score {_s('hmob')} if entity "
+                f"{automatons.selector(INDEX, box(place.levels[level]))}"
+            )
+            up_lines.append(when)
+            when = (
+                f"execute if entity @e[tag={PICK_TAG},tag={LEVEL_TAG}{level}] "
+                f"if score {_s('hmob')} matches ..{STRAND_HIGH - 1}"
+            )
+        up_lines += [
+            f"{when} run particle minecraft:large_smoke ~ ~1 ~ 0.3 0.6 0.3 0.02 16",
+            f"{when} run playsound minecraft:block.iron_trapdoor.close block "
+            f"{here} ~ ~ ~ 1.5 0.6",
+            f"{when} run tp @s {middle(hatch)}",
+            f"{when} run particle minecraft:large_smoke {middle(hatch, 1)} "
+            "0.3 0.5 0.3 0.02 12",
+            f"{when} run {sound('block.iron_trapdoor.open', hatch, 1.5, 0.6)}",
+            f"{when} run damage @s 0.01 minecraft:generic by {picked}",
+        ]
+    up_lines += [
+        *(f"tag @s remove {LONE_TAG}{k}" for k in range(1, STRAND_AIMS)),
+        f"tag @s remove {LONE_TAG}",
+        f"tag @e[tag={PICK_TAG}] remove {PICK_TAG}",
+    ]
+    pack.function(f"{base}/pour/up", up_lines)
     riveters = automatons.selector(INDEX, f"tag={automatons.RIVETER.tag}")
     pack.function(
         f"{base}/pour/kind",
@@ -3633,13 +3731,8 @@ def _phase_2(
         f"{base}/leap/try",
         [
             call("pour/levels"),
-            # with a player in the arena on his level he is not stuck: he
-            # is fighting, or on his way
-            *(
-                f"execute if entity @e[tag={LEAD_TAG},{box(band)}] "
-                f"if entity @e[tag={ARENA},tag={LEVEL_TAG}{n}] run return 0"
-                for n, band in enumerate(place.levels)
-            ),
+            # still, he is stuck, wherever the players are: next to him
+            # too, or he is stood still and cut down (the play-test of 5 Dec)
             f"tag @e[tag={MARK_TAG}] remove {MARK_TAG}",
             f"execute at {lead} run tag @e[tag={ARENA},sort=nearest,limit=1] "
             f"add {MARK_TAG}",
@@ -3651,13 +3744,17 @@ def _phase_2(
             f"run tag @e[tag={RIDER}] add {LEAD_TAG}",
             f"execute if entity @e[tag={MARK_TAG},tag={LEVEL_TAG}{high_level_n}] "
             f"if entity @e[tag={RIDER}] run {_set('foot', 1)}",
-            # to the nearest pad of the player's level that is not on top
-            # of them
+            # to a pad of the player's level, at random, that is not on
+            # top of them nor where he stands (the nearest pad to them, the
+            # play-test of 5 Dec found, can be one he is stuck at again)
+            f"tag @e[tag={HERE_TAG}] remove {HERE_TAG}",
+            f"execute at {lead} run tag @e[tag={LEAP_TAG},distance=..{LEAP_CLEAR}] "
+            f"add {HERE_TAG}",
             *(
                 f"execute {ready} if entity {lead} "
                 f"at @e[tag={MARK_TAG},tag={LEVEL_TAG}{n}] "
-                f"as @e[tag={PAD_TAG}{n},distance={LEAP_CLEAR}..,sort=nearest,limit=1] "
-                f"at @s run {call('leap/go')}"
+                f"as @e[tag={PAD_TAG}{n},tag=!{HERE_TAG},distance={LEAP_CLEAR}..,"
+                f"sort=random,limit=1] at @s run {call('leap/go')}"
                 for n in range(len(place.pads))
             ),
         ],
@@ -3779,8 +3876,8 @@ def check(ctx: Any) -> list[str]:
     stand-in on the gallery Old Grinder on that level's pad for it, the
     Master up; no leap inside the cooldown, then to the floor's pad that is
     not on top of the stand-in; with it on the high level the Master on
-    that level's pad, off Old Grinder, which is left; no leap while it is
-    on his level; on foot put out of the pavilion); the steam's cycle; the ravager
+    that level's pad, off Old Grinder, which is left; a leap with it
+    beside him too; on foot put out of the pavilion); the steam's cycle; the ravager
     dead, the Master dead, the win, the ending run to its last step and
     the lanterns back; the dome emptied in the breach (the casing put open
     at once), and he out again whole.
@@ -4421,19 +4518,26 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         stuck = (LEAP_STILL + 2) * LEAP_EVERY  # steps: a stuck Master has leapt
         cooled = LEAP_COOL * LEAP_EVERY
 
+        def on_pad(who: str, pads: tuple[Cell, ...]) -> Cell | None:
+            """the pad ``who`` is on, if any (within a block and a half: a
+            Master taken off his mount by the teleport was read 0.8 over
+            where he was sent, having no AI to fall by)"""
+            for x, y, z in pads:
+                at = f"x={x + 0.5},y={y},z={z + 0.5},distance=..1.5"
+                if ctx.count(f"@e[tag={who},{at}]"):
+                    return (x, y, z)
+            return None
+
         def lands(who: str, level: int, cell: Cell, up: float, wait: int) -> bool:
-            """whether ``who`` is, within ``wait`` steps, on the pad for a
-            player ``up`` over the bottom of a cell of a level (within a
-            block and a half: a Master taken off his mount by the teleport
-            was read 0.8 over where he was sent, having no AI to fall by)"""
+            """whether ``who`` is, within ``wait`` steps, on a pad he may
+            leap to for a player ``up`` over the bottom of a cell of a level"""
             player = (cell[0] + 0.5, cell[1] + up, cell[2] + 0.5)
-            x, y, z = leap_pad(dome, level, player)
-            on = f"@e[tag={who},x={x + 0.5},y={y},z={z + 0.5},distance=..1.5]"
+            pads = leap_pads(dome, level, player)
             for _ in range(wait):
-                if ctx.count(on):
+                if on_pad(who, pads):
                     break
                 steps(1)
-            return bool(ctx.count(on))
+            return on_pad(who, pads) is not None
 
         home = f"@e[tag={RAVAGER},{dp.box_selector(place.back, place.back)}]"
         steps(stuck)
@@ -4446,12 +4550,10 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         expect("the leap to the gallery: the Master still up", riding(), True)
         # the player down again at once: no leap until the cooldown is out
         stand(S1, floor)
-        steps(cooled - 2 * LEAP_EVERY)
+        steps(cooled - LEAP_EVERY)
         got = (get("still") >= LEAP_STILL, get("cool") > 0)
         got = (*got, lands(RAVAGER, 1, b.stand, 0.5, 0))
         expect("stuck again inside the cooldown: no leap", got, (True, True, True))
-        # (the pad nearest to this player is within ``LEAP_CLEAR`` of them:
-        # the leap is to the next)
         got = lands(RAVAGER, 0, place.back, 0, stuck)
         expect("the cooldown out: the leap to the floor", got, True)
         expect("the leap to the floor: the Master still up", riding(), True)
@@ -4463,10 +4565,15 @@ def _check(ctx: Any, saved: dict[str, int | None]) -> list[str]:
         expect(f"stuck under a player on the high level: the leap ({pos})", got, True)
         got = (riding(), get("foot"), lands(RAVAGER, 0, place.back, 0, 0))
         expect("the leap to the high level: Old Grinder left", got, (False, 1, True))
-        # still, but on the player's level: he is not stuck
+        # still with the player beside him he is stuck all the same: he
+        # leaps to another pad of the level
+        landed = on_pad(RIDER, place.pads[2]) or c.stand
+        stand(S1, middle(landed, 0.5))
         steps(cooled + stuck)
-        got = (get("cool"), lands(RIDER, 2, c.stand, 0.5, 0))
-        expect("still on the player's level: no leap", got, (0, True))
+        got = on_pad(RIDER, place.pads[2])
+        expect(
+            "still with a player beside him: the leap", got not in (None, landed), True
+        )
         # on foot, he is put out of the pavilion as Old Grinder is
         ctx.cmd(f"tp {rider} {entrance}")
         steps(2)
