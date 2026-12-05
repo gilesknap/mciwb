@@ -344,6 +344,9 @@ class Iwb:
         a warning is logged: the player is still added, but has not been
         set up or given signs.
 
+        Adding a player again replaces the earlier one, as if it were
+        removed first.
+
         A player who leaves the game is removed again, as by
         :meth:`~mciwb.Iwb.remove_player`. Their monitor does it, the first
         time that it cannot find them in the world after it has found them
@@ -363,9 +366,11 @@ class Iwb:
             world.add_player("Steve")
             print(world.player.pos)
         """
+        if name in self._players:
+            # added again: forget the old one, monitor and all, so that the
+            # new one counts as the most recently added
+            self.remove_player(name)
         player = Player(name)
-        # a name added again counts as the most recent, for remove_player
-        self._players.pop(name, None)
         self._players[name] = player
         signs = Signs(player)
         self._player_signs[name] = signs

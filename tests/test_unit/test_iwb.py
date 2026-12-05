@@ -301,8 +301,18 @@ def test_player_added_again_is_the_most_recent(world: Iwb):
     for name in ("alice", "bob", "carol"):
         world.add_player(name, setup=False)
     world.add_player("alice", me=False, setup=False)
+    assert wait_until(lambda: [m.name for m in Monitor.monitors].count("alice") == 1)
     world.remove_player("carol")
     assert world.player.name == "alice"
+
+
+def test_default_player_added_again(world: Iwb):
+    """the default player added again is not left as a stale default"""
+    world.add_player("alice", setup=False)
+    world.add_player("alice", me=False, setup=False)
+    assert world.player is world.get_player("alice")
+    world.remove_player("alice")
+    assert world._player is None
 
 
 def test_add_player_not_a_real_player(
