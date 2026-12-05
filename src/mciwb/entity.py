@@ -15,6 +15,31 @@ _POS = re.compile(r"Pos: \[(\S+)d, (\S+)d, (\S+)d\]")
 _UUID = re.compile(r"UUID: \[I; (-?\d+), (-?\d+), (-?\d+), (-?\d+)\]")
 
 
+def _top_level(regex: re.Pattern[str], data: str) -> re.Match[str] | None:
+    """
+    The first match of regex among the entity's own fields: not in the data
+    of a passenger or a vehicle, which is nested in it and may come first
+    """
+    depth, quote, escaped = 0, "", False
+    # how deeply nested each character of the data is, strings left out
+    depths = []
+    for char in data:
+        depths.append(depth)
+        if escaped:
+            escaped = False
+        elif quote:
+            escaped = char == "\\"
+            if char == quote:
+                quote = ""
+        elif char in "\"'":
+            quote = char
+        elif char in "{[":
+            depth += 1
+        elif char in "}]":
+            depth -= 1
+    return next((m for m in regex.finditer(data) if depths[m.start()] == 1), None)
+
+
 class Entity(NamedTuple):
     """
     One entity that :meth:`~mciwb.Iwb.entities` found, as it was at that
@@ -51,7 +76,7 @@ def entities(selector: str) -> list[Entity]:
     for part in rest:
         # the name of the next entity follows the end of this one's data
         data, _, next_name = part.rpartition("}")
-        pos, uuid = _POS.search(data), _UUID.search(data)
+        pos, uuid = _top_level(_POS, data), _top_level(_UUID, data)
         if pos and uuid:
             # the UUID is four signed 32 bit integers: join them as hex
             hex_uuid = "".join(f"{int(i) & 0xFFFFFFFF:08x}" for i in uuid.groups())

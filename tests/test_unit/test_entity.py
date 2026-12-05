@@ -56,3 +56,36 @@ def test_error_reply(mock_client: MockClient):
 
     with pytest.raises(ValueError, match="Unknown entity type"):
         entities("@e[type=snowbal]")
+
+
+def test_passenger_is_not_the_entity(mock_client: MockClient):
+    """The data of a rider is nested in its vehicle's, and comes first"""
+    chicken = (
+        "Chicken has the following entity data: {Air: 300s, Passengers: "
+        '[{Pos: [9.0d, 9.0d, 9.0d], UUID: [I; 9, 9, 9, 9], id: "minecraft:zombie", '
+        'CustomName: "a } [ \' name"}], Pos: [1.5d, 64.0d, 2.5d], '
+        "UUID: [I; 1, 1, 1, 1], fall_distance: 0.0d}"
+    )
+    mock_client.garble("@e", chicken + SNOWBALL)
+
+    found = entities("@e[distance=..10]")
+
+    assert found[0] == Entity(
+        "Chicken", "00000001-0000-0001-0000-000100000001", Vec3(1.5, 64.0, 2.5)
+    )
+    assert found[1].name == "Snowball"
+
+
+def test_player_in_a_vehicle(mock_client: MockClient):
+    """A player's RootVehicle has the vehicle's UUID, before the player's"""
+    player = (
+        "Steve has the following entity data: {Pos: [1.5d, 64.0d, 2.5d], "
+        "RootVehicle: {Attach: [I; 7, 7, 7, 7], Entity: {Pos: [1.5d, 63.5d, 2.5d], "
+        'UUID: [I; 7, 7, 7, 7], id: "minecraft:oak_boat"}}, '
+        "UUID: [I; 2, 2, 2, 2], foodLevel: 20}"
+    )
+    mock_client.garble("@a", player)
+
+    assert entities("@a") == [
+        Entity("Steve", "00000002-0000-0002-0000-000200000002", Vec3(1.5, 64.0, 2.5))
+    ]

@@ -434,12 +434,13 @@ class Iwb:
         self._monitors.pop(name).stop()
 
         if was_default:
-            self._player = self._copier = self._signs = None
-            for last in reversed(self._players):
-                self._player = self._players[last]
-                self._signs = self._player_signs[last]
-                self._copier = self._signs.copy
-                break
+            # work out the new default first, so that another thread never
+            # sees no default player while one remains
+            last = next(reversed(self._players), None)
+            signs = None if last is None else self._player_signs[last]
+            self._player = None if last is None else self._players[last]
+            self._signs = signs
+            self._copier = None if signs is None else signs.copy
 
     def stop(self):
         """
@@ -609,7 +610,8 @@ class Iwb:
                 "  copy buffer size: {o.copier.size}\n"
                 "  paste point: {o.copier.paste_pos}\n"
             )
-        for name, player in self._players.items():
+        # a copy: the monitor of a player who leaves changes the dictionary
+        for name, player in list(self._players.items()):
             report += f"  player: {name}\n"
             try:
                 report += f"    position: {player.pos}\n    facing: {player.facing}\n"

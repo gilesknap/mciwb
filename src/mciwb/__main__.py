@@ -3,6 +3,7 @@ The mciwb command line interface
 """
 
 import importlib
+import re
 import runpy
 import sys
 from contextlib import ExitStack
@@ -270,7 +271,8 @@ def run(
 
     # not a file: MODULE:FUNCTION names a function to call
     module, _, function = str(script).partition(":")
-    if not script.is_file() and not function:
+    is_function = bool(function and re.fullmatch(r"[A-Za-z_][\w.]+", module))
+    if not script.is_file() and not is_function:
         log.error(f"{script} not found")
         raise typer.Exit(1)
     # let the script import modules that sit beside it

@@ -249,9 +249,15 @@ def test_password_option(
     assert seen["passwd"] == "secret"
 
 
-def test_run_missing_script(tmp_path: Path):
-    result = runner.invoke(cli, ["run", str(tmp_path / "missing.py")])
+@pytest.mark.parametrize("script", ["missing.py", "C:\\missing.py", "a b:main"])
+def test_run_missing_script(
+    script: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, caplog
+):
+    """A missing file is not a MODULE:FUNCTION, even with a drive letter"""
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(cli, ["run", script])
     assert result.exit_code == 1
+    assert f"{script} not found" in caplog.text
 
 
 def test_shell_test_mode(mock_iwb: MockClient):
