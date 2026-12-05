@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
+    <title>mciwb.iwb &#8212; mciwb 0.9.2.dev288+g7e56409bb documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=3f698541"></script>
+    <script src="../../_static/documentation_options.js?v=4e540182"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -475,6 +475,7 @@
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.builders.schematic</span><span class="w"> </span><span class="kn">import</span> <span class="n">Schematic</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.copier</span><span class="w"> </span><span class="kn">import</span> <span class="n">CopyPaste</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.cuboids</span><span class="w"> </span><span class="kn">import</span> <span class="n">Blocks</span><span class="p">,</span> <span class="n">grab</span><span class="p">,</span> <span class="n">load_items</span><span class="p">,</span> <span class="n">save_items</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.entity</span><span class="w"> </span><span class="kn">import</span> <span class="n">Entity</span><span class="p">,</span> <span class="n">entities</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Anchor3</span><span class="p">,</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">,</span> <span class="n">Volume</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">init_logging</span><span class="p">,</span> <span class="n">log</span>
@@ -626,7 +627,11 @@
         <span class="bp">self</span><span class="o">.</span><span class="n">_signs</span><span class="p">:</span> <span class="n">Signs</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="kc">None</span>
 
         <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Player</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_copiers</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">CopyPaste</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1"># the Signs and the sign Monitor of each added player</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_player_signs</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Signs</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_monitors</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Monitor</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+        <span class="c1"># the players that their monitors have found in the world</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_seen</span><span class="p">:</span> <span class="nb">set</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span> <span class="o">=</span> <span class="nb">set</span><span class="p">()</span>
 
         <span class="c1"># if we are using the server created by mciwb start (with its default</span>
         <span class="c1"># folder) then we know where the folders are for doing backups</span>
@@ -818,6 +823,16 @@
 <span class="sd">        a warning is logged: the player is still added, but has not been</span>
 <span class="sd">        set up or given signs.</span>
 
+<span class="sd">        Adding a player again replaces the earlier one, as if it were</span>
+<span class="sd">        removed first.</span>
+
+<span class="sd">        A player who leaves the game is removed again, as by</span>
+<span class="sd">        :meth:`~mciwb.Iwb.remove_player`. Their monitor does it, the first</span>
+<span class="sd">        time that it cannot find them in the world after it has found them</span>
+<span class="sd">        once, if the server's ``list`` of players does not have them</span>
+<span class="sd">        either. So a player who is respawning stays, and so does one added</span>
+<span class="sd">        before they join the game.</span>
+
 <span class="sd">        Args:</span>
 <span class="sd">            name: The name of the player.</span>
 <span class="sd">            me: Make this player the default player. The first player</span>
@@ -830,11 +845,17 @@
 <span class="sd">            world.add_player("Steve")</span>
 <span class="sd">            print(world.player.pos)</span>
 <span class="sd">        """</span>
+        <span class="k">if</span> <span class="n">name</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">:</span>
+            <span class="c1"># added again: forget the old one, monitor and all, so that the</span>
+            <span class="c1"># new one counts as the most recently added</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">remove_player</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="n">player</span> <span class="o">=</span> <span class="n">Player</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">player</span>
         <span class="n">signs</span> <span class="o">=</span> <span class="n">Signs</span><span class="p">(</span><span class="n">player</span><span class="p">)</span>
-        <span class="n">Monitor</span><span class="p">(</span><span class="n">signs</span><span class="o">.</span><span class="n">poll</span><span class="p">,</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span><span class="p">)</span>
-        <span class="bp">self</span><span class="o">.</span><span class="n">_copiers</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">signs</span><span class="o">.</span><span class="n">copy</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_player_signs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">signs</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_monitors</span><span class="p">[</span><span class="n">name</span><span class="p">]</span> <span class="o">=</span> <span class="n">Monitor</span><span class="p">(</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_poll_player</span><span class="p">,</span> <span class="n">params</span><span class="o">=</span><span class="p">(</span><span class="n">name</span><span class="p">,</span> <span class="n">signs</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="n">name</span>
+        <span class="p">)</span>
 
         <span class="k">if</span> <span class="n">me</span> <span class="ow">or</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="bp">self</span><span class="o">.</span><span class="n">player</span> <span class="o">=</span> <span class="n">player</span>
@@ -860,6 +881,56 @@
             <span class="p">)</span>
         <span class="k">else</span><span class="p">:</span>
             <span class="n">log</span><span class="o">.</span><span class="n">info</span><span class="p">(</span><span class="sa">f</span><span class="s2">"Monitoring player </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> enabled for sign commands"</span><span class="p">)</span></div>
+
+
+    <span class="k">def</span><span class="w"> </span><span class="nf">_poll_player</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">signs</span><span class="p">:</span> <span class="n">Signs</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""The function of a player's monitor: use their signs, until they leave"""</span>
+        <span class="k">try</span><span class="p">:</span>
+            <span class="n">signs</span><span class="o">.</span><span class="n">poll</span><span class="p">()</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_seen</span><span class="o">.</span><span class="n">add</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="k">except</span> <span class="n">PlayerNotInWorldError</span><span class="p">:</span>
+            <span class="n">online</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="o">.</span><span class="n">name</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">get_client</span><span class="p">()</span><span class="o">.</span><span class="n">players</span><span class="o">.</span><span class="n">players</span><span class="p">]</span>
+            <span class="k">if</span> <span class="n">name</span> <span class="ow">not</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_seen</span> <span class="ow">or</span> <span class="n">name</span> <span class="ow">in</span> <span class="n">online</span><span class="p">:</span>
+                <span class="c1"># not yet in the game, or respawning: the monitor tries again</span>
+                <span class="k">raise</span>
+            <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="sa">f</span><span class="s2">"player </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> has left the game"</span><span class="p">)</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">remove_player</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+
+<div class="viewcode-block" id="Iwb.remove_player">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.remove_player">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">remove_player</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">name</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        Forget a player added with :meth:`~mciwb.Iwb.add_player`.</span>
+
+<span class="sd">        The player is taken out of :attr:`~mciwb.Iwb.players` and their</span>
+<span class="sd">        monitor is stopped. If they were the default player, the default</span>
+<span class="sd">        (``world.player``, with its ``world.copier`` and ``world.signs``)</span>
+<span class="sd">        becomes the player added most recently of those that remain, or</span>
+<span class="sd">        none. Nothing changes for the player in the game.</span>
+
+<span class="sd">        This is called for a player who leaves the game: see</span>
+<span class="sd">        :meth:`~mciwb.Iwb.add_player`.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            name: The name of the player.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            KeyError: If no player of that name has been added.</span>
+<span class="sd">        """</span>
+        <span class="n">was_default</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span> <span class="ow">is</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player</span>
+        <span class="k">del</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player_signs</span><span class="p">[</span><span class="n">name</span><span class="p">]</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_seen</span><span class="o">.</span><span class="n">discard</span><span class="p">(</span><span class="n">name</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">_monitors</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="n">name</span><span class="p">)</span><span class="o">.</span><span class="n">stop</span><span class="p">()</span>
+
+        <span class="k">if</span> <span class="n">was_default</span><span class="p">:</span>
+            <span class="c1"># work out the new default first, so that another thread never</span>
+            <span class="c1"># sees no default player while one remains; the player goes last,</span>
+            <span class="c1"># so whoever sees it change sees its signs and copier too</span>
+            <span class="n">last</span> <span class="o">=</span> <span class="nb">next</span><span class="p">(</span><span class="nb">reversed</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">),</span> <span class="kc">None</span><span class="p">)</span>
+            <span class="n">signs</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">last</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_player_signs</span><span class="p">[</span><span class="n">last</span><span class="p">]</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_signs</span> <span class="o">=</span> <span class="n">signs</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">signs</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="n">signs</span><span class="o">.</span><span class="n">copy</span>
+            <span class="bp">self</span><span class="o">.</span><span class="n">_player</span> <span class="o">=</span> <span class="kc">None</span> <span class="k">if</span> <span class="n">last</span> <span class="ow">is</span> <span class="kc">None</span> <span class="k">else</span> <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="p">[</span><span class="n">last</span><span class="p">]</span></div>
 
 
 <div class="viewcode-block" id="Iwb.stop">
@@ -1035,14 +1106,17 @@
 
     <span class="k">def</span><span class="w"> </span><span class="fm">__repr__</span><span class="p">(</span><span class="bp">self</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">str</span><span class="p">:</span>
         <span class="n">report</span> <span class="o">=</span> <span class="s2">"Minecraft Interactive World Builder status:</span><span class="se">\n</span><span class="s2">"</span>
-        <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+        <span class="c1"># read once: the monitor of a player who leaves may clear it</span>
+        <span class="n">copier</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">_copier</span>
+        <span class="k">if</span> <span class="n">copier</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
             <span class="n">report</span> <span class="o">+=</span> <span class="p">(</span>
-                <span class="s2">"  copy buffer start: </span><span class="si">{o.copier.start_pos}</span><span class="se">\n</span><span class="s2">"</span>
-                <span class="s2">"  copy buffer stop: </span><span class="si">{o.copier.stop_pos}</span><span class="se">\n</span><span class="s2">"</span>
-                <span class="s2">"  copy buffer size: </span><span class="si">{o.copier.size}</span><span class="se">\n</span><span class="s2">"</span>
-                <span class="s2">"  paste point: </span><span class="si">{o.copier.paste_pos}</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"  copy buffer start: </span><span class="si">{c.start_pos}</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"  copy buffer stop: </span><span class="si">{c.stop_pos}</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"  copy buffer size: </span><span class="si">{c.size}</span><span class="se">\n</span><span class="s2">"</span>
+                <span class="s2">"  paste point: </span><span class="si">{c.paste_pos}</span><span class="se">\n</span><span class="s2">"</span>
             <span class="p">)</span>
-        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">player</span> <span class="ow">in</span> <span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="o">.</span><span class="n">items</span><span class="p">():</span>
+        <span class="c1"># a copy: the monitor of a player who leaves changes the dictionary</span>
+        <span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">player</span> <span class="ow">in</span> <span class="nb">list</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="o">.</span><span class="n">items</span><span class="p">()):</span>
             <span class="n">report</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"  player: </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
             <span class="k">try</span><span class="p">:</span>
                 <span class="n">report</span> <span class="o">+=</span> <span class="sa">f</span><span class="s2">"    position: </span><span class="si">{</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span><span class="si">}</span><span class="se">\n</span><span class="s2">    facing: </span><span class="si">{</span><span class="n">player</span><span class="o">.</span><span class="n">facing</span><span class="si">}</span><span class="se">\n</span><span class="s2">"</span>
@@ -1052,7 +1126,7 @@
         <span class="k">if</span> <span class="nb">len</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">_players</span><span class="o">.</span><span class="n">items</span><span class="p">())</span> <span class="o">==</span> <span class="mi">0</span><span class="p">:</span>
             <span class="n">report</span> <span class="o">+=</span> <span class="s2">"  no players</span><span class="se">\n</span><span class="s2">"</span>
 
-        <span class="k">return</span> <span class="n">report</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">o</span><span class="o">=</span><span class="bp">self</span><span class="p">)</span>
+        <span class="k">return</span> <span class="n">report</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">c</span><span class="o">=</span><span class="n">copier</span><span class="p">)</span>
 
 <div class="viewcode-block" id="Iwb.save">
 <a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.save">[docs]</a>
@@ -1294,6 +1368,38 @@
         <span class="k">if</span> <span class="n">expect</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
             <span class="k">return</span> <span class="n">client</span><span class="o">.</span><span class="n">run_raw</span><span class="p">(</span><span class="n">cmd</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">retry_command</span><span class="p">(</span><span class="k">lambda</span><span class="p">:</span> <span class="n">client</span><span class="o">.</span><span class="n">run_raw</span><span class="p">(</span><span class="n">cmd</span><span class="p">),</span> <span class="n">reply_matches</span><span class="p">(</span><span class="n">expect</span><span class="p">),</span> <span class="n">cmd</span><span class="p">)</span></div>
+
+
+<div class="viewcode-block" id="Iwb.entities">
+<a class="viewcode-back" href="../../reference/api/world.html#mciwb.Iwb.entities">[docs]</a>
+    <span class="k">def</span><span class="w"> </span><span class="nf">entities</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">selector</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">list</span><span class="p">[</span><span class="n">Entity</span><span class="p">]:</span>
+<span class="w">        </span><span class="sd">"""</span>
+<span class="sd">        List the entities that match a target selector, with their positions.</span>
+
+<span class="sd">        One command asks the server for the data of every entity that</span>
+<span class="sd">        matches, so the positions are all from the same moment. Like every</span>
+<span class="sd">        command, it only finds entities in loaded chunks: near a player, or</span>
+<span class="sd">        force loaded.</span>
+
+<span class="sd">        Args:</span>
+<span class="sd">            selector: A Minecraft target selector, such as</span>
+<span class="sd">                ``"@e[type=snowball]"``, ``"@e[type=!player,distance=..10]"``</span>
+<span class="sd">                or ``"@a"``.</span>
+
+<span class="sd">        Returns:</span>
+<span class="sd">            An :class:`~mciwb.entity.Entity` for each one: its name, its UUID</span>
+<span class="sd">            and its position. The list is empty if nothing matches.</span>
+
+<span class="sd">        Raises:</span>
+<span class="sd">            ValueError: If the server rejects the selector. The message is</span>
+<span class="sd">                the server's reply.</span>
+
+<span class="sd">        Example::</span>
+
+<span class="sd">            for name, uuid, pos in world.entities("@e[type=item]"):</span>
+<span class="sd">                print(f"{name} at {tuple(pos.with_ints())}")</span>
+<span class="sd">        """</span>
+        <span class="k">return</span> <span class="n">entities</span><span class="p">(</span><span class="n">selector</span><span class="p">)</span></div>
 
 
 <div class="viewcode-block" id="Iwb.snapshot">

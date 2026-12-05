@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Exploding snowballs &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
+    <title>Exploding snowballs &#8212; mciwb 0.9.2.dev288+g7e56409bb documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=3f698541"></script>
+    <script src="../_static/documentation_options.js?v=4e540182"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -512,36 +512,18 @@ several times a second, in a background thread.</p>
 landed. It asks where every snowball in flight is, and remembers the
 answers. A snowball that was there last time and is not there now has
 landed, near the last place that it was seen.</p>
-<p>No mciwb function lists the snowballs, so <code class="docutils literal notranslate"><span class="pre">find_snowballs</span></code> sends a
-Minecraft command: <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span> <span class="pre">entity</span></code> for every snowball. The reply
-describes each one, and two regular expressions pick out its position and
-its UUID, the id that tells it from the others:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="c1"># the two parts of the server's description of a snowball that matter here:</span>
-<span class="c1"># where it is, and the id that tells it from every other snowball</span>
-<span class="n">POS</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"Pos: \[(\S+)d, (\S+)d, (\S+)d\]"</span><span class="p">)</span>
-<span class="n">UUID</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"UUID: \[I;[^]]+\]"</span><span class="p">)</span>
-
-
-<span class="k">def</span><span class="w"> </span><span class="nf">find_snowballs</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">]:</span>
+<p><code class="docutils literal notranslate"><span class="pre">find_snowballs</span></code> asks for them with <a class="reference internal" href="../reference/api/world.html#mciwb.Iwb.entities" title="mciwb.Iwb.entities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.entities()</span></code></a>, which lists the entities that match a Minecraft
+selector. Each one has a name, a position and a UUID, the id that tells it
+from the others:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">def</span><span class="w"> </span><span class="nf">find_snowballs</span><span class="p">()</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Vec3</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">"""The position of every snowball in flight, by the snowball's id"""</span>
-    <span class="n">reply</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span><span class="o">.</span><span class="n">run</span><span class="p">(</span><span class="s2">"execute as @e[type=snowball] run data get entity @s"</span><span class="p">)</span>
-    <span class="n">found</span> <span class="o">=</span> <span class="p">{}</span>
-    <span class="c1"># the reply has one description for each snowball, and is empty with none</span>
-    <span class="k">for</span> <span class="n">data</span> <span class="ow">in</span> <span class="n">reply</span><span class="o">.</span><span class="n">split</span><span class="p">(</span><span class="s2">"has the following entity data"</span><span class="p">)[</span><span class="mi">1</span><span class="p">:]:</span>
-        <span class="n">pos</span><span class="p">,</span> <span class="n">uuid</span> <span class="o">=</span> <span class="n">POS</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">data</span><span class="p">),</span> <span class="n">UUID</span><span class="o">.</span><span class="n">search</span><span class="p">(</span><span class="n">data</span><span class="p">)</span>
-        <span class="k">if</span> <span class="n">pos</span> <span class="ow">and</span> <span class="n">uuid</span><span class="p">:</span>
-            <span class="n">found</span><span class="p">[</span><span class="n">uuid</span><span class="o">.</span><span class="n">group</span><span class="p">()]</span> <span class="o">=</span> <span class="n">Vec3</span><span class="p">(</span><span class="o">*</span><span class="nb">map</span><span class="p">(</span><span class="nb">float</span><span class="p">,</span> <span class="n">pos</span><span class="o">.</span><span class="n">groups</span><span class="p">()))</span>
-    <span class="k">return</span> <span class="n">found</span>
+    <span class="n">snowballs</span> <span class="o">=</span> <span class="n">get_world</span><span class="p">()</span><span class="o">.</span><span class="n">entities</span><span class="p">(</span><span class="s2">"@e[type=snowball]"</span><span class="p">)</span>
+    <span class="c1"># the UUID is the id that tells a snowball from every other one</span>
+    <span class="k">return</span> <span class="p">{</span><span class="n">snowball</span><span class="o">.</span><span class="n">uuid</span><span class="p">:</span> <span class="n">snowball</span><span class="o">.</span><span class="n">pos</span> <span class="k">for</span> <span class="n">snowball</span> <span class="ow">in</span> <span class="n">snowballs</span><span class="p">}</span>
 
 
 </pre></div>
 </div>
-<p>It calls <a class="reference internal" href="../reference/api/world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> for the client to send the command
-with, and does so inside the function, each time it is called. Each thread
-has its own connection to the server, and <code class="docutils literal notranslate"><span class="pre">get_client()</span></code> returns the one
-that belongs to the thread that calls it. So a function that a monitor
-calls never keeps a client from the main script in a variable (see
-<a class="reference internal" href="../how-to/interactive-worlds.html#interactive-worlds"><span class="std std-ref">Interactive worlds</span></a>).</p>
 <p><code class="docutils literal notranslate"><span class="pre">watch_snowballs</span></code> is the function that the monitor calls. It compares
 the snowballs with those of the last call, and summons TNT with no fuse
 where each missing one was:</p>
@@ -564,6 +546,12 @@ where each missing one was:</p>
 
 </pre></div>
 </div>
+<p>It calls <a class="reference internal" href="../reference/api/world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a> for the client to send the command
+with, and does so inside the function, each time it is called. Each thread
+has its own connection to the server, and <code class="docutils literal notranslate"><span class="pre">get_client()</span></code> returns the one
+that belongs to the thread that calls it. So a function that a monitor
+calls never keeps a client from the main script in a variable (see
+<a class="reference internal" href="../how-to/interactive-worlds.html#interactive-worlds"><span class="std std-ref">Interactive worlds</span></a>).</p>
 <p>The last part starts the monitor, with a name and the time to sleep between
 calls. Then it waits. A monitor’s thread does not keep a script running,
 and <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> stops every monitor when the script ends, so the script

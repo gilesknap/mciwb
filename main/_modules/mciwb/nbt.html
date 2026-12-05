@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.nbt &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
+    <title>mciwb.nbt &#8212; mciwb 0.9.2.dev288+g7e56409bb documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=3f698541"></script>
+    <script src="../../_static/documentation_options.js?v=4e540182"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -473,7 +473,7 @@
 <span class="c1"># extract list type identifiers</span>
 <span class="n">list_types_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s2">"[LBI];"</span><span class="p">)</span>
 <span class="c1"># regex to extract all unquoted items</span>
-<span class="n">unquoted_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'([-.A-Za-z0-9]+)(?=([^"]*"[^"]*")*[^"]*$)'</span><span class="p">)</span>
+<span class="n">unquoted_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'([-._A-Za-z0-9]+)(?=([^"]*"[^"]*")*[^"]*$)'</span><span class="p">)</span>
 <span class="c1"># regex to extract numeric values</span>
 <span class="n">integers_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(-?\d+)[bsl]?"'</span><span class="p">)</span>
 <span class="n">no_decimal_floats_re</span> <span class="o">=</span> <span class="n">re</span><span class="o">.</span><span class="n">compile</span><span class="p">(</span><span class="sa">r</span><span class="s1">'"(-?[0-9]+)[fd]"'</span><span class="p">)</span>

@@ -6,7 +6,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>mciwb.switch &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
+    <title>mciwb.switch &#8212; mciwb 0.9.2.dev288+g7e56409bb documentation</title>
   
   
   
@@ -38,7 +38,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=3f698541"></script>
+    <script src="../../_static/documentation_options.js?v=4e540182"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -467,7 +467,7 @@
 
 <span class="kn">from</span><span class="w"> </span><span class="nn">mcipc.rcon.enumerations</span><span class="w"> </span><span class="kn">import</span> <span class="n">SetblockMode</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Vec3</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.geometry</span><span class="w"> </span><span class="kn">import</span> <span class="n">Direction</span><span class="p">,</span> <span class="n">Vec3</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.item</span><span class="w"> </span><span class="kn">import</span> <span class="n">Item</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.logging</span><span class="w"> </span><span class="kn">import</span> <span class="n">log</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.monitor</span><span class="w"> </span><span class="kn">import</span> <span class="n">Monitor</span>
@@ -477,13 +477,14 @@
 
 
 <span class="n">item_types</span> <span class="o">=</span> <span class="p">{</span>
-    <span class="s2">"BUTTON"</span><span class="p">:</span> <span class="s2">"[face=floor, facing=north]"</span><span class="p">,</span>
-    <span class="s2">"LEVER"</span><span class="p">:</span> <span class="s2">"[face=floor, facing=north]"</span><span class="p">,</span>
-    <span class="s2">"TRIPWIRE_HOOK"</span><span class="p">:</span> <span class="s2">"[]"</span><span class="p">,</span>
-    <span class="s2">"PRESSURE_PLATE"</span><span class="p">:</span> <span class="s2">"[]"</span><span class="p">,</span>
+    <span class="s2">"BUTTON"</span><span class="p">:</span> <span class="s2">"[face=</span><span class="si">{face}</span><span class="s2">, facing=</span><span class="si">{facing}</span><span class="s2">]"</span><span class="p">,</span>
+    <span class="s2">"LEVER"</span><span class="p">:</span> <span class="s2">"[face=</span><span class="si">{face}</span><span class="s2">, facing=</span><span class="si">{facing}</span><span class="s2">]"</span><span class="p">,</span>
+    <span class="s2">"TRIPWIRE_HOOK"</span><span class="p">:</span> <span class="s2">"[facing=</span><span class="si">{facing}</span><span class="s2">]"</span><span class="p">,</span>
+    <span class="s2">"PRESSURE_PLATE"</span><span class="p">:</span> <span class="s2">""</span><span class="p">,</span>
 <span class="p">}</span>
 <span class="sd">"""</span>
-<span class="sd">supported switch types and the properties to set on them</span>
+<span class="sd">supported switch types and the properties to set on them. ``{face}`` and</span>
+<span class="sd">``{facing}`` stand for the *face* and *facing* of the :class:`~mciwb.Switch`</span>
 <span class="sd">"""</span>
 
 
@@ -508,8 +509,9 @@
 <span class="sd">    :func:`~mciwb.get_client`, as everything in mciwb does.</span>
 
 <span class="sd">    The block is placed with the properties in</span>
-<span class="sd">    :data:`~mciwb.switch.item_types`: a lever or button always sits on top</span>
-<span class="sd">    of the block below it, facing north.</span>
+<span class="sd">    :data:`~mciwb.switch.item_types`. By default a lever or button sits on</span>
+<span class="sd">    top of the block below it, facing north: *face* and *facing* put it on</span>
+<span class="sd">    a wall or a ceiling, or turn it.</span>
 
 <span class="sd">    Args:</span>
 <span class="sd">        position: Where to place the switch.</span>
@@ -522,6 +524,14 @@
 <span class="sd">        name: A name for the switch and its monitor thread, for</span>
 <span class="sd">            :meth:`~mciwb.Switch.remove_named`. Defaults to ``"switch"``</span>
 <span class="sd">            followed by :attr:`~mciwb.Switch.id`.</span>
+<span class="sd">        face: Where a lever or button is attached: ``"floor"`` (on top of</span>
+<span class="sd">            the block below), ``"wall"`` or ``"ceiling"``. Other switches</span>
+<span class="sd">            ignore it.</span>
+<span class="sd">        facing: The ``facing`` state of a lever, button or tripwire hook:</span>
+<span class="sd">            one of the horizontal :class:`~mciwb.geometry.Direction`</span>
+<span class="sd">            values. On a wall, the block points this way, away from the</span>
+<span class="sd">            wall that it is on. On a floor or ceiling, it turns the block.</span>
+<span class="sd">            A pressure plate ignores it.</span>
 
 <span class="sd">    Raises:</span>
 <span class="sd">        ValueError: If *item* is not a supported kind of switch. Nothing</span>
@@ -555,6 +565,8 @@
         <span class="n">item</span><span class="p">:</span> <span class="n">Item</span><span class="p">,</span>
         <span class="n">callback</span><span class="p">:</span> <span class="n">SwitchCallback</span><span class="p">,</span>
         <span class="n">name</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">""</span><span class="p">,</span>
+        <span class="n">face</span><span class="p">:</span> <span class="nb">str</span> <span class="o">=</span> <span class="s2">"floor"</span><span class="p">,</span>
+        <span class="n">facing</span><span class="p">:</span> <span class="n">Vec3</span> <span class="o">=</span> <span class="n">Direction</span><span class="o">.</span><span class="n">NORTH</span><span class="p">,</span>
     <span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
         <span class="c1">#: The position of the switch in the world.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">pos</span> <span class="o">=</span> <span class="n">position</span>
@@ -585,8 +597,9 @@
         <span class="c1">#: ``minecraft:lever[powered=false]``.</span>
         <span class="bp">self</span><span class="o">.</span><span class="n">off</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">+</span> <span class="s2">"[powered=false]"</span>
 
-        <span class="c1"># TODO pass properties for orientation to the constructor</span>
-        <span class="n">full_item</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">+</span> <span class="n">properties</span>
+        <span class="n">full_item</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">item</span><span class="p">)</span> <span class="o">+</span> <span class="n">properties</span><span class="o">.</span><span class="n">format</span><span class="p">(</span>
+            <span class="n">face</span><span class="o">=</span><span class="n">face</span><span class="p">,</span> <span class="n">facing</span><span class="o">=</span><span class="n">Direction</span><span class="o">.</span><span class="n">name</span><span class="p">(</span><span class="n">facing</span><span class="p">)</span>
+        <span class="p">)</span>
         <span class="n">res</span> <span class="o">=</span> <span class="n">get_client</span><span class="p">()</span><span class="o">.</span><span class="n">setblock</span><span class="p">(</span><span class="n">position</span><span class="p">,</span> <span class="n">full_item</span><span class="p">,</span> <span class="n">mode</span><span class="o">=</span><span class="n">SetblockMode</span><span class="o">.</span><span class="n">REPLACE</span><span class="p">)</span>
         <span class="k">if</span> <span class="s2">"Changed the block"</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">res</span><span class="p">:</span>
             <span class="n">log</span><span class="o">.</span><span class="n">warning</span><span class="p">(</span><span class="n">res</span><span class="p">)</span>

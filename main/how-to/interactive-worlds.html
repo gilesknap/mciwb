@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Interactive worlds &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
+    <title>Interactive worlds &#8212; mciwb 0.9.2.dev288+g7e56409bb documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../_static/documentation_options.js?v=3f698541"></script>
+    <script src="../_static/documentation_options.js?v=4e540182"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -652,8 +652,9 @@ action signs for copying and pasting by hand. The signs are frozen: see
 </section>
 <section id="more-examples">
 <h2>More examples<a class="headerlink" href="#more-examples" title="Link to this heading">#</a></h2>
-<p>The demos in <a class="reference external" href="https://github.com/gilesknap/mciwb/tree/main/src/mciwb/demo">src/mciwb/demo</a> are older
-and have no tests, but they show more of what live Python can do. Each is
+<p>The demos in <a class="reference external" href="https://github.com/gilesknap/mciwb/tree/main/src/mciwb/demo">src/mciwb/demo</a> are older,
+and only the six below are tested, but they show more of what live Python
+can do. Each is
 a function to import from its module (<code class="docutils literal notranslate"><span class="pre">from</span> <span class="pre">mciwb.demo.snowball</span> <span class="pre">import</span>
 <span class="pre">enable_snowballs</span></code>) and call, from the shell or from a script.</p>
 <div class="pst-scrollable-table-container"><table class="table">
@@ -696,22 +697,23 @@ a function to import from its module (<code class="docutils literal notranslate"
 </tbody>
 </table>
 </div>
-<p><code class="docutils literal notranslate"><span class="pre">bat</span></code> and <code class="docutils literal notranslate"><span class="pre">follow</span></code> need a player: start with <code class="docutils literal notranslate"><span class="pre">--player</span> <span class="pre">NAME</span></code>. To run
-one from a script, call it and then wait as above. For example, save this
-as <code class="docutils literal notranslate"><span class="pre">arrows.py</span></code>:</p>
-<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">time</span><span class="w"> </span><span class="kn">import</span> <span class="n">sleep</span>
-
-<span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.demo.arrows</span><span class="w"> </span><span class="kn">import</span> <span class="n">enable_explosions</span>
-
-<span class="n">enable_explosions</span><span class="p">()</span>
-<span class="k">try</span><span class="p">:</span>
-    <span class="k">while</span> <span class="kc">True</span><span class="p">:</span>
-        <span class="n">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
-<span class="k">except</span> <span class="ne">KeyboardInterrupt</span><span class="p">:</span>
-    <span class="k">pass</span>
+<p><code class="docutils literal notranslate"><span class="pre">bat</span></code> and <code class="docutils literal notranslate"><span class="pre">follow</span></code> need a player: start with <code class="docutils literal notranslate"><span class="pre">--player</span> <span class="pre">NAME</span></code>.</p>
+<p><code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span></code> takes a function in place of a script, as
+<code class="docutils literal notranslate"><span class="pre">MODULE:FUNCTION</span></code>. <code class="docutils literal notranslate"><span class="pre">snowball</span></code>, <code class="docutils literal notranslate"><span class="pre">arrows</span></code> and <code class="docutils literal notranslate"><span class="pre">bat</span></code> each have a
+<code class="docutils literal notranslate"><span class="pre">main</span></code> function that starts the demo and waits, so this runs one until
+Ctrl-C:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span>$ mciwb run mciwb.demo.arrows:main
 </pre></div>
 </div>
-<p>and run it with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span> <span class="pre">arrows.py</span></code>. Ctrl-C stops it.</p>
+<p>To run a demo from a script of your own, call it and then wait, with the
+<a class="reference internal" href="../reference/api/interactive.html#mciwb.Monitor.join" title="mciwb.Monitor.join"><code class="xref py py-meth docutils literal notranslate"><span class="pre">join()</span></code></a> of the monitor that it returns. For example,
+save this as <code class="docutils literal notranslate"><span class="pre">arrows.py</span></code> and run it with <code class="docutils literal notranslate"><span class="pre">mciwb</span> <span class="pre">run</span> <span class="pre">arrows.py</span></code>:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="kn">from</span><span class="w"> </span><span class="nn">mciwb.demo.arrows</span><span class="w"> </span><span class="kn">import</span> <span class="n">enable_explosions</span>
+
+<span class="n">enable_explosions</span><span class="p">(</span><span class="n">power</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span><span class="o">.</span><span class="n">join</span><span class="p">()</span>
+</pre></div>
+</div>
+<p>Ctrl-C stops it.</p>
 <p>Three more demos are small building examples: <code class="docutils literal notranslate"><span class="pre">pagoda</span></code>
 (<code class="docutils literal notranslate"><span class="pre">build_pagoda(pos,</span> <span class="pre">width=20)</span></code>), <code class="docutils literal notranslate"><span class="pre">walls</span></code> (<code class="docutils literal notranslate"><span class="pre">make_walls()</span></code>) and
 <code class="docutils literal notranslate"><span class="pre">village</span></code> (<code class="docutils literal notranslate"><span class="pre">make_village()</span></code>), which brings the others together. Their

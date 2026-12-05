@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Connect and world &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
+    <title>Connect and world &#8212; mciwb 0.9.2.dev288+g7e56409bb documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=3f698541"></script>
+    <script src="../../_static/documentation_options.js?v=4e540182"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -767,6 +767,14 @@ are in <a class="reference internal" href="#mciwb.Iwb.players" title="mciwb.Iwb.
 <p>If the player is not in the world, or the server does not respond,
 a warning is logged: the player is still added, but has not been
 set up or given signs.</p>
+<p>Adding a player again replaces the earlier one, as if it were
+removed first.</p>
+<p>A player who leaves the game is removed again, as by
+<a class="reference internal" href="#mciwb.Iwb.remove_player" title="mciwb.Iwb.remove_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove_player()</span></code></a>. Their monitor does it, the first
+time that it cannot find them in the world after it has found them
+once, if the server’s <code class="docutils literal notranslate"><span class="pre">list</span></code> of players does not have them
+either. So a player who is respawning stays, and so does one added
+before they join the game.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -783,6 +791,27 @@ added becomes the default whatever this is.</p></li>
 <span class="nb">print</span><span class="p">(</span><span class="n">world</span><span class="o">.</span><span class="n">player</span><span class="o">.</span><span class="n">pos</span><span class="p">)</span>
 </pre></div>
 </div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.remove_player">
+<span class="sig-name descname"><span class="pre">remove_player</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.remove_player"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.remove_player" title="Link to this definition">#</a></dt>
+<dd><p>Forget a player added with <a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a>.</p>
+<p>The player is taken out of <a class="reference internal" href="#mciwb.Iwb.players" title="mciwb.Iwb.players"><code class="xref py py-attr docutils literal notranslate"><span class="pre">players</span></code></a> and their
+monitor is stopped. If they were the default player, the default
+(<code class="docutils literal notranslate"><span class="pre">world.player</span></code>, with its <code class="docutils literal notranslate"><span class="pre">world.copier</span></code> and <code class="docutils literal notranslate"><span class="pre">world.signs</span></code>)
+becomes the player added most recently of those that remain, or
+none. Nothing changes for the player in the game.</p>
+<p>This is called for a player who leaves the game: see
+<a class="reference internal" href="#mciwb.Iwb.add_player" title="mciwb.Iwb.add_player"><code class="xref py py-meth docutils literal notranslate"><span class="pre">add_player()</span></code></a>.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- The name of the player.</p>
+</dd>
+<dt class="field-even">Raises<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#KeyError" title="(in Python v3.15)"><strong>KeyError</strong></a> -- If no player of that name has been added.</p>
+</dd>
+</dl>
 </dd></dl>
 
 <dl class="py method">
@@ -1088,6 +1117,39 @@ matched, or the whole response if it never matched.</p>
     <span class="s2">"gamerule advance_time"</span><span class="p">,</span>
     <span class="n">expect</span><span class="o">=</span><span class="sa">r</span><span class="s2">"Game rule \S+ is currently set to \S+"</span><span class="p">,</span>
 <span class="p">)</span>
+</pre></div>
+</div>
+</dd></dl>
+
+<dl class="py method">
+<dt class="sig sig-object py" id="mciwb.Iwb.entities">
+<span class="sig-name descname"><span class="pre">entities</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">selector</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/iwb.html#Iwb.entities"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Iwb.entities" title="Link to this definition">#</a></dt>
+<dd><p>List the entities that match a target selector, with their positions.</p>
+<p>One command asks the server for the data of every entity that
+matches, so the positions are all from the same moment. Like every
+command, it only finds entities in loaded chunks: near a player, or
+force loaded.</p>
+<dl class="field-list simple">
+<dt class="field-odd">Parameters<span class="colon">:</span></dt>
+<dd class="field-odd"><p><strong>selector</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- A Minecraft target selector, such as
+<code class="docutils literal notranslate"><span class="pre">&quot;&#64;e[type=snowball]&quot;</span></code>, <code class="docutils literal notranslate"><span class="pre">&quot;&#64;e[type=!player,distance=..10]&quot;</span></code>
+or <code class="docutils literal notranslate"><span class="pre">&quot;&#64;a&quot;</span></code>.</p>
+</dd>
+<dt class="field-even">Returns<span class="colon">:</span></dt>
+<dd class="field-even"><p>An <a class="reference internal" href="interactive.html#mciwb.entity.Entity" title="mciwb.entity.Entity"><code class="xref py py-class docutils literal notranslate"><span class="pre">Entity</span></code></a> for each one -- its name, its UUID
+and its position. The list is empty if nothing matches.</p>
+</dd>
+<dt class="field-odd">Raises<span class="colon">:</span></dt>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#ValueError" title="(in Python v3.15)"><strong>ValueError</strong></a> -- If the server rejects the selector. The message is
+    the server’s reply.</p>
+</dd>
+<dt class="field-even">Return type<span class="colon">:</span></dt>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#list" title="(in Python v3.15)"><em>list</em></a>[<a class="reference internal" href="interactive.html#mciwb.entity.Entity" title="mciwb.entity.Entity"><em>Entity</em></a>]</p>
+</dd>
+</dl>
+<p>Example:</p>
+<div class="highlight-default notranslate"><div class="highlight"><pre><span></span><span class="k">for</span> <span class="n">name</span><span class="p">,</span> <span class="n">uuid</span><span class="p">,</span> <span class="n">pos</span> <span class="ow">in</span> <span class="n">world</span><span class="o">.</span><span class="n">entities</span><span class="p">(</span><span class="s2">"@e[type=item]"</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s2"> at </span><span class="si">{</span><span class="nb">tuple</span><span class="p">(</span><span class="n">pos</span><span class="o">.</span><span class="n">with_ints</span><span class="p">())</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
 </pre></div>
 </div>
 </dd></dl>
@@ -1874,6 +1936,7 @@ the file, line number and function that logged it.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.signs"><code class="docutils literal notranslate"><span class="pre">Iwb.signs</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.players"><code class="docutils literal notranslate"><span class="pre">Iwb.players</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.add_player"><code class="docutils literal notranslate"><span class="pre">Iwb.add_player()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.remove_player"><code class="docutils literal notranslate"><span class="pre">Iwb.remove_player()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.stop"><code class="docutils literal notranslate"><span class="pre">Iwb.stop()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.set_block"><code class="docutils literal notranslate"><span class="pre">Iwb.set_block()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.place_door"><code class="docutils literal notranslate"><span class="pre">Iwb.place_door()</span></code></a></li>
@@ -1883,6 +1946,7 @@ the file, line number and function that logged it.</p>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.scan"><code class="docutils literal notranslate"><span class="pre">Iwb.scan()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.render"><code class="docutils literal notranslate"><span class="pre">Iwb.render()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.cmd"><code class="docutils literal notranslate"><span class="pre">Iwb.cmd()</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.entities"><code class="docutils literal notranslate"><span class="pre">Iwb.entities()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.snapshot"><code class="docutils literal notranslate"><span class="pre">Iwb.snapshot()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.undo"><code class="docutils literal notranslate"><span class="pre">Iwb.undo()</span></code></a></li>
 <li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.Iwb.snapshots"><code class="docutils literal notranslate"><span class="pre">Iwb.snapshots()</span></code></a></li>

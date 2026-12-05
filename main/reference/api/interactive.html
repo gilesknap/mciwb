@@ -7,7 +7,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="viewport" content="width=device-width, initial-scale=1" />
 
-    <title>Interactive &#8212; mciwb 0.9.2.dev275+g7ef78a468 documentation</title>
+    <title>Interactive &#8212; mciwb 0.9.2.dev288+g7e56409bb documentation</title>
   
   
   
@@ -39,7 +39,7 @@
   <link rel="preload" as="script" href="../../_static/scripts/bootstrap.js?digest=18bd87630a240e9c25be" />
 <link rel="preload" as="script" href="../../_static/scripts/pydata-sphinx-theme.js?digest=18bd87630a240e9c25be" />
 
-    <script src="../../_static/documentation_options.js?v=3f698541"></script>
+    <script src="../../_static/documentation_options.js?v=4e540182"></script>
     <script src="../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../_static/clipboard.min.js?v=a7894cd8"></script>
@@ -536,7 +536,10 @@ tool, and the <a class="reference internal" href="../../tutorials.html"><span cl
 <tr class="row-even"><td><p><a class="reference internal" href="#mciwb.Wall" title="mciwb.Wall"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Wall</span></code></a></p></td>
 <td><p>Draw walls between pairs of points in the world.</p></td>
 </tr>
-<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.parse_nbt" title="mciwb.parse_nbt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_nbt</span></code></a></p></td>
+<tr class="row-odd"><td><p><a class="reference internal" href="#mciwb.entity.Entity" title="mciwb.entity.Entity"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Entity</span></code></a></p></td>
+<td><p>One entity that <a class="reference internal" href="world.html#mciwb.Iwb.entities" title="mciwb.Iwb.entities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">entities()</span></code></a> found, as it was at that moment.</p></td>
+</tr>
+<tr class="row-even"><td><p><a class="reference internal" href="#mciwb.parse_nbt" title="mciwb.parse_nbt"><code class="xref py py-obj docutils literal notranslate"><span class="pre">parse_nbt</span></code></a></p></td>
 <td><p>Convert SNBT text, such as the reply to <code class="docutils literal notranslate"><span class="pre">data</span> <span class="pre">get</span></code>, to Python objects.</p></td>
 </tr>
 </tbody>
@@ -969,7 +972,7 @@ monitor has the name.</p>
 <h2>Switches<a class="headerlink" href="#switches" title="Link to this heading">#</a></h2>
 <dl class="py class">
 <dt class="sig sig-object py" id="mciwb.Switch">
-<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Switch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/switch.html#Switch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Switch" title="Link to this definition">#</a></dt>
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.</span></span><span class="sig-name descname"><span class="pre">Switch</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">position</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">item</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">callback</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">name</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">''</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">face</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">'floor'</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">facing</span></span><span class="o"><span class="pre">=</span></span><span class="default_value"><span class="pre">Direction.NORTH</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/switch.html#Switch"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.Switch" title="Link to this definition">#</a></dt>
 <dd><p>A lever, button, pressure plate or tripwire hook that calls a function.</p>
 <p>Creating a Switch places the block in the world, replacing whatever is
 at <em>position</em>, and starts a <a class="reference internal" href="#mciwb.Monitor" title="mciwb.Monitor"><code class="xref py py-class docutils literal notranslate"><span class="pre">Monitor</span></code></a> thread that reads
@@ -984,8 +987,9 @@ change that comes and goes in that time is missed. The callback is in
 the monitor’s thread, so it gets its client from
 <a class="reference internal" href="world.html#mciwb.get_client" title="mciwb.get_client"><code class="xref py py-func docutils literal notranslate"><span class="pre">get_client()</span></code></a>, as everything in mciwb does.</p>
 <p>The block is placed with the properties in
-<a class="reference internal" href="#mciwb.switch.item_types" title="mciwb.switch.item_types"><code class="xref py py-data docutils literal notranslate"><span class="pre">item_types</span></code></a>: a lever or button always sits on top
-of the block below it, facing north.</p>
+<a class="reference internal" href="#mciwb.switch.item_types" title="mciwb.switch.item_types"><code class="xref py py-data docutils literal notranslate"><span class="pre">item_types</span></code></a>. By default a lever or button sits on
+top of the block below it, facing north: <em>face</em> and <em>facing</em> put it on
+a wall or a ceiling, or turn it.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
 <dd class="field-odd"><ul class="simple">
@@ -999,6 +1003,14 @@ of the switch changes.</p></li>
 <li><p><strong>name</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- A name for the switch and its monitor thread, for
 <a class="reference internal" href="#mciwb.Switch.remove_named" title="mciwb.Switch.remove_named"><code class="xref py py-meth docutils literal notranslate"><span class="pre">remove_named()</span></code></a>. Defaults to <code class="docutils literal notranslate"><span class="pre">&quot;switch&quot;</span></code>
 followed by <a class="reference internal" href="#mciwb.Switch.id" title="mciwb.Switch.id"><code class="xref py py-attr docutils literal notranslate"><span class="pre">id</span></code></a>.</p></li>
+<li><p><strong>face</strong> (<a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><em>str</em></a>) -- Where a lever or button is attached: <code class="docutils literal notranslate"><span class="pre">&quot;floor&quot;</span></code> (on top of
+the block below), <code class="docutils literal notranslate"><span class="pre">&quot;wall&quot;</span></code> or <code class="docutils literal notranslate"><span class="pre">&quot;ceiling&quot;</span></code>. Other switches
+ignore it.</p></li>
+<li><p><strong>facing</strong> (<a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><em>Vec3</em></a>) -- The <code class="docutils literal notranslate"><span class="pre">facing</span></code> state of a lever, button or tripwire hook:
+one of the horizontal <a class="reference internal" href="geometry.html#mciwb.geometry.Direction" title="mciwb.geometry.Direction"><code class="xref py py-class docutils literal notranslate"><span class="pre">Direction</span></code></a>
+values. On a wall, the block points this way, away from the
+wall that it is on. On a floor or ceiling, it turns the block.
+A pressure plate ignores it.</p></li>
 </ul>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
@@ -1135,8 +1147,46 @@ instead.</p>
 
 <dl class="py data">
 <dt class="sig sig-object py" id="mciwb.switch.item_types">
-<span class="sig-prename descclassname"><span class="pre">mciwb.switch.</span></span><span class="sig-name descname"><span class="pre">item_types</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BUTTON':</span> <span class="pre">'[face=floor,</span> <span class="pre">facing=north]',</span> <span class="pre">'LEVER':</span> <span class="pre">'[face=floor,</span> <span class="pre">facing=north]',</span> <span class="pre">'PRESSURE_PLATE':</span> <span class="pre">'[]',</span> <span class="pre">'TRIPWIRE_HOOK':</span> <span class="pre">'[]'}</span></span><a class="headerlink" href="#mciwb.switch.item_types" title="Link to this definition">#</a></dt>
-<dd><p>supported switch types and the properties to set on them</p>
+<span class="sig-prename descclassname"><span class="pre">mciwb.switch.</span></span><span class="sig-name descname"><span class="pre">item_types</span></span><span class="property"><span class="w"> </span><span class="p"><span class="pre">=</span></span><span class="w"> </span><span class="pre">{'BUTTON':</span> <span class="pre">'[face={face},</span> <span class="pre">facing={facing}]',</span> <span class="pre">'LEVER':</span> <span class="pre">'[face={face},</span> <span class="pre">facing={facing}]',</span> <span class="pre">'PRESSURE_PLATE':</span> <span class="pre">'',</span> <span class="pre">'TRIPWIRE_HOOK':</span> <span class="pre">'[facing={facing}]'}</span></span><a class="headerlink" href="#mciwb.switch.item_types" title="Link to this definition">#</a></dt>
+<dd><p>supported switch types and the properties to set on them. <code class="docutils literal notranslate"><span class="pre">{face}</span></code> and
+<code class="docutils literal notranslate"><span class="pre">{facing}</span></code> stand for the <em>face</em> and <em>facing</em> of the <a class="reference internal" href="#mciwb.Switch" title="mciwb.Switch"><code class="xref py py-class docutils literal notranslate"><span class="pre">Switch</span></code></a></p>
+</dd></dl>
+
+</section>
+<section id="entities">
+<h2>Entities<a class="headerlink" href="#entities" title="Link to this heading">#</a></h2>
+<p><a class="reference internal" href="world.html#mciwb.Iwb.entities" title="mciwb.Iwb.entities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">world.entities()</span></code></a> lists the entities that match
+a selector.</p>
+<dl class="py class">
+<dt class="sig sig-object py" id="mciwb.entity.Entity">
+<span class="property"><span class="k"><span class="pre">class</span></span><span class="w"> </span></span><span class="sig-prename descclassname"><span class="pre">mciwb.entity.</span></span><span class="sig-name descname"><span class="pre">Entity</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">name</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">uuid</span></span></em>, <em class="sig-param"><span class="n"><span class="pre">pos</span></span></em><span class="sig-paren">)</span><a class="reference internal" href="../../_modules/mciwb/entity.html#Entity"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#mciwb.entity.Entity" title="Link to this definition">#</a></dt>
+<dd><p>One entity that <a class="reference internal" href="world.html#mciwb.Iwb.entities" title="mciwb.Iwb.entities"><code class="xref py py-meth docutils literal notranslate"><span class="pre">entities()</span></code></a> found, as it was at that
+moment. It is a tuple, so <code class="docutils literal notranslate"><span class="pre">name,</span> <span class="pre">uuid,</span> <span class="pre">pos</span> <span class="pre">=</span> <span class="pre">entity</span></code> works too.</p>
+<dl class="field-list simple">
+</dl>
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.entity.Entity.name">
+<span class="sig-name descname"><span class="pre">name</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mciwb.entity.Entity.name" title="Link to this definition">#</a></dt>
+<dd><p>The name that the server shows for the entity. That is its custom
+name if it has one, the name of a player, and otherwise the name of
+its type in the server’s language, such as <code class="docutils literal notranslate"><span class="pre">Snowball</span></code> or <code class="docutils literal notranslate"><span class="pre">Armor</span>
+<span class="pre">Stand</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.entity.Entity.uuid">
+<span class="sig-name descname"><span class="pre">uuid</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference external" href="https://docs.python.org/3/builtins/stdtypes.html#str" title="(in Python v3.15)"><span class="pre">str</span></a></span><a class="headerlink" href="#mciwb.entity.Entity.uuid" title="Link to this definition">#</a></dt>
+<dd><p>The entity’s UUID, such as <code class="docutils literal notranslate"><span class="pre">0e1f2a3b-0000-04d2-ffff-fffb7fffffff</span></code>,
+which no other entity has. A command takes it in place of a
+selector: <code class="docutils literal notranslate"><span class="pre">world.cmd(f&quot;kill</span> <span class="pre">{entity.uuid}&quot;)</span></code>.</p>
+</dd></dl>
+
+<dl class="py attribute">
+<dt class="sig sig-object py" id="mciwb.entity.Entity.pos">
+<span class="sig-name descname"><span class="pre">pos</span></span><span class="property"><span class="p"><span class="pre">:</span></span><span class="w"> </span><a class="reference internal" href="geometry.html#mciwb.geometry.Vec3" title="mciwb.geometry.Vec3"><span class="pre">Vec3</span></a></span><a class="headerlink" href="#mciwb.entity.Entity.pos" title="Link to this definition">#</a></dt>
+<dd><p>The exact position of the entity, with fractional coordinates.</p>
+</dd></dl>
+
 </dd></dl>
 
 </section>
@@ -1932,6 +1982,15 @@ wall 3 blocks high.</p>
 </ul>
 </li>
 <li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.switch.item_types"><code class="docutils literal notranslate"><span class="pre">item_types</span></code></a></li>
+</ul>
+</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#entities">Entities</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.entity.Entity"><code class="docutils literal notranslate"><span class="pre">Entity</span></code></a><ul class="nav section-nav flex-column">
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.entity.Entity.name"><code class="docutils literal notranslate"><span class="pre">Entity.name</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.entity.Entity.uuid"><code class="docutils literal notranslate"><span class="pre">Entity.uuid</span></code></a></li>
+<li class="toc-h4 nav-item toc-entry"><a class="reference internal nav-link" href="#mciwb.entity.Entity.pos"><code class="docutils literal notranslate"><span class="pre">Entity.pos</span></code></a></li>
+</ul>
+</li>
 </ul>
 </li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#nbt-text">NBT text</a><ul class="nav section-nav flex-column">
