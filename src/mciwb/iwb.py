@@ -161,7 +161,11 @@ class Iwb:
         self._signs: Signs | None = None
 
         self._players: dict[str, Player] = {}
-        self._copiers: dict[str, CopyPaste] = {}
+        # the Signs and the sign Monitor of each added player
+        self._player_signs: dict[str, Signs] = {}
+        self._monitors: dict[str, Monitor] = {}
+        # the players that their monitors have found in the world
+        self._seen: set[str] = set()
 
         # if we are using the server created by mciwb start (with its default
         # folder) then we know where the folders are for doing backups
@@ -339,6 +343,13 @@ class Iwb:
         a warning is logged: the player is still added, but has not been
         set up or given signs.
 
+        A player who leaves the game is removed again, as by
+        :meth:`~mciwb.Iwb.remove_player`. Their monitor does it, the first
+        time that it cannot find them in the world after it has found them
+        once, if the server's ``list`` of players does not have them
+        either. So a player who is respawning stays, and so does one added
+        before they join the game.
+
         Args:
             name: The name of the player.
             me: Make this player the default player. The first player
@@ -354,8 +365,10 @@ class Iwb:
         player = Player(name)
         self._players[name] = player
         signs = Signs(player)
-        Monitor(signs.poll, name=name)
-        self._copiers[name] = signs.copy
+        self._player_signs[name] = signs
+        self._monitors[name] = Monitor(
+            self._poll_player, params=(name, signs), name=name
+        )
 
         if me or self._player is None:
             self.player = player
@@ -381,6 +394,51 @@ class Iwb:
             )
         else:
             log.info(f"Monitoring player {name} enabled for sign commands")
+
+    def _poll_player(self, name: str, signs: Signs) -> None:
+        """The function of a player's monitor: use their signs, until they leave"""
+        try:
+            signs.poll()
+            self._seen.add(name)
+        except PlayerNotInWorldError:
+            online = [p.name for p in get_client().players.players]
+            if name not in self._seen or name in online:
+                # not yet in the game, or respawning: the monitor tries again
+                raise
+            log.warning(f"player {name} has left the game")
+            self.remove_player(name)
+
+    def remove_player(self, name: str) -> None:
+        """
+        Forget a player added with :meth:`~mciwb.Iwb.add_player`.
+
+        The player is taken out of :attr:`~mciwb.Iwb.players` and their
+        monitor is stopped. If they were the default player, the default
+        (``world.player``, with its ``world.copier`` and ``world.signs``)
+        becomes the player added most recently of those that remain, or
+        none. Nothing changes for the player in the game.
+
+        This is called for a player who leaves the game: see
+        :meth:`~mciwb.Iwb.add_player`.
+
+        Args:
+            name: The name of the player.
+
+        Raises:
+            KeyError: If no player of that name has been added.
+        """
+        was_default = self._players.pop(name) is self._player
+        del self._player_signs[name]
+        self._seen.discard(name)
+        self._monitors.pop(name).stop()
+
+        if was_default:
+            self._player = self._copier = self._signs = None
+            for last in reversed(self._players):
+                self._player = self._players[last]
+                self._signs = self._player_signs[last]
+                self._copier = self._signs.copy
+                break
 
     def stop(self):
         """
