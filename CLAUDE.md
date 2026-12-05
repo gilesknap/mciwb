@@ -75,6 +75,9 @@ file, so one run at a time changes the world. The lock is per host: it only
 serialises runs started on the same machine. A script takes it itself with
 `with run_lock(FILE):` from `mciwb.lock`, but not under `mciwb run --lock`
 of the same file: the script would wait for the lock that its own run holds.
+For the same reason, once `MCIWB_LOCK` is set, don't wrap `mciwb run` in
+`flock FILE`, and don't call `mciwb cmd` or `mciwb run` from inside a locked
+run (use `world.cmd`): the inner command waits for ever.
 
 `mciwb run` and `mciwb shell` provide `world` (an `Iwb`) plus every name in
 `mciwb.imports`. A standalone script does the setup itself:

@@ -21,6 +21,12 @@ same file. It does not stop a run on another machine, a player, or an RCON
 client that does not take the lock. The ``flock`` command takes the same
 lock: ``flock FILE COMMAND`` and ``mciwb run --lock FILE`` wait for each
 other.
+
+**The lock does not nest.** A command that takes a lock file which its own
+run already holds waits for ever, after logging "waiting for lock FILE". So
+once ``MCIWB_LOCK`` is set, do not wrap ``mciwb run`` in ``flock FILE``, and
+do not call ``mciwb cmd`` or ``mciwb run`` from inside a locked run: send
+the command with :meth:`world.cmd <mciwb.Iwb.cmd>`.
 """
 
 from __future__ import annotations
@@ -55,7 +61,11 @@ def run_lock(path: str | Path, wait: bool = True) -> Iterator[Path]:
 
     The lock is not re-entrant: a second ``run_lock`` of the same file in
     the same process, such as a script that ``mciwb run --lock`` started
-    with that file, waits for ever.
+    with that file, waits for ever. So does one in a process that the
+    holder started and waits for: once ``MCIWB_LOCK`` is set, do not wrap
+    ``mciwb run`` in ``flock FILE``, and do not call ``mciwb cmd`` or
+    ``mciwb run`` from inside a locked run (use
+    :meth:`world.cmd <mciwb.Iwb.cmd>`).
 
     Args:
         path: The lock file. Every run that should wait for the others
